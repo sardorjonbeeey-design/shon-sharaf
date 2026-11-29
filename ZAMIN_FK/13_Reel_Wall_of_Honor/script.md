@@ -1,29 +1,24 @@
-# WALL OF HONOR — launch Reel (SCRIPT ONLY — draft, not approved for production)
+# VIP / WALL OF HONOR — launch Reel (script, approved by owner 2026-11-29; not produced yet)
 
-Status: idea, not an approved launch. Goal: first 5 paying founders (of 50) and a read on real interest.
-Format target: Reel 1080×1920, ~38 s, Uzbek Latin (apostrophes `o‘ g‘ ’`), narrator as in earlier episodes. Silent-first: every beat has an on-screen line that works without sound.
-Offer: 50 founders · 39 000 so‘m, one-time · numbers 001–050 · permanent name on the Wall · private Telegram community · voice in selected decisions · place in club history. Playing ZAMIN FK stays free.
+Goal: first paying founders and a read on real interest. Format target: Reel 1080×1920, ~30 s, Uzbek Latin (apostrophes `o‘ g‘ ’`), silent-first (every beat has an on-screen line).
+Offer (as shown in the Reel): VIP asoschilik a’zoligi · WALL OF HONOR · 100 founders (001–100) · permanent name and profile · separate Instagram Story · private Telegram community · suggestions and one monthly vote (advisory). Playing ZAMIN FK stays free.
+Price is NOT in the Reel; it is sent by AutoDM after the viewer comments «VIP».
 
-| Beat | Time | Narration | On-screen / visual |
-|---|---|---|---|
-| 1 Hook | 0–3 s | Zamin FK tarixiga faqat ellikta ism yoziladi. | Stadium wide shot cuts to a dark wall with 50 empty numbered slots; text: «50 TA ISM. ABADIY.» |
-| 2 The Wall | 3–9 s | Bu — Faxriy Devor. Unda birinchi ellik asoschining ismi va raqami abadiy qoladi. | Slots 001–050 visible; slot 001 lights up, empty; text: «FAXRIY DEVOR» |
-| 3 Why you | 9–15 s | Siz bu klubni izohlaringiz bilan qurdingiz: jamoani tanladingiz, tarkibni yig‘dingiz, kubokni boshladingiz. | Quick cuts of real past moments (comment screenshots, lineup, cup) as already published |
-| 4 Offer | 15–26 s | Asoschi bo‘lsangiz: devorda ismingiz va shaxsiy raqamingiz — 001 dan 050 gacha. Yopiq Telegram jamoa. Tanlangan qarorlarda ovoz. Va klub tarixida o‘rningiz. | Four cards one by one: RAQAM · ISM · TELEGRAM · OVOZ; then «39 000 SO‘M · BIR MARTA» |
-| 5 Honesty | 26–31 s | Bu bir martalik to‘lov. O‘yinda o‘ynash esa avvalgidek mutlaqo bepul. | Text: «O‘YIN BEPUL QOLADI»; small line: «(Devor va muxlislar — virtual o‘yin elementi.)» |
-| 6 Scarcity + CTA | 31–38 s | Faqat ellikta o‘rin. Birinchi beshta asoschi 001 dan 005 gacha raqamni oladi. Izohga «ASOSCHI» deb yozing — ma’lumotni shaxsiy xabarda yuboramiz. | Counter «0/50» (real number only); text: «001–005 — BIRINCHI ASOSCHILAR»; «IZOHGA: ASOSCHI» |
-| Outro | 38 s | Devor sizni kutmoqda. | Empty slot 001 pulses; crest |
+| Time | Narration | On-screen / visual |
+|---|---|---|
+| 0–3 s | Zamin FK tarixiga ismingiz yozilsa-chi? | Dark wall; gold plate «001 \| SIZNING ISMINGIZ» lights up. Text: «ISMINGIZ DEVORDA» |
+| 3–7 s | Bu — VIP. Wall of Honor. | Giant gold «VIP», smaller «WALL OF HONOR» below |
+| 7–11 s | Faqat yuzta asoschi o‘rni. Raqamlar — 001 dan 100 gacha. | Slots outlined on the wall. Text: «100 TA O‘RIN · 001–100» |
+| 11–20 s | Doimiy ism va profil. Instagramda alohida Story. Yopiq Telegram jamoa. Takliflar va oyiga bitta ovoz. | Four cards one by one: ISM · STORY · TELEGRAM · OVOZ. Small: «Ovoz — maslahat xarakterida.» |
+| 20–24 s | Bu pullik VIP a’zolik. O‘yin esa avvalgidek bepul. | Text: «PULLIK A’ZOLIK», «O‘YIN BEPUL» |
+| 24–30 s | Asoschi bo‘lmoqchimisiz? Izohga «VIP» deb yozing. Qolganini shaxsiy xabarda yuboramiz. | Text: «IZOHGA: VIP». Small: «Zamin FK — virtual loyiha. Haqiqiy futbol klubi emas.» Slot 001 pulses |
 
-## Rules for this video
-- Show only real numbers (the counter, past comments); no fake seats or members.
+## Rules
+- No price, card details, transfer/proof steps, verification wording or refund terms in the Reel (all in AutoDM).
+- No squad position, XP advantage, guaranteed video appearance, or special perks for early buyers.
+- Any counter shown must be the real number at posting time; the 100 cap is real.
 - Do not show or name the secret Telegram Mini App project or give a date.
 - Do not tie the offer to likes, the virtual fund or real money; keep the virtual disclaimer.
-- Votes are «tanlangan qarorlar» (selected decisions), non-binding wording; do not promise outcomes.
 
-## Open decisions (need your answer before production)
-1. Payment method and where the payment info is sent (DM auto-reply, bot, or link). Not defined yet.
-2. Comment keyword «ASOSCHI» — keep or change.
-3. Refund rule if fewer than 20 join (my suggestion; not in your offer).
-4. Under-18 payers: add a parent-consent line or not.
-5. Final wording of «ovoz» / «ovoz berish huquqi» (non-binding recommended).
-6. Whether early-bird 001–005 is a real perk or just a number order.
+## Related drafts (outside the repo, scratchpad only)
+VIP announcement Story and VIP Highlight opening Story (gold + blue neon); AutoDM reply for Story reply «VIP» (price 19 000 so‘m, card placeholder).
