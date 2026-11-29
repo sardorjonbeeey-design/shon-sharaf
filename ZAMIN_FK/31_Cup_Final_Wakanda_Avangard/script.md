@@ -1,4 +1,4 @@
-# Bugungi video — «FINAL: WAKANDA TEAM 2–2 PRIME AVANGARD (penalti 3–4)» (Reel, 46.2 s)
+# Bugungi video — «FINAL: WAKANDA TEAM 2–2 PRIME AVANGARD (penalti 3–4)» (Reel, 49.2 s)
 
 Natija: `node match.js "WAKANDA TEAM" "PRIME AVANGARD" 20261129 --draw --award="WAKANDA TEAM:bunw_fx"` → `result.json` (seed = bugungi sana). `--draw` = 90 daqiqada **2:2** (muxlis iltimosi), keyin `27_Cup_Match_Engine/cup.js` seedli **penalti seriyasi**. Tarkib: `final_teams.json`.
 
@@ -35,51 +35,53 @@ Natija: `node match.js "WAKANDA TEAM" "PRIME AVANGARD" 20261129 --draw --award="
 - WAKANDA TEAM: @bunw_fx (CAM №30) — eng faol muxlis, bitta gol kafolatlangan.
 - Tekshirish: @bunw_fx — oxirgi ikki reelda 21 izoh, yangilar orasida 1-o‘rin; Windsor haftalik soni bilan tasdiqlansin.
 
-Kadrlar: Poyo (`gpt-image-2.6-fixed`, sunburst, 9:16, 1K), 3D yo‘q. WAKANDA yashil, PRIME AVANGARD qizil, darvozabonlar kulrang-ko‘k. Tablo faqat **jonli hisob**; yakuniy natija 23.5 s gacha ko‘rinmaydi. Futbol kadrlari ≈ 38 %; penaltidan faqat **oxirgi zarba** ko‘rsatiladi (14-zarba).
+Kadrlar: Poyo (`gpt-image-2.6-fixed`, sunburst, 9:16, 1K), 3D yo‘q. WAKANDA yashil, PRIME AVANGARD qizil, darvozabonlar kulrang-ko‘k. Tablo faqat **jonli hisob**; yakuniy natija 26.5 s gacha ko‘rinmaydi. Futbol kadrlari ≈ 38 %; penaltidan faqat **oxirgi zarba** ko‘rsatiladi (14-zarba).
 
 ## Beatlar
 
-Hisob tartibi har doim: Wakanda — Avangard. Har gol: ekranda katta daqiqa + ovozda «daqiqa».
+Tarkib kartalari o‘yindan oldin (house layout, `render_cards.js` → `assets/lineup_*.png`, `final_card.html`). Hisob tartibi har doim: Wakanda — Avangard. Har gol: ekranda katta daqiqa + ovozda «daqiqa».
 
 | # | Sek | Poyo kadr va ekrandagi yozuv | Ovoz (uz) |
 |---|---|---|---|
 | 1 | 0.0–1.2 | Maydon, markazda kubok. «FINAL», tablo `0 : 0` | «Final. Gollarni muxlislar uradi.» |
 | 2 | 1.2–3.6 | **HOOK:** to‘p havoda STOP-kadr. Katta `86’`, «BU GOLNI KIM URDI?», tablo `2 : 1` | «Sakson oltinchi daqiqa. Bu golni kim urdi?» |
-| 3 | 3.6–6.2 | Uch kartochka: `@abdirax1mov23` · `@siyouzb` · `@bunw_fx`. Yozuv «TO‘G‘RI TOPGANLAR · ENG FAOL MUXLIS» | «Final tarkibida: to‘g‘ri topganlar va eng faol muxlis.» |
-| 4 | 6.2–8.2 | **KAZYOL gagi:** biri olomonning qulog‘iga natijani shivirlaydi, sariq kartochka, echki boshi, shtamp «KAZYOL» | «Natijani oldindan sizdirgan — kazyol.» |
-| 5 | 8.2–9.9 | **GOL:** katta `42’`, qizil forma, `@rasuluvich_09`, «ASOSCHI», tablo `0 : 1` | «Qirq ikkinchi daqiqa — Avangard oldinda.» |
-| 6 | 9.9–11.6 | **GOL:** katta `45’`, yashil forma, `@3wx.hamrokulov`, «ASOSCHI», tablo `1 : 1` | «Qirq beshinchi daqiqa — tenglik.» |
-| 7 | 11.6–13.3 | **GOL:** katta `53’`, `@bunw_fx`, sariq yorliq «ENG FAOL MUXLIS», tablo `2 : 1` | «Ellik uchinchi daqiqa. Eng faol muxlis gol urdi.» |
-| 8 | 13.3–15.5 | **GOL (hook javobi):** katta `86’`, qizil forma, `@djumaevv_111`, tablo `2 : 2` | «Sakson oltinchi daqiqa — yana tenglik. Ikki — ikki.» |
-| 9 | 15.5–17.5 | O‘yin tugadi. Katta `90’`, `2 : 2`, «PENALTILAR» kartasi | «To‘qson daqiqa tugadi. Ikki — ikki. Penaltilar.» |
-| 10 | 17.5–22.0 | **Oxirgi penalti, uch aniq kadr** (10a–10c pastda) | «Penaltilarda uch — uch. Oxirgi zarba — Prime Avangard futbolchisi. Gol! Avangard g‘olib.» |
-| 10a | 17.5–19.0 | Qizil forma `@boburbek_012_2` nuqtada. «OXIRGI ZARBA». Tablo `PENALTI 3 — 3` | |
-| 10b | 19.0–20.8 | To‘p to‘rda, Wakanda darvozaboni noto‘g‘ri tomonga yiqiladi. Katta «GOL!» | |
-| 10c | 20.8–22.0 | Tablo `PENALTI 3 — 4`, «PRIME AVANGARD G‘OLIB» | |
-| 11 | 22.0–23.5 | Qizil jamoa №69 darvozabon ustiga yig‘iladi, Wakanda darvozaboni cho‘kadi. «4 — 3» | «Penaltilarda to‘rt — uch.» |
-| 12 | 23.5–26.1 | **NATIJA kartasi:** WAKANDA TEAM `2 — 2` PRIME AVANGARD, ostida `PENALTI 3 — 4`, kubok ko‘tariladi | «Prime Avangard — kubok egasi.» |
-| 13 | 26.1–28.9 | **MOM kartasi:** oltin yorliq «O‘YIN YULDUZI», `@strongest._xx`, №69, `GK`, «3 SEYV», kichik «darvozabon» | «O‘yin yulduzi — darvozabon. Uch seyv.» |
-| 14 | 28.9–34.4 | Uch qator ketma-ket, katta: 1) `IZOH YOZGAN HAMMANI SANAYAPMIZ` 2) `HAMMA YIG‘ILGACH — JAMOALAR TUZILADI` 3) `SESHANBA — JAMOALAR` | «Izoh yozgan hammangizni sanayapmiz. Hamma yig‘ilgach jamoalarni tuzamiz. Seshanba — jamoalar.» |
-| 15 | 34.4–43.9 | **CTA — butun ekran:** `1 LAYK BOSING · ULASHING · OBUNA` · `2 ISTALGAN VIDEOGA: GK · CB · CM · ST` (har biri alohida qatorda, ostida o‘zbekcha so‘z) · `3 SESHANBA — JAMOALAR` | «Hali jamoada yo‘qmisiz? Videoga layk bosing, ulashing, obuna bo‘ling va istalgan videoga pozitsiyangizni yozing: darvozabon, himoya, markaz yoki hujum.» |
-| 16 | 43.9–46.2 | End card: gerb + «MUXLISLAR KUBOGI» + `seed 20261129` | — (yakuniy akkord) |
+| 3a | 3.6–6.4 | **TARKIB KARTASI 1** (`assets/lineup_1_PRIME_AVANGARD.png`): 4-3-3 maydon sxemasi, №69 darvozabon, kapitan sariq doirada. Pastda «★ FINAL MEHMONLARI — 46’ DA KIRADI»: `@abdirax1mov23` · `@siyouzb`, ostida zaxira | «Prime Avangard tarkibi.» |
+| 3b | 6.4–9.2 | **TARKIB KARTASI 2** (`assets/lineup_2_WAKANDA_TEAM.png`): 4-3-3 sxema, mehmon `@bunw_fx` («ENG FAOL MUXLIS») | «Wakanda Team tarkibi. Final tarkibida: to‘g‘ri topganlar va eng faol muxlis.» |
+| 4 | 9.2–11.2 | **KAZYOL gagi:** biri olomonning qulog‘iga natijani shivirlaydi, sariq kartochka, echki boshi, shtamp «KAZYOL» | «Natijani oldindan sizdirgan — kazyol.» |
+| 5 | 11.2–12.9 | **GOL:** katta `42’`, qizil forma, `@rasuluvich_09`, «ASOSCHI», tablo `0 : 1` | «Qirq ikkinchi daqiqa — Avangard oldinda.» |
+| 6 | 12.9–14.6 | **GOL:** katta `45’`, yashil forma, `@3wx.hamrokulov`, «ASOSCHI», tablo `1 : 1` | «Qirq beshinchi daqiqa — tenglik.» |
+| 7 | 14.6–16.3 | **GOL:** katta `53’`, `@bunw_fx`, sariq yorliq «ENG FAOL MUXLIS», tablo `2 : 1` | «Ellik uchinchi daqiqa. Eng faol muxlis gol urdi.» |
+| 8 | 16.3–18.5 | **GOL (hook javobi):** katta `86’`, qizil forma, `@djumaevv_111`, tablo `2 : 2` | «Sakson oltinchi daqiqa — yana tenglik. Ikki — ikki.» |
+| 9 | 18.5–20.5 | O‘yin tugadi. Katta `90’`, `2 : 2`, «PENALTILAR» kartasi | «To‘qson daqiqa tugadi. Ikki — ikki. Penaltilar.» |
+| 10 | 20.5–25.0 | **Oxirgi penalti, uch aniq kadr** (10a–10c pastda) | «Penaltilarda uch — uch. Oxirgi zarba — Prime Avangard futbolchisi. Gol! Avangard g‘olib.» |
+| 10a | 20.5–22.0 | Qizil forma `@boburbek_012_2` nuqtada. «OXIRGI ZARBA». Tablo `PENALTI 3 — 3` | |
+| 10b | 22.0–23.8 | To‘p to‘rda, Wakanda darvozaboni noto‘g‘ri tomonga yiqiladi. Katta «GOL!» | |
+| 10c | 23.8–25.0 | Tablo `PENALTI 3 — 4`, «PRIME AVANGARD G‘OLIB» | |
+| 11 | 25.0–26.5 | Qizil jamoa №69 darvozabon ustiga yig‘iladi, Wakanda darvozaboni cho‘kadi. «4 — 3» | «Penaltilarda to‘rt — uch.» |
+| 12 | 26.5–29.1 | **NATIJA kartasi:** WAKANDA TEAM `2 — 2` PRIME AVANGARD, ostida `PENALTI 3 — 4`, kubok ko‘tariladi | «Prime Avangard — kubok egasi.» |
+| 13 | 29.1–31.9 | **MOM kartasi:** oltin yorliq «O‘YIN YULDUZI», `@strongest._xx`, №69, `GK`, «3 SEYV», kichik «darvozabon» | «O‘yin yulduzi — darvozabon. Uch seyv.» |
+| 14 | 31.9–37.4 | Uch qator ketma-ket, katta: 1) `IZOH YOZGAN HAMMANI SANAYAPMIZ` 2) `HAMMA YIG‘ILGACH — JAMOALAR TUZILADI` 3) `SESHANBA — JAMOALAR` | «Izoh yozgan hammangizni sanayapmiz. Hamma yig‘ilgach jamoalarni tuzamiz. Seshanba — jamoalar.» |
+| 15 | 37.4–46.9 | **CTA — butun ekran:** `1 LAYK BOSING · ULASHING · OBUNA` · `2 ISTALGAN VIDEOGA: GK · CB · CM · ST` (har biri alohida qatorda, ostida o‘zbekcha so‘z) · `3 SESHANBA — JAMOALAR` | «Hali jamoada yo‘qmisiz? Videoga layk bosing, ulashing, obuna bo‘ling va istalgan videoga pozitsiyangizni yozing: darvozabon, himoya, markaz yoki hujum.» |
+| 16 | 46.9–49.2 | End card: gerb + «MUXLISLAR KUBOGI» + `seed 20261129` | — (yakuniy akkord) |
 
 ## Ovoz satrlari
 ```
 01|0.25|Final. Gollarni muxlislar uradi.
 02|1.45|Sakson oltinchi daqiqa. Bu golni kim urdi?
-03|3.80|Final tarkibida: to‘g‘ri topganlar va eng faol muxlis.
-04|6.35|Natijani oldindan sizdirgan — kazyol.
-05|8.30|Qirq ikkinchi daqiqa — Avangard oldinda.
-06|10.00|Qirq beshinchi daqiqa — tenglik.
-07|11.70|Ellik uchinchi daqiqa. Eng faol muxlis gol urdi.
-08|13.40|Sakson oltinchi daqiqa — yana tenglik. Ikki — ikki.
-09|15.60|To‘qson daqiqa tugadi. Ikki — ikki. Penaltilar.
-10|17.60|Penaltilarda uch — uch. Oxirgi zarba — Prime Avangard futbolchisi. Gol! Avangard g‘olib.
-11|22.10|Penaltilarda to‘rt — uch.
-12|23.60|Prime Avangard — kubok egasi.
-13|26.20|O‘yin yulduzi — darvozabon. Uch seyv.
-14|29.00|Izoh yozgan hammangizni sanayapmiz. Hamma yig‘ilgach jamoalarni tuzamiz. Seshanba — jamoalar.
-15|34.50|Hali jamoada yo‘qmisiz? Videoga layk bosing, ulashing, obuna bo‘ling va istalgan videoga pozitsiyangizni yozing: darvozabon, himoya, markaz yoki hujum.
+03|3.85|Prime Avangard tarkibi.
+03b|6.65|Wakanda Team tarkibi. Final tarkibida: to‘g‘ri topganlar va eng faol muxlis.
+04|9.35|Natijani oldindan sizdirgan — kazyol.
+05|11.30|Qirq ikkinchi daqiqa — Avangard oldinda.
+06|13.00|Qirq beshinchi daqiqa — tenglik.
+07|14.70|Ellik uchinchi daqiqa. Eng faol muxlis gol urdi.
+08|16.40|Sakson oltinchi daqiqa — yana tenglik. Ikki — ikki.
+09|18.60|To‘qson daqiqa tugadi. Ikki — ikki. Penaltilar.
+10|20.60|Penaltilarda uch — uch. Oxirgi zarba — Prime Avangard futbolchisi. Gol! Avangard g‘olib.
+11|25.10|Penaltilarda to‘rt — uch.
+12|26.60|Prime Avangard — kubok egasi.
+13|29.20|O‘yin yulduzi — darvozabon. Uch seyv.
+14|32.00|Izoh yozgan hammangizni sanayapmiz. Hamma yig‘ilgach jamoalarni tuzamiz. Seshanba — jamoalar.
+15|37.50|Hali jamoada yo‘qmisiz? Videoga layk bosing, ulashing, obuna bo‘ling va istalgan videoga pozitsiyangizni yozing: darvozabon, himoya, markaz yoki hujum.
 ```
 
 ## Kazyol — qoida
