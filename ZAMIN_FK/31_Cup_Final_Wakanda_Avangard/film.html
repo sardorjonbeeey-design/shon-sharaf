@@ -110,6 +110,7 @@ const S=[
  ["cnt",  31.9,37.4,null,1,1,0,0],
  ["cta",  37.4,46.9,null,1,1,0,0],
  ["end",  46.9,49.2,null,1,1,0,0]];
+if(window.TL){ for(const s of S){ const q=TL.seg[s[0]]; s[1]=q[0]; s[2]=q[1]; } window.END=TL.END; }
 const GOALS={g42:["@rasuluvich_09","PRIME AVANGARD · ASOSCHI","42’"],g45:["@3wx.hamrokulov","WAKANDA TEAM · ASOSCHI","45’"],
              g53:["@bunw_fx","WAKANDA TEAM · ENG FAOL MUXLIS","53’"],g86:["@djumaevv_111","PRIME AVANGARD","86’"]};
 const SC0={intro:"0 : 0",hook:"2 : 1",g42:"0 : 0",g45:"0 : 1",g53:"1 : 1",g86:"2 : 1"};   // before the goal lands
@@ -131,7 +132,7 @@ window.renderAt=function(t){
   if(img){ p.style.opacity=1; if(!p.src.endsWith(img)) p.src=img; const z=z0+(z1-z0)*k;
     p.style.transform=`translate(-50%,-50%) scale(${z}) translate(${px*k}px,${py*k}px)`; } else p.style.opacity=0;
   $("#veil").style.opacity = ["hook"].includes(name)?0.7 : ["res","mom"].includes(name)?0.78 : ["kz"].includes(name)?0:0.28;
-  let fl=0; for(const f of [11.75,13.45,15.15,16.85,22.35]) fl=Math.max(fl, t>=f&&t<f+0.18?0.55*(1-(t-f)/0.18):0);
+  let fl=0; for(const f of (window.TL?TL.flash:[11.75,13.45,15.15,16.85,22.35])) fl=Math.max(fl, t>=f&&t<f+0.18?0.55*(1-(t-f)/0.18):0);
   $("#flash").style.opacity=String(fl);
   const live=["intro","hook","g42","g45","g53","g86","full"].includes(name);
   if(live){ $("#bug").style.opacity="1";
@@ -159,12 +160,13 @@ window.renderAt=function(t){
     $("#rwin").style.opacity=String(sm((u-1.4)/0.3)); }
   else if(name==="mom"){ $("#mom").style.opacity=String(sm(u/0.3)); $("#mom").style.transform=`scale(${1+0.05*Math.exp(-u*6)})`; }
   else if(name==="cnt"){ $("#cnt").style.opacity=String(sm(u/0.25));
-    [["n1",wordT(14,"izoh",32.2)-0.1],["n2",wordT(14,"hamma",34.0)-0.1],["n3",wordT(14,"seshanba",36.0)-0.1]].forEach(([id,c])=>{ const q=sm((t-c)/0.3);
+    [["n1",wordT(15,"izoh",32.2)-0.1],["n2",wordT(15,"hamma",34.0)-0.1],["n3",wordT(15,"seshanba",36.0)-0.1]].forEach(([id,c])=>{ const q=sm((t-c)/0.3);
       $("#"+id).style.opacity=String(q); $("#"+id).style.transform=`translateY(${(1-q)*40}px)`; }); }
   else if(name==="cta"){ $("#cta").style.opacity=String(sm(u/0.25));
-    const c1=wordT(15,"videoga",37.7)-0.2, c2=wordT(15,"istalgan",41.0)-0.2, c3=wordT(15,"darvozabon",44.2);
+    const c1=wordT(16,"videoga",37.7)-0.2, c2=wordT(16,"istalgan",41.0)-0.2, c3=wordT(16,"himoya",50);
     [c1,c2,c3].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
   else if(name==="end"){ $("#end").style.opacity=String(sm(u/0.4)); }
+  const sb=$("#sub"); if(name==="lu1"||name==="lu2"){ sb.style.bottom="auto"; sb.style.top="345px"; } else { sb.style.top="auto"; sb.style.bottom="230px"; }
   subtitle(t);
 };
 window.ready=async function(){ await document.fonts.load("900 40px MZ"); await document.fonts.load("700 40px MZ");
