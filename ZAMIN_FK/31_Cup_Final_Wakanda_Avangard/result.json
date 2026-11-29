@@ -1,0 +1,58 @@
+{
+ "seed": 20261129,
+ "home": "WAKANDA TEAM",
+ "away": "PRIME AVANGARD",
+ "result": [
+  4,
+  0
+ ],
+ "winner": "WAKANDA TEAM",
+ "goals": [
+  {
+   "min": 5,
+   "club": "WAKANDA TEAM",
+   "u": "3wx.hamrokulov",
+   "num": 9,
+   "spot": "ST",
+   "score": [
+    1,
+    0
+   ]
+  },
+  {
+   "min": 42,
+   "club": "WAKANDA TEAM",
+   "u": "3wx.hamrokulov",
+   "num": 9,
+   "spot": "ST",
+   "score": [
+    2,
+    0
+   ]
+  },
+  {
+   "min": 54,
+   "club": "WAKANDA TEAM",
+   "u": "bunw_fx",
+   "num": 30,
+   "spot": "CMC",
+   "award": "eng faol muxlis",
+   "guest": true,
+   "score": [
+    3,
+    0
+   ]
+  },
+  {
+   "min": 86,
+   "club": "WAKANDA TEAM",
+   "u": "3wx.hamrokulov",
+   "num": 9,
+   "spot": "ST",
+   "score": [
+    4,
+    0
+   ]
+  }
+ ]
+}
