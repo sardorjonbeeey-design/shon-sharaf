@@ -2,529 +2,793 @@
  {
   "team": 1,
   "pos": "GK",
-  "username": "gk__ulugbek",
-  "likes": 9
+  "username": "xosh1mjonov01",
+  "activity": 27,
+  "comments": 11,
+  "likes_total": 22,
+  "desired_position": true
  },
  {
   "team": 1,
   "pos": "RB",
-  "username": "sang1novv___",
-  "likes": 7
+  "username": "qahramonov__11",
+  "activity": 14,
+  "comments": 5,
+  "likes_total": 9,
+  "desired_position": true
  },
  {
   "team": 1,
   "pos": "CB",
   "username": "abror_khan_0_2",
-  "likes": 27
+  "activity": 28,
+  "comments": 1,
+  "likes_total": 27,
+  "desired_position": true
  },
  {
   "team": 1,
   "pos": "CB",
-  "username": "amirbek11458",
-  "likes": 2
+  "username": "mamurjon__08_13",
+  "activity": 8,
+  "comments": 3,
+  "likes_total": 5,
+  "desired_position": true
  },
  {
   "team": 1,
   "pos": "LB",
   "username": "madam1nov_221",
-  "likes": 10
+  "activity": 11,
+  "comments": 1,
+  "likes_total": 10,
+  "desired_position": true
  },
  {
   "team": 1,
   "pos": "CM",
-  "username": "bobosherqarsheyiv_07",
-  "likes": 34
+  "username": "akromov_1krom",
+  "activity": 65,
+  "comments": 60,
+  "likes_total": 60,
+  "desired_position": true
  },
  {
   "team": 1,
   "pos": "CM",
-  "username": "_yoldoshov_2014",
-  "likes": 2
+  "username": "vip.zww",
+  "activity": 6,
+  "comments": 2,
+  "likes_total": 4,
+  "desired_position": true
  },
  {
   "team": 1,
   "pos": "RW",
-  "username": "zohd1vcc.l7",
-  "likes": 3
+  "username": "iaadgarovakbar",
+  "activity": 23,
+  "comments": 9,
+  "likes_total": 18,
+  "desired_position": true
  },
  {
   "team": 1,
   "pos": "CAM",
-  "username": "shamsbek_l7",
-  "likes": 13
+  "username": "humoyun_2424",
+  "activity": 50,
+  "comments": 28,
+  "likes_total": 45,
+  "desired_position": true
  },
  {
   "team": 1,
   "pos": "LW",
   "username": "ahmadov._.1",
-  "likes": 10
+  "activity": 25,
+  "comments": 3,
+  "likes_total": 22,
+  "desired_position": true
  },
  {
   "team": 1,
   "pos": "ST",
-  "username": "abduxolisov_fc",
-  "likes": 11
+  "username": "_zohid_be_12",
+  "activity": 40,
+  "comments": 18,
+  "likes_total": 35,
+  "desired_position": true
  },
  {
   "team": 2,
   "pos": "GK",
-  "username": "yu1doshev0605",
-  "likes": 3
+  "username": "_muhammad_o14_35_",
+  "activity": 21,
+  "comments": 16,
+  "likes_total": 16,
+  "desired_position": true
  },
  {
   "team": 2,
-  "pos": "RB",
-  "username": "__polatov_lvl",
-  "likes": 3
- },
- {
-  "team": 2,
-  "pos": "CB",
-  "username": "javohir_shoymardonovech",
-  "likes": 9
- },
- {
-  "team": 2,
-  "pos": "CB",
-  "username": "_tol1bov.x_",
-  "likes": 2
- },
- {
-  "team": 2,
-  "pos": "LB",
-  "username": "johongir37778",
-  "likes": 3
- },
- {
-  "team": 2,
-  "pos": "CM",
-  "username": "haidarovv.05",
-  "likes": 9
- },
- {
-  "team": 2,
-  "pos": "CM",
-  "username": "otabek_xn",
-  "likes": 2
- },
- {
-  "team": 2,
-  "pos": "RW",
-  "username": "ino.movvv",
-  "likes": 3
- },
- {
-  "team": 2,
-  "pos": "CAM",
-  "username": "abdurauf___mma",
-  "likes": 3
- },
- {
-  "team": 2,
-  "pos": "LW",
-  "username": "erkin_kasimjanovich",
-  "likes": 4
- },
- {
-  "team": 2,
-  "pos": "ST",
-  "username": "xdybrgnvv_laziz",
-  "likes": 8
- },
- {
-  "team": 3,
-  "pos": "GK",
-  "username": "maxmatqulov_00",
-  "likes": 3
- },
- {
-  "team": 3,
-  "pos": "RB",
-  "username": "sultonow_zzz",
-  "likes": 3
- },
- {
-  "team": 3,
-  "pos": "CB",
-  "username": "akhmedovvv.13__",
-  "likes": 6
- },
- {
-  "team": 3,
-  "pos": "CB",
-  "username": "elmatov_elshod",
-  "likes": 2
- },
- {
-  "team": 3,
-  "pos": "LB",
-  "username": "abdukar1mov.18_",
-  "likes": 3
- },
- {
-  "team": 3,
-  "pos": "CM",
-  "username": "saidjalolg",
-  "likes": 7
- },
- {
-  "team": 3,
-  "pos": "CM",
-  "username": "elbekjon__17_01",
-  "likes": 2
- },
- {
-  "team": 3,
-  "pos": "RW",
-  "username": "sarvar68178",
-  "likes": 2
- },
- {
-  "team": 3,
-  "pos": "CAM",
-  "username": "sirojiddin.004_",
-  "likes": 3
- },
- {
-  "team": 3,
-  "pos": "LW",
-  "username": "__rozinboyev__12",
-  "likes": 4
- },
- {
-  "team": 3,
-  "pos": "ST",
-  "username": "_komiljonov.01.09",
-  "likes": 7
- },
- {
-  "team": 4,
-  "pos": "GK",
-  "username": "_aziza_safarova_",
-  "likes": 3
- },
- {
-  "team": 4,
-  "pos": "RB",
-  "username": "umaraliyev_nurilla",
-  "likes": 2
- },
- {
-  "team": 4,
-  "pos": "CB",
-  "username": "zxc.ulugbek",
-  "likes": 3
- },
- {
-  "team": 4,
-  "pos": "CB",
-  "username": "saidakbar_10.24",
-  "likes": 2
- },
- {
-  "team": 4,
-  "pos": "LB",
-  "username": "soxr_uu",
-  "likes": 2
- },
- {
-  "team": 4,
-  "pos": "CM",
-  "username": "asanbekov.fcb",
-  "likes": 4
- },
- {
-  "team": 4,
-  "pos": "CM",
-  "username": "aralovamahsuda",
-  "likes": 2
- },
- {
-  "team": 4,
-  "pos": "RW",
-  "username": "remberdiyev_777",
-  "likes": 2
- },
- {
-  "team": 4,
-  "pos": "CAM",
-  "username": "akbarovv_170",
-  "likes": 3
- },
- {
-  "team": 4,
-  "pos": "LW",
-  "username": "nuriddinof_jr.11",
-  "likes": 3
- },
- {
-  "team": 4,
-  "pos": "ST",
-  "username": "asadbek23213",
-  "likes": 6
- },
- {
-  "team": 5,
-  "pos": "GK",
-  "username": "_abduraxmon_2012_4",
-  "likes": 3
- },
- {
-  "team": 5,
-  "pos": "RB",
-  "username": "shaxruz7414",
-  "likes": 2
- },
- {
-  "team": 5,
-  "pos": "CB",
-  "username": "afruzbek_abdunazarov.12",
-  "likes": 3
- },
- {
-  "team": 5,
-  "pos": "CB",
-  "username": "abu_0ka.o13",
-  "likes": 2
- },
- {
-  "team": 5,
-  "pos": "LB",
-  "username": "avloqulov_o1",
-  "likes": 2
- },
- {
-  "team": 5,
-  "pos": "CM",
-  "username": "_rambergenov_0212",
-  "likes": 4
- },
- {
-  "team": 5,
-  "pos": "CM",
-  "username": "eldorbek__.2o14",
-  "likes": 2
- },
- {
-  "team": 5,
-  "pos": "RW",
-  "username": "khamidovv_oo8",
-  "likes": 2
- },
- {
-  "team": 5,
-  "pos": "CAM",
-  "username": "bohodir.ov10",
-  "likes": 2
- },
- {
-  "team": 5,
-  "pos": "LW",
-  "username": "xoldiboyev.x",
-  "likes": 3
- },
- {
-  "team": 5,
-  "pos": "ST",
-  "username": "dls_beek",
-  "likes": 6
- },
- {
-  "team": 6,
-  "pos": "GK",
-  "username": "bob1r_jon_17",
-  "likes": 3
- },
- {
-  "team": 6,
   "pos": "RB",
   "username": "taxirbek_012",
-  "likes": 2
+  "activity": 9,
+  "comments": 3,
+  "likes_total": 6,
+  "desired_position": true
  },
  {
-  "team": 6,
+  "team": 2,
   "pos": "CB",
-  "username": "pr1me_bellingam_",
-  "likes": 3
+  "username": "mustafoyev_0202",
+  "activity": 19,
+  "comments": 14,
+  "likes_total": 14,
+  "desired_position": true
  },
  {
-  "team": 6,
+  "team": 2,
   "pos": "CB",
-  "username": "nursanem33",
-  "likes": 2
+  "username": "s_abdugan1yev",
+  "activity": 9,
+  "comments": 3,
+  "likes_total": 6,
+  "desired_position": true
  },
  {
-  "team": 6,
+  "team": 2,
   "pos": "LB",
-  "username": "barisovv.11",
-  "likes": 2
+  "username": "jkxngrvccc",
+  "activity": 8,
+  "comments": 4,
+  "likes_total": 4,
+  "desired_position": true
  },
  {
-  "team": 6,
+  "team": 2,
   "pos": "CM",
-  "username": "al_oybekia",
-  "likes": 3
+  "username": "bobosherqarsheyiv_07",
+  "activity": 37,
+  "comments": 2,
+  "likes_total": 35,
+  "desired_position": true
  },
  {
-  "team": 6,
+  "team": 2,
   "pos": "CM",
-  "username": "only10u",
-  "likes": 2
+  "username": "_eshmamatov_020",
+  "activity": 6,
+  "comments": 2,
+  "likes_total": 4,
+  "desired_position": true
  },
  {
-  "team": 6,
+  "team": 2,
   "pos": "RW",
-  "username": "iaadgarovakbar",
-  "likes": 2
+  "username": "maxkamov._777",
+  "activity": 14,
+  "comments": 9,
+  "likes_total": 9,
+  "desired_position": true
  },
  {
-  "team": 6,
+  "team": 2,
   "pos": "CAM",
-  "username": "jumaboyev_0.16",
-  "likes": 2
+  "username": "shamsbek_l7",
+  "activity": 14,
+  "comments": 1,
+  "likes_total": 13,
+  "desired_position": true
  },
  {
-  "team": 6,
+  "team": 2,
   "pos": "LW",
-  "username": "khulb_aev_777",
-  "likes": 3
+  "username": "the_best_player2012",
+  "activity": 19,
+  "comments": 7,
+  "likes_total": 14,
+  "desired_position": true
  },
  {
-  "team": 6,
+  "team": 2,
   "pos": "ST",
-  "username": "sabr1din_01",
-  "likes": 4
+  "username": "_elyorovic_12",
+  "activity": 39,
+  "comments": 36,
+  "likes_total": 34,
+  "desired_position": true
  },
  {
-  "team": 7,
+  "team": 3,
   "pos": "GK",
-  "username": "f19_asad",
-  "likes": 2
+  "username": "mr.babanov2",
+  "activity": 20,
+  "comments": 18,
+  "likes_total": 15,
+  "desired_position": true
  },
  {
-  "team": 7,
+  "team": 3,
   "pos": "RB",
-  "username": "bilalov_abduvohid",
-  "likes": 2
+  "username": "sang1novv___",
+  "activity": 8,
+  "comments": 1,
+  "likes_total": 7,
+  "desired_position": true
  },
  {
-  "team": 7,
+  "team": 3,
   "pos": "CB",
-  "username": "raxmangeldiyev",
-  "likes": 2
+  "username": "sultanovv__l7",
+  "activity": 16,
+  "comments": 8,
+  "likes_total": 11,
+  "desired_position": true
  },
  {
-  "team": 7,
+  "team": 3,
   "pos": "CB",
-  "username": "sxrbvcc",
-  "likes": 2
+  "username": "11x_stayil",
+  "activity": 9,
+  "comments": 3,
+  "likes_total": 6,
+  "desired_position": true
  },
  {
-  "team": 7,
+  "team": 3,
   "pos": "LB",
-  "username": "op__pogoy",
-  "likes": 2
+  "username": "07edgar078",
+  "activity": 8,
+  "comments": 4,
+  "likes_total": 4,
+  "desired_position": true
  },
  {
-  "team": 7,
+  "team": 3,
   "pos": "CM",
-  "username": "azizbek_fc_barselona_muxlisi",
-  "likes": 3
+  "username": "eldorbek__.2o14",
+  "activity": 17,
+  "comments": 9,
+  "likes_total": 12,
+  "desired_position": true
  },
  {
-  "team": 7,
+  "team": 3,
   "pos": "CM",
   "username": "uzb_.x9",
-  "likes": 3
+  "activity": 6,
+  "comments": 2,
+  "likes_total": 4,
+  "desired_position": true
+ },
+ {
+  "team": 3,
+  "pos": "RW",
+  "username": "tavakkilov1111",
+  "activity": 13,
+  "comments": 8,
+  "likes_total": 8,
+  "desired_position": true
+ },
+ {
+  "team": 3,
+  "pos": "CAM",
+  "username": "baxrom_otamatov",
+  "activity": 9,
+  "comments": 4,
+  "likes_total": 5,
+  "desired_position": true
+ },
+ {
+  "team": 3,
+  "pos": "LW",
+  "username": "khulb_aev_777",
+  "activity": 18,
+  "comments": 5,
+  "likes_total": 13,
+  "desired_position": true
+ },
+ {
+  "team": 3,
+  "pos": "ST",
+  "username": "7akbar0",
+  "activity": 37,
+  "comments": 29,
+  "likes_total": 32,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "GK",
+  "username": "why.muhaa",
+  "activity": 17,
+  "comments": 9,
+  "likes_total": 12,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "RB",
+  "username": "m.muhamad155",
+  "activity": 8,
+  "comments": 4,
+  "likes_total": 4,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "CB",
+  "username": "_uralov_0107",
+  "activity": 16,
+  "comments": 17,
+  "likes_total": 11,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "CB",
+  "username": "_.javlon._0",
+  "activity": 9,
+  "comments": 5,
+  "likes_total": 4,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "LB",
+  "username": "murodjon.2004_0209",
+  "activity": 8,
+  "comments": 4,
+  "likes_total": 4,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "CM",
+  "username": "shodmonov1_7",
+  "activity": 15,
+  "comments": 10,
+  "likes_total": 10,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "CM",
+  "username": "_odilov_bm",
+  "activity": 6,
+  "comments": 2,
+  "likes_total": 4,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "RW",
+  "username": "abdurashid0798",
+  "activity": 10,
+  "comments": 5,
+  "likes_total": 5,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "CAM",
+  "username": "melinorov10",
+  "activity": 9,
+  "comments": 3,
+  "likes_total": 6,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "LW",
+  "username": "sho_hokey.07",
+  "activity": 18,
+  "comments": 19,
+  "likes_total": 13,
+  "desired_position": true
+ },
+ {
+  "team": 4,
+  "pos": "ST",
+  "username": "13_.new",
+  "activity": 27,
+  "comments": 22,
+  "likes_total": 22,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "GK",
+  "username": "_aziza_safarova_",
+  "activity": 16,
+  "comments": 5,
+  "likes_total": 11,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "RB",
+  "username": "m_behruz0717",
+  "activity": 7,
+  "comments": 3,
+  "likes_total": 4,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "CB",
+  "username": "saidmustafo_o",
+  "activity": 15,
+  "comments": 10,
+  "likes_total": 10,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "CB",
+  "username": "s.rashidov01",
+  "activity": 9,
+  "comments": 3,
+  "likes_total": 6,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "LB",
+  "username": "barisovv.11",
+  "activity": 5,
+  "comments": 2,
+  "likes_total": 3,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "CM",
+  "username": "akbarov_____77",
+  "activity": 15,
+  "comments": 26,
+  "likes_total": 10,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "CM",
+  "username": "azizbek_fc_barselona_muxlisi",
+  "activity": 6,
+  "comments": 2,
+  "likes_total": 4,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "RW",
+  "username": "m416goo",
+  "activity": 10,
+  "comments": 6,
+  "likes_total": 5,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "CAM",
+  "username": "ulugbek_erkinov_2015",
+  "activity": 7,
+  "comments": 3,
+  "likes_total": 4,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "LW",
+  "username": "madsadjon5",
+  "activity": 17,
+  "comments": 11,
+  "likes_total": 12,
+  "desired_position": true
+ },
+ {
+  "team": 5,
+  "pos": "ST",
+  "username": "7_abrayev",
+  "activity": 27,
+  "comments": 11,
+  "likes_total": 22,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "GK",
+  "username": "d0n0bek_001",
+  "activity": 12,
+  "comments": 4,
+  "likes_total": 8,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "RB",
+  "username": "ijodbekfcb",
+  "activity": 6,
+  "comments": 2,
+  "likes_total": 4,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "CB",
+  "username": "zxc.ulugbek",
+  "activity": 12,
+  "comments": 4,
+  "likes_total": 8,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "CB",
+  "username": "akunov_771",
+  "activity": 10,
+  "comments": 5,
+  "likes_total": 5,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "LB",
+  "username": "avloqulov_o1",
+  "activity": 5,
+  "comments": 2,
+  "likes_total": 3,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "CM",
+  "username": "mirzokirov_1202",
+  "activity": 12,
+  "comments": 7,
+  "likes_total": 7,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "CM",
+  "username": "muhammad_sobir_x7",
+  "activity": 8,
+  "comments": 3,
+  "likes_total": 5,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "RW",
+  "username": "jumaniyozuvonigora",
+  "activity": 10,
+  "comments": 26,
+  "likes_total": 5,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "CAM",
+  "username": "hilola.0287",
+  "activity": 6,
+  "comments": 3,
+  "likes_total": 3,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "LW",
+  "username": "quvonch_s1",
+  "activity": 17,
+  "comments": 6,
+  "likes_total": 12,
+  "desired_position": true
+ },
+ {
+  "team": 6,
+  "pos": "ST",
+  "username": "_komiljonov.01.09",
+  "activity": 18,
+  "comments": 6,
+  "likes_total": 13,
+  "desired_position": true
+ },
+ {
+  "team": 7,
+  "pos": "GK",
+  "username": "humo.yun90",
+  "activity": 11,
+  "comments": 6,
+  "likes_total": 6,
+  "desired_position": true
+ },
+ {
+  "team": 7,
+  "pos": "RB",
+  "username": "_gayratovicc_1",
+  "activity": 6,
+  "comments": 3,
+  "likes_total": 3,
+  "desired_position": true
+ },
+ {
+  "team": 7,
+  "pos": "CB",
+  "username": "shoh_r_u_h_7_7_7_j_r",
+  "activity": 12,
+  "comments": 10,
+  "likes_total": 7,
+  "desired_position": true
+ },
+ {
+  "team": 7,
+  "pos": "CB",
+  "username": "javohir_shoymardonovech",
+  "activity": 10,
+  "comments": 1,
+  "likes_total": 9,
+  "desired_position": true
+ },
+ {
+  "team": 7,
+  "pos": "LB",
+  "username": "johongir37778",
+  "activity": 4,
+  "comments": 1,
+  "likes_total": 3,
+  "desired_position": true
+ },
+ {
+  "team": 7,
+  "pos": "CM",
+  "username": "haidarovv.05",
+  "activity": 12,
+  "comments": 2,
+  "likes_total": 10,
+  "desired_position": true
+ },
+ {
+  "team": 7,
+  "pos": "CM",
+  "username": "abdurauf___mma",
+  "activity": 8,
+  "comments": 2,
+  "likes_total": 6,
+  "desired_position": true
  },
  {
   "team": 7,
   "pos": "RW",
-  "username": "ziyodbek7701",
-  "likes": 2
+  "username": "1spts",
+  "activity": 10,
+  "comments": 30,
+  "likes_total": 5,
+  "desired_position": true
  },
  {
   "team": 7,
   "pos": "CAM",
-  "username": "amirbek_9100",
-  "likes": 2
+  "username": "sobirov._303",
+  "activity": 6,
+  "comments": 2,
+  "likes_total": 4,
+  "desired_position": true
  },
  {
   "team": 7,
   "pos": "LW",
-  "username": "ibroxim_shayx_1",
-  "likes": 3
+  "username": "hoji.akbar3163",
+  "activity": 16,
+  "comments": 6,
+  "likes_total": 11,
+  "desired_position": true
  },
  {
   "team": 7,
   "pos": "ST",
-  "username": "boymatov_asilbek_",
-  "likes": 4
+  "username": "murodjon.mahamadjonov",
+  "activity": 16,
+  "comments": 21,
+  "likes_total": 11,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "GK",
-  "username": "ruziboyew.1",
-  "likes": 2
+  "username": "bobur_._tjk",
+  "activity": 11,
+  "comments": 15,
+  "likes_total": 6,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "RB",
-  "username": "holmuhammad2012",
-  "likes": 2
+  "username": "eshonkuloow__777",
+  "activity": 6,
+  "comments": 2,
+  "likes_total": 4,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "CB",
-  "username": "aslammelioqilov",
-  "likes": 2
+  "username": "akhmedovvv.13__",
+  "activity": 11,
+  "comments": 3,
+  "likes_total": 8,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "CB",
-  "username": "ayubxonisroiljanov",
-  "likes": 2
+  "username": "yuldashboyev000",
+  "activity": 11,
+  "comments": 14,
+  "likes_total": 6,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "LB",
-  "username": "dilbek_officcial12",
-  "likes": 2
+  "username": "abdukar1mov.18_",
+  "activity": 4,
+  "comments": 1,
+  "likes_total": 3,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "CM",
-  "username": "usa_001z",
-  "likes": 3
+  "username": "518_.editor",
+  "activity": 9,
+  "comments": 3,
+  "likes_total": 6,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "CM",
-  "username": "umarshax_0502",
-  "likes": 3
+  "username": "saidjalolg",
+  "activity": 8,
+  "comments": 1,
+  "likes_total": 7,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "RW",
-  "username": "uzzz.zzz.zzzz",
-  "likes": 2
+  "username": "z.z.x.999",
+  "activity": 10,
+  "comments": 5,
+  "likes_total": 5,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "CAM",
-  "username": "baxrom_otamatov",
-  "likes": 2
+  "username": "____behruz____007",
+  "activity": 6,
+  "comments": 3,
+  "likes_total": 3,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "LW",
-  "username": "azizbekgafforov865",
-  "likes": 3
+  "username": "laziz_.100k",
+  "activity": 14,
+  "comments": 9,
+  "likes_total": 9,
+  "desired_position": true
  },
  {
   "team": 8,
   "pos": "ST",
-  "username": "legends00000001",
-  "likes": 3
+  "username": "xdybrgnvv_laziz",
+  "activity": 15,
+  "comments": 3,
+  "likes_total": 12,
+  "desired_position": true
  }
 ]
