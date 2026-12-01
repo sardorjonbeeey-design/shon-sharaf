@@ -1,4 +1,4 @@
-# 16 JAMOA — tarkiblar videosi (≈ 49 s, 9:16)
+# 16 JAMOA — tarkiblar videosi (≈ 52 s, 9:16)
 
 Bugungi maqsad: faqat jamoalarni tanishtirish + g‘olibni qanday aniqlashni ovozga qo‘yish (1/2/3). O‘yinlar keyingi kunlarda.
 
@@ -20,8 +20,8 @@ Raqamlar: 7 489 izoh → 2 624 noyob izohchi → 1 067 obunachi → 272 tanlandi
 | 12 | 32.0–35.0 | 3.0 | Ekran 7/8 — 13 va 14 | «Voidrax. Burgut Team.» |
 | 13 | 35.0–38.0 | 3.0 | Ekran 8/8 — 15 va 16 | «Uzbek Lions. United Kids.» |
 | 14 | 38.0–40.0 | 2.0 | Zaxira lavhasi: «TANLANMADINGIZMI? ZAXIRA — HAR KUNI ALMASHUV» | «Tanlanmadingizmi? Zaxira har kuni almashadi.» |
-| 15 | 40.0–46.0 | 6.0 | **CTA — butun ekran, sarlavha «G‘OLIBNI QANDAY ANIQLAYMIZ?» + 3 qator:** `1 IZOH = GOL` (har 50 izoh — 1 gol) · `2 O‘YIN` (har kuni 2 o‘yin) · `3 PENALTI` · pastda `IZOHGA 1, 2 YOKI 3 · 24 SOAT · OBUNA SHART` | «G‘olibni qanday aniqlaymiz? Izohga bir, ikki yoki uch deb yozing. Bir — izoh gol. Ikki — o‘yin. Uch — penalti. Yigirma to‘rt soat, obuna shart.» |
-| 16 | 46.0–49.0 | 3.0 | End card: gerb + «MUXLISLAR KUBOGI» + `seed` | — (yakuniy akkord) |
+| 15 | 40.0–49.0 | 9.0 | **CTA — butun ekran, sarlavha «G‘OLIBNI QANDAY ANIQLAYMIZ?» + 3 qator:** `1 IZOH = GOL` (har 50 izoh — 1 gol) · `2 O‘YIN` (har kuni 2 o‘yin) · `3 PENALTI` · pastda `IZOHGA 1, 2 YOKI 3 · 24 SOAT · OBUNA SHART` | «G‘olibni qanday aniqlaymiz? Izohga bir, ikki yoki uch deb yozing. Bir — izoh gol. Ikki — o‘yin. Uch — penalti. Yigirma to‘rt soat, obuna shart.» |
+| 16 | 49.0–52.0 | 3.0 | End card: gerb + «MUXLISLAR KUBOGI» + `seed` | — (yakuniy akkord) |
 
 ## Ovoz satrlari (prep_voice formati: raqam|boshlanish|matn)
 ```
