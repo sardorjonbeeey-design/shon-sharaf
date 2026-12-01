@@ -1,0 +1,245 @@
+{
+ "seed": 20261129,
+ "home": "WAKANDA TEAM",
+ "away": "PRIME AVANGARD",
+ "result": [
+  2,
+  2
+ ],
+ "winner": "PRIME AVANGARD",
+ "goals": [
+  {
+   "min": 42,
+   "club": "PRIME AVANGARD",
+   "u": "rasuluvich_09",
+   "num": 8,
+   "spot": "ST",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "min": 45,
+   "club": "WAKANDA TEAM",
+   "u": "3wx.hamrokulov",
+   "num": 9,
+   "spot": "ST",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "min": 53,
+   "club": "WAKANDA TEAM",
+   "u": "bunw_fx",
+   "num": 30,
+   "spot": "CMC",
+   "award": "eng faol muxlis",
+   "guest": true,
+   "score": [
+    2,
+    1
+   ]
+  },
+  {
+   "min": 86,
+   "club": "PRIME AVANGARD",
+   "u": "djumaevv_111",
+   "num": 10,
+   "spot": "CMC",
+   "score": [
+    2,
+    2
+   ]
+  }
+ ],
+ "shootout": {
+  "result": [
+   3,
+   4
+  ],
+  "winner": "PRIME AVANGARD",
+  "kicks": [
+   {
+    "n": 1,
+    "club": "WAKANDA TEAM",
+    "u": "1simple.uz",
+    "num": 2,
+    "scored": true,
+    "saved": false,
+    "score": [
+     1,
+     0
+    ]
+   },
+   {
+    "n": 2,
+    "club": "PRIME AVANGARD",
+    "u": "imrustamov_25",
+    "num": 2,
+    "scored": false,
+    "saved": true,
+    "gk": "xush_baxt2012",
+    "score": [
+     1,
+     0
+    ]
+   },
+   {
+    "n": 3,
+    "club": "WAKANDA TEAM",
+    "u": "nuraddin_2012_",
+    "num": 4,
+    "scored": true,
+    "saved": false,
+    "score": [
+     2,
+     0
+    ]
+   },
+   {
+    "n": 4,
+    "club": "PRIME AVANGARD",
+    "u": "sadullayevv.oo1",
+    "num": 4,
+    "scored": true,
+    "saved": false,
+    "score": [
+     2,
+     1
+    ]
+   },
+   {
+    "n": 5,
+    "club": "WAKANDA TEAM",
+    "u": "_1xudayberganovv",
+    "num": 5,
+    "scored": false,
+    "saved": true,
+    "gk": "strongest._xx",
+    "score": [
+     2,
+     1
+    ]
+   },
+   {
+    "n": 6,
+    "club": "PRIME AVANGARD",
+    "u": "jasorat416",
+    "num": 5,
+    "scored": false,
+    "saved": true,
+    "gk": "xush_baxt2012",
+    "score": [
+     2,
+     1
+    ]
+   },
+   {
+    "n": 7,
+    "club": "WAKANDA TEAM",
+    "u": "barca_1899._",
+    "num": 3,
+    "scored": false,
+    "saved": false,
+    "score": [
+     2,
+     1
+    ]
+   },
+   {
+    "n": 8,
+    "club": "PRIME AVANGARD",
+    "u": "rakh.monovm",
+    "num": 3,
+    "scored": true,
+    "saved": false,
+    "score": [
+     2,
+     2
+    ]
+   },
+   {
+    "n": 9,
+    "club": "WAKANDA TEAM",
+    "u": "14_xt_12",
+    "num": 6,
+    "scored": false,
+    "saved": true,
+    "gk": "strongest._xx",
+    "score": [
+     2,
+     2
+    ]
+   },
+   {
+    "n": 10,
+    "club": "PRIME AVANGARD",
+    "u": "islomvc12",
+    "num": 6,
+    "scored": false,
+    "saved": true,
+    "gk": "xush_baxt2012",
+    "score": [
+     2,
+     2
+    ]
+   },
+   {
+    "n": 11,
+    "club": "WAKANDA TEAM",
+    "u": "a.farhodjon",
+    "num": 8,
+    "scored": true,
+    "saved": false,
+    "score": [
+     3,
+     2
+    ]
+   },
+   {
+    "n": 12,
+    "club": "PRIME AVANGARD",
+    "u": "204.ded",
+    "num": 14,
+    "scored": true,
+    "saved": false,
+    "score": [
+     3,
+     3
+    ]
+   },
+   {
+    "n": 13,
+    "club": "WAKANDA TEAM",
+    "u": "qassob_bola80",
+    "num": 7,
+    "scored": false,
+    "saved": true,
+    "gk": "strongest._xx",
+    "score": [
+     3,
+     3
+    ]
+   },
+   {
+    "n": 14,
+    "club": "PRIME AVANGARD",
+    "u": "boburbek_012_2",
+    "num": 7,
+    "scored": true,
+    "saved": false,
+    "score": [
+     3,
+     4
+    ]
+   }
+  ],
+  "saves": {
+   "xush_baxt2012": 3,
+   "strongest._xx": 3
+  }
+ }
+}

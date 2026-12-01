@@ -1,0 +1,181 @@
+[
+ {
+  "club": "PRIME AVANGARD",
+  "capt": "rasuluvich_09",
+  "xi": [
+   {
+    "spot": "GK",
+    "pos": "GK",
+    "u": "strongest._xx",
+    "n": 69
+   },
+   {
+    "spot": "RB",
+    "pos": "RB",
+    "u": "imrustamov_25",
+    "n": 2
+   },
+   {
+    "spot": "CB1",
+    "pos": "CB",
+    "u": "sadullayevv.oo1",
+    "n": 4
+   },
+   {
+    "spot": "CB2",
+    "pos": "CB",
+    "u": "jasorat416",
+    "n": 5
+   },
+   {
+    "spot": "LB",
+    "pos": "LB",
+    "u": "rakh.monovm",
+    "n": 3
+   },
+   {
+    "spot": "CML",
+    "pos": "CM",
+    "u": "islomvc12",
+    "n": 6
+   },
+   {
+    "spot": "CMR",
+    "pos": "CM",
+    "u": "204.ded",
+    "n": 14
+   },
+   {
+    "spot": "RW",
+    "pos": "RW",
+    "u": "boburbek_012_2",
+    "n": 7
+   },
+   {
+    "spot": "CMC",
+    "pos": "CM",
+    "u": "djumaevv_111",
+    "n": 10
+   },
+   {
+    "spot": "LW",
+    "pos": "LW",
+    "u": "002_bazza",
+    "n": 11
+   },
+   {
+    "spot": "ST",
+    "pos": "ST",
+    "u": "rasuluvich_09",
+    "n": 8
+   }
+  ],
+  "subs": [
+   "_rah1mav_",
+   "ammoraxii",
+   "bexa___edit7",
+   "shananov____9",
+   "jalgas.2010.7",
+   "menlimuratov_19",
+   "umarxan.oo6"
+  ],
+  "guests": [
+   {
+    "u": "abdirax1mov23",
+    "n": 30,
+    "spot": "RW"
+   },
+   {
+    "u": "siyouzb",
+    "n": 31,
+    "spot": "LB"
+   }
+  ]
+ },
+ {
+  "club": "WAKANDA TEAM",
+  "capt": "3wx.hamrokulov",
+  "xi": [
+   {
+    "spot": "GK",
+    "pos": "GK",
+    "u": "xush_baxt2012",
+    "n": 1
+   },
+   {
+    "spot": "RB",
+    "pos": "RB",
+    "u": "1simple.uz",
+    "n": 2
+   },
+   {
+    "spot": "CB1",
+    "pos": "CB",
+    "u": "nuraddin_2012_",
+    "n": 4
+   },
+   {
+    "spot": "CB2",
+    "pos": "CB",
+    "u": "_1xudayberganovv",
+    "n": 5
+   },
+   {
+    "spot": "LB",
+    "pos": "LB",
+    "u": "barca_1899._",
+    "n": 3
+   },
+   {
+    "spot": "CML",
+    "pos": "CM",
+    "u": "14_xt_12",
+    "n": 6
+   },
+   {
+    "spot": "CMR",
+    "pos": "CM",
+    "u": "a.farhodjon",
+    "n": 8
+   },
+   {
+    "spot": "RW",
+    "pos": "RW",
+    "u": "qassob_bola80",
+    "n": 7
+   },
+   {
+    "spot": "CMC",
+    "pos": "CM",
+    "u": "gulomov046",
+    "n": 10
+   },
+   {
+    "spot": "LW",
+    "pos": "LW",
+    "u": "uzb13900",
+    "n": 11
+   },
+   {
+    "spot": "ST",
+    "pos": "ST",
+    "u": "3wx.hamrokulov",
+    "n": 9
+   }
+  ],
+  "subs": [
+   "jahongir_m2014",
+   "shamshoduz70",
+   "behruz_45_47",
+   "nurullayev__nurmuhammad",
+   "_sss_0_0_29"
+  ],
+  "guests": [
+   {
+    "u": "bunw_fx",
+    "n": 30,
+    "spot": "CMC"
+   }
+  ]
+ }
+]
