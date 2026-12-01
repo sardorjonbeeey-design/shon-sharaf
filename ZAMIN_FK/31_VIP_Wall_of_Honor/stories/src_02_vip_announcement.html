@@ -1,0 +1,57 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:600;src:url(../../web/city/assets/fonts/Montserrat_600SemiBold.ttf)}
+@font-face{font-family:M;font-weight:700;src:url(../../web/city/assets/fonts/Montserrat_700Bold.ttf)}
+@font-face{font-family:M;font-weight:900;src:url(../../web/city/assets/fonts/Montserrat_900Black.ttf)}
+html,body{margin:0;background:#000}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#fff;background:#050d20}
+#wall{position:absolute;inset:0;background:radial-gradient(ellipse 70% 40% at 50% 28%,#10254f 0%,#0a1832 45%,#050d20 100%)}
+.p{position:absolute;width:150px;height:104px;border-radius:8px;background:linear-gradient(160deg,#0f1e3d,#081428);box-shadow:inset 0 2px 0 rgba(120,170,255,.10),inset 0 -3px 8px rgba(0,0,0,.65),0 0 0 2px rgba(30,60,120,.35)}
+.p i{position:absolute;left:18px;right:18px;top:48px;height:3px;background:rgba(80,130,220,.10);border-radius:2px}
+.p.glow{background:linear-gradient(160deg,#1a3a78,#0b1d42);box-shadow:inset 0 0 0 3px #FFC83D,inset 0 0 30px rgba(63,123,255,.6),0 0 40px 6px rgba(255,200,61,.55),0 0 80px 14px rgba(63,123,255,.75),0 0 200px 50px rgba(46,110,255,.4)}
+.p.glow i{top:auto;bottom:16px;background:#FFC83D;box-shadow:0 0 14px #FFC83D;height:4px}
+.p.glow b{position:absolute;left:0;right:0;top:26px;text-align:center;font-weight:900;font-size:38px;letter-spacing:.12em;color:#FFD86B;text-shadow:0 0 18px rgba(255,200,61,.9)}
+#haze{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,32,.9) 0%,rgba(5,13,32,.1) 18%,rgba(5,13,32,.1) 34%,rgba(5,13,32,.9) 50%,rgba(3,8,20,.98) 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 55%,rgba(0,3,12,.65) 100%)}
+.neon{position:absolute;left:0;right:0;height:4px;background:linear-gradient(90deg,rgba(63,123,255,0),#7fb2ff 20%,#7fb2ff 80%,rgba(63,123,255,0));box-shadow:0 0 18px #3f7bff,0 0 50px #3f7bff}
+.gold{position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,rgba(255,200,61,0),#FFC83D 25%,#FFE9A8 50%,#FFC83D 75%,rgba(255,200,61,0));box-shadow:0 0 14px rgba(255,200,61,.8)}
+#crest{position:absolute;right:62px;top:72px;width:110px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.7))}
+#kick{position:absolute;left:62px;top:84px;font-weight:700;font-size:28px;letter-spacing:.38em}
+#vip{position:absolute;left:62px;top:150px;font-weight:900;font-size:30px;letter-spacing:.3em;color:#1a1200;background:linear-gradient(90deg,#FFC83D,#FFE9A8 50%,#FFC83D);padding:12px 26px 12px 32px;border-radius:999px;box-shadow:0 0 30px rgba(255,200,61,.6)}
+#t{position:absolute;left:54px;right:62px;top:170px;font-weight:900;font-size:400px;line-height:1;letter-spacing:-6px;background:linear-gradient(180deg,#FFF3C4 0%,#FFC83D 52%,#C98F12 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(255,200,61,.5)) drop-shadow(0 0 60px rgba(46,110,255,.6))}
+#w{position:absolute;left:66px;right:62px;top:600px;font-weight:800;font-size:58px;letter-spacing:.16em;color:#fff;text-shadow:0 0 30px rgba(63,123,255,.9),0 0 60px rgba(46,110,255,.6)}
+#sub{position:absolute;left:66px;right:62px;top:690px;font-weight:600;font-size:36px;color:#cfe0ff;letter-spacing:.02em}
+#sub b{color:#FFC83D;font-weight:900}
+#box{position:absolute;left:46px;right:46px;top:1000px;padding:38px 40px 14px;background:rgba(7,19,43,.86);border:3px solid rgba(255,200,61,.85);border-radius:30px;box-shadow:0 0 40px rgba(255,200,61,.25),0 0 90px rgba(46,110,255,.35)}
+#box h3{margin:0 0 24px;font-weight:900;font-size:28px;letter-spacing:.2em;color:#FFC83D}
+ul{list-style:none;margin:0;padding:0}
+li{display:flex;gap:20px;align-items:flex-start;font-weight:600;font-size:30px;line-height:1.2;margin:0 0 24px;color:#fff}
+li span{flex:0 0 16px;height:16px;margin-top:10px;border-radius:50%;background:#FFC83D;box-shadow:0 0 14px #FFC83D,0 0 26px rgba(63,123,255,.8)}
+li u{text-decoration:none;color:#FFC83D;font-weight:900}
+#plate{position:absolute;left:62px;right:62px;top:790px;height:128px;border-radius:18px;display:flex;align-items:center;gap:30px;padding:0 34px;
+ background:linear-gradient(135deg,#FFF0B8 0%,#FFC83D 45%,#B98410 100%);box-shadow:0 0 40px rgba(255,200,61,.55),0 0 90px rgba(46,110,255,.55),inset 0 0 0 4px rgba(255,255,255,.35);color:#2a1d00}
+#plate .n{font-weight:900;font-size:76px;letter-spacing:.04em;line-height:1}
+#plate .d{width:4px;height:70px;background:rgba(42,29,0,.45)}
+#plate .t{font-weight:800;font-size:38px;letter-spacing:.14em}
+#plate .s{font-weight:600;font-size:22px;letter-spacing:.12em;opacity:.7;margin-top:6px}
+#ask{position:absolute;left:62px;right:62px;top:1470px}
+#ask .l{font-weight:600;font-size:30px;color:#cfe0ff;margin-bottom:18px}
+#ask .b{display:block;text-align:center;font-weight:900;font-size:40px;color:#1a1200;padding:30px 20px;border-radius:999px;background:linear-gradient(90deg,#FFC83D,#FFE9A8 50%,#FFC83D);box-shadow:0 0 36px rgba(255,200,61,.6),0 0 70px rgba(46,110,255,.45)}
+#price{position:absolute;left:62px;right:62px;top:1740px;font-weight:900;font-size:38px;letter-spacing:.06em;color:#FFC83D;text-shadow:0 0 20px rgba(255,200,61,.5)}
+#tiny{position:absolute;left:62px;right:400px;top:1818px;line-height:1.35;font-weight:600;font-size:24px;color:#9fb6e6;letter-spacing:.03em}
+#handle{position:absolute;right:62px;bottom:46px;font-weight:900;font-size:34px}
+#handle i{font-style:normal;color:#FFD23F}
+</style>
+<div id="s">
+ <div id="wall"><div class="p" style="left:-62px;top:150px"><i></i></div><div class="p" style="left:110px;top:150px"><i></i></div><div class="p" style="left:282px;top:150px"><i></i></div><div class="p" style="left:454px;top:150px"><i></i></div><div class="p" style="left:626px;top:150px"><i></i></div><div class="p" style="left:798px;top:150px"><i></i></div><div class="p" style="left:970px;top:150px"><i></i></div><div class="p" style="left:-62px;top:276px"><i></i></div><div class="p" style="left:110px;top:276px"><i></i></div><div class="p" style="left:282px;top:276px"><i></i></div><div class="p" style="left:454px;top:276px"><i></i></div><div class="p" style="left:626px;top:276px"><i></i></div><div class="p" style="left:798px;top:276px"><i></i></div><div class="p" style="left:970px;top:276px"><i></i></div><div class="p" style="left:-62px;top:402px"><i></i></div><div class="p" style="left:110px;top:402px"><i></i></div><div class="p" style="left:282px;top:402px"><i></i></div><div class="p" style="left:454px;top:402px"><i></i></div><div class="p" style="left:626px;top:402px"><i></i></div><div class="p" style="left:798px;top:402px"><i></i></div><div class="p" style="left:970px;top:402px"><i></i></div><div class="p" style="left:-62px;top:528px"><i></i></div><div class="p" style="left:110px;top:528px"><i></i></div><div class="p" style="left:282px;top:528px"><i></i></div><div class="p" style="left:454px;top:528px"><i></i></div><div class="p" style="left:626px;top:528px"><i></i></div><div class="p" style="left:798px;top:528px"><i></i></div><div class="p" style="left:970px;top:528px"><i></i></div><div class="p" style="left:-62px;top:654px"><i></i></div><div class="p" style="left:110px;top:654px"><i></i></div><div class="p" style="left:282px;top:654px"><i></i></div><div class="p" style="left:454px;top:654px"><i></i></div><div class="p" style="left:626px;top:654px"><i></i></div><div class="p" style="left:798px;top:654px"><i></i></div><div class="p" style="left:970px;top:654px"><i></i></div><div class="p" style="left:-62px;top:780px"><i></i></div><div class="p" style="left:110px;top:780px"><i></i></div><div class="p" style="left:282px;top:780px"><i></i></div><div class="p" style="left:454px;top:780px"><i></i></div><div class="p" style="left:626px;top:780px"><i></i></div><div class="p" style="left:798px;top:780px"><i></i></div><div class="p" style="left:970px;top:780px"><i></i></div><div class="p" style="left:-62px;top:906px"><i></i></div><div class="p" style="left:110px;top:906px"><i></i></div><div class="p" style="left:282px;top:906px"><i></i></div><div class="p" style="left:454px;top:906px"><i></i></div><div class="p" style="left:626px;top:906px"><i></i></div><div class="p" style="left:798px;top:906px"><i></i></div><div class="p" style="left:970px;top:906px"><i></i></div><div class="p" style="left:-62px;top:1032px"><i></i></div><div class="p" style="left:110px;top:1032px"><i></i></div><div class="p" style="left:282px;top:1032px"><i></i></div><div class="p" style="left:454px;top:1032px"><i></i></div><div class="p" style="left:626px;top:1032px"><i></i></div><div class="p" style="left:798px;top:1032px"><i></i></div><div class="p" style="left:970px;top:1032px"><i></i></div><div class="p" style="left:-62px;top:1158px"><i></i></div><div class="p" style="left:110px;top:1158px"><i></i></div><div class="p" style="left:282px;top:1158px"><i></i></div><div class="p" style="left:454px;top:1158px"><i></i></div><div class="p" style="left:626px;top:1158px"><i></i></div><div class="p" style="left:798px;top:1158px"><i></i></div><div class="p" style="left:970px;top:1158px"><i></i></div><div class="p" style="left:-62px;top:1284px"><i></i></div><div class="p" style="left:110px;top:1284px"><i></i></div><div class="p" style="left:282px;top:1284px"><i></i></div><div class="p" style="left:454px;top:1284px"><i></i></div><div class="p" style="left:626px;top:1284px"><i></i></div><div class="p" style="left:798px;top:1284px"><i></i></div><div class="p" style="left:970px;top:1284px"><i></i></div><div class="p" style="left:-62px;top:1410px"><i></i></div><div class="p" style="left:110px;top:1410px"><i></i></div><div class="p" style="left:282px;top:1410px"><i></i></div><div class="p" style="left:454px;top:1410px"><i></i></div><div class="p" style="left:626px;top:1410px"><i></i></div><div class="p" style="left:798px;top:1410px"><i></i></div><div class="p" style="left:970px;top:1410px"><i></i></div></div><div id="haze"></div><div id="vig"></div>
+ <div class="neon" style="top:930px"></div><div class="gold" style="top:946px"></div>
+ <img id="crest" src="../../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png">
+ <div id="kick">ZAMIN FK</div>
+ <div id="t">VIP</div><div id="w">WALL OF HONOR</div>
+ <div id="sub">Faqat <b>100 ta</b> asoschi o‘rni.</div>
+ <div id="plate"><div class="n">001</div><div class="d"></div><div><div class="t">SIZNING ISMINGIZ</div><div class="s">DOIMIY O‘RIN · WALL OF HONOR</div></div></div>
+ <div id="box"><h3>NIMALAR KIRADI</h3><ul><li><span></span><div>Asoschi raqami: <u>001</u>–<u>100</u></div></li><li><span></span><div>Keyingi videolarga <u>ovoz</u> berasiz</div></li><li><span></span><div>Wall of Honor’da doimiy profil</div></li><li><span></span><div>Alohida Story va Highlight</div></li><li><span></span><div>Yopiq Telegram jamoa</div></li></ul></div>
+ <div id="ask"><div class="l">Narx — tez orada. Birinchi bo‘lib bilish uchun:</div><div class="b">Story’ga «VIP» deb javob bering</div></div>
+ <div id="tiny">Ovoz — maslahat xarakterida. Zamin FK — virtual loyiha. O‘yin bepul.</div>
+ <div id="handle">@<i>fk_zamin</i></div>
+</div>

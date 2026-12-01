@@ -1,0 +1,178 @@
+<!doctype html><meta charset="utf-8">
+<style>
+@font-face{font-family:M;font-weight:600;src:url(../../../web/city/assets/fonts/Montserrat_600SemiBold.ttf)}
+@font-face{font-family:M;font-weight:700;src:url(../../../web/city/assets/fonts/Montserrat_700Bold.ttf)}
+@font-face{font-family:M;font-weight:800;src:url(../../../web/city/assets/fonts/Montserrat_800ExtraBold.ttf)}
+@font-face{font-family:M;font-weight:900;src:url(../../../web/city/assets/fonts/Montserrat_900Black.ttf)}
+html,body{margin:0;background:#000}
+#s{position:relative;width:1080px;height:1920px;overflow:hidden;font-family:M,sans-serif;color:#fff;background:#02050f}
+.bg{position:absolute;left:-60px;top:-100px;width:1200px;height:2120px;object-fit:cover;opacity:0;transform-origin:50% 50%}
+#scrim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(2,6,18,.78) 0%,rgba(2,6,18,.25) 30%,rgba(2,6,18,.35) 60%,rgba(2,6,18,.92) 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse 85% 70% at 50% 45%,rgba(0,0,0,0) 50%,rgba(0,3,12,.75) 100%)}
+#bl{position:absolute;inset:0;background:radial-gradient(ellipse 60% 35% at 50% 38%,rgba(63,123,255,.35),rgba(63,123,255,0) 70%);mix-blend-mode:screen}
+#gr{position:absolute;inset:0;opacity:.09;mix-blend-mode:overlay}
+.e{position:absolute;opacity:0;will-change:transform,opacity}
+#crest{right:62px;top:72px;width:110px;filter:drop-shadow(0 4px 14px rgba(0,0,0,.7))}
+#kick{left:62px;top:84px;font-weight:700;font-size:28px;letter-spacing:.38em}
+.gold{text-shadow:none !important;background:linear-gradient(180deg,#FFF3C4 0%,#FFD23F 52%,#C98F12 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 0 26px rgba(255,210,63,.55)) drop-shadow(0 0 60px rgba(46,110,255,.6))}
+.l{left:62px;right:62px;font-weight:800;text-shadow:0 4px 24px rgba(0,0,0,.9)}
+#vip{left:54px;right:62px;top:200px;font-size:440px;font-weight:900;line-height:1;letter-spacing:-6px}
+#wh{left:66px;right:62px;top:690px;font-weight:800;font-size:60px;letter-spacing:.16em;text-shadow:0 0 30px rgba(63,123,255,.95),0 0 60px rgba(46,110,255,.6)}
+#chip{left:66px;top:790px;font-weight:700;font-size:38px;color:#cfe0ff}#chip b{color:#FFD23F;font-weight:900}
+#grid{left:0;top:880px;width:1080px;height:600px;opacity:0}
+.gp{position:absolute;width:92px;height:54px;border-radius:8px;background:rgba(8,20,44,.9);border:2px solid rgba(127,178,255,.55);box-shadow:0 0 12px rgba(63,123,255,.45);font-weight:900;font-size:27px;color:rgba(200,222,255,.95);display:flex;align-items:center;justify-content:center;opacity:0}
+.gp.g1{background:linear-gradient(135deg,#FFF0B8,#FFD23F 50%,#B98410);color:#2a1d00;border-color:#FFE9A8;box-shadow:0 0 30px rgba(255,210,63,.9),0 0 60px rgba(255,210,63,.5)}
+#cnt{left:0;right:0;top:1490px;text-align:center;font-weight:900;font-size:60px;letter-spacing:.12em;color:#FFD23F;text-shadow:0 0 30px rgba(255,210,63,.6)}
+#plate{left:90px;top:610px;width:900px;height:280px;border-radius:26px;display:flex;align-items:center;gap:36px;padding:0 44px;box-sizing:border-box;background:linear-gradient(135deg,#FFF0B8 0%,#FFD23F 45%,#B98410 100%);box-shadow:0 0 60px rgba(255,210,63,.65),0 0 140px rgba(46,110,255,.65),inset 0 0 0 5px rgba(255,255,255,.4);color:#2a1d00}
+#plate .n{font-weight:900;font-size:150px;letter-spacing:.02em;line-height:1}
+#plate .d{width:5px;height:170px;background:rgba(42,29,0,.45)}
+#plate .t{font-weight:900;font-size:56px;letter-spacing:.08em;min-height:136px;line-height:1.2;white-space:pre}
+#plate .s{font-weight:700;font-size:22px;letter-spacing:.14em;opacity:.7;margin-top:12px}
+.chip2{left:90px;right:90px;height:118px;border-radius:26px;display:flex;align-items:center;gap:28px;padding:0 40px;box-sizing:border-box;background:rgba(7,19,43,.93);border:3px solid rgba(255,210,63,.9);box-shadow:0 0 40px rgba(255,210,63,.3),0 0 90px rgba(46,110,255,.4);font-weight:800;font-size:46px}
+.chip2 i{width:22px;height:22px;border-radius:50%;background:#FFD23F;box-shadow:0 0 16px #FFD23F}
+#tg1,#tg2{top:930px;height:120px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:44px;letter-spacing:.06em;text-align:center;box-sizing:border-box}
+#tg1{left:90px;width:420px;background:rgba(7,19,43,.93);border:3px solid #7fb2ff;box-shadow:0 0 40px rgba(63,123,255,.75)}
+#tg2{left:540px;width:450px;background:rgba(7,19,43,.93);border:3px solid #FFD23F;box-shadow:0 0 40px rgba(255,210,63,.5)}
+#adv{left:90px;right:90px;top:1070px;text-align:center;font-weight:700;font-size:34px;color:#cfe0ff}
+#price{left:62px;right:62px;top:600px;text-align:center;font-weight:900;font-size:112px;line-height:1.05;color:#1a1200;padding:50px 20px;border-radius:40px;background:linear-gradient(135deg,#FFF0B8,#FFD23F 50%,#B98410);box-shadow:0 0 70px rgba(255,210,63,.8),0 0 140px rgba(46,110,255,.6)}
+#price small{display:block;font-size:40px;font-weight:800;letter-spacing:.14em;margin-top:10px}
+#dk{left:62px;right:62px;top:280px;text-align:center;font-weight:800;font-size:38px;letter-spacing:.3em;color:#FFD23F}
+#dh{left:40px;right:40px;top:350px;text-align:center;font-size:110px;line-height:1.02;font-weight:900}
+.dc{left:90px;right:90px;height:130px;border-radius:26px;display:flex;align-items:center;gap:30px;padding:0 44px;box-sizing:border-box;background:rgba(7,19,43,.93);border:3px solid rgba(255,210,63,.9);box-shadow:0 0 40px rgba(255,210,63,.3),0 0 90px rgba(46,110,255,.4);font-weight:900;font-size:58px;letter-spacing:.04em}
+.dc i{width:26px;height:26px;border-radius:50%;background:#FFD23F;box-shadow:0 0 18px #FFD23F}
+#dm{left:62px;right:62px;top:960px;text-align:center;font-weight:900;font-size:52px;letter-spacing:.06em}
+.badge{left:62px;right:62px;text-align:center;font-weight:900;font-size:80px;border-radius:999px;padding:40px 20px}
+#bd1{top:1010px;font-size:64px;padding:30px 20px;background:linear-gradient(90deg,#FFD23F,#FFE9A8 50%,#FFD23F);color:#1a1200;box-shadow:0 0 50px rgba(255,210,63,.65)}
+#bd2{top:1210px;font-size:64px;padding:30px 20px;background:rgba(7,19,43,.93);border:5px solid #7fb2ff;box-shadow:0 0 50px rgba(63,123,255,.8)}
+#goat{width:420px;left:610px;top:930px;filter:drop-shadow(0 12px 34px rgba(0,0,0,.75))}
+#bub{left:60px;top:880px;font-weight:800;font-size:46px;background:#fff;color:#0b2358;border-radius:38px;padding:28px 36px;box-shadow:0 0 44px rgba(255,255,255,.4)}
+#cta{left:62px;right:62px;top:560px;text-align:center;font-weight:900;font-size:78px;color:#1a1200;padding:52px 20px;border-radius:999px;background:linear-gradient(90deg,#FFD23F,#FFE9A8 50%,#FFD23F);box-shadow:0 0 60px rgba(255,210,63,.75),0 0 120px rgba(46,110,255,.55)}
+#fol{left:0;right:0;top:760px;text-align:center;font-weight:800;font-size:50px}
+#vl{left:62px;right:62px;bottom:120px;font-weight:600;font-size:24px;color:#9fb6e6;text-align:center}
+#handle{left:62px;bottom:46px;font-weight:900;font-size:34px}#handle i{font-style:normal;color:#FFD23F}
+#fx{position:absolute;inset:0}
+#fl{position:absolute;inset:0;background:#fff;opacity:0}
+#cap{left:50px;right:50px;text-align:center;font-weight:700;font-size:38px;line-height:1.25;text-shadow:0 3px 14px #000,0 0 30px #000;top:1625px}
+</style>
+<div id="s">
+ <img class="bg" id="bgA" src="../../../06_Episode_06/assets/K3_stand_empty.png">
+ <img class="bg" id="bgB" src="../../../06_Episode_06/assets/K5_wide.png">
+ <img class="bg" id="bgC" src="../../../06_Episode_06/assets/K2_dark.png">
+ <img class="bg" id="bgD" src="../../../06_Episode_06/assets/K1_empty.png">
+ <img class="bg" id="bgE" src="../../../06_Episode_06/assets/K3_stand_empty.png">
+ <img class="bg" id="bgF" src="../../../06_Episode_06/assets/K5_wide.png">
+ <div id="scrim"></div><div id="bl"></div><div id="vig"></div>
+ <svg id="gr" width="1080" height="1920"><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg>
+ <canvas id="fx" width="1080" height="1920"></canvas>
+ <img id="crest" class="e" src="../../../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png">
+ <div id="kick" class="e">ZAMIN FK</div>
+ <div id="h1" class="l e" style="top:1130px;font-size:68px">Zamin FK tarixiga</div>
+ <div id="h2" class="l e gold" style="top:1215px;font-size:178px;font-weight:900;letter-spacing:-3px">ISMINGIZ</div>
+ <div id="h3" class="l e" style="top:1440px;font-size:68px">yozilsa-chi?</div>
+ <div id="vip" class="e gold">VIP</div>
+ <div id="wh" class="e">WALL OF HONOR</div>
+ <div id="chip" class="e">Faqat <b>100 ta</b> asoschi</div>
+ <div id="grid" class="e"><div class="gp g1" data-i="0" style="left:40px;top:0px">001</div><div class="gp" data-i="1" style="left:140px;top:0px">002</div><div class="gp" data-i="2" style="left:240px;top:0px">003</div><div class="gp" data-i="3" style="left:340px;top:0px">004</div><div class="gp" data-i="4" style="left:440px;top:0px">005</div><div class="gp" data-i="5" style="left:540px;top:0px">006</div><div class="gp" data-i="6" style="left:640px;top:0px">007</div><div class="gp" data-i="7" style="left:740px;top:0px">008</div><div class="gp" data-i="8" style="left:840px;top:0px">009</div><div class="gp" data-i="9" style="left:940px;top:0px">010</div><div class="gp" data-i="10" style="left:40px;top:56px">011</div><div class="gp" data-i="11" style="left:140px;top:56px">012</div><div class="gp" data-i="12" style="left:240px;top:56px">013</div><div class="gp" data-i="13" style="left:340px;top:56px">014</div><div class="gp" data-i="14" style="left:440px;top:56px">015</div><div class="gp" data-i="15" style="left:540px;top:56px">016</div><div class="gp" data-i="16" style="left:640px;top:56px">017</div><div class="gp" data-i="17" style="left:740px;top:56px">018</div><div class="gp" data-i="18" style="left:840px;top:56px">019</div><div class="gp" data-i="19" style="left:940px;top:56px">020</div><div class="gp" data-i="20" style="left:40px;top:112px">021</div><div class="gp" data-i="21" style="left:140px;top:112px">022</div><div class="gp" data-i="22" style="left:240px;top:112px">023</div><div class="gp" data-i="23" style="left:340px;top:112px">024</div><div class="gp" data-i="24" style="left:440px;top:112px">025</div><div class="gp" data-i="25" style="left:540px;top:112px">026</div><div class="gp" data-i="26" style="left:640px;top:112px">027</div><div class="gp" data-i="27" style="left:740px;top:112px">028</div><div class="gp" data-i="28" style="left:840px;top:112px">029</div><div class="gp" data-i="29" style="left:940px;top:112px">030</div><div class="gp" data-i="30" style="left:40px;top:168px">031</div><div class="gp" data-i="31" style="left:140px;top:168px">032</div><div class="gp" data-i="32" style="left:240px;top:168px">033</div><div class="gp" data-i="33" style="left:340px;top:168px">034</div><div class="gp" data-i="34" style="left:440px;top:168px">035</div><div class="gp" data-i="35" style="left:540px;top:168px">036</div><div class="gp" data-i="36" style="left:640px;top:168px">037</div><div class="gp" data-i="37" style="left:740px;top:168px">038</div><div class="gp" data-i="38" style="left:840px;top:168px">039</div><div class="gp" data-i="39" style="left:940px;top:168px">040</div><div class="gp" data-i="40" style="left:40px;top:224px">041</div><div class="gp" data-i="41" style="left:140px;top:224px">042</div><div class="gp" data-i="42" style="left:240px;top:224px">043</div><div class="gp" data-i="43" style="left:340px;top:224px">044</div><div class="gp" data-i="44" style="left:440px;top:224px">045</div><div class="gp" data-i="45" style="left:540px;top:224px">046</div><div class="gp" data-i="46" style="left:640px;top:224px">047</div><div class="gp" data-i="47" style="left:740px;top:224px">048</div><div class="gp" data-i="48" style="left:840px;top:224px">049</div><div class="gp" data-i="49" style="left:940px;top:224px">050</div><div class="gp" data-i="50" style="left:40px;top:280px">051</div><div class="gp" data-i="51" style="left:140px;top:280px">052</div><div class="gp" data-i="52" style="left:240px;top:280px">053</div><div class="gp" data-i="53" style="left:340px;top:280px">054</div><div class="gp" data-i="54" style="left:440px;top:280px">055</div><div class="gp" data-i="55" style="left:540px;top:280px">056</div><div class="gp" data-i="56" style="left:640px;top:280px">057</div><div class="gp" data-i="57" style="left:740px;top:280px">058</div><div class="gp" data-i="58" style="left:840px;top:280px">059</div><div class="gp" data-i="59" style="left:940px;top:280px">060</div><div class="gp" data-i="60" style="left:40px;top:336px">061</div><div class="gp" data-i="61" style="left:140px;top:336px">062</div><div class="gp" data-i="62" style="left:240px;top:336px">063</div><div class="gp" data-i="63" style="left:340px;top:336px">064</div><div class="gp" data-i="64" style="left:440px;top:336px">065</div><div class="gp" data-i="65" style="left:540px;top:336px">066</div><div class="gp" data-i="66" style="left:640px;top:336px">067</div><div class="gp" data-i="67" style="left:740px;top:336px">068</div><div class="gp" data-i="68" style="left:840px;top:336px">069</div><div class="gp" data-i="69" style="left:940px;top:336px">070</div><div class="gp" data-i="70" style="left:40px;top:392px">071</div><div class="gp" data-i="71" style="left:140px;top:392px">072</div><div class="gp" data-i="72" style="left:240px;top:392px">073</div><div class="gp" data-i="73" style="left:340px;top:392px">074</div><div class="gp" data-i="74" style="left:440px;top:392px">075</div><div class="gp" data-i="75" style="left:540px;top:392px">076</div><div class="gp" data-i="76" style="left:640px;top:392px">077</div><div class="gp" data-i="77" style="left:740px;top:392px">078</div><div class="gp" data-i="78" style="left:840px;top:392px">079</div><div class="gp" data-i="79" style="left:940px;top:392px">080</div><div class="gp" data-i="80" style="left:40px;top:448px">081</div><div class="gp" data-i="81" style="left:140px;top:448px">082</div><div class="gp" data-i="82" style="left:240px;top:448px">083</div><div class="gp" data-i="83" style="left:340px;top:448px">084</div><div class="gp" data-i="84" style="left:440px;top:448px">085</div><div class="gp" data-i="85" style="left:540px;top:448px">086</div><div class="gp" data-i="86" style="left:640px;top:448px">087</div><div class="gp" data-i="87" style="left:740px;top:448px">088</div><div class="gp" data-i="88" style="left:840px;top:448px">089</div><div class="gp" data-i="89" style="left:940px;top:448px">090</div><div class="gp" data-i="90" style="left:40px;top:504px">091</div><div class="gp" data-i="91" style="left:140px;top:504px">092</div><div class="gp" data-i="92" style="left:240px;top:504px">093</div><div class="gp" data-i="93" style="left:340px;top:504px">094</div><div class="gp" data-i="94" style="left:440px;top:504px">095</div><div class="gp" data-i="95" style="left:540px;top:504px">096</div><div class="gp" data-i="96" style="left:640px;top:504px">097</div><div class="gp" data-i="97" style="left:740px;top:504px">098</div><div class="gp" data-i="98" style="left:840px;top:504px">099</div><div class="gp" data-i="99" style="left:940px;top:504px">100</div></div>
+ <div id="cnt" class="e">001 — 100</div>
+ <div id="plate" class="e"><div class="n">001</div><div class="d"></div><div><div class="t" id="typed"></div><div class="s">DOIMIY ISM · DOIMIY RAQAM</div></div></div>
+ <div id="dk" class="e">VIP A’ZOLAR</div><div id="dh" class="e gold">BIRGA<br>HAL QILAMIZ</div>
+ <div id="d1" class="dc e" style="top:780px"><i></i>KEYINGI VIDEO</div><div id="d2" class="dc e" style="top:930px"><i></i>KEYINGI O‘YIN</div><div id="d3" class="dc e" style="top:1080px"><i></i>SIZNING G‘OYANGIZ</div>
+ <div id="tg1" class="e">KLUBDA</div><div id="tg2" class="e">INSTAGRAMDA</div>
+ <div id="adv" class="e">ism va raqam — doimiy</div>
+ <div id="c1" class="chip2 e" style="top:1260px"><i></i>Yopiq Telegram jamoada</div>
+ <div id="c3" class="chip2 e" style="top:1290px"><i></i>Oyiga bitta ovoz</div>
+ <div id="price" class="e">19 000 SO‘M<small>BIR MARTALIK</small></div>
+ <div id="bd1" class="badge e">PULLIK A’ZOLIK</div>
+ <div id="bd2" class="badge e">O‘YIN BEPUL</div>
+ <img id="goat" class="e" src="../../../01_Art_Direction/Sprites/goat_chew.png">
+ <div id="bub" class="e">…birinchi kim bo‘ladi? 👀</div>
+ <div id="cta" class="e">IZOHGA: «VIP»</div>
+ <div id="fol" class="e">Obuna bo‘ling 💙</div>
+ <div id="cap" class="e"></div>
+ <div id="vl" class="e">Zamin FK — virtual loyiha. Haqiqiy futbol klubi emas.</div>
+ <div id="handle" class="e">@<i>fk_zamin</i></div>
+ <div id="fl"></div>
+</div>
+<script>
+const ST=[0.3, 3.459, 10.003, 14.062, 19.658, 25.291], DU=[2.809, 6.194, 3.709, 5.246, 5.283, 3.419], END=30.91;
+window.END=END;
+const $=id=>document.getElementById(id);
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const eo=x=>1-Math.pow(1-x,3);
+const eob=x=>{const c1=1.70158,c3=c1+1;return 1+c3*Math.pow(x-1,3)+c1*Math.pow(x-1,2)};
+function vis(id,a,b,mode='up',d=0.4,dx=0,dy=40){
+ const el=$(id),t=window.__t;
+ const inn=cl((t-a)/d), out=(b==null)?0:cl((t-(b-0.25))/0.25);
+ const on=t>=a&&(b==null||t<b);
+ el.style.opacity=on?inn*(1-out):0;
+ let tr='';
+ if(mode=='up') tr=`translateY(${(1-eo(inn))*dy}px)`;
+ if(mode=='pop') tr=`scale(${0.45+0.55*eob(inn)})`;
+ if(mode=='left') tr=`translateX(${(1-eo(inn))*-160}px)`;
+ el.style.transform=tr;
+}
+document.querySelectorAll(".gp").forEach(p=>{const i=+p.dataset.i;p.style.left=(40+(i%10)*100)+"px";p.style.top=(Math.floor(i/10)*60)+"px";});
+const CH='SIZNING\nISMINGIZ';
+const SP=[];
+const e3=ST[2]+0.4; for(let i=0;i<CH.length;i++) if(CH[i]!=' '&&CH[i]!='\n'){const ln=i>7?1:0,col=i>7?i-8:i;SP.push([e3+i*0.1,470+col*42,745+ln*72,10]);}
+SP.push([ST[1]+0.05,540,520,30],[ST[2]+0.0,540,760,22]);
+function rnd(n){let x=Math.sin(n*127.1)*43758.5453;return x-Math.floor(x)}
+const ctx=$('fx').getContext('2d');
+function sparks(t){
+ ctx.clearRect(0,0,1080,1920);
+ SP.forEach((s,k)=>{const dt=t-s[0]; if(dt<0||dt>0.9) return;
+  for(let j=0;j<s[3];j++){const a=rnd(k*31+j)*Math.PI*2,v=120+rnd(k*7+j*3)*360;
+   const x=s[1]+Math.cos(a)*v*dt, y=s[2]+Math.sin(a)*v*dt+500*dt*dt;
+   const al=1-dt/0.9; ctx.globalAlpha=al; ctx.fillStyle=j%3?'#FFD23F':'#FFFFFF';
+   ctx.shadowColor='#FFD23F';ctx.shadowBlur=14;ctx.beginPath();ctx.arc(x,y,2+2*rnd(j+k),0,7);ctx.fill();}
+ });ctx.globalAlpha=1;
+}
+function bg(id,a,b,z0,z1,x0,x1,op=1){
+ const el=$(id),t=window.__t;const f=cl((t-a)/0.35)*(1-cl((t-(b-0.35))/0.35));
+ const k=cl((t-a)/(b-a)); el.style.opacity=(t>=a&&t<b)?f*op:0;
+ el.style.transform=`scale(${z0+(z1-z0)*k}) translate(${x0+(x1-x0)*k}px,${-30*k}px)`;
+}
+const CAPS=[['',0],['Bu — VIP. Wall of Honor. Faqat yuzta asoschi. Birinchi raqamdan yuzinchi raqamgacha.',1],['Ismingiz klubda ham, Instagram sahifamizda ham doimiy qoladi.',2],['Keyingi video yoki o‘yin qanday bo‘lishini — yopiq Telegram jamoada birga hal qilamiz.',3],['Bir martalik to‘lov — 19 000 so‘m. Bu pullik a’zolik. O‘yin esa bepul.',4],['Asoschi bo‘lmoqchimisiz? Izohga VIP deb yozing.',5]];
+window.renderAt=function(t){
+ window.__t=t;
+ const B=i=>ST[i];
+ bg('bgA',0,B(1)+0.2,1.0,1.18,0,-30,.8);
+ bg('bgB',B(1)-0.2,B(2)+0.2,1.0,1.14,20,-20,.9);
+ bg('bgC',B(2)-0.2,B(3)+0.2,1.05,1.18,0,0,.55);
+ bg('bgD',B(3)-0.2,B(4)+0.2,1.0,1.12,0,-20,.7);
+ bg('bgE',B(4)-0.2,B(5)+0.2,1.05,1.15,0,0,.6);
+ bg('bgF',B(5)-0.2,END,1.0,1.1,0,10,.9);
+ vis('crest',0.2,null,'up');vis('kick',0.2,null,'up');vis('handle',0.4,null,'up');vis('vl',B(4),null,'up');
+ // B1 hook
+ vis('h1',0.5,B(1),'up');vis('h2',1.15,B(1),'pop',0.5);vis('h3',1.9,B(1),'up');
+ // B2 VIP + grid
+ vis('vip',B(1)+0.05,B(2)-0.1,'pop',0.6);vis('wh',B(1)+0.7,B(2)-0.1,'up');vis('chip',B(1)+1.5,B(2)-0.1,'up');
+ const gi=B(1)+2.0; const gg=$('grid'); gg.style.opacity=(t>=gi&&t<B(2)-0.1)?1*(1-Math.min(1,Math.max(0,(t-(B(2)-0.35))/0.25))):0;
+ document.querySelectorAll('.gp').forEach(p=>{const i=+p.dataset.i;const a=gi+i*0.028;const k=cl((t-a)/0.22);
+   p.style.opacity=k;p.style.transform=`scale(${0.4+0.6*eob(k)})`;if(i>0){const h=(t>=a&&t<a+0.2);p.style.borderColor=h?'#FFE9A8':'';p.style.boxShadow=h?'0 0 26px rgba(255,210,63,.95)':'';}});
+ vis('cnt',gi+0.1,B(2)-0.1,'up',0.2);const cn=Math.min(100,Math.max(1,Math.floor((t-gi)/0.028)+1));$('cnt').textContent=(cn>=100?'100 TA O‘RIN':String(cn).padStart(3,'0')+' · O‘RIN');
+ // B3 club + instagram
+ vis('plate',B(2),B(3)-0.1,'pop',0.55);
+ const n=Math.max(0,Math.min(CH.length,Math.floor((t-e3)/0.1)+1)); const typed=CH.slice(0,(t<e3)?0:n);
+ const blink=(Math.floor(t*4)%2==0)?'▌':' ';$('typed').textContent=typed+((t>=e3&&t<B(3)-0.1)?blink:'');
+ vis('tg1',B(2)+0.6,B(3)-0.1,'pop',0.4);vis('tg2',B(2)+1.5,B(3)-0.1,'pop',0.4);vis('adv',B(2)+2.3,B(3)-0.1,'up');
+ // B4 decide
+ vis('dk',B(3)+0.1,B(4)-0.1,'up');vis('dh',B(3)+0.3,B(4)-0.1,'pop',0.55);
+ vis('d1',B(3)+0.5,B(4)-0.1,'left',0.35);vis('d2',B(3)+1.3,B(4)-0.1,'left',0.35);vis('d3',B(3)+2.0,B(4)-0.1,'left',0.35);
+ vis('c1',B(3)+3.1,B(4)-0.1,'left',0.35);
+ // B5 price
+ vis('price',B(4)+1.2,B(5)-0.1,'pop',0.5);vis('bd1',B(4)+2.5,B(5)-0.1,'pop',0.35);vis('bd2',B(4)+4.0,B(5)-0.1,'pop',0.35);
+ // B6 goat + CTA
+ const g5=B(5);
+ const gi5=cl((t-g5)/0.6); $('goat').style.opacity=(t>=g5)?cl((t-g5)/0.2):0; $('goat').style.transform=`translateX(${(1-eob(gi5))*600}px) rotate(${-5*(1-gi5)}deg)`;
+ vis('bub',g5+0.5,g5+1.9,'pop',0.35);
+ vis('cta',g5+1.5,null,'pop',0.45);vis('fol',g5+2.5,null,'up');
+ // caption
+ let c=null;CAPS.forEach(([tx,i])=>{if(i>0&&t>=ST[i]&&t<ST[i]+DU[i]+0.2)c=[tx,i]});
+ const ce=$('cap'); if(c){ce.textContent=c[0];ce.style.opacity=cl((t-ST[c[1]])/0.2);}else ce.style.opacity=0;
+ $('bl').style.opacity=0.6+0.35*Math.sin(t*2.4);
+ sparks(t);
+ let f=0;for(const b of [B(1),B(2),B(3),B(4),B(5)]) if(t>=b) f=Math.max(f,cl(1-(t-b)/0.16)*0.4);
+ $('fl').style.opacity=f;
+};
+</script>
