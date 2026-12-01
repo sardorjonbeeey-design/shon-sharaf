@@ -1,4 +1,4 @@
-# 16 JAMOA — tarkiblar videosi (≈ 53 s, 9:16)
+# 16 JAMOA — tarkiblar videosi (≈ 49 s, 9:16)
 
 Raqamlar: 7 489 izoh → 2 624 noyob izohchi → 1 067 obunachi → 272 tanlandi (16 jamoa × 11 + 6 zaxira). Natijani render oldidan Windsor bilan qayta tekshirish.
 
@@ -18,8 +18,8 @@ Raqamlar: 7 489 izoh → 2 624 noyob izohchi → 1 067 obunachi → 272 tanlandi
 | 12 | 32.0–35.0 | 3.0 | Ekran 7/8 — 13 va 14 | «Voidrax. Burgut Team.» |
 | 13 | 35.0–38.0 | 3.0 | Ekran 8/8 — 15 va 16 | «Uzbek Lions. United Kids.» |
 | 14 | 38.0–40.0 | 2.0 | Zaxira lavhasi: «TANLANMADINGIZMI? ZAXIRA — HAR KUNI ALMASHUV» | «Tanlanmadingizmi? Zaxira har kuni almashadi.» |
-| 15 | 40.0–50.0 | 10.0 | **CTA — butun ekran, 3 qator:** `1 JAMOANGIZ RAQAMINI YOZING (1–16)` · `2 HAR 50 IZOH = 1 GOL` · `3 ENG FAOL MUXLIS — GOL URADI · 24 SOAT · OBUNA SHART` | «Jamoangiz raqamini izohga yozing. Har ellik izoh — bitta gol. Jamoangizning eng faol muxlisi gol uradi. Yigirma to‘rt soat, obuna shart.» |
-| 16 | 50.0–53.0 | 3.0 | End card: gerb + «MUXLISLAR KUBOGI» + `seed` | — (yakuniy akkord) |
+| 15 | 40.0–46.0 | 6.0 | **CTA — butun ekran, 3 qator:** `1 JAMOANGIZ RAQAMINI YOZING (1–16)` · `2 HAR 50 IZOH = 1 GOL` · `3 24 SOAT · OBUNA SHART` | «Jamoangiz raqamini izohga yozing. Har ellik izoh — bitta gol. Yigirma to‘rt soat, obuna shart.» |
+| 16 | 46.0–49.0 | 3.0 | End card: gerb + «MUXLISLAR KUBOGI» + `seed` | — (yakuniy akkord) |
 
 ## Ovoz satrlari (prep_voice formati: raqam|boshlanish|matn)
 ```
@@ -38,7 +38,7 @@ Raqamlar: 7 489 izoh → 2 624 noyob izohchi → 1 067 obunachi → 272 tanlandi
 12|32.20|Voidrax. Burgut Team.
 13|35.20|Uzbek Lions. United Kids.
 14|38.20|Tanlanmadingizmi? Zaxira har kuni almashadi.
-15|40.40|Jamoangiz raqamini izohga yozing. Har ellik izoh — bitta gol. Jamoangizning eng faol muxlisi gol uradi. Yigirma to‘rt soat, obuna shart.
+15|40.30|Jamoangiz raqamini izohga yozing. Har ellik izoh — bitta gol. Yigirma to‘rt soat, obuna shart.
 ```
 
 ## Ochiq savollar render oldidan
