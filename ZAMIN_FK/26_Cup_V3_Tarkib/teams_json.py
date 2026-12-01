@@ -3,7 +3,7 @@ import json,re,os
 H=os.path.dirname(os.path.abspath(__file__)); src=open(H+"/TARKIB.md",encoding="utf-8").read()
 NUM={"GK":1,"LB":3,"RB":2,"CB":4,"CM":6,"RW":7,"CAM":10,"LW":11,"ST":9}
 SECOND={"CB":5,"CM":8}; POOL=[14,15,16,17,18,19,20,21,22,23]
-WISH={"islom.muhammadov7":51,"rasuluvich_09":8}
+WISH={"islom.muhammadov7":51,"rasuluvich_09":8,"strongest._xx":69}
 SPOTS={"GK":["GK"],"LB":["LB"],"RB":["RB"],"CB":["CB1","CB2"],"CM":["CML","CMR"],"CAM":["CMC"],"LW":["LW"],"RW":["RW"],"ST":["ST"]}
 LABEL={"CMC":"CM","CML":"CM","CMR":"CM","CB1":"CB","CB2":"CB"}
 out=[]
