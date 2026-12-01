@@ -1,316 +1,9 @@
 [
  {
   "team_no": 1,
-  "name": "PRIME AVANGARD",
-  "source": "existing club squad (Ep26)",
-  "xi": [
-   {
-    "pos": "GK",
-    "username": "@strongest._xx"
-   },
-   {
-    "pos": "RB",
-    "username": "@imrustamov_25"
-   },
-   {
-    "pos": "CB",
-    "username": "@sadullayevv.oo1"
-   },
-   {
-    "pos": "CB",
-    "username": "@jasorat416"
-   },
-   {
-    "pos": "LB",
-    "username": "@rakh.monovm"
-   },
-   {
-    "pos": "CM",
-    "username": "@islomvc12"
-   },
-   {
-    "pos": "CM",
-    "username": "@204.ded"
-   },
-   {
-    "pos": "RW",
-    "username": "@boburbek_012_2"
-   },
-   {
-    "pos": "CAM",
-    "username": "@djumaevv_111"
-   },
-   {
-    "pos": "LW",
-    "username": "@002_bazza"
-   },
-   {
-    "pos": "ST",
-    "username": "@rasuluvich_09"
-   }
-  ],
-  "subs": [
-   {
-    "pos": "ST",
-    "username": "@_rah1mav_"
-   },
-   {
-    "pos": "RW",
-    "username": "@ammoraxii"
-   },
-   {
-    "pos": "ST",
-    "username": "@bexa___edit7"
-   },
-   {
-    "pos": "ST",
-    "username": "@shananov____9"
-   },
-   {
-    "pos": "GK",
-    "username": "@jalgas.2010.7"
-   },
-   {
-    "pos": "RW",
-    "username": "@menlimuratov_19"
-   }
-  ]
- },
- {
-  "team_no": 2,
-  "name": "PRIME FC",
-  "source": "existing club squad (Ep26)",
-  "xi": [
-   {
-    "pos": "GK",
-    "username": "@siyouzb"
-   },
-   {
-    "pos": "RB",
-    "username": "@islom.muhammadov7"
-   },
-   {
-    "pos": "CB",
-    "username": "@tojiboyevvv.x"
-   },
-   {
-    "pos": "CB",
-    "username": "@sh.ahzod0717"
-   },
-   {
-    "pos": "LB",
-    "username": "@ganiyev_.7._"
-   },
-   {
-    "pos": "CM",
-    "username": "@topilov_sh"
-   },
-   {
-    "pos": "CM",
-    "username": "@yuldoshev.31"
-   },
-   {
-    "pos": "RW",
-    "username": "@umaraliev.lll"
-   },
-   {
-    "pos": "CAM",
-    "username": "@el.11parades"
-   },
-   {
-    "pos": "LW",
-    "username": "@zuhriddinyuldashev13"
-   },
-   {
-    "pos": "ST",
-    "username": "@golibjon.2ta"
-   }
-  ],
-  "subs": [
-   {
-    "pos": "ST",
-    "username": "@shoxmid"
-   },
-   {
-    "pos": "ST",
-    "username": "@oblokhulov_18"
-   },
-   {
-    "pos": "GK",
-    "username": "@mirzabek_985"
-   },
-   {
-    "pos": "ST",
-    "username": "@nargiza698782"
-   },
-   {
-    "pos": "CB",
-    "username": "@tojiboyev_o1_o2"
-   },
-   {
-    "pos": "ST",
-    "username": "@otabek.c7"
-   }
-  ]
- },
- {
-  "team_no": 3,
-  "name": "WAKANDA TEAM",
-  "source": "existing club squad (Ep26)",
-  "xi": [
-   {
-    "pos": "GK",
-    "username": "@xush_baxt2012"
-   },
-   {
-    "pos": "RB",
-    "username": "@1simple.uz"
-   },
-   {
-    "pos": "CB",
-    "username": "@nuraddin_2012_"
-   },
-   {
-    "pos": "CB",
-    "username": "@_1xudayberganovv"
-   },
-   {
-    "pos": "LB",
-    "username": "@barca_1899._"
-   },
-   {
-    "pos": "CM",
-    "username": "@14_xt_12"
-   },
-   {
-    "pos": "CM",
-    "username": "@a.farhodjon"
-   },
-   {
-    "pos": "RW",
-    "username": "@qassob_bola80"
-   },
-   {
-    "pos": "CAM",
-    "username": "@gulomov046"
-   },
-   {
-    "pos": "LW",
-    "username": "@uzb13900"
-   },
-   {
-    "pos": "ST",
-    "username": "@3wx.hamrokulov"
-   }
-  ],
-  "subs": [
-   {
-    "pos": "ST",
-    "username": "@jahongir_m2014"
-   },
-   {
-    "pos": "ST",
-    "username": "@shamshoduz70"
-   },
-   {
-    "pos": "CB",
-    "username": "@behruz_45_47"
-   },
-   {
-    "pos": "GK",
-    "username": "@nurullayev__nurmuhammad"
-   },
-   {
-    "pos": "",
-    "username": "@_sss_0_0_29"
-   },
-   {
-    "pos": "CAM",
-    "username": "@bunw_fx"
-   }
-  ]
- },
- {
-  "team_no": 4,
-  "name": "QAYRAT FC",
-  "source": "existing club squad (Ep26)",
-  "xi": [
-   {
-    "pos": "GK",
-    "username": "@ss.nurbek"
-   },
-   {
-    "pos": "RB",
-    "username": "@_ravshanbekof_oo"
-   },
-   {
-    "pos": "CB",
-    "username": "@sher_06_uzb"
-   },
-   {
-    "pos": "CB",
-    "username": "@mexroj_officialuz7"
-   },
-   {
-    "pos": "LB",
-    "username": "@nomonjonv.13"
-   },
-   {
-    "pos": "CM",
-    "username": "@alijonov.cls"
-   },
-   {
-    "pos": "CM",
-    "username": "@javohir_oblokulov_1806"
-   },
-   {
-    "pos": "RW",
-    "username": "@712.styllee_"
-   },
-   {
-    "pos": "CAM",
-    "username": "@mengnoroov"
-   },
-   {
-    "pos": "LW",
-    "username": "@ibokapin"
-   },
-   {
-    "pos": "ST",
-    "username": "@avazov_gk_07"
-   }
-  ],
-  "subs": [
-   {
-    "pos": "LW",
-    "username": "@nj10.forever"
-   },
-   {
-    "pos": "CB",
-    "username": "@_islamov_lw_17_"
-   },
-   {
-    "pos": "GK",
-    "username": "@abdullaabdujabborov52"
-   },
-   {
-    "pos": "GK",
-    "username": "@azim_jon_1_1_"
-   },
-   {
-    "pos": "GK",
-    "username": "@callmekhonda"
-   },
-   {
-    "pos": "",
-    "username": "@met1nov_"
-   }
-  ]
- },
- {
-  "team_no": 5,
   "name": "BLACK STAR",
-  "source": "new squad (FINAL_16 team 1)",
+  "name_offered_by": "barca_1899._",
+  "name_likes": 9,
   "xi": [
    {
     "pos": "GK",
@@ -385,9 +78,10 @@
   ]
  },
  {
-  "team_no": 6,
+  "team_no": 2,
   "name": "MAROQAND FC",
-  "source": "new squad (FINAL_16 team 2)",
+  "name_offered_by": "mexroj_officialuz7",
+  "name_likes": 8,
   "xi": [
    {
     "pos": "GK",
@@ -462,9 +156,10 @@
   ]
  },
  {
-  "team_no": 7,
+  "team_no": 3,
   "name": "CLUB JUNIORS",
-  "source": "new squad (FINAL_16 team 3)",
+  "name_offered_by": "bunw_fx",
+  "name_likes": 5,
   "xi": [
    {
     "pos": "GK",
@@ -539,9 +234,10 @@
   ]
  },
  {
-  "team_no": 8,
+  "team_no": 4,
   "name": "XUJUM FC",
-  "source": "new squad (FINAL_16 team 4)",
+  "name_offered_by": "umarxan.oo6",
+  "name_likes": 4,
   "xi": [
    {
     "pos": "GK",
@@ -616,9 +312,10 @@
   ]
  },
  {
-  "team_no": 9,
+  "team_no": 5,
   "name": "IJTIMOYAT FC",
-  "source": "new squad (FINAL_16 team 5)",
+  "name_offered_by": "alijonov.cls",
+  "name_likes": 4,
   "xi": [
    {
     "pos": "GK",
@@ -693,9 +390,10 @@
   ]
  },
  {
-  "team_no": 10,
+  "team_no": 6,
   "name": "GLADIATOR FC",
-  "source": "new squad (FINAL_16 team 6)",
+  "name_offered_by": "umarovic_014",
+  "name_likes": 3,
   "xi": [
    {
     "pos": "GK",
@@ -770,9 +468,10 @@
   ]
  },
  {
-  "team_no": 11,
+  "team_no": 7,
   "name": "INSTA FC",
-  "source": "new squad (FINAL_16 team 7)",
+  "name_offered_by": "yuldoshev.31",
+  "name_likes": 3,
   "xi": [
    {
     "pos": "GK",
@@ -847,9 +546,10 @@
   ]
  },
  {
-  "team_no": 12,
+  "team_no": 8,
   "name": "FC NURAFSHON",
-  "source": "new squad (FINAL_16 team 8)",
+  "name_offered_by": "f1rdavs041",
+  "name_likes": 3,
   "xi": [
    {
     "pos": "GK",
@@ -924,9 +624,10 @@
   ]
  },
  {
-  "team_no": 13,
+  "team_no": 9,
   "name": "VOIDRAX",
-  "source": "new squad (FINAL_16 team 9)",
+  "name_offered_by": "_kuralbaaaev_",
+  "name_likes": 3,
   "xi": [
    {
     "pos": "GK",
@@ -1001,9 +702,10 @@
   ]
  },
  {
-  "team_no": 14,
+  "team_no": 10,
   "name": "BURGUT TEAM",
-  "source": "new squad (FINAL_16 team 10)",
+  "name_offered_by": "1babaw____",
+  "name_likes": 3,
   "xi": [
    {
     "pos": "GK",
@@ -1078,9 +780,10 @@
   ]
  },
  {
-  "team_no": 15,
+  "team_no": 11,
   "name": "UZBEK LIONS",
-  "source": "new squad (FINAL_16 team 11)",
+  "name_offered_by": "ilashevv_23",
+  "name_likes": 3,
   "xi": [
    {
     "pos": "GK",
@@ -1155,9 +858,10 @@
   ]
  },
  {
-  "team_no": 16,
+  "team_no": 12,
   "name": "UNITED KIDS",
-  "source": "new squad (FINAL_16 team 12)",
+  "name_offered_by": "_abu_383_",
+  "name_likes": 3,
   "xi": [
    {
     "pos": "GK",
@@ -1228,6 +932,318 @@
    {
     "pos": "ST",
     "username": "@abbosxon20142026"
+   }
+  ]
+ },
+ {
+  "team_no": 13,
+  "name": "DALER FC",
+  "name_offered_by": "dalerbek.2013",
+  "name_likes": 3,
+  "xi": [
+   {
+    "pos": "GK",
+    "username": "@gk__ulugbek"
+   },
+   {
+    "pos": "RB",
+    "username": "@moyd1nov_mh"
+   },
+   {
+    "pos": "CB",
+    "username": "@_.javlon._0"
+   },
+   {
+    "pos": "CB",
+    "username": "@block_vibe_"
+   },
+   {
+    "pos": "LB",
+    "username": "@op__pogoy"
+   },
+   {
+    "pos": "CM",
+    "username": "@_odilov_bm"
+   },
+   {
+    "pos": "CM",
+    "username": "@al_oybekia"
+   },
+   {
+    "pos": "RW",
+    "username": "@zohd1vcc.l7"
+   },
+   {
+    "pos": "CAM",
+    "username": "@baxt1yarov_14"
+   },
+   {
+    "pos": "LW",
+    "username": "@x_xushnud_0077"
+   },
+   {
+    "pos": "ST",
+    "username": "@085abdujabborov085"
+   }
+  ],
+  "subs": [
+   {
+    "pos": "GK",
+    "username": "@faridun.karol.1"
+   },
+   {
+    "pos": "CB",
+    "username": "@temur_vloggs"
+   },
+   {
+    "pos": "RB",
+    "username": "@sayfiddinov_0306"
+   },
+   {
+    "pos": "CM",
+    "username": "@isroil_jr10"
+   },
+   {
+    "pos": "LW",
+    "username": "@_abduikromov"
+   },
+   {
+    "pos": "ST",
+    "username": "@ismimga.qiziqma"
+   }
+  ]
+ },
+ {
+  "team_no": 14,
+  "name": "LEGENDS FC",
+  "name_offered_by": "_farhodzoda.o11_",
+  "name_likes": 2,
+  "xi": [
+   {
+    "pos": "GK",
+    "username": "@12.sxw"
+   },
+   {
+    "pos": "RB",
+    "username": "@umaraliyev_nurilla"
+   },
+   {
+    "pos": "CB",
+    "username": "@11x_stayil"
+   },
+   {
+    "pos": "CB",
+    "username": "@elmatov_elshod"
+   },
+   {
+    "pos": "LB",
+    "username": "@nuridin721_"
+   },
+   {
+    "pos": "CM",
+    "username": "@uzb_.x9"
+   },
+   {
+    "pos": "CM",
+    "username": "@hojimuroodd"
+   },
+   {
+    "pos": "RW",
+    "username": "@hasanjon.me"
+   },
+   {
+    "pos": "CAM",
+    "username": "@iqboljonsaydahmadov"
+   },
+   {
+    "pos": "LW",
+    "username": "@leopard.5216593"
+   },
+   {
+    "pos": "ST",
+    "username": "@abduxolisov_fc"
+   }
+  ],
+  "subs": [
+   {
+    "pos": "GK",
+    "username": "@abdurallxn_015"
+   },
+   {
+    "pos": "CB",
+    "username": "@rustamo1v_k"
+   },
+   {
+    "pos": "LB",
+    "username": "@al1zodaaaa"
+   },
+   {
+    "pos": "CM",
+    "username": "@yamal_1412"
+   },
+   {
+    "pos": "LW",
+    "username": "@avezovv_ll"
+   },
+   {
+    "pos": "ST",
+    "username": "@asadbek23213"
+   }
+  ]
+ },
+ {
+  "team_no": 15,
+  "name": "LOST BOYS",
+  "name_offered_by": "_isroilov_.19",
+  "name_likes": 2,
+  "xi": [
+   {
+    "pos": "GK",
+    "username": "@rozmetov___fx"
+   },
+   {
+    "pos": "RB",
+    "username": "@shaxruz7414"
+   },
+   {
+    "pos": "CB",
+    "username": "@s_abdugan1yev"
+   },
+   {
+    "pos": "CB",
+    "username": "@amirbek11458"
+   },
+   {
+    "pos": "LB",
+    "username": "@dilbek_officcial12"
+   },
+   {
+    "pos": "CM",
+    "username": "@_eshmamatov_020"
+   },
+   {
+    "pos": "CM",
+    "username": "@_rambergenov_0212"
+   },
+   {
+    "pos": "RW",
+    "username": "@unicorn.31985688"
+   },
+   {
+    "pos": "CAM",
+    "username": "@toshmatov_012_pg"
+   },
+   {
+    "pos": "LW",
+    "username": "@898_htm"
+   },
+   {
+    "pos": "ST",
+    "username": "@its_javohir.n1"
+   }
+  ],
+  "subs": [
+   {
+    "pos": "GK",
+    "username": "@_777_h.l.m"
+   },
+   {
+    "pos": "CB",
+    "username": "@pr1me_bellingam_"
+   },
+   {
+    "pos": "LB",
+    "username": "@elmurodov_739"
+   },
+   {
+    "pos": "CM",
+    "username": "@l77_xojiakbar"
+   },
+   {
+    "pos": "LW",
+    "username": "@azizbekgafforov865"
+   },
+   {
+    "pos": "ST",
+    "username": "@lvl.as1lbek"
+   }
+  ]
+ },
+ {
+  "team_no": 16,
+  "name": "TASHKENT FC",
+  "name_offered_by": "zxc.ulugbek",
+  "name_likes": 2,
+  "xi": [
+   {
+    "pos": "GK",
+    "username": "@772_usz"
+   },
+   {
+    "pos": "RB",
+    "username": "@bilalov_abduvohid"
+   },
+   {
+    "pos": "CB",
+    "username": "@mamurjon__08_13"
+   },
+   {
+    "pos": "CB",
+    "username": "@_jumanazarov._77"
+   },
+   {
+    "pos": "LB",
+    "username": "@_ashuraliyev_d"
+   },
+   {
+    "pos": "CM",
+    "username": "@vip.zww"
+   },
+   {
+    "pos": "CM",
+    "username": "@asanbekov.fcb"
+   },
+   {
+    "pos": "RW",
+    "username": "@_.abdukadyrovv._"
+   },
+   {
+    "pos": "CAM",
+    "username": "@raximjanov_fc_edid"
+   },
+   {
+    "pos": "LW",
+    "username": "@353_uzs"
+   },
+   {
+    "pos": "ST",
+    "username": "@abdurahmonhuja02"
+   }
+  ],
+  "subs": [
+   {
+    "pos": "GK",
+    "username": "@iqboljon6665"
+   },
+   {
+    "pos": "CB",
+    "username": "@mech_717"
+   },
+   {
+    "pos": "LB",
+    "username": "@rona.ldo0137"
+   },
+   {
+    "pos": "CM",
+    "username": "@nasimxan.001"
+   },
+   {
+    "pos": "LW",
+    "username": "@712.njr1"
+   },
+   {
+    "pos": "ST",
+    "username": "@dls_beek"
    }
   ]
  }
