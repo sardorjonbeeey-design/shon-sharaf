@@ -1,0 +1,120 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 0%,#12347a 0%,#06122c 62%)}
+.stroke{-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+.abs{position:absolute;opacity:0}
+#kick{left:0;right:0;top:150px;text-align:center;font-weight:700;font-size:30px;letter-spacing:.4em;opacity:.8}
+#num{left:0;right:0;top:330px;text-align:center;font-weight:900;font-size:260px;line-height:1;color:#FFD23F}
+#lab{left:0;right:0;top:620px;text-align:center;font-weight:900;font-size:110px;letter-spacing:.04em}
+#sublab{left:0;right:0;top:780px;text-align:center;font-weight:700;font-size:48px;color:#9fc0ff}
+#dots{left:0;top:0;width:1080px;height:1920px}
+#grid{left:110px;right:110px;top:900px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+#grid .c{height:130px;border-radius:22px;background:rgba(9,27,66,.92);border:5px solid #FFD23F;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:62px;color:#FFD23F;opacity:0}
+#goat{left:50%;top:380px;width:560px;transform:translateX(-50%)}
+#bub{left:70px;right:70px;top:140px;text-align:center;font-weight:900;font-size:74px;line-height:1.08}
+#bub .y{color:#FFD23F}
+#kzimg{left:50%;top:50%;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+#kzst{left:50%;top:1180px;transform:translateX(-50%) rotate(-8deg);background:#FFD23F;color:#0D2557;font-weight:900;font-size:150px;letter-spacing:.06em;padding:10px 50px;border-radius:22px;border:10px solid #0D2557;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+#sc{inset:0;width:1080px;height:1920px}
+#zax{left:70px;right:70px;top:640px;text-align:center}
+#zax .a{font-weight:900;font-size:72px;line-height:1.05}#zax .b{font-weight:900;font-size:68px;color:#FFD23F;margin-top:26px;line-height:1.05}
+#cta{inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:linear-gradient(180deg,#0a1b45,#06122c)}
+#cta .q{font-weight:900;font-size:86px;line-height:1.04;text-align:center;color:#FFD23F;margin-bottom:14px;width:940px}
+#cta .r{width:930px;border-radius:28px;background:rgba(10,30,80,.96);border:7px solid #1F4FB8;padding:30px 32px;text-align:center;opacity:0;display:flex;align-items:center;gap:30px}
+#cta .r .n{font-weight:900;font-size:120px;color:#FFD23F;width:120px;line-height:1}
+#cta .r .h{font-weight:900;font-size:62px;line-height:1.06;text-align:left}#cta .r .s{font-weight:700;font-size:34px;color:#cfe0ff;margin-top:6px}
+#cta .f{font-weight:900;font-size:36px;letter-spacing:.06em;margin-top:8px;text-align:center}
+#end{inset:0;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#06122c;display:flex}
+#end img{width:260px}#end .t{font-weight:900;font-size:56px;letter-spacing:.14em}#end .s{font-weight:700;font-size:34px;color:#8fb0ee}
+#flash{inset:0;background:#fff}
+#sub{position:absolute;left:70px;right:70px;bottom:230px;text-align:center;font-weight:900;font-size:50px;line-height:1.18;-webkit-text-stroke:11px rgba(5,14,60,.92);paint-order:stroke fill}
+#sub i{opacity:.35;font-style:normal}
+</style></head><body><div id="stage">
+  <div id="kick" class="abs">MUXLISLAR KUBOGI</div>
+  <canvas id="dots" class="abs" width="1080" height="1920"></canvas>
+  <div id="num" class="abs stroke">0</div><div id="lab" class="abs stroke">IZOH</div><div id="sublab" class="abs"></div>
+  <div id="grid" class="abs"></div>
+  <img id="goat" class="abs" src="assets/goat_talk.png"><div id="bub" class="abs stroke"></div>
+  <img id="kzimg" class="abs" src="assets/b04_kazyol.png"><div id="kzst" class="abs">KAZYOL</div>
+  <img id="sc" class="abs">
+  <div id="zax" class="abs"><div class="a stroke">TANLANMADINGIZMI?</div><div class="b stroke">ZAXIRA — HAR KUNI ALMASHUV</div></div>
+  <div id="cta" class="abs"><div class="q" id="q">G‘OLIBNI QANDAY<br>ANIQLAYMIZ?</div>
+    <div class="r" id="r1"><div class="n">1</div><div><div class="h">IZOH = GOL</div><div class="s">har 50 izoh — 1 gol</div></div></div>
+    <div class="r" id="r2"><div class="n">2</div><div><div class="h">O‘YIN</div><div class="s">har kuni 2 o‘yin</div></div></div>
+    <div class="r" id="r3"><div class="n">3</div><div><div class="h">PENALTI</div><div class="s">faqat 11 metrlik zarbalar</div></div></div>
+    <div class="f" id="cf">IZOHGA 1, 2 YOKI 3 · 24 SOAT · OBUNA SHART</div></div>
+  <div id="end" class="abs"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">MUXLISLAR KUBOGI</div><div class="s">16 jamoa · 272 muxlis</div></div>
+  <div id="flash" class="abs"></div><div id="sub"></div>
+</div>
+<script>
+window.END=56.2; if(window.TL) window.END=TL.END;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
+const $=s=>document.querySelector(s);
+const IMGS=["1_2","3_4","5_6","7_8","9_10","11_12","13_14","15_16"];
+const NUM=[["n1",7489,"IZOH","",0],["n2",2624,"ODAM","1 odam = 1 izoh",1],["n3",1067,"OBUNACHI","obuna bo‘lganlar",2],["n4",272,"TANLANDI","16 jamoa × (11 + 6 zaxira)",3]];
+const fmt=n=>String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const NAMES=["BLACK STAR","MAROQAND FC","CLUB JUNIORS","XUJUM FC","IJTIMOYAT FC","GLADIATOR FC","INSTA FC","FC NURAFSHON","VOIDRAX","BURGUT TEAM","UZBEK LIONS","UNITED KIDS","DALER FC","LEGENDS FC","LOST BOYS","TASHKENT FC"];
+const g=$("#grid"); NAMES.forEach((n,i)=>{const d=document.createElement("div");d.className="c";d.textContent=i+1;g.appendChild(d);});
+const rnd=(i)=>{const x=Math.sin(i*127.1)*43758.5453;return x-Math.floor(x);};
+function dots(frac,alpha){const c=$("#dots"),x=c.getContext("2d");x.clearRect(0,0,1080,1920);x.globalAlpha=alpha;
+  for(let i=0;i<900;i++){const keep=rnd(i+3)<frac; if(!keep&&frac<1) {x.fillStyle="rgba(120,160,255,.10)";} else x.fillStyle="rgba(255,210,63,.75)";
+    x.beginPath();x.arc(60+rnd(i)*960,330+rnd(i+999)*1250,keep?5:3,0,7);x.fill();}}
+function wordT(beat,pre,fb){const b=(window.W||[]).find(x=>x.beat===beat);if(b)for(const w of b.words)if(w.w.toLowerCase().startsWith(pre))return w.a;return fb;}
+function subtitle(t,hide){let html="";if(!hide)for(const b of (window.W||[]))if(t>=b.start-0.05&&t<=b.end+0.35)for(const s of b.sents)if(t>=s.a-0.05&&t<=s.b+0.35)html=s.words.map(w=>t>=w.a-0.02?w.w:`<i>${w.w}</i>`).join(" ");$("#sub").innerHTML=html;}
+const IDS=["kick","dots","num","lab","sublab","grid","goat","bub","kzimg","kzst","sc","zax","cta","end","flash"];
+window.renderAt=function(t){
+  for(const id of IDS)$("#"+id).style.opacity=0; for(const id of ["r1","r2","r3","cf","q"])$("#"+id).style.opacity=0;
+  document.querySelectorAll("#grid .c").forEach(c=>c.style.opacity=0);
+  $("#stage").style.transform="none"; $("#stage").style.background="radial-gradient(circle at 50% 0%,#12347a 0%,#06122c 62%)"; $("#dots").getContext("2d").clearRect(0,0,1080,1920); const SG=TL.seg; let name="end"; for(const k in SG) if(t>=SG[k][0]&&t<SG[k][1]){name=k;break;}
+  const t0=SG[name][0], t1=SG[name][1], u=t-t0, k=cl(u/(t1-t0),0,1);
+  let hideSub=false;
+  const nm=NUM.find(x=>x[0]===name);
+  if(nm){ const [,val,lab,sl,idx]=nm; $("#kick").style.opacity=1; const ctx=$("#dots").getContext("2d"); ctx.clearRect(0,0,1080,1920); ctx.globalAlpha=1;
+    const st=$("#stage"); const pk=1+0.03*Math.exp(-u*7); st.style.transform=`scale(${pk}) translate(${(rnd(Math.floor(t*30))-.5)*(name==="n1"?8:3)}px,${(rnd(Math.floor(t*30)+7)-.5)*(name==="n1"?8:3)}px)`;
+    $("#dots").style.opacity=1; let v=val;
+    if(name==="n1"){ st.style.background="linear-gradient(180deg,#0f3a9c 0%,#06122c 70%)"; v=val*(1-Math.pow(1-cl(u/1.7,0,1),3));
+      const W_=["GK","ST","Lw ga qoying","CB 🔥","Rw","obuna bo‘ldim","CAM","St iltimos","LB","CDM pls","Gk man","Cb"];
+      for(let i=0;i<54;i++){ const col=i%3, kk=Math.floor(i/3), x=70+col*330, y=1920-((u*1900+kk*139+col*46)%2500)+300; if(y<900||y>1900) continue;
+        ctx.fillStyle="rgba(9,27,66,.92)"; ctx.strokeStyle="#FFD23F"; ctx.lineWidth=4; ctx.beginPath(); ctx.roundRect(x,y,300,86,26); ctx.fill(); ctx.stroke();
+        ctx.fillStyle="#fff"; ctx.font="900 38px MZ"; ctx.textAlign="center"; ctx.fillText(W_[(i*5)%W_.length],x+150,y+57); } }
+    else if(name==="n2"){ st.style.background="linear-gradient(180deg,#0a5a2e 0%,#073d20 100%)"; v=7489+(2624-7489)*sm((u-0.35)/1.1);
+      ctx.strokeStyle="rgba(255,255,255,.35)"; ctx.lineWidth=6; ctx.strokeRect(60,860,960,1000); ctx.beginPath(); ctx.moveTo(60,1360); ctx.lineTo(1020,1360); ctx.stroke(); ctx.beginPath(); ctx.arc(540,1360,150,0,7); ctx.stroke();
+      const cols=84, rows=90; for(let i=0;i<7560;i++){ const x=78+(i%cols)*11, y=880+Math.floor(i/cols)*11, keep=i<2624;
+        let al=1; if(!keep){ const d=0.35+rnd(i)*0.9; al=1-sm((u-d)/0.4); } if(al<=0.02) continue;
+        ctx.globalAlpha=al; ctx.fillStyle=keep?(u>1.5?"#FFD23F":"#cfe0ff"):"#cfe0ff"; ctx.beginPath(); ctx.arc(x,y,keep?4.2:3.2,0,7); ctx.fill(); } ctx.globalAlpha=1; }
+    else if(name==="n3"){ st.style.background="radial-gradient(circle at 50% 50%,#8a6200 0%,#2a1d00 55%,#06122c 100%)"; v=2624+(1067-2624)*sm((u-0.2)/1.3);
+      const f=0.407, p=sm((u-0.2)/1.3), cx=540, cy=1300, r=330; ctx.lineWidth=52; ctx.strokeStyle="rgba(255,255,255,.16)"; ctx.beginPath(); ctx.arc(cx,cy,r,0,7); ctx.stroke();
+      ctx.strokeStyle="#FFD23F"; ctx.lineCap="round"; ctx.beginPath(); ctx.arc(cx,cy,r,-Math.PI/2,-Math.PI/2+Math.PI*2*(1-(1-f)*(1-p))*1.0*(1-0)); ctx.stroke();
+      ctx.fillStyle="#fff"; ctx.font="900 120px MZ"; ctx.textAlign="center"; ctx.fillText("41%",cx,cy+40);
+      for(let i=0;i<14;i++){ const d=0.15+i*0.12, q=sm((u-d)/0.15)*(1-sm((u-d-0.5)/0.2)); if(q<=0) continue; const ang=rnd(i+40)*6.28, rr=r+90+rnd(i+80)*120;
+        ctx.globalAlpha=q; ctx.fillStyle="#fff"; ctx.font="900 44px MZ"; ctx.fillText("✓ OBUNA",cx+Math.cos(ang)*rr,cy+Math.sin(ang)*rr); } ctx.globalAlpha=1; }
+    else { st.style.background="radial-gradient(circle at 50% 25%,#1d46a8 0%,#06122c 68%)"; v=272;
+      for(let i=0;i<5;i++){ const a0=-0.5+i*0.25+Math.sin(u*1.5+i)*0.08; const gr=ctx.createLinearGradient(540,0,540+Math.sin(a0)*1500,1500); gr.addColorStop(0,"rgba(255,230,140,.28)"); gr.addColorStop(1,"rgba(255,230,140,0)");
+        ctx.fillStyle=gr; ctx.beginPath(); ctx.moveTo(540,-20); ctx.lineTo(540+Math.tan(a0-.09)*1900,1900); ctx.lineTo(540+Math.tan(a0+.09)*1900,1900); ctx.fill(); }
+      for(let i=0;i<110;i++){ const x=rnd(i)*1080, y=((u*500*(0.6+rnd(i+9))+rnd(i+3)*1920)%1920); ctx.fillStyle=i%3?"rgba(255,210,63,.9)":"rgba(255,255,255,.85)"; ctx.fillRect(x,y,10,16); }
+      const sh=u<0.5?sm(u/0.5):1, rr2=u*1100; ctx.strokeStyle=`rgba(255,210,63,${Math.max(0,.7-u*1.2)})`; ctx.lineWidth=18; ctx.beginPath(); ctx.arc(540,470,rr2,0,7); ctx.stroke(); }
+    $("#num").textContent=fmt(v); $("#num").style.opacity=1; $("#num").style.transform=name==="n4"?`scale(${1+2.0*Math.exp(-u*9)})`:`scale(${1+0.08*Math.exp(-u*5)})`;
+    $("#lab").textContent=lab; $("#lab").style.opacity=sm(u/0.2); $("#sublab").textContent=sl; $("#sublab").style.opacity=sm((u-0.3)/0.3);
+    if(name==="n4"){ document.querySelectorAll("#grid .c").forEach((c,i)=>{c.style.opacity=sm((u-0.25-i*0.05)/0.2);c.style.transform=`scale(${1+0.25*Math.exp(-(u-0.25-i*0.05)*9)})`;}); $("#grid").style.opacity=1; }
+    $("#flash").style.opacity=u<0.14?0.55*(1-u/0.14):0; }
+  else if(name==="goat"){ $("#goat").style.opacity=sm(u/0.25); $("#goat").style.transform=`translateX(-50%) rotate(${Math.sin(u*9)*2.2}deg) scale(${1.0+0.04*Math.sin(u*6)})`;
+    $("#bub").innerHTML="КАК ТАНЛАДИК?".replace("КАК ТАНЛАДИК?","QANDAY<br><span class='y'>TANLADIK?</span>"); $("#bub").style.opacity=sm(u/0.3);
+    }
+  else if(name==="kz"){ const im=$("#kzimg"); im.style.opacity=1; im.style.transform=`translate(-50%,-50%) scale(${1.05+0.08*k})`;
+    $("#kzst").style.opacity=sm((u-0.7)/0.2); $("#kzst").style.transform=`translateX(-50%) rotate(-8deg) scale(${1+0.35*Math.exp(-(u-0.7)*9)})`; hideSub=false; }
+  else if(/^t\d$/.test(name)){ const i=+name[1]-1, im=$("#sc"); const f="assets/teams_"+IMGS[i]+".png"; if(!im.src.endsWith(f))im.src=f;
+    im.style.opacity=sm(u/0.18); im.style.transform=`scale(${1+0.02*k}) translateX(${(1-sm(u/0.2))*30}px)`; hideSub=true;
+    $("#flash").style.opacity=u<0.1?0.25*(1-u/0.1):0; }
+  else if(name==="zax"){ $("#zax").style.opacity=sm(u/0.25); $("#zax").style.transform=`translateY(${(1-sm(u/0.3))*30}px)`; $("#kick").style.opacity=.8; }
+  else if(name==="cta"){ $("#cta").style.opacity=sm(u/0.2); $("#q").style.opacity=sm(u/0.3);
+    const c=[wordT(16,"bir,",t0+3.0),wordT(16,"ikki",t0+4.5),wordT(16,"uch",t0+6.0)];
+    ["r1","r2","r3"].forEach((id,i)=>{const q=sm((t-(c[i]-0.5))/0.3);$("#"+id).style.opacity=q;$("#"+id).style.transform=`translateY(${(1-q)*40}px)`;});
+    $("#cf").style.opacity=sm((t-(wordT(16,"yigirma",t0+7.4)-0.3))/0.3); hideSub=true; }
+  else if(name==="end"){ $("#end").style.opacity=sm(u/0.4); }
+  subtitle(t,hideSub||name==="cta"||name==="end");
+};
+window.ready=async function(){await document.fonts.load("900 40px MZ");await document.fonts.load("700 40px MZ");await new Promise(r=>setTimeout(r,500));};
+</script></body></html>
