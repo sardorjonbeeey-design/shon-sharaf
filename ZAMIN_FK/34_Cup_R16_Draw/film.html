@@ -57,7 +57,7 @@ function subtitle(t,hide){let h="";if(!hide)for(const b of W)if(t>=b.start-.05&&
 window.renderAt=function(t){
  for(const id of IDS)$("#"+id).style.opacity=0; rows.forEach(r=>r.style.opacity=0);
  const SG=TL.seg; let name="end"; for(const k in SG) if(t>=SG[k][0]&&t<SG[k][1]){name=k;break;}
- const t0=SG[name][0],t1=SG[name][1],u=t-t0; let hide=false;
+ const t0=SG[name][0],t1=SG[name][1],u=t-t0; let hide=false; $("#stage").style.background=name==="p1"||name==="p2"?"linear-gradient(180deg,#0b6b36 0%,#052a16 100%)":name==="tz"?"radial-gradient(circle at 50% 35%,#4a2a8a 0%,#0b0620 70%)":"radial-gradient(circle at 50% 0%,#12347a 0%,#06122c 62%)";
  if(name==="h"){$("#kick").style.opacity=1;$("#big").style.opacity=1;$("#big").style.transform=`scale(${1+.5*Math.exp(-u*8)})`;$("#lab").style.opacity=sm((u-.25)/.25);$("#sub2").style.opacity=sm((u-.7)/.3);$("#flash").style.opacity=u<.14?.5*(1-u/.14):0;}
  else if(name==="d0"){$("#kick").style.opacity=1;$("#ttl").style.opacity=sm(u/.3);$("#ttl").style.transform=`scale(${1+.12*Math.exp(-u*7)})`;$("#seed").textContent="SEED 20261202 · TASODIFIY QUR‘A";$("#seed").style.opacity=sm((u-.8)/.4);}
  else if(name==="p1"||name==="p2"){const o=name==="p1"?0:4,b=W.find(x=>x.beat===(name==="p1"?3:4));const a=b.start,L=b.end-b.start;$("#kick").style.opacity=1;$("#pairs").style.opacity=1;$("#seed").textContent="SEED 20261202";$("#seed").style.opacity=1;
