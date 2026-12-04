@@ -1,0 +1,42 @@
+{
+ "seed": 20261204,
+ "home": "TOSHKENT FC",
+ "away": "LEGENDS FC",
+ "result": [
+  1,
+  2
+ ],
+ "winner": "LEGENDS FC",
+ "goals": [
+  {
+   "min": 49,
+   "club": "LEGENDS FC",
+   "pos": "ST",
+   "u": "@abduxolisov_fc",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "min": 69,
+   "club": "TASHKENT FC",
+   "pos": "CM",
+   "u": "@asanbekov.fcb",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "min": 72,
+   "club": "LEGENDS FC",
+   "pos": "CB",
+   "u": "@elmatov_elshod",
+   "score": [
+    1,
+    2
+   ]
+  }
+ ]
+}
