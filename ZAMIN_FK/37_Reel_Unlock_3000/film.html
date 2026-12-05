@@ -136,12 +136,26 @@ html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#ff
 .ph .bt{background:#FFD23F;color:#0D2557;font-weight:900;font-size:34px;padding:16px 30px;border-radius:999px}
 .ph .tk{font-weight:900;font-size:58px;color:#7fe0a0}
 #shArrow{font-weight:900;font-size:120px;color:#FFD23F;-webkit-text-stroke:10px #0D2557;paint-order:stroke fill}
-#cta2{position:absolute;inset:0;opacity:0}
+#intro{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:radial-gradient(circle at 50% 40%,#16337a 0%,#06122c 75%)}
+#intro img{width:300px}#intro .t{font-weight:900;font-size:110px;letter-spacing:.06em}
+#intro .s{font-weight:700;font-size:44px;letter-spacing:.2em;color:#cfe0ff}
+#intro .chip{width:900px;border-radius:26px;background:rgba(10,30,80,.95);border:6px solid #1F4FB8;padding:30px 24px;text-align:center;font-weight:900;font-size:58px;opacity:0}
+#intro .chip b{color:#FFD23F}
+#req{position:absolute;left:60px;right:60px;top:300px;opacity:0;text-align:center}
+#req .t{font-weight:900;font-size:56px;letter-spacing:.14em;color:#FFD23F;-webkit-text-stroke:9px #0D2557;paint-order:stroke fill}
+#req .b{font-weight:900;font-size:128px;line-height:1.02;margin-top:14px;-webkit-text-stroke:14px #0D2557;paint-order:stroke fill}
+#eq{position:absolute;left:60px;right:60px;top:380px;opacity:0;text-align:center;font-weight:900;font-size:76px;line-height:1.08;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#eq span{color:#FFD23F}
 </style></head><body><div id="stage">
   <img id="plate"><div id="veil"></div>
   <div id="bar"><div class="t">MASHQ STADIONI OCHILISHIGACHA</div><div class="tr"><div class="fl" id="fl2"></div></div>
     <div class="n"><span id="bn">2 311</span><span class="y">3 000</span></div></div>
   <div id="left">689<small>MUXLIS QOLDI</small></div>
+  <div id="eq">1 OBUNACHI<br><span>= 1 MUXLIS</span></div>
+  <div id="intro"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">ZAMIN FK</div><div class="s">VIRTUAL FUTBOL KLUB</div>
+    <div class="chip" id="c1"><b>SIZ</b> izoh yozasiz — <b>klub</b> shunga qarab o‘ynaydi</div>
+    <div class="chip" id="c2"><b>1 OBUNACHI</b> = 1 MUXLIS</div></div>
+  <div id="req"><div class="t">LIGA SHARTI</div><div class="b">MASHQ<br>STADIONI</div></div>
   <div id="wall"><div class="h">OCHILISH DEVORI</div><div class="s">ochilish kuni — faqat obunachilar</div>
     <div class="row" id="w1"><span>@sizning_ism</span><i>✓ obunachi</i></div>
     <div class="row" id="w2"><span>@do‘stingiz_ismi</span><i>✓ obunachi</i></div>
@@ -152,7 +166,7 @@ html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#ff
     <div class="ph" style="height:640px"><div class="t" style="font-size:34px">ZAMIN FK<br>MASHQ STADIONI<br>3 000 da ochiladi</div><div class="bt">Obuna bo‘lish</div></div></div>
   <div id="env"><div class="rays"></div>
     <div id="envl"><div class="back"></div>
-      <div class="letter" id="ec"><div class="k">ZAMIN FK</div><div class="h">3-LIGA</div><div class="s">YO‘L OCHIQ</div></div>
+      <div class="letter" id="ec"><div class="k">ZAMIN FK</div><div class="h">TAKLIFNOMA</div><div class="s">3-LIGA</div></div>
       <div class="front"></div><div class="flap" id="fl"></div><div class="seal" id="sl">FK</div></div>
     <img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"></div>
   <div id="cta">
@@ -163,19 +177,21 @@ html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#ff
   <div id="flash"></div><div class="grain"></div><div id="sub"></div>
 </div>
 <script>
-window.END=28.5;
+window.END=34.0;
 const S=[
- ["hook",0.0,4.8,"assets/before.png",1.12,1.02,20,-10],
- ["fill",4.8,8.0,"assets/before.png",1.02,1.08,0,10],
- ["wall",8.0,11.6,null,1,1,0,0],
- ["share",11.6,15.4,null,1,1,0,0],
- ["env",15.4,19.0,null,1,1,0,0],
- ["cta",19.0,25.5,null,1,1,0,0],
- ["end",25.5,28.5,null,1,1,0,0]];
+ ["intro",0.0,4.4,null,1,1,0,0],
+ ["env",4.4,6.5,null,1,1,0,0],
+ ["req",6.5,9.2,"assets/before.png",1.15,1.02,0,-10],
+ ["hook",9.2,16.3,"assets/before.png",1.02,1.10,0,10],
+ ["fill",16.3,18.4,"assets/before.png",1.02,1.08,0,10],
+ ["wall",18.4,21.5,null,1,1,0,0],
+ ["share",21.5,24.2,null,1,1,0,0],
+ ["cta",24.2,31.0,null,1,1,0,0],
+ ["end",31.0,34.0,null,1,1,0,0]];
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
 const $=s=>document.querySelector(s);
-function hide(){ for(const id of ["bar","left","wall","share","env","cta","end"]) $("#"+id).style.opacity=0;
-  for(const id of ["r1","r2","r3","w1","w2","w3","w4","wn"]) $("#"+id).style.opacity=0; }
+function hide(){ for(const id of ["bar","left","wall","share","env","cta","end","intro","req","eq"]) $("#"+id).style.opacity=0;
+  for(const id of ["r1","r2","r3","w1","w2","w3","w4","wn","c1","c2"]) $("#"+id).style.opacity=0; }
 function subtitle(t){ let html="";
   for(const b of (window.W||[])) if(t>=b.start-0.05&&t<=b.end+0.35)
     for(const s of b.sents) if(t>=s.a-0.05&&t<=s.b+0.35)
@@ -186,15 +202,19 @@ window.renderAt=function(t){
   for(const s of S) if(t>=s[1]&&t<s[2]){ seg=s; break; }
   const [name,t0,t1,img,z0,z1,px,py]=seg, u=t-t0, k=cl(u/(t1-t0),0,1), p=$("#plate");
   if(img){ p.style.opacity=1;
-    const wipe = name==="fill" && u>1.5; p.src = wipe? "assets/after.png" : img;
+    const wipe = name==="fill" && u>0.9; p.src = wipe? "assets/after.png" : img;
     const z=z0+(z1-z0)*k; p.style.transform=`translate(-50%,-50%) scale(${z}) translate(${px*k}px,${py*k}px)`; } else p.style.opacity=0;
   $("#veil").style.opacity=0.25;
-  let fl=0; if(name==="fill"&&u>1.5&&u<1.75) fl=0.7*(1-(u-1.5)/0.25);
+  let fl=0; if(name==="fill"&&u>0.9&&u<1.15) fl=0.7*(1-(u-0.9)/0.25);
   $("#flash").style.opacity=String(fl);
-  if(name==="hook"||name==="fill"){ $("#bar").style.opacity=String(sm(u/0.4));
-    let v=2311; if(name==="fill") v=2311+689*sm((u-0.3)/1.4); if(name==="hook") v=2311;
+  if(name==="intro"){ $("#intro").style.opacity=String(sm(u/0.3));
+    [["c1",1.6],["c2",2.6]].forEach(([id,d])=>{ const q=sm((u-d)/0.3); $("#"+id).style.opacity=String(q); $("#"+id).style.transform=`translateY(${(1-q)*30}px)`; }); }
+  else if(name==="req"){ $("#req").style.opacity=String(sm((u-0.1)/0.4)); }
+  else if(name==="hook"||name==="fill"){ if(name==="hook"){ $("#eq").style.opacity=String(sm((u-0.6)/0.4)*(1-sm((u-3.2)/0.4))); }
+    $("#bar").style.opacity=String(name==="fill"?1:sm((u-3.0)/0.4));
+    let v=2311; if(name==="fill") v=2311+689*sm((u-0.1)/0.8); if(name==="hook") v=2311;
     $("#fl2").style.width=(v/3000*100)+"%"; $("#bn").textContent=Math.round(v).toString().replace(/(\d)(?=(\d{3})$)/,"$1 ");
-    if(name==="hook") $("#left").style.opacity=String(sm((u-2.0)/0.4)); }
+    if(name==="hook") $("#left").style.opacity=String(sm((u-4.6)/0.4)); }
   else if(name==="wall"){ $("#wall").style.opacity=String(sm(u/0.25));
     [["w1",0.4],["w2",0.8],["w3",1.2],["w4",2.0]].forEach(([id,d])=>{ const q=sm((u-d)/0.3); $("#"+id).style.opacity=String(q); $("#"+id).style.transform=`translateX(${(1-q)*-40}px)`; });
     $("#wn").style.opacity=String(sm((u-2.6)/0.3)); }
@@ -208,7 +228,7 @@ window.renderAt=function(t){
     $("#ec").style.transform=`translateY(${-L*250}px)`; $("#ec").style.zIndex=L>0.6?6:2;
     $("#env .rays").style.transform=`rotate(${t*20}deg)`; }
   else if(name==="cta"){ $("#cta").style.opacity=String(sm(u/0.3));
-    [19.4,20.8,22.2].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
+    [24.5,25.9,27.3].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
   else if(name==="end"){ $("#end").style.opacity=String(sm(u/0.4)); }
   subtitle(t);
 };

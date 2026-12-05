@@ -2,7 +2,7 @@
 -> build/words.json: per beat start/end, per sentence and per word times on the final video timeline."""
 import json, subprocess, numpy as np, os, re, sys
 H = os.path.dirname(os.path.abspath(__file__)); V = H + "/voice"; os.makedirs(H + "/build", exist_ok=True)
-STARTS = [0.25, 5.00, 8.30, 11.90, 15.70, 19.40]
+STARTS = [0.25, 4.50, 6.60, 9.30, 16.40, 18.50, 21.60, 24.30]
 TEMPO = float(sys.argv[1]) if len(sys.argv) > 1 else 1.0
 def pcm(p):
     return np.frombuffer(subprocess.check_output(["ffmpeg", "-loglevel", "error", "-i", p, "-f", "s16le", "-ac", "1", "-ar", "48000", "-"]), np.int16).astype(float) / 32768

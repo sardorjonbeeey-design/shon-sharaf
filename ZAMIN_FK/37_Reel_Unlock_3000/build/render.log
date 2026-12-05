@@ -1,9 +1,12 @@
-frame 0/855
-frame 100/855
-frame 200/855
-frame 300/855
-frame 400/855
-frame 500/855
-frame 600/855
-frame 700/855
-frame 800/855
+frame 0/1020
+frame 100/1020
+node:internal/process/promises:394
+    triggerUncaughtException(err, true /* fromPromise */);
+    ^
+
+page.evaluate: Target page, context or browser has been closed
+    at /workspace/shon-sharaf/ZAMIN_FK/37_Reel_Unlock_3000/render.js:25:15 {
+  log: []
+}
+
+Node.js v22.23.5

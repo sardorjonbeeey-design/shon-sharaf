@@ -3,12 +3,12 @@ Order: node render_seq.js ; python3 prep_voice.py 1.0 ; node render.js video bui
 import json, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); Z = os.path.dirname(HERE)
 B, EXP, V = HERE + "/build", HERE + "/exports", HERE + "/voice"
-W = json.load(open(B + "/words.json")); END = 28.5
-CUT = [0.0, 4.8, 8.0, 11.6, 15.4, 19.0, 25.5]   # shot boundaries
-KICK = [6.3]     # the four goals land here (white flash in the cut)
-SAVE = 6.3                            # the winning goal
-ROAR = 26.0                            # the winners run in
-CT   = [19.4, 20.8, 22.2]            # CTA rows
+W = json.load(open(B + "/words.json")); END = 34.0
+CUT = [0.0, 4.4, 6.5, 9.2, 16.3, 18.4, 21.5, 24.2, 31.0]   # shot boundaries
+KICK = [17.2]     # the four goals land here (white flash in the cut)
+SAVE = 17.2                            # the winning goal
+ROAR = 40.0                            # the winners run in
+CT   = [24.5, 25.9, 27.3]            # CTA rows
 ins, fc, mix, k = ["-i", B + "/silent.mp4"], [], [], 0
 def add(src, at, vol=1.0, pre="", lav=False):
     global k
@@ -44,18 +44,18 @@ cues = [(s["a"], s["b"] + .2, " ".join(w["w"] for w in s["words"])) for x in W f
 with open(EXP + "/ZFK_EP34_unlock.srt", "w", encoding="utf-8") as f:
     for n, (a, c, t) in enumerate(cues, 1):
         f.write(f"{n}\n{ts(a)} --> {ts(min(c, cues[n][0]-.02) if n < len(cues) else c)}\n{t}\n\n")
-open(EXP + "/caption.txt", "w", encoding="utf-8").write("""MASHQ STADIONI — 3 000 MUXLISDA OCHILADI 🏟️
+open(EXP + "/caption.txt", "w", encoding="utf-8").write("""ZAMIN FK — izohlaringiz bilan boshqariladigan VIRTUAL futbol klub ⚽
+Siz izoh yozasiz, klub shunga qarab o‘ynaydi. 1 obunachi = 1 virtual muxlis.
 
-Hozir: 2 311 muxlis. Ochilishgacha: yana 689.
-(1 obunachi = 1 virtual muxlis — o‘yin mexanikasi.)
+📩 YANGILIK: bizni 3-LIGAGA taklif qilishdi!
+Lekin liga sharti bor: MASHQ STADIONI bo‘lishi kerak.
 
-📩 Reelni BITTA do‘stingizga yuboring.
+🏟️ Stadionni muxlislar quradi — 3 000 muxlis kerak.
+Hozir: 2 311. Yana 689 qoldi.
+
+➡️ Reelni BITTA do‘stingizga yuboring — birga tezroq quramiz.
 ➕ Obuna bo‘ling.
 🧱 Ochilish kuni ekranda faqat o‘sha paytdagi obunachilar ro‘yxati chiqadi.
-
-Uchinchi liga — o‘sha yerda. 🏆
-
-Ochilish kuni ismingiz devorda bo‘lsin.
 
 (Klublar, kubok, liga va muxlislar — virtual o‘yin mexanikasi.)
 #zaminfk #muxlislarkubogi #football #futbol #uzbekistan #reels
