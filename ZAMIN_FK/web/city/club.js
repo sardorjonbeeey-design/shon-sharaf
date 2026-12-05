@@ -397,6 +397,8 @@ function init({ app, db, auth, bot, nickOf, ready: base }) {
       a_kicks jsonb not null default '[]', b_kicks jsonb not null default '[]', bot_plan jsonb,
       winner text, a_xp int not null default 0, b_xp int not null default 0,
       created_at timestamptz not null default now(), done_at timestamptz);
+    alter table duels add column if not exists a_dives jsonb not null default '[]';
+    alter table duels add column if not exists b_dives jsonb not null default '[]';
     create index if not exists duels_a_idx on duels (a_id, status);
     create index if not exists duels_b_idx on duels (b_id, status);
     create table if not exists duel_presence (tg_id bigint primary key, last_seen timestamptz not null default now());

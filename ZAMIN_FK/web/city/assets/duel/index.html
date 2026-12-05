@@ -51,7 +51,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-acti
   </div>
   <div id="opp"><span id="oppTxt"></span></div>
   <div id="toast"></div>
-  <div id="hint"><i>☝️</i>Burchakka qarab tez suring</div>
+  <div id="hint"><i>☝️</i><span id="hintTxt">Darvozaning istalgan nuqtasiga suring</span></div>
   <div class="ov on" id="intro"><img id="introImg" alt=""><div class="big">DUEL</div><div class="vs" id="vsTxt"></div></div>
   <div class="ov" id="end"><img id="endImg" alt=""><div class="big" id="endTitle"></div><div class="vs" id="endSub"></div><div class="xp" id="endXp"></div>
     <button class="btn" id="bShare">⚔️ Do‘stni duelga chaqirish</button>
@@ -110,7 +110,7 @@ function layout() {
 addEventListener("resize", () => { layout(); G.cache = null; });
 
 // ---------- game state ----------
-const S = { state: "intro", round: 0, me: [], opp: [], oppPlan: [], extra: false, ball: null, kick: null, keeper: { sprite: "keeper_idle", x: 0, y: 0, a: 0, t: 0 }, shooter: "shooter_idle", shake: 0, fx: [], ripple: null, react: null, t0: 0 };
+const S = { state: "intro", phase: "shoot", round: 0, me: [], opp: [], oppPlan: [], extra: false, ball: null, kick: null, keeper: { sprite: "keeper_idle", x: 0, y: 0, a: 0, t: 0 }, shooter: "shooter_idle", shake: 0, fx: [], ripple: null, react: null, t0: 0 };
 let myName = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || "Siz";
 let OPP = "Aziz_07";
 const $ = id => document.getElementById(id);
@@ -122,7 +122,7 @@ function setDots() {
   const f = (id, arr) => { const n = Math.max(ROUNDS, arr.length); $(id).innerHTML = Array.from({ length: n }, (_, i) => `<span class="dot ${arr[i] === true ? "g" : arr[i] === false ? "m" : ""}"></span>`).join(""); };
   f("dA", S.me); f("dB", S.opp);
   $("scA").textContent = S.me.filter(Boolean).length; $("scB").textContent = S.opp.filter(Boolean).length;
-  $("rd").textContent = (S.round + 1 > ROUNDS ? "+" : "") + Math.min(S.round + 1, 99) + "/" + ROUNDS;
+  $("rd").textContent = Math.min(S.round + 1, ROUNDS) + "/" + ROUNDS + (S.phase === "dive" ? " 🧤" : " ⚽");
 }
 function toast(txt, color) { const t = $("toast"); t.textContent = txt; t.style.color = color || "#fff"; t.classList.remove("show"); void t.offsetWidth; t.classList.add("show"); }
 function oppToast(txt) { const o = $("opp"); $("oppTxt").textContent = txt; o.style.opacity = 1; clearTimeout(oppToast.t); oppToast.t = setTimeout(() => o.style.opacity = 0, 1400); }
@@ -131,12 +131,12 @@ async function newMatch() {
   if (SERVER) {
     let st; try { st = await NET.post("/api/duel/get", { id: DUEL_ID }); } catch (e) { return fatal(e); }
     S.srv = st; myName = (st.meNick || myName).replace(/^@/, ""); OPP = String(st.opp || "Raqib").replace(/^@/, "");
-    S.round = st.done; S.me = st.myOutcomes.map(o => o === "goal"); S.opp = st.oppOutcomes.map(o => o === "goal");
-    S.oppPlan = []; S.extra = false;
-    if (st.result || st.done >= ROUNDS) { setupScene(); return endServer(st.result ? { winner: st.result.winner, me: st.result.me, opp: st.result.opp, xp: st.result.xp } : null); }
+    S.round = st.dives; S.phase = st.shots > st.dives ? "dive" : "shoot";
+    S.me = st.myOutcomes.map(o => o == null ? null : o === "goal"); S.opp = st.oppOutcomes.map(o => o == null ? null : o === "goal");
+    S.extra = false;
+    if (st.result || st.dives >= ROUNDS) { setupScene(); return endServer(st.result ? { winner: st.result.winner, me: st.result.me, opp: st.result.opp, xp: st.result.xp } : null); }
   } else {
-  S.round = 0; S.me = []; S.opp = []; S.extra = false;
-  S.oppPlan = Array.from({ length: 12 }, () => Math.random() < 0.68);   // local preview only: simulated opponent
+  S.round = 0; S.phase = "shoot"; S.me = []; S.opp = []; S.extra = false;   // local preview only: simulated opponent
   }
   setupScene();
 }
@@ -147,7 +147,14 @@ function setupScene() {
   $("end").classList.remove("on"); $("intro").classList.add("on"); $("hint").style.opacity = 0;
   setDots(); sfx("whistle");
   if (S.state !== "intro") return;
-  setTimeout(() => { $("intro").classList.remove("on"); if (S.state === "intro") { S.state = "aim"; $("hint").style.opacity = 1; } }, 1700);
+  setTimeout(() => { $("intro").classList.remove("on"); if (S.state === "intro") beginTurn(); }, 1700);
+}
+function setHint(icon, txt) { $("hint").firstChild.textContent = icon; $("hintTxt").textContent = txt; $("hint").style.opacity = 1; }
+function beginTurn() {
+  S.shooter = "shooter_idle"; S.ball = null; S.react = null; S.kick = null; S.dive = null;
+  S.keeper = { sprite: "keeper_idle", x: 0, y: 0, a: 0, t: 0 }; setDots();
+  if (S.phase === "dive") { S.state = "def"; setHint("👈 ☝️ 👉", "Himoya! Yo‘nalishni tanlang: chap / o‘rta / o‘ng"); }
+  else { S.state = "aim"; setHint("☝️", "Darvozaning istalgan nuqtasiga suring"); }
 }
 function fatal(e) { $("intro").classList.remove("on"); $("end").classList.add("on"); $("endImg").src = "sprites/shooter_sad.webp"; $("endTitle").textContent = "Duel topilmadi"; $("endTitle").style.color = "#ff6b6b"; $("endSub").textContent = "Muddati tugagan yoki bekor qilingan."; $("endXp").textContent = ""; $("bShare").style.display = "none"; $("bAgain").textContent = "Yopish"; $("bAgain").onclick = () => NET ? NET.close() : null; }
 
@@ -155,14 +162,26 @@ function fatal(e) { $("intro").classList.remove("on"); $("end").classList.add("o
 let pts = [], dragging = false, aimRing = null;
 const now = () => performance.now();
 function ptr(e) { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: now() }; }
-cv.addEventListener("pointerdown", e => { if (S.state !== "aim") return; try { cv.setPointerCapture(e.pointerId); } catch (_) {} dragging = true; pts = [ptr(e)]; sfxPrime(); });
-cv.addEventListener("pointermove", e => { if (!dragging) return; const p = ptr(e); pts.push(p); while (pts.length > 2 && p.t - pts[0].t > 400) pts.shift(); aimRing = ringFromDir(pts[0], p); });
-cv.addEventListener("pointerup", e => { if (!dragging) return; dragging = false; pts.push(ptr(e)); aimRing = null; shootFromSwipe(); pts = []; });
+cv.addEventListener("pointerdown", e => { if (S.state !== "aim" && S.state !== "def") return; try { cv.setPointerCapture(e.pointerId); } catch (_) {} dragging = true; pts = [ptr(e)]; sfxPrime(); });
+cv.addEventListener("pointermove", e => { if (!dragging) return; const p = ptr(e); pts.push(p); while (pts.length > 2 && p.t - pts[0].t > 400) pts.shift(); aimRing = S.state === "aim" ? ringFromDir(pts[0], p) : null; });
+cv.addEventListener("pointerup", e => { if (!dragging) return; dragging = false; pts.push(ptr(e)); aimRing = null; if (S.state === "def") diveFromSwipe(); else shootFromSwipe(); pts = []; });
 cv.addEventListener("pointercancel", () => { dragging = false; aimRing = null; pts = []; });
 function sfxPrime() { try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); AC.resume && AC.resume(); } catch (e) {} }
-function dirToU(dx, dy) { return 0.5 + 0.45 * (dx / Math.max(1, -dy)) * CFG.sensitivity; }
-function ringFromDir(a, b) { const dx = b.x - a.x, dy = b.y - a.y; if (dy > -12) return null; return { u: clamp(dirToU(dx, dy), -0.3, 1.3) }; }
-
+// Free aim over the whole goal: the swipe direction (from the ball) gives left/right, where the finger is released gives height.
+function aimFromSwipe(a, b) {
+  const dx = b.x - a.x, dy = b.y - a.y, up = Math.max(1, -dy);
+  const ty = b.y > G.gb ? G.gb - 0.12 * G.gh : clamp(b.y, G.gt - 0.3 * G.gh, G.gb);        // short swipe = low shot
+  const x = a.x + (dx / up) * CFG.sensitivity * (a.y - ty);                    // released inside the goal = exactly there
+  return { u: (x - G.gl) / G.gw, v: (G.gb - ty) / G.gh };
+}
+function ringFromDir(a, b) { if (b.y - a.y > -12) return null; const t = aimFromSwipe(a, b); return { u: clamp(t.u, -0.3, 1.3), v: clamp(t.v, -0.1, 1.3) }; }
+function diveFromSwipe() {
+  const a = pts[0], b = pts[pts.length - 1], dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
+  let zone;
+  if (dist < 30) zone = b.x < W * 0.38 ? "L" : b.x > W * 0.62 ? "R" : "C";
+  else { const sl = dx / Math.max(1, Math.abs(dy)); zone = sl < -0.28 ? "L" : sl > 0.28 ? "R" : "C"; }
+  startDive(zone);
+}
 function shootFromSwipe() {
   const a = pts[0], b = pts[pts.length - 1]; const dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
   if (dist < CFG.minSwipePx || dy > -20) { const h = $("hint"); h.style.opacity = 1; h.firstChild.textContent = "☝️"; return; }
@@ -173,18 +192,38 @@ function shootFromSwipe() {
   // curve: how far the middle of the swipe bows away from the straight line
   const m = pts[Math.floor(pts.length / 2)], dev = ((m.x - a.x) * dy - (m.y - a.y) * dx) / (dist || 1) / (dist || 1);
   const curve = clamp(dev * 2.2, -1, 1);
-  const sigma = 0.015 + 0.11 * power * power;                                    // harder = less accurate
-  const u = dirToU(dx, dy) + gauss() * sigma;
-  const v = 0.10 + 0.86 * Math.pow(power, 0.9) + gauss() * sigma * 0.8;
-  startKick({ u, v, power, curve });
+  const sigma = 0.012 + 0.07 * power * power;                                    // harder = less accurate
+  const t = aimFromSwipe(a, b);
+  startKick({ u: t.u + gauss() * sigma, v: t.v + gauss() * sigma * 0.8, power, curve });
 }
 
 // ---------- kick resolution ----------
+function judge(k, zone) {                                                            // same rules as the server (used by the offline preview)
+  const { u, v, power } = k, inX = u >= 0 && u <= 1, inY = v >= 0 && v <= 1;
+  const nearPost = ((Math.abs(u) < 0.03 || Math.abs(u - 1) < 0.03) && v < 1.02) || (Math.abs(v - 1) < 0.045 && u > -0.02 && u < 1.02);
+  if (nearPost) return "post"; if (!inX || !inY) return "wide";
+  const reg = u < 0.35 ? "L" : u > 0.65 ? "R" : "C", topBin = v > 0.74 && (u < 0.22 || u > 0.78);
+  return zone === reg && !(topBin && power > 0.55) ? "save" : "goal";
+}
+function startDive(zone) {
+  S.state = "kick"; S.dive = zone; $("hint").style.opacity = 0; S.start = now(); S.shooter = "shooter_runup"; S.kick = { pending: true, launched: false, done: false, t: 0, def: true, zone };
+  if (SERVER) { NET.post("/api/duel/dive", { id: DUEL_ID, zone }).then(r => { if (r.result) S.srvRes = r.result; buildDive(r, zone); })
+    .catch(e => { S.state = "def"; S.shooter = "shooter_idle"; S.kick = null; setHint("👈 ☝️ 👉", "Himoya! Yo‘nalishni tanlang: chap / o‘rta / o‘ng"); toast(e && e.message === "finished" ? "Duel tugagan" : "Aloqa xatosi", "#ff6b6b"); }); return; }
+  const p = Math.random() < .12 ? { u: rnd(-.2, 1.2), v: rnd(.1, .9), power: rnd(.5, .95) } : { u: rnd(.05, .95), v: rnd(.08, .9), power: rnd(.35, .95) };
+  const sg = 0.012 + 0.07 * p.power * p.power; p.u += gauss() * sg; p.v += gauss() * sg * .8; p.curve = rnd(-.3, .3);
+  buildDive({ kick: p, outcome: judge(p, zone) }, zone);
+}
+function buildDive(r, zone) {
+  if (!r.kick) { S.kick = { def: true, zone, noBall: true }; S.keeper.dive = true; S.keeper.t0 = now(); S.keeper.sprite = zone === "L" ? "keeper_dive_left" : zone === "R" ? "keeper_dive_right" : "keeper_jump";
+    S.opp.push(null); S.react = null; toast("Himoya qayd etildi 🧤", "#ffd44d"); S.state = "result"; setTimeout(afterDive, 1500); return; }
+  const k = r.kick, tx = G.gl + k.u * G.gw, ty = G.gb - k.v * G.gh;
+  S.kick = { ...k, tx, ty, T: lerp(0.9, 0.42, k.power) / CFG.ballSpeed, zone, outcome: r.outcome, t: 0, launched: false, done: false, def: true, srv: r };
+}
 function startKick(k) {
   S.state = "kick"; $("hint").style.opacity = 0;
   if (SERVER) { S.start = now(); S.shooter = "shooter_runup"; S.kick = { pending: true, launched: false, done: false, t: 0 };
     const raw = { id: DUEL_ID, u: k.u, v: k.v, power: k.power, curve: k.curve };
-    NET.post("/api/duel/kick", raw).then(r => { S.srvKick = r; buildKick(k, r); }).catch(e => { S.state = "aim"; S.shooter = "shooter_idle"; S.kick = null; $("hint").style.opacity = 1; toast(e && e.message === "finished" ? "Duel tugagan" : "Aloqa xatosi", "#ff6b6b"); });
+    NET.post("/api/duel/kick", raw).then(r => { if (r.result) S.srvRes = r.result; buildKick(k, r); }).catch(e => { S.state = "aim"; S.shooter = "shooter_idle"; S.kick = null; setHint("☝️", "Darvozaning istalgan nuqtasiga suring"); toast(e && e.message === "finished" ? "Duel tugagan" : "Aloqa xatosi", "#ff6b6b"); });
     return; }
   buildKick(k, null);
 }
@@ -192,43 +231,47 @@ function buildKick(k, srv) {
   if (srv) k = { ...k, u: srv.u, v: srv.v, power: srv.power, curve: srv.curve };
   const tx = G.gl + k.u * G.gw, ty = G.gb - k.v * G.gh;
   const zone = (() => { const r = Math.random(); return r < .4 ? "L" : r < .6 ? "C" : "R"; })();
-  const reach = 0.36 * CFG.keeperPower + 0.10 * (1 - k.power);
-  const side = zone === "L" ? k.u < reach : zone === "R" ? k.u > 1 - reach : (k.u >= reach && k.u <= 1 - reach);
-  const topBin = k.v > 0.74 && (k.u < 0.22 || k.u > 0.78);
   const T = lerp(0.9, 0.42, k.power) / CFG.ballSpeed;
-  let outcome;
-  const inX = k.u >= 0 && k.u <= 1, inY = k.v >= 0 && k.v <= 1;
-  const nearPost = (Math.abs(k.u) < 0.03 || Math.abs(k.u - 1) < 0.03) && k.v < 1.02 || (Math.abs(k.v - 1) < 0.045 && k.u > -0.02 && k.u < 1.02);
-  if (nearPost) outcome = "post"; else if (!inX || !inY) outcome = "wide"; else if (side && !(topBin && k.power > 0.55)) outcome = "save"; else outcome = "goal";
-  if (srv) outcome = srv.outcome;
+  let outcome = judge(k, zone);
+  if (srv) outcome = srv.outcome;                                                    // null = the opponent has not defended this shot yet
   S.kick = { ...k, tx, ty, T, zone: srv ? srv.zone : zone, outcome, t: 0, launched: false, done: false, srv };
   if (!srv) { S.start = now(); S.shooter = "shooter_runup"; }
 }
 
 function finishKick() {
   const k = S.kick, o = k.outcome, scored = o === "goal";
-  S.me.push(scored); const ro = S.round;
-  const oppScored = SERVER ? (k.srv.oppOutcome == null ? null : k.srv.oppOutcome === "goal") : S.oppPlan[ro]; S.opp.push(oppScored);
-  setDots();
-  const sh = scored ? "shooter_celebrate" : o === "save" ? "shooter_sad" : o === "post" ? "shooter_shocked" : "shooter_sad";
-  S.react = { sprite: sh, t: now() };
-  S.keeper.sprite = scored ? (Math.random() < .5 ? "keeper_sad" : "keeper_angry") : "keeper_celebrate"; S.keeper.rest = true;
-  if (scored) { toast("GOL!", "#2fe27a"); sfx("goal"); buzz("goal"); S.shake = 14; makeConfetti(); }
-  else if (o === "save") { toast("SEYV!", "#ff6b6b"); sfx("save"); buzz("miss"); S.shake = 8; }
-  else if (o === "post") { toast("SHTANGA!", "#ffd44d"); sfx("post"); buzz("miss"); S.shake = 10; }
-  else { toast("OUT!", "#ff6b6b"); buzz("miss"); }
-  if (oppScored !== null) setTimeout(() => oppToast(OPP + (oppScored ? ": GOL ⚽" : ": o‘tkazib yubordi ❌")), 650);
-  S.state = "result"; S.round++;
-  setTimeout(nextRound, 1900);
+  if (k.def) return finishDive();
+  S.me.push(o == null ? null : scored); setDots();
+  if (o == null) { S.react = { sprite: "shooter_smug", t: now() }; toast("Zarba! ⏳", "#ffd44d"); sfx("kick"); }
+  else {
+    const sh = scored ? "shooter_celebrate" : o === "save" ? "shooter_sad" : o === "post" ? "shooter_shocked" : "shooter_sad";
+    S.react = { sprite: sh, t: now() };
+    S.keeper.sprite = scored ? (Math.random() < .5 ? "keeper_sad" : "keeper_angry") : "keeper_celebrate"; S.keeper.rest = true;
+    if (scored) { toast("GOL!", "#2fe27a"); sfx("goal"); buzz("goal"); S.shake = 14; makeConfetti(); }
+    else if (o === "save") { toast("SEYV!", "#ff6b6b"); sfx("save"); buzz("miss"); S.shake = 8; }
+    else if (o === "post") { toast("SHTANGA!", "#ffd44d"); sfx("post"); buzz("miss"); S.shake = 10; }
+    else { toast("OUT!", "#ff6b6b"); buzz("miss"); }
+  }
+  S.state = "result"; S.phase = "dive";
+  setTimeout(beginTurn, 1900);
 }
-function nextRound() {
-  const a = S.me.filter(Boolean).length, b = S.opp.filter(Boolean).length, n = S.me.length;
-  let over = false;
-  if (SERVER) { if (n >= ROUNDS) return endServer(S.srvKick && S.srvKick.result ? S.srvKick.result : null); }
-  else if (n >= ROUNDS) { if (a !== b || n >= ROUNDS + 5) over = true; }
-  if (over) return endMatch(a, b);
-  setDots(); S.state = "aim"; S.shooter = "shooter_idle"; S.ball = null; S.react = null; S.kick = null;
-  S.keeper = { sprite: "keeper_idle", x: 0, y: 0, a: 0, t: 0 }; $("hint").style.opacity = 1; $("hint").firstChild.textContent = "☝️";
+function finishDive() {
+  const k = S.kick, o = k.outcome, conceded = o === "goal";
+  S.opp.push(conceded); setDots();
+  S.react = { sprite: conceded ? "shooter_celebrate" : "shooter_sad", t: now() };               // the opponent in the foreground
+  S.keeper.rest = true; S.keeper.sprite = conceded ? (Math.random() < .5 ? "keeper_sad" : "keeper_angry") : "keeper_celebrate";
+  if (o === "save") { toast("SEYV! 🧤", "#2fe27a"); sfx("save"); buzz("goal"); S.shake = 8; makeConfetti(); }
+  else if (conceded) { toast("GOL O‘TDI", "#ff6b6b"); sfx("goal"); buzz("miss"); S.shake = 12; }
+  else if (o === "post") { toast("SHTANGA! 😮", "#ffd44d"); sfx("post"); buzz("miss"); }
+  else { toast("OUT! 😅", "#ffd44d"); }
+  S.state = "result"; setTimeout(afterDive, 1900);
+}
+function afterDive() {
+  S.round++; S.phase = "shoot";
+  const a = S.me.filter(Boolean).length, b = S.opp.filter(Boolean).length, n = S.round;
+  if (SERVER) { if (n >= ROUNDS) return endServer(S.srvRes || null); return beginTurn(); }
+  if (n >= ROUNDS && (a !== b || n >= ROUNDS + 5)) return endMatch(a, b);
+  beginTurn();
 }
 function endMatch(a, b) {
   S.state = "end"; const win = a > b, draw = a === b;
@@ -270,9 +313,9 @@ function frame(ts) {
 function update(dt) {
   S.shake = Math.max(0, S.shake - dt * 30);
   const k = S.kick;
-  if (S.state === "kick" && k && !k.pending) {
+  if (S.state === "kick" && k && !k.pending && !k.noBall) {
     const el = now() - S.start;
-    if (!k.launched && el >= 140) { k.launched = true; k.t0 = now(); S.shooter = "shooter_kick"; sfx("kick"); buzz("kick"); k.keeperAt = now() + CFG.keeperDelay; }
+    if (!k.launched && el >= 140) { k.launched = true; k.t0 = now(); S.shooter = "shooter_kick"; sfx("kick"); buzz("kick"); k.keeperAt = now() + (k.def ? 0 : CFG.keeperDelay); }
     if (k.launched) {
       k.t = (now() - k.t0) / 1000 / k.T;
       // keeper reacts a moment after the kick
@@ -288,7 +331,8 @@ function impact() {
   const k = S.kick, o = k.outcome;
   const sx = ballPos(1).x, sy = ballPos(1).y, s = 0.38;
   S.ball = { x: sx, y: sy, s, rot: 0, free: true, vx: 0, vy: 0, g: 0 };
-  if (o === "goal") { S.ball.vy = 30; S.ball.g = 200; S.ball.shrink = .08; S.ripple = { x: sx, y: sy, a: 1 }; }
+  if (o == null) { S.ball.s = 0.38; }
+  else if (o === "goal") { S.ball.vy = 30; S.ball.g = 200; S.ball.shrink = .08; S.ripple = { x: sx, y: sy, a: 1 }; }
   else if (o === "save") { const dir = k.u < .5 ? -1 : 1; S.ball.vx = dir * 260 + rnd(-40, 40); S.ball.vy = -120; S.ball.g = 900; S.ball.shrink = -0.3; }
   else if (o === "post") { S.ball.vx = (k.u < .5 ? -1 : 1) * 160; S.ball.vy = 220; S.ball.g = 700; S.ball.shrink = -0.45; }
   else { S.ball.vx = (k.u < .5 ? -1 : 1) * 380; S.ball.vy = -300; S.ball.g = 200; S.ball.shrink = .6; }
@@ -358,12 +402,12 @@ function draw() {
   keeperDraw();
   // ball at spot / in flight / after impact
   const k = S.kick;
-  if (S.state === "aim" || S.state === "intro" || (S.state === "kick" && k && !k.launched)) drawBall(G.sx, G.sy, 1, 0);
+  if (S.state === "aim" || S.state === "def" || S.state === "intro" || (S.state === "kick" && k && !k.launched)) drawBall(G.sx, G.sy, 1, 0);
   else if (S.state === "kick" && k && k.launched && !k.done) { const p = ballPos(k.t); drawBall(p.x, p.y, p.s, k.t * 14); }
   else if (S.ball) drawBall(S.ball.x, S.ball.y, S.ball.s, S.ball.rot);
   if (S.ripple) { const r = S.ripple, g = cx.createRadialGradient(r.x, r.y, 4, r.x, r.y, G.gw * .28); g.addColorStop(0, `rgba(255,255,255,${.55 * r.a})`); g.addColorStop(1, "rgba(255,255,255,0)"); cx.fillStyle = g; cx.fillRect(G.gl, G.gt, G.gw, G.gh); }
   // aim ring
-  if (aimRing && S.state === "aim") { const x = G.gl + aimRing.u * G.gw, y = G.gt + G.gh * 0.45; cx.strokeStyle = "rgba(255,255,255,.85)"; cx.setLineDash([5, 5]); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(G.sx, G.sy); cx.lineTo(x, y); cx.stroke(); cx.setLineDash([]); cx.beginPath(); cx.arc(x, y, 14, 0, 7); cx.stroke(); }
+  if (aimRing && S.state === "aim") { const x = G.gl + aimRing.u * G.gw, y = G.gb - aimRing.v * G.gh; cx.strokeStyle = "rgba(255,255,255,.85)"; cx.setLineDash([5, 5]); cx.lineWidth = 2; cx.beginPath(); cx.moveTo(G.sx, G.sy); cx.lineTo(x, y); cx.stroke(); cx.setLineDash([]); cx.beginPath(); cx.arc(x, y, 14, 0, 7); cx.stroke(); }
   // swipe trail
   if (dragging && pts.length > 1) { cx.strokeStyle = "rgba(255,255,255,.55)"; cx.lineWidth = 6; cx.lineCap = "round"; cx.beginPath(); pts.forEach((p, i) => i ? cx.lineTo(p.x, p.y) : cx.moveTo(p.x, p.y)); cx.stroke(); }
   // shooter (foreground)

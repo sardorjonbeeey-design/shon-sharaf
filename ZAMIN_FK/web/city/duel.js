@@ -2,6 +2,7 @@
 // accuracy noise, the keeper's dive and the result are decided here. Duels are asynchronous:
 //   - friend duel: A invites an online user B. Each shoots 5 penalties whenever they open it; B sees A's results as they play.
 //   - bot duel: instant opponent, same rules, smaller XP, a few per day.
+// Each round: you shoot, then you keep goal against the opponent's shot. A result appears for whoever acts second.
 // XP comes only from here and from referrals: win 30, draw 20, loss 10 (bot: 10/6/3). Capped per day.
 const KICKS = 5;
 const ONLINE_SEC = 75;                    // seen in the last 75 s = online
@@ -12,24 +13,27 @@ const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max
 const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 0.75;
 const num = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
 
-// One penalty. Mirrors the preview game (assets/duel/index.html): harder = less accurate, keeper dives to a random side.
-function resolveKick(inp) {
+// One penalty is two halves. rollKick: the shooter's swipe (aim u,v across the whole goal, power, curve) + accuracy noise
+// (harder = less accurate). judge: the defender picked a zone (L/C/R) BEFORE seeing the ball; same zone = save.
+function rollKick(inp) {
   const power = clamp(num(inp.power, 0.5), 0, 1), curve = clamp(num(inp.curve, 0), -1, 1);
-  const sigma = 0.015 + 0.11 * power * power;
+  const sigma = 0.012 + 0.07 * power * power;
   const u = clamp(num(inp.u, 0.5), -0.5, 1.5) + gauss() * sigma;
-  const vMax = 0.10 + 0.86 * Math.pow(power, 0.9) + 0.05;            // a soft swipe cannot lift the ball into the top corner
-  const v = clamp(num(inp.v, 0.3), 0, vMax) + gauss() * sigma * 0.8;
-  const r = Math.random(), zone = r < 0.4 ? "L" : r < 0.6 ? "C" : "R";
-  const reach = 0.36 + 0.10 * (1 - power);
-  const side = zone === "L" ? u < reach : zone === "R" ? u > 1 - reach : (u >= reach && u <= 1 - reach);
-  const topBin = v > 0.74 && (u < 0.22 || u > 0.78);
+  const v = clamp(num(inp.v, 0.3), 0, 1.3) + gauss() * sigma * 0.8;                 // free aim: the whole goal is reachable
+  return { u: +u.toFixed(4), v: +v.toFixed(4), power: +power.toFixed(3), curve: +curve.toFixed(3) };
+}
+function judge(k, zone) {
+  const { u, v, power } = k;
   const inX = u >= 0 && u <= 1, inY = v >= 0 && v <= 1;
   const nearPost = ((Math.abs(u) < 0.03 || Math.abs(u - 1) < 0.03) && v < 1.02) || (Math.abs(v - 1) < 0.045 && u > -0.02 && u < 1.02);
-  const outcome = nearPost ? "post" : (!inX || !inY) ? "wide" : (side && !(topBin && power > 0.55)) ? "save" : "goal";
-  return { u: +u.toFixed(4), v: +v.toFixed(4), power: +power.toFixed(3), curve: +curve.toFixed(3), zone, outcome };
+  if (nearPost) return "post"; if (!inX || !inY) return "wide";
+  const reg = u < 0.35 ? "L" : u > 0.65 ? "R" : "C", topBin = v > 0.74 && (u < 0.22 || u > 0.78);
+  return zone === reg && !(topBin && power > 0.55) ? "save" : "goal";               // top corners hit hard cannot be saved
 }
+const pickZone = () => { const r = Math.random(); return r < 0.4 ? "L" : r < 0.6 ? "C" : "R"; };
+const botShot = () => rollKick(Math.random() < 0.12 ? { u: rnd(-0.2, 1.2), v: rnd(0.1, 0.9), power: rnd(0.5, 0.95) } : { u: rnd(0.05, 0.95), v: rnd(0.08, 0.9), power: rnd(0.35, 0.95) });
 const goals = arr => (arr || []).filter(k => k.outcome === "goal").length;
-const botPlan = () => Array.from({ length: KICKS }, () => ({ outcome: Math.random() < 0.62 ? "goal" : (Math.random() < 0.6 ? "save" : "wide") }));
+const botPlan = () => Array.from({ length: KICKS }, () => ({ zone: pickZone() }));    // the bot keeper's dive per round; its own shot is rolled when you dive
 
 function init({ app, db, auth, bot, club, nickOf }) {
   if (!db || !club || !club.tx) { app.use("/api/duel", (req, res) => res.status(503).json({ error: "duel needs database" })); return {}; }
@@ -52,14 +56,15 @@ function init({ app, db, auth, bot, club, nickOf }) {
   }
   function view(d, uid) {
     const me = sideOf(d, uid), opp = me === "a" ? "b" : "a";
-    const mine = d[me + "_kicks"], theirs = d.mode === "bot" ? (d.bot_plan || []) : d[opp + "_kicks"];
-    const done = d.status === "done";
+    const mine = d[me + "_kicks"], myD = d[me + "_dives"], theirs = d.mode === "bot" ? (d.bot_plan || []) : d[opp + "_kicks"];
+    const done = d.status === "done", oc = k => (k && k.outcome) || null;
     return { id: String(d.id), mode: d.mode, status: d.status, me, opp: me === "a" ? (d.mode === "bot" ? "Bot" : d.b_nick) : d.a_nick, oppId: me === "a" ? d.b_id && String(d.b_id) : String(d.a_id),
-      meNick: me === "a" ? d.a_nick : d.b_nick, kicks: KICKS, done: mine.length, myOutcomes: mine.map(k => k.outcome),
-      oppOutcomes: theirs.slice(0, done ? KICKS : mine.length).map(k => k.outcome),         // you only see the opponent's kicks up to the round you have played
-      oppDone: d.mode === "bot" ? KICKS : d[opp + "_kicks"].length,
+      meNick: me === "a" ? d.a_nick : d.b_nick, kicks: KICKS, shots: mine.length, dives: myD.length, done: myD.length, myOutcomes: mine.map(oc),   // null = waiting for the defender
+      oppOutcomes: theirs.slice(0, done ? KICKS : myD.length).map(oc),                                        // you only see their shots you have defended
+      oppDone: d.mode === "bot" ? KICKS : Math.min(d[opp + "_kicks"].length, d[opp + "_dives"].length),
       result: done ? { winner: d.winner === "draw" ? "draw" : (d.winner === me ? "me" : "opp"), me: goals(mine), opp: goals(theirs), xp: me === "a" ? d.a_xp : d.b_xp } : null };
   }
+  const complete = d => d.a_kicks.length >= KICKS && d.a_dives.length >= KICKS && (d.mode === "bot" || (d.b_kicks.length >= KICKS && d.b_dives.length >= KICKS));
 
   async function settle(c, d) {
     const a = goals(d.a_kicks), b = d.mode === "bot" ? goals(d.bot_plan) : goals(d.b_kicks);
@@ -96,7 +101,7 @@ function init({ app, db, auth, bot, club, nickOf }) {
       and created_at > now() - interval '24 hours' order by id desc limit 20`, [id])).rows;
     const me = (await db.query("select xp from members where tg_id = $1", [id])).rows[0] || { xp: 0 };
     return { xp: me.xp, tier: tierOf(me.xp), online, inbox: open.map(d => {
-      const v = view(d, id); return { ...v, incoming: v.me === "b" && d.status === "pending", yourTurn: v.done < KICKS };
+      const v = view(d, id); return { ...v, incoming: v.me === "b" && d.status === "pending", yourTurn: v.dives < KICKS };
     }) };
   });
 
@@ -141,33 +146,53 @@ function init({ app, db, auth, bot, club, nickOf }) {
     return { ok: true };
   }));
 
-  // one kick: the server rolls the result and returns what the client must animate
-  route("kick", async (user, body) => tx(async c => {
-    const id = String(user.id);
+  const lock = async (c, body, user) => {
     const d = await one(c, "select * from duels where id = $1 for update", [Number(body.id) || 0]);
     if (!d) throw fail(404, "not found");
-    const me = sideOf(d, id); if (!me) throw fail(404, "not found");
-    if (d.status === "done" || d.status === "declined" || d.status === "expired") throw fail(409, "finished");
-    const mine = d[me + "_kicks"]; if (mine.length >= KICKS) throw fail(409, "all kicks taken");
-    const idx = mine.length, k = resolveKick(body);
+    const me = sideOf(d, String(user.id)); if (!me) throw fail(404, "not found");
+    if (["done", "declined", "expired"].includes(d.status)) throw fail(409, "finished");
+    return { d, me, opp: me === "a" ? "b" : "a" };
+  };
+  const finish = async (c, d, me, out) => {
+    if (!complete(d)) return;
+    const r = await settle(c, d), opp = me === "a" ? "b" : "a";
+    out.result = { winner: r.winner === "draw" ? "draw" : (r.winner === me ? "me" : "opp"), me: me === "a" ? r.a : r.b, opp: me === "a" ? r.b : r.a, xp: me === "a" ? r.ax : r.bx };
+    if (d.mode === "friend") {                                        // tell the other player the duel is over
+      const other = me === "a" ? d.b_id : d.a_id, win = r.winner === "draw" ? "draw" : (r.winner === opp ? "win" : "loss");
+      const ox = me === "a" ? r.bx : r.ax, nick = me === "a" ? d.a_nick : d.b_nick, sc = (me === "a" ? r.b + " : " + r.a : r.a + " : " + r.b);
+      c.after = c.after || [];
+      c.after.push(() => notify(other, `⚔️ Duel tugadi — <b>${esc(nick)}</b>\n${win === "win" ? "🏆 Siz yutdingiz!" : win === "draw" ? "🤝 Durang" : "😔 Siz yutqazdingiz"} (${sc})${ox ? "\n⭐ +" + ox + " XP" : ""}`));
+    }
+  };
+
+  // my shot: aim + power from the swipe. Result needs the defender's dive; if the opponent has not dived yet it stays null.
+  route("kick", async (user, body) => tx(async c => {
+    const { d, me, opp } = await lock(c, body, user);
+    const mine = d[me + "_kicks"]; if (mine.length >= KICKS || mine.length > d[me + "_dives"].length) throw fail(409, "defend first");
+    const idx = mine.length, k = rollKick(body);
+    const zone = d.mode === "bot" ? d.bot_plan[idx].zone : (d[opp + "_dives"][idx] || null);
+    k.outcome = zone ? judge(k, zone) : null;
     const next = [...mine, k];
     await c.query(`update duels set ${me}_kicks = $2, status = 'active' where id = $1`, [d.id, JSON.stringify(next)]);
     d[me + "_kicks"] = next; d.status = "active";
-    const opp = me === "a" ? "b" : "a";
-    const oppKick = d.mode === "bot" ? (d.bot_plan || [])[idx] : d[opp + "_kicks"][idx];
-    const out = { kick: idx + 1, ...k, oppOutcome: oppKick ? oppKick.outcome : null, done: next.length };
-    const finished = d.mode === "bot" ? next.length >= KICKS : (d.a_kicks.length >= KICKS && d.b_kicks.length >= KICKS);
-    if (finished) {
-      const r = await settle(c, d);
-      const mineXp = me === "a" ? r.ax : r.bx;
-      out.result = { winner: r.winner === "draw" ? "draw" : (r.winner === me ? "me" : "opp"), me: me === "a" ? r.a : r.b, opp: me === "a" ? r.b : r.a, xp: mineXp };
-      if (d.mode === "friend") {                                      // tell the player who finished first
-        const other = me === "a" ? d.b_id : d.a_id, win = r.winner === "draw" ? "draw" : (r.winner === opp ? "win" : "loss");
-        const ox = me === "a" ? r.bx : r.ax, nick = me === "a" ? d.a_nick : d.b_nick, sc = (me === "a" ? r.b + " : " + r.a : r.a + " : " + r.b);
-        c.after = c.after || [];
-        c.after.push(() => notify(other, `⚔️ Duel tugadi — <b>${esc(nick)}</b>\n${win === "win" ? "🏆 Siz yutdingiz!" : win === "draw" ? "🤝 Durang" : "😔 Siz yutqazdingiz"} (${sc})${ox ? "\n⭐ +" + ox + " XP" : ""}`));
-      }
-    }
+    const out = { kick: idx + 1, ...k, zone, done: d[me + "_dives"].length, shots: next.length };
+    await finish(c, d, me, out);
+    return out;
+  }));
+
+  // my defence of the opponent's shot number idx: pick L/C/R without seeing the ball; then the shot is judged against it
+  route("dive", async (user, body) => tx(async c => {
+    const { d, me, opp } = await lock(c, body, user);
+    const zone = String(body.zone || ""); if (!["L", "C", "R"].includes(zone)) throw fail(400, "bad zone");
+    const myD = d[me + "_dives"]; if (myD.length >= KICKS || d[me + "_kicks"].length <= myD.length) throw fail(409, "shoot first");
+    const idx = myD.length, next = [...myD, zone];
+    let shot = null;
+    if (d.mode === "bot") { shot = { ...botShot() }; shot.outcome = judge(shot, zone); d.bot_plan[idx] = { ...d.bot_plan[idx], ...shot }; await c.query("update duels set bot_plan = $2 where id = $1", [d.id, JSON.stringify(d.bot_plan)]); }
+    else if (d[opp + "_kicks"][idx]) { shot = d[opp + "_kicks"][idx]; shot.outcome = judge(shot, zone); await c.query(`update duels set ${opp}_kicks = $2 where id = $1`, [d.id, JSON.stringify(d[opp + "_kicks"])]); }
+    await c.query(`update duels set ${me}_dives = $2, status = 'active' where id = $1`, [d.id, JSON.stringify(next)]);
+    d[me + "_dives"] = next; d.status = "active";
+    const out = { dive: idx + 1, zone, kick: shot ? { u: shot.u, v: shot.v, power: shot.power, curve: shot.curve } : null, outcome: shot ? shot.outcome : null, done: next.length };
+    await finish(c, d, me, out);
     return out;
   }));
 
@@ -187,7 +212,7 @@ function init({ app, db, auth, bot, club, nickOf }) {
 
   // housekeeping: stale invites expire after 24 h
   setInterval(() => db.query("update duels set status = 'expired' where status in ('pending','active') and created_at < now() - interval '24 hours'").catch(() => {}), 3600e3).unref();
-  return { resolveKick };
+  return { rollKick, judge };
 }
 
-module.exports = { init, resolveKick, KICKS, XP };
+module.exports = { init, rollKick, judge, KICKS, XP };
