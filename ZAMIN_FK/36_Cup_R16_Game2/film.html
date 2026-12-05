@@ -1,0 +1,204 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden}
+#plate{position:absolute;left:50%;top:50%;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+#veil{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(6,18,44,.80) 0%,rgba(6,18,44,.10) 34%,rgba(6,18,44,.86) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:4px 4px}
+/* live scorebug — never shows the final score early */
+#bug{position:absolute;left:70px;right:70px;top:110px;display:flex;align-items:stretch;border-radius:20px;overflow:hidden;
+  box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;font-weight:900}
+#bug .t{flex:1;padding:22px 26px;font-size:38px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bug .w{background:#1f7a3a}#bug .p{background:#a3166f;text-align:right}
+#bug .n{background:#fff;color:#0D2557;padding:22px 30px;font-size:46px}
+#min{position:absolute;left:70px;top:200px;background:#0D2557;border:5px solid #1F4FB8;border-radius:16px;padding:12px 24px;
+  font-weight:900;font-size:44px;opacity:0}
+/* hook text */
+#hook{position:absolute;left:60px;right:60px;top:620px;text-align:center;opacity:0}
+#hook .b{font-weight:900;font-size:96px;line-height:1.02;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#hook .y{color:#FFD23F}
+#names{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:40px}
+#names div{font-weight:900;font-size:36px;padding:14px 24px;border-radius:999px;border:4px solid rgba(255,255,255,.45);
+  background:rgba(7,22,62,.9);opacity:0}
+/* goal name card */
+#goal{position:absolute;left:60px;right:60px;bottom:430px;opacity:0;text-align:center}
+#goal .u{font-weight:900;font-size:78px;line-height:1.05;word-break:break-all;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#goal .s{font-weight:900;font-size:40px;color:#FFD23F;margin-top:14px;letter-spacing:.08em}
+#gol{position:absolute;left:0;right:0;top:470px;text-align:center;font-weight:900;font-size:190px;color:#FFD23F;
+  -webkit-text-stroke:12px #0D2557;paint-order:stroke fill;opacity:0}
+/* yesterday's correct guesses */
+#gs{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  background:linear-gradient(180deg,rgba(6,18,44,.93),rgba(6,18,44,.98))}
+#gs .h{font-weight:900;font-size:50px;letter-spacing:.1em;color:#FFD23F;margin-bottom:14px}
+#gs .row{width:880px;background:rgba(10,30,80,.95);border:5px solid rgba(255,255,255,.3);border-radius:22px;padding:28px 26px;
+  text-align:center;font-weight:900;font-size:56px;word-break:break-all;opacity:0}
+#gs .f{font-weight:900;font-size:64px;color:#FFD23F;margin-top:20px;opacity:0}
+/* scorers list: the result line, then each club's scorers by minute */
+#sc{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  background:linear-gradient(180deg,rgba(6,18,44,.93),rgba(6,18,44,.98))}
+#sc .res{display:flex;align-items:center;gap:30px;margin-bottom:60px}
+#sc .res .c{font-weight:900;font-size:58px;line-height:1.05;width:330px}
+#sc .res .cl{text-align:right}#sc .res .cr{text-align:left}
+#sc .res .n{font-weight:900;font-size:96px;color:#FFD23F;-webkit-text-stroke:10px #0D2557;paint-order:stroke fill}
+#sc .cols{display:flex;gap:22px;width:1010px}
+#sc .col{flex:1}
+#sc .row{display:flex;gap:16px;margin-bottom:22px;opacity:0;align-items:baseline}
+#sc .col.r .row{justify-content:flex-end}
+#sc .row .m{font-weight:900;font-size:38px;color:#FFD23F;min-width:92px}
+#sc .col.r .row .m{order:2;min-width:0;text-align:right}
+#sc .row .u{font-weight:900;font-size:36px;white-space:nowrap;line-height:1.1}
+#sc .fin{font-weight:900;font-size:66px;margin-top:40px;opacity:0;text-align:center;line-height:1.06}
+/* semifinal 2 */
+#sf2{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#06122c}
+#sf2 .t{font-weight:900;font-size:50px;letter-spacing:.12em;color:#cfe0ff}
+#sf2 .card{width:880px;border-radius:26px;padding:38px 30px;text-align:center;font-weight:900;font-size:72px;opacity:0}
+#sf2 .v{font-weight:900;font-size:56px;color:#FFD23F}
+#sf2 .d{font-weight:700;font-size:40px;color:#cfe0ff;margin-top:10px}
+/* CTA */
+#cta{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+  background:linear-gradient(180deg,#0a1b45 0%,#06122c 100%)}
+#cta .r{width:930px;border-radius:28px;background:rgba(10,30,80,.96);border:7px solid #1F4FB8;padding:38px 32px;text-align:center;opacity:0}
+#cta .r .h{font-weight:900;font-size:66px;line-height:1.06}
+#cta .r .s{font-weight:700;font-size:38px;color:#cfe0ff;margin-top:12px}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#06122c}
+#end img{width:260px}#end .t{font-weight:900;font-size:56px;letter-spacing:.14em}#end .s{font-weight:700;font-size:34px;color:#8fb0ee}
+#sub{position:absolute;left:70px;right:70px;bottom:230px;text-align:center;font-weight:900;font-size:50px;line-height:1.18;
+  -webkit-text-stroke:11px rgba(5,14,60,.92);paint-order:stroke fill}
+#sub i{opacity:.35;font-style:normal}
+
+#vote{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:linear-gradient(180deg,rgba(6,18,44,.93),rgba(6,18,44,.98))}
+#vote .h{font-weight:900;font-size:50px;letter-spacing:.1em;color:#FFD23F}
+#vote .vs{display:flex;gap:22px;width:960px}
+#vote .c{flex:1;border-radius:26px;padding:34px 18px;text-align:center;font-weight:900;font-size:56px;line-height:1.05;opacity:0}
+#vote .c b{display:block;font-size:150px;line-height:1;margin-top:14px}
+#vote .c span{display:block;font-weight:700;font-size:36px;margin-top:10px;color:#e6efff}
+#vote .tie{font-weight:900;font-size:56px;opacity:0}
+#vote .win{font-weight:900;font-size:78px;color:#FFD23F;text-align:center;line-height:1.05;opacity:0}
+
+#env{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:radial-gradient(circle at 50% 45%,#16337a 0%,#06122c 70%)}
+#env .rays{position:absolute;left:50%;top:48%;width:1500px;height:1500px;margin:-750px 0 0 -750px;opacity:.35;
+  background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.55) 0 6deg,transparent 6deg 18deg);border-radius:50%}
+#env .card{position:relative;width:820px;border-radius:30px;background:#fff;color:#0D2557;padding:56px 40px;text-align:center;border:10px solid #FFD23F;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#env .card .k{font-weight:700;font-size:34px;letter-spacing:.28em;color:#1F4FB8}
+#env .card .h{font-weight:900;font-size:96px;line-height:1;margin:20px 0}
+#env .card .s{font-weight:900;font-size:44px;color:#c4620a}
+#env img{position:relative;width:200px}
+#envl{position:relative;width:780px;height:520px;perspective:1600px}
+#envl .back{position:absolute;inset:0;background:#143d96;border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+#envl .letter{position:absolute;left:50px;right:50px;top:30px;height:440px;background:#fff;color:#0D2557;border-radius:14px;border:8px solid #FFD23F;
+  text-align:center;padding-top:34px;z-index:2}
+#envl .letter .k{font-weight:700;font-size:28px;letter-spacing:.28em;color:#1F4FB8}
+#envl .letter .h{font-weight:900;font-size:78px;line-height:1;margin:14px 0}
+#envl .letter .s{font-weight:900;font-size:42px;color:#c4620a}
+#envl .front{position:absolute;inset:0;z-index:3;border-radius:18px;background:#2a62d6;clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+#envl .flap{position:absolute;left:0;right:0;top:0;height:300px;z-index:4;background:#1F4FB8;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0}
+#envl .seal{position:absolute;left:50%;top:262px;width:96px;height:96px;margin-left:-48px;z-index:5;border-radius:50%;background:#FFD23F;
+  display:flex;align-items:center;justify-content:center;font-weight:900;font-size:36px;color:#0D2557;box-shadow:0 8px 20px rgba(0,0,0,.5)}
+#inv{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;background:linear-gradient(180deg,#0a1b45,#06122c)}
+#inv .a{font-weight:900;font-size:60px;letter-spacing:.06em;color:#cfe0ff}
+#inv .b{font-weight:900;font-size:128px;line-height:1;text-align:center;color:#FFD23F;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#inv .c{font-weight:900;font-size:70px;text-align:center;line-height:1.05}
+#req{position:absolute;left:60px;right:60px;top:260px;opacity:0;text-align:center}
+#req .t{font-weight:900;font-size:50px;letter-spacing:.14em;color:#FFD23F}
+#req .b{font-weight:900;font-size:118px;line-height:1.02;margin-top:14px;-webkit-text-stroke:14px #0D2557;paint-order:stroke fill}
+#req .s{font-weight:900;font-size:48px;margin-top:26px;color:#FFD23F;-webkit-text-stroke:9px #0D2557;paint-order:stroke fill}
+#vote{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:linear-gradient(180deg,rgba(6,18,44,.93),rgba(6,18,44,.98))}
+#vote .h{font-weight:900;font-size:50px;letter-spacing:.1em;color:#FFD23F}
+#vote .vs{display:flex;gap:22px;width:960px}
+#vote .c{flex:1;border-radius:26px;padding:34px 18px;text-align:center;font-weight:900;font-size:56px;line-height:1.05;opacity:0}
+#vote .c b{display:block;font-size:150px;line-height:1;margin-top:14px}
+#vote .c span{display:block;font-weight:700;font-size:36px;margin-top:10px;color:#e6efff}
+#vote .win{font-weight:900;font-size:72px;color:#FFD23F;text-align:center;line-height:1.05;opacity:0}
+#fin{position:absolute;left:60px;right:60px;bottom:430px;text-align:center;opacity:0;font-weight:900;font-size:92px;line-height:1.05;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#fin span{color:#FFD23F}
+</style></head><body><div id="stage">
+  <img id="plate"><div id="veil"></div>
+  <div id="bug"><div class="t w">MAROQAND FC</div><div class="n" id="bugn">0 : 0</div><div class="t p">INSTA FC</div></div>
+  <div id="min">1’</div>
+  <div id="gol">GOOOL!</div>
+  <div id="goal"><div class="u" id="gu">@laziz_.100k</div><div class="s" id="gsub">75’ · INSTA FC · LW</div></div>
+  <div id="fin">INSTA FC<br><span>KEYINGI BOSQICHDA</span></div>
+  <div id="vote"><div class="h">SIZNING OVOZINGIZ</div>
+    <div class="vs"><div class="c" id="v1" style="background:#1f7a3a;border:6px solid #8fe3a8">MAROQAND FC<b>0</b><span>ovoz</span></div>
+    <div class="c" id="v2" style="background:#a3166f;border:6px solid #ff9bd8">INSTA FC<b>5</b><span>ovoz</span></div></div>
+    <div class="win" id="vw">G‘OLIB:<br>INSTA FC</div></div>
+  <div id="env"><div class="rays"></div>
+    <div id="envl"><div class="back"></div>
+      <div class="letter" id="ec"><div class="k">ZAMIN FK</div><div class="h">TAKLIFNOMA</div><div class="s">3-LIGA</div></div>
+      <div class="front"></div><div class="flap" id="fl"></div><div class="seal" id="sl">FK</div></div>
+    <img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"></div>
+  <div id="inv"><div class="a">ZAMIN FK</div><div class="b">3-LIGAGA<br>TAKLIF!</div><div class="c" id="ic">Biz endi<br>yangi bosqichdamiz</div></div>
+  <div id="req"><div class="t">LIGA SHARTI</div><div class="b">MASHQ<br>STADIONI</div><div class="s">bo‘lishi shart</div></div>
+  <div id="cta">
+    <div class="r" id="r1"><div class="h">MASHQ STADIONI<br>QAYERDA QURILSIN?</div><div class="s">mahalla · park · maktab · o‘zingiz yozing</div></div>
+    <div class="r" id="r2"><div class="h">IZOHGA JOYNI YOZING</div><div class="s">eng ko‘p layk olgan joy yutadi</div></div>
+    <div class="r" id="r3"><div class="h">24 SOAT · OBUNA SHART</div><div class="s">bir odam — bitta ovoz</div></div></div>
+  <div id="end"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">MUXLISLAR KUBOGI</div><div class="s">1/8 final · 2-o‘yin · seed 20261205</div></div>
+  <div id="flash"></div><div class="grain"></div><div id="sub"></div>
+</div>
+<script>
+window.END=34.5;
+const S=[
+ ["vote",0.0,3.2,null,1,1,0,0],
+ ["intro",3.2,6.0,"assets/intro.png",1.14,1.02,30,-20],
+ ["g75",6.0,10.0,"assets/g75.png",1.12,1.00,-30,10],
+ ["cel",10.0,13.8,"assets/cel.png",1.00,1.10,0,20],
+ ["env",13.8,16.0,null,1,1,0,0],
+ ["inv",16.0,18.8,null,1,1,0,0],
+ ["req",18.8,23.0,"assets/train.png",1.15,1.00,0,-10],
+ ["cta",23.0,31.5,null,1,1,0,0],
+ ["end",31.5,34.5,null,1,1,0,0]];
+const FL=[7.35,13.9];
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
+const $=s=>document.querySelector(s);
+function hide(){ for(const id of ["bug","min","goal","gol","vote","env","inv","req","cta","end","fin"]) $("#"+id).style.opacity=0;
+  for(const id of ["r1","r2","r3","v1","v2","vw"]) $("#"+id).style.opacity=0; }
+function subtitle(t){ let html="";
+  for(const b of (window.W||[])) if(t>=b.start-0.05&&t<=b.end+0.35)
+    for(const s of b.sents) if(t>=s.a-0.05&&t<=s.b+0.35)
+      html=s.words.map(w=>t>=w.a-0.02?w.w:`<i>${w.w}</i>`).join(" ");
+  $("#sub").innerHTML=html; }
+window.renderAt=function(t){
+  hide(); let seg=S[S.length-1];
+  for(const s of S) if(t>=s[1]&&t<s[2]){ seg=s; break; }
+  const [name,t0,t1,img,z0,z1,px,py]=seg, u=t-t0, k=cl(u/(t1-t0),0,1), p=$("#plate");
+  if(img){ p.style.opacity=1; p.src=img; const z=z0+(z1-z0)*k;
+    p.style.transform=`translate(-50%,-50%) scale(${z}) translate(${px*k}px,${py*k}px)`; } else p.style.opacity=0;
+  $("#veil").style.opacity=["g75","cel","req"].includes(name)?0.4:0;
+  let fl=0; for(const f of FL) fl=Math.max(fl,t>=f&&t<f+0.2?0.6*(1-(t-f)/0.2):0);
+  $("#flash").style.opacity=String(fl);
+  if(["intro","g75","cel"].includes(name)){
+    $("#bug").style.opacity="1";
+    let sc="0 : 0", mn=name==="intro"?"1’":name==="g75"?"75’":"90’";
+    if(name==="g75"&&u>1.3) sc="0 : 1"; if(name==="cel") sc="0 : 1";
+    $("#bugn").textContent=sc; $("#min").textContent=mn; $("#min").style.opacity="1"; }
+  if(name==="vote"){ $("#vote").style.opacity=String(sm(u/0.25));
+    [["v1",0.2],["v2",0.5]].forEach(([id,d])=>{ const q=sm((u-d)/0.3); $("#"+id).style.opacity=String(q); $("#"+id).style.transform=`translateY(${(1-q)*40}px)`; });
+    $("#vw").style.opacity=String(sm((u-1.6)/0.3)); }
+  else if(name==="g75"){ const late=1.3;
+    if(u>late){ $("#goal").style.opacity=String(sm((u-late)/0.3));
+      $("#goal").style.transform=`scale(${1+0.06*Math.exp(-(u-late)*7)})`;
+      $("#gol").style.opacity=String(sm((u-late)/0.2)*(1-sm((u-late-0.9)/0.4)));
+      $("#gol").style.transform=`scale(${1+0.25*Math.exp(-(u-late)*8)})`; } }
+  else if(name==="cel"){ $("#fin").style.opacity=String(sm((u-0.5)/0.4)); }
+  else if(name==="env"){ $("#env").style.opacity=String(sm(u/0.2));
+    const d=sm(u/0.45), o=sm((u-0.45)/0.4), L=sm((u-0.85)/0.6);
+    $("#envl").style.transform=`translateY(${(1-d)*-260}px) scale(${0.85+0.15*d})`;
+    $("#fl").style.transform=`rotateX(${o*180}deg)`; $("#fl").style.zIndex=o>0.5?1:4;
+    $("#sl").style.opacity=String(1-sm((u-0.4)/0.15));
+    $("#ec").style.transform=`translateY(${-L*250}px)`; $("#ec").style.zIndex=L>0.6?6:2;
+    $("#env .rays").style.transform=`rotate(${t*20}deg)`; }
+  else if(name==="inv"){ $("#inv").style.opacity=String(sm(u/0.25));
+    const q=sm((u-0.1)/0.4); $("#inv .b").style.transform=`scale(${0.8+0.2*q})`; $("#ic").style.opacity=String(sm((u-1.2)/0.4)); }
+  else if(name==="req"){ $("#req").style.opacity=String(sm((u-0.1)/0.4));
+    $("#req .b").style.transform=`scale(${1+0.05*Math.exp(-u*3)})`; }
+  else if(name==="cta"){ $("#cta").style.opacity=String(sm(u/0.3));
+    [23.3,26.2,29.0].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
+  else if(name==="end"){ $("#end").style.opacity=String(sm(u/0.4)); }
+  subtitle(t);
+};
+window.ready=async function(){ await document.fonts.load("900 40px MZ"); await document.fonts.load("700 40px MZ"); await new Promise(r=>setTimeout(r,400)); };
+</script></body></html>
