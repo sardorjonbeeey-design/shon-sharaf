@@ -2,7 +2,7 @@
 // accuracy noise, the keeper's dive and the result are decided here. Duels are asynchronous:
 //   - friend duel: A invites an online user B. Each shoots 5 penalties whenever they open it; B sees A's results as they play.
 //   - bot duel: instant opponent, same rules, smaller XP, a few per day.
-// Each round: you shoot, then you keep goal against the opponent's shot. A result appears for whoever acts second.
+// You take your 5 shots first, then keep goal for the opponent's 5. A result appears for whoever acts second.
 // XP comes only from here and from referrals: win 30, draw 20, loss 10 (bot: 10/6/3). Capped per day.
 const KICKS = 5;
 const ONLINE_SEC = 75;                    // seen in the last 75 s = online
@@ -168,7 +168,7 @@ function init({ app, db, auth, bot, club, nickOf }) {
   // my shot: aim + power from the swipe. Result needs the defender's dive; if the opponent has not dived yet it stays null.
   route("kick", async (user, body) => tx(async c => {
     const { d, me, opp } = await lock(c, body, user);
-    const mine = d[me + "_kicks"]; if (mine.length >= KICKS || mine.length > d[me + "_dives"].length) throw fail(409, "defend first");
+    const mine = d[me + "_kicks"]; if (mine.length >= KICKS) throw fail(409, "all shots taken");
     const idx = mine.length, k = rollKick(body);
     const zone = d.mode === "bot" ? d.bot_plan[idx].zone : (d[opp + "_dives"][idx] || null);
     k.outcome = zone ? judge(k, zone) : null;
@@ -184,7 +184,7 @@ function init({ app, db, auth, bot, club, nickOf }) {
   route("dive", async (user, body) => tx(async c => {
     const { d, me, opp } = await lock(c, body, user);
     const zone = String(body.zone || ""); if (!["L", "C", "R"].includes(zone)) throw fail(400, "bad zone");
-    const myD = d[me + "_dives"]; if (myD.length >= KICKS || d[me + "_kicks"].length <= myD.length) throw fail(409, "shoot first");
+    const myD = d[me + "_dives"]; if (myD.length >= KICKS || d[me + "_kicks"].length < KICKS) throw fail(409, "shoot first");
     const idx = myD.length, next = [...myD, zone];
     let shot = null;
     if (d.mode === "bot") { shot = { ...botShot() }; shot.outcome = judge(shot, zone); d.bot_plan[idx] = { ...d.bot_plan[idx], ...shot }; await c.query("update duels set bot_plan = $2 where id = $1", [d.id, JSON.stringify(d.bot_plan)]); }

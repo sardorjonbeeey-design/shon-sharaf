@@ -203,6 +203,7 @@
   .mrow { display:flex; gap:8px; overflow-x:auto; padding:6px 2px 10px; -webkit-overflow-scrolling:touch; }
   .mdl { flex:none; width:76px; height:64px; border-radius:12px; border:3px solid transparent; background:#fff center/contain no-repeat; font:inherit; font-weight:900; font-size:12px; color:#0D2557; }
   .mdl.on { border-color:#FFD23F; box-shadow:0 0 0 2px #0D2557; }
+#sDuel .oh{margin:14px 0 6px;font-size:13px;opacity:.85}
 </style>
 </head>
 <body>
@@ -228,8 +229,8 @@
   <div id="wEnd"><h2 data-t="wDone"></h2><p id="wSum"></p><button class="go" id="wClose2" data-t="wBack"></button></div>
   <button id="wClose" data-t="wLeave"></button></div>
 <div id="sDuel" class="ui pill sheet"><button class="x">×</button><h3 data-t="duelH"></h3><p data-t="duelP"></p>
-  <button class="go" id="duelBot" data-t="duelBot"></button><div id="duelInbox"></div>
-  <button class="go alt3" id="duelInvite" data-t="inviteFriend"></button></div>
+  <div id="duelInbox"></div><h4 class="oh" data-t="onH"></h4><div id="duelOnline"></div>
+  <button class="go alt3" id="duelInvite" data-t="inviteFriend"></button><button class="go" id="duelBot" data-t="duelBot"></button></div>
 <div id="sTop" class="ui pill sheet"><button class="x">×</button><h3 data-t="topH"></h3><div id="topList"></div></div>
 <div id="sOnline" class="ui pill sheet"><button class="x">×</button><h3 data-t="onH"></h3><p data-t="onP"></p><div id="onList"></div>
   <button class="go alt3" id="onInvite" data-t="inviteFriend"></button></div>
@@ -2342,15 +2343,15 @@ document.getElementById("cX").onclick = () => document.getElementById("club").cl
 document.getElementById("bClub").onclick = () => clubOpen();
 // ================= DUELS: ⚔️ Duel · 🏆 Liderlar · 🟢 Online (XP comes only from duels and invited friends) =================
 const T3 = {
-  uz: { bDuel: "⚔️ Duel", bTop: "🏆 Liderlar", bOnline: "🟢 Online", duelH: "⚔️ Penalti duel", duelP: "5 ta penalti — kim ko‘p gol uradi? G‘alaba +30 XP, durang +20, mag‘lubiyat +10.",
+  uz: { bDuel: "⚔️ Duel", bTop: "🏆 Liderlar", bOnline: "🟢 Online", duelH: "⚔️ Penalti duel", duelP: "5 ta zarba — zarbachi, 5 ta zarba — darvozabon. Kim ko‘p gol uradi? G‘alaba +30 XP, durang +20, mag‘lubiyat +10.",
     duelBot: "🤖 Bot bilan o‘ynash (tez)", inviteFriend: "👥 Do‘stni taklif qilish (+50 XP)", topH: "🏆 Liderlar", onH: "🟢 Onlayn o‘yinchilar",
     onP: "Duelga chaqiring. Raqib xabar oladi va xohlagan payt o‘ynaydi.", onEmpty: "Hozir onlayn hech kim yo‘q. Do‘stingizni taklif qiling 👇", play: "▶️ O‘ynash", waiting: "⏳ Raqib kutilmoqda",
     decline: "✖", inboxH: "Duellaringiz", incoming: "sizni chaqirdi", vs: "bilan", challenge: "⚔️ Chaqirish", offline: "O‘yinchi hozir onlayn emas", wins: "g‘alaba", yourRank: "Sizning o‘rningiz", shareTxt: "ZAMIN FK da penalti duel o‘ynaymiz! ⚽ Kirib, meni yeng 😎", newInvite: n => `⚔️ ${n} sizni duelga chaqirdi!`, netErr: "Aloqa xatosi" },
-  ru: { bDuel: "⚔️ Дуэль", bTop: "🏆 Лидеры", bOnline: "🟢 Онлайн", duelH: "⚔️ Дуэль пенальти", duelP: "5 пенальти — кто забьёт больше? Победа +30 XP, ничья +20, поражение +10.",
+  ru: { bDuel: "⚔️ Дуэль", bTop: "🏆 Лидеры", bOnline: "🟢 Онлайн", duelH: "⚔️ Дуэль пенальти", duelP: "5 ударов — вы бьёте, 5 — вы вратарь. Кто забьёт больше? Победа +30 XP, ничья +20, поражение +10.",
     duelBot: "🤖 Играть с ботом (быстро)", inviteFriend: "👥 Пригласить друга (+50 XP)", topH: "🏆 Лидеры", onH: "🟢 Игроки онлайн",
     onP: "Вызовите на дуэль. Соперник получит сообщение и сыграет, когда захочет.", onEmpty: "Сейчас никого нет онлайн. Пригласите друга 👇", play: "▶️ Играть", waiting: "⏳ Ждём соперника",
     decline: "✖", inboxH: "Ваши дуэли", incoming: "вызывает вас", vs: "с", challenge: "⚔️ Вызвать", offline: "Игрок сейчас не онлайн", wins: "побед", yourRank: "Ваше место", shareTxt: "Играем в дуэль пенальти в ZAMIN FK! ⚽ Заходи и победи меня 😎", newInvite: n => `⚔️ ${n} вызывает вас на дуэль!`, netErr: "Ошибка связи" },
-  en: { bDuel: "⚔️ Duel", bTop: "🏆 Leaders", bOnline: "🟢 Online", duelH: "⚔️ Penalty duel", duelP: "5 penalties — who scores more? Win +30 XP, draw +20, loss +10.",
+  en: { bDuel: "⚔️ Duel", bTop: "🏆 Leaders", bOnline: "🟢 Online", duelH: "⚔️ Penalty duel", duelP: "5 shots as kicker, 5 as keeper. Who scores more? Win +30 XP, draw +20, loss +10.",
     duelBot: "🤖 Play the bot (instant)", inviteFriend: "👥 Invite a friend (+50 XP)", topH: "🏆 Leaders", onH: "🟢 Players online",
     onP: "Challenge someone. They get a message and play whenever they like.", onEmpty: "Nobody is online right now. Invite a friend 👇", play: "▶️ Play", waiting: "⏳ Waiting for opponent",
     decline: "✖", inboxH: "Your duels", incoming: "challenged you", vs: "vs", challenge: "⚔️ Challenge", offline: "That player is not online", wins: "wins", yourRank: "Your rank", shareTxt: "Penalty duel in ZAMIN FK! ⚽ Join and beat me 😎", newInvite: n => `⚔️ ${n} challenged you to a duel!`, netErr: "Connection error" },
@@ -2370,8 +2371,8 @@ async function duelPing() {
     DUEL.online = d.online; DUEL.inbox = d.inbox; DUEL.xp = d.xp; DUEL.tier = d.tier ? d.tier.emoji : "";
     for (const x of d.inbox) if (x.incoming && !DUEL.seen.has(x.id)) { DUEL.seen.add(x.id); say(T[L].newInvite(x.opp)); haptic("ok"); }
     duelBadges();
-    if ($d("sDuel").style.display === "block") renderDuel();
-    if ($d("sOnline").style.display === "block") renderOnline();
+    if ($d("sDuel").style.display === "block") { renderDuel(); }
+    if ($d("sOnline").style.display === "block" || $d("sDuel").style.display === "block") renderOnline();
   } catch (e) {}
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden) duelPing(); });
@@ -2398,8 +2399,9 @@ function renderDuel() {
     box.appendChild(r);
   }
 }
-function renderOnline() {
-  const t = T[L], box = $d("onList"); box.innerHTML = "";
+function renderOnline() { fillOnline($d("onList")); fillOnline($d("duelOnline")); }
+function fillOnline(box) {
+  const t = T[L]; box.innerHTML = "";
   if (!DUEL.online.length) { const p = document.createElement("p"); p.textContent = t.onEmpty; box.appendChild(p); return; }
   for (const u of DUEL.online) {
     const r = document.createElement("div"); r.className = "lrow";
@@ -2417,7 +2419,7 @@ async function shareInvite() {
     TG.openTelegramLink ? TG.openTelegramLink(url) : window.open(url, "_blank");
   } catch (e) { say(T[L].netErr); }
 }
-$d("bDuel").onclick = needTg(async () => { open("sDuel"); renderDuel(); duelPing(); });
+$d("bDuel").onclick = needTg(async () => { open("sDuel"); renderDuel(); renderOnline(); duelPing(); });
 $d("bOnline").onclick = needTg(async () => { open("sOnline"); renderOnline(); duelPing(); });
 $d("bTop").onclick = needTg(async () => {
   open("sTop"); const box = $d("topList"); box.innerHTML = "…";
