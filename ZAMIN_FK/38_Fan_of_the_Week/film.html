@@ -1,0 +1,93 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 40%,#16337a 0%,#06122c 75%)}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;filter:brightness(.45)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:4px 4px}
+.sc{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+#intro img{width:280px}#intro .t{font-weight:900;font-size:100px;letter-spacing:.06em}
+#intro .s{font-weight:700;font-size:42px;letter-spacing:.2em;color:#cfe0ff}
+#intro .chip{width:900px;border-radius:26px;background:rgba(10,30,80,.95);border:6px solid #1F4FB8;padding:30px 24px;text-align:center;font-weight:900;font-size:56px;opacity:0}
+#intro .chip b{color:#FFD23F}
+#intro .big{font-weight:900;font-size:120px;line-height:1;text-align:center;color:#FFD23F;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill;opacity:0}
+#how .h{font-weight:900;font-size:56px;letter-spacing:.1em;color:#FFD23F;margin-bottom:10px}
+#how .r{width:900px;border-radius:26px;background:rgba(10,30,80,.96);border:6px solid #1F4FB8;padding:32px 30px;font-weight:900;font-size:64px;display:flex;align-items:center;gap:26px;opacity:0}
+#how .r b{color:#FFD23F}#how .r .ic{font-size:70px}
+#how .r.no{border-color:#c2415b}#how .r.no b{color:#ff8fa3}
+#rev .rays,#nxt .rays{position:absolute;left:50%;top:48%;width:1700px;height:1700px;margin:-850px 0 0 -850px;opacity:.28;
+  background:repeating-conic-gradient(from 0deg,rgba(255,210,63,.55) 0 6deg,transparent 6deg 18deg);border-radius:50%}
+#rev .t{position:absolute;top:110px;left:0;right:0;text-align:center;font-weight:900;font-size:64px;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#rev .t span{color:#FFD23F}
+#rcard{position:absolute;left:54px;top:250px;width:972px;height:1215px;transform-origin:50% 50%;border-radius:38px;box-shadow:0 40px 100px rgba(0,0,0,.65)}
+#share .ph{width:400px;height:800px;border-radius:56px;background:#0b1530;border:12px solid #dfe8ff;box-shadow:0 30px 80px rgba(0,0,0,.6);position:relative;overflow:hidden}
+#share .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#share .row{display:flex;align-items:center;gap:30px}
+#share .tag{position:absolute;left:30px;right:30px;bottom:50px;background:#fff;color:#0D2557;border-radius:20px;padding:14px;font-weight:900;font-size:30px;text-align:center;opacity:0}
+#shArrow{font-weight:900;font-size:110px;color:#FFD23F;-webkit-text-stroke:10px #0D2557;paint-order:stroke fill}
+#share .cap{font-weight:900;font-size:62px;text-align:center;line-height:1.1;-webkit-text-stroke:10px #0D2557;paint-order:stroke fill;margin-top:30px}
+#share .cap span{color:#FFD23F}
+#nxt .q{width:620px;height:760px;border-radius:44px;border:10px dashed #FFD23F;background:rgba(10,30,80,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative}
+#nxt .q .qq{font-weight:900;font-size:330px;color:#FFD23F;line-height:1}
+#nxt .q .qs{font-weight:900;font-size:50px;color:#cfe0ff;letter-spacing:.1em}
+#nxt .t{font-weight:900;font-size:96px;line-height:1.02;text-align:center;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill;position:relative}
+#nxt .t span{color:#FFD23F}
+#cta .r{width:930px;border-radius:28px;background:rgba(10,30,80,.96);border:7px solid #1F4FB8;padding:38px 32px;text-align:center;opacity:0}
+#cta .r .h{font-weight:900;font-size:66px;line-height:1.06}
+#cta .r .s{font-weight:700;font-size:38px;color:#cfe0ff;margin-top:12px}
+#end img{width:260px}#end .t{font-weight:900;font-size:56px;letter-spacing:.14em}#end .s{font-weight:700;font-size:34px;color:#8fb0ee}
+#sub{position:absolute;left:70px;right:70px;bottom:200px;text-align:center;font-weight:900;font-size:50px;line-height:1.18;
+  -webkit-text-stroke:11px rgba(5,14,60,.92);paint-order:stroke fill;z-index:50}
+#sub i{opacity:.35;font-style:normal}
+</style></head><body><div id="stage">
+  <img id="bg" src="assets/stadium.png" style="opacity:0">
+  <div class="sc" id="intro"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">ZAMIN FK</div><div class="s">VIRTUAL FUTBOL KLUB</div>
+    <div class="chip" id="c1">Har hafta <b>eng faol muxlis</b><br>klubning yuzi bo‘ladi</div>
+    <div class="big" id="bg1">HAFTANING<br>MUXLISI</div></div>
+  <div class="sc" id="how"><div class="h">QANDAY TANLANADI?</div>
+    <div class="r" id="h1"><span class="ic">📅</span><span>nechta <b>KUN</b> faol</span></div>
+    <div class="r" id="h2"><span class="ic">📝</span><span>nechta <b>POST</b> ostida</span></div>
+    <div class="r no" id="h3"><span class="ic">🚫</span><span><b>SPAM</b> sanalmaydi</span></div></div>
+  <div class="sc" id="rev"><div class="rays"></div><div class="t">BU HAFTA — <span>SHU MUXLIS!</span></div><img id="rcard" src="exports/card_post.png"></div>
+  <div class="sc" id="share"><div class="row"><div class="ph"><img src="exports/card_story.png"><div class="tag" id="tg">@do‘stingiz 👀</div></div></div>
+    <div class="cap">Kartani <span>STORYGA</span> qo‘ying<br>do‘stingizni <span>belgilang</span></div></div>
+  <div class="sc" id="nxt"><div class="rays"></div><div class="q"><div class="qq">?</div><div class="qs">@sizning_ism</div></div>
+    <div class="t">KEYINGI HAFTA<br>KIM? <span>BALKI — SIZ</span></div></div>
+  <div class="sc" id="cta">
+    <div class="r" id="r1"><div class="h">1 · IZOH YOZING</div><div class="s">har kuni, har postda</div></div>
+    <div class="r" id="r2"><div class="h">2 · KARTANI SAQLANG</div><div class="s">keyin ham topasiz</div></div>
+    <div class="r" id="r3"><div class="h">3 · DO‘STINGIZNI<br>BELGILANG</div><div class="s">birga faol bo‘ling</div></div></div>
+  <div class="sc" id="end"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">ZAMIN FK</div><div class="s">haftaning muxlisi · har yakshanba</div></div>
+  <div id="flash"></div><div class="grain"></div><div id="sub"></div>
+</div>
+<script>
+window.END=28.0;
+const S=[["intro",0,4.5],["how",4.5,9.6],["rev",9.6,14.1],["share",14.1,17.1],["nxt",17.1,20.0],["cta",20.0,25.5],["end",25.5,28.0]];
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
+const $=s=>document.querySelector(s);
+function subtitle(t){ let html="";
+  for(const b of (window.W||[])) if(t>=b.start-0.05&&t<=b.end+0.35)
+    for(const s of b.sents) if(t>=s.a-0.05&&t<=s.b+0.35)
+      html=s.words.map(w=>t>=w.a-0.02?w.w:`<i>${w.w}</i>`).join(" ");
+  $("#sub").innerHTML=html; }
+window.renderAt=function(t){
+  for(const id of ["intro","how","rev","share","nxt","cta","end"]) $("#"+id).style.opacity=0;
+  for(const id of ["c1","bg1","h1","h2","h3","r1","r2","r3","tg"]) $("#"+id).style.opacity=0;
+  let seg=S[S.length-1]; for(const s of S) if(t>=s[1]&&t<s[2]){seg=s;break;}
+  const [name,t0,t1]=seg,u=t-t0; $("#bg").style.opacity=(name==="rev"||name==="nxt")?0:0; 
+  let fl=0; if(u<0.18) fl=0.55*(1-u/0.18); $("#flash").style.opacity=t<0.1?0:fl;
+  $("#"+name).style.opacity=String(sm(u/0.25));
+  const pop=(id,d)=>{const q=sm((u-d)/0.3);$("#"+id).style.opacity=String(q);$("#"+id).style.transform=`translateY(${(1-q)*34}px)`;};
+  if(name==="intro"){ pop("c1",1.4); const q=sm((u-2.9)/0.35); $("#bg1").style.opacity=String(q); $("#bg1").style.transform=`scale(${1.25-0.25*q})`; }
+  else if(name==="how"){ pop("h1",0.5); pop("h2",1.9); pop("h3",3.3); }
+  else if(name==="rev"){ $("#rev .rays").style.transform=`rotate(${t*20}deg)`;
+    const q=sm((u-0.6)/0.5); $("#rcard").style.opacity=String(q); $("#rcard").style.transform=`scale(${0.7+0.3*q}) rotate(${(1-q)*-6}deg)`; $("#rev .t").style.opacity=String(sm((u-0.2)/0.3)); }
+  else if(name==="share"){ const q=sm((u-1.5)/0.3); $("#tg").style.opacity=String(q); }
+  else if(name==="nxt"){ $("#nxt .rays").style.transform=`rotate(${-t*20}deg)`; }
+  else if(name==="cta"){ [20.4,21.9,23.4].forEach((c,i)=>{const q=sm((t-c)/0.3);$("#r"+(i+1)).style.opacity=String(q);$("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`;}); }
+  subtitle(t);
+};
+window.ready=async function(){ await document.fonts.load("900 40px MZ"); await document.fonts.load("700 40px MZ"); await new Promise(r=>setTimeout(r,400)); };
+</script></body></html>
