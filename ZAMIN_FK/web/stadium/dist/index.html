@@ -2781,7 +2781,8 @@ const SKY = (() => {
   // ring just outside + above the roof; the north gap (LED screen side, z<0) stays open
   const Rg = seats[seats.length - 1].ring + 1, A = PW / 2 + 9 + Rg * ROW_D + 15, B = PH / 2 + 9 + Rg * ROW_D + 15;   // just outside the floodlight masts
   const GOLD = 0xFFD23F, BLUE = 0x1F4FB8, W = 12, H = 5, D = 5;
-  const group = new THREE.Group(); group.name = "zaminSky"; scene.add(group);
+  const SHOW_VIP_CABINS = false;                       // floating VIP cabins are switched off (code kept): set to true to show them again
+  const group = new THREE.Group(); group.name = "zaminSky"; group.visible = SHOW_VIP_CABINS; scene.add(group);
   // --- procedural capsule cabin ---
   function buildCabin() {
     const cab = new THREE.Group();
@@ -2945,6 +2946,7 @@ const SKY = (() => {
   $("vx").onclick = () => $("vpanel").style.display = "none";
   return {
     onTap(rayc) {
+      if (!SHOW_VIP_CABINS) return false;                        // hidden cabins cannot be tapped
       if (inside) return true;                                   // inside a cabin: taps only orbit the object
       const h = rayc.intersectObjects(pickables, false)[0]; if (!h) return false;
       select(cabins[h.object.userData.cabin]); return true;
