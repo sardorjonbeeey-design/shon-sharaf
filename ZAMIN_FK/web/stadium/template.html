@@ -138,6 +138,21 @@
   #actions { left:12px; right:12px; bottom:86px; display:none; gap:8px; }
   #actions button { flex:1; font:inherit; font-weight:900; font-size:13px; color:var(--navy); background:var(--yel); border:0; border-radius:16px; padding:12px 6px; box-shadow:0 8px 24px rgba(0,0,0,.35); }
   #actions button.alt { color:#fff; background:var(--blue); }
+  #actions button { position:relative; }
+  #actions button.duel { background:linear-gradient(135deg,#43f08a,#1bb85e); color:#06290f; }
+  #actions button[data-n]:not([data-n="0"])::after { content:attr(data-n); position:absolute; top:-7px; right:-3px; min-width:19px; height:19px; padding:0 4px; border-radius:10px; background:#ff3b4e; color:#fff; font-size:11px; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,.4); }
+  #wallet { display:none !important; }
+  #xpPill { top:150px; right:14px; padding:6px 12px; font-weight:900; font-size:15px; display:none; }
+  body.city.tg #xpPill { display:block; }
+  #duelWrap { position:fixed; inset:0; z-index:60; background:#06142f; display:none; }
+  #duelWrap.on { display:block; }
+  #duelWrap iframe { position:absolute; inset:0; width:100%; height:100%; border:0; background:#06142f; }
+  .lrow { display:flex; align-items:center; gap:10px; padding:9px 10px; border-radius:12px; background:rgba(0,0,0,.22); margin-bottom:6px; font-weight:800; font-size:14px; }
+  .lrow .nm { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; } .lrow small { opacity:.75; font-weight:700; display:block; }
+  .lrow .rk { width:26px; text-align:center; font-weight:900; color:var(--yel); }
+  .lrow button { border:0; border-radius:10px; padding:8px 12px; font:inherit; font-weight:900; background:var(--yel); color:var(--navy); }
+  .lrow button.no { background:rgba(255,255,255,.15); color:#fff; } .lrow button[disabled] { opacity:.5; }
+  .lrow.me { outline:2px solid var(--yel); }
   body.city #actions { display:flex; }
   body.city #rule { display:none; }
   #count .homes { display:none; }
@@ -210,10 +225,12 @@
 <div id="place" class="ui"></div>
 <div id="side" class="ui"><button id="list">👥</button><button id="vip" style="color:#FFD23F">👑</button><button id="view">🏙</button><button id="zin">+</button><button id="zout">−</button><button id="home">⌂</button><button id="tour" title="Cinematic tour">🎬</button></div>
 <button id="cta" class="ui" data-t="cta"></button>
-<div id="actions" class="ui"><button id="bClub" class="club">⚽ Klub</button><button id="bHome" data-t="bHome"></button><button id="bJob" data-t="bJob"></button><button id="bShop" class="alt" data-t="bShop"></button></div>
+<div id="actions" class="ui"><button id="bClub" class="club">⚽ Klub</button><button id="bDuel" class="duel" data-t="bDuel"></button><button id="bTop" class="alt" data-t="bTop"></button><button id="bOnline" class="alt" data-t="bOnline"></button>
+  <button id="bHome" hidden></button><button id="bJob" hidden></button><button id="bShop" hidden></button></div>
 <div id="club"><div class="ctop"><img id="cCrest" alt=""><div><b>ZAMIN FK</b><small id="cSub">Muxlislar portali</small></div><button id="cX">×</button></div>
   <div id="ctabs"></div><div id="cbody"></div></div>
 <div id="wallet" class="ui pill">🪙 <b id="coins">0</b></div>
+<div id="xpPill" class="ui pill">⭐ <b id="xpv">0</b> XP</div>
 <div id="sJobs" class="ui pill sheet"><button class="x">×</button><h3 data-t="jobsH"></h3><p data-t="jobsP"></p><div id="jobList"></div>
   <button class="go alt3" id="toApply" data-t="toApply"></button></div>
 <div id="sShop" class="ui pill sheet"><button class="x">×</button><h3 data-t="shopH"></h3><p id="shopInfo"></p><div id="shopList"></div></div>
@@ -221,6 +238,13 @@
   <div id="wHint"></div><div id="queue"></div><div id="menu"></div><div id="wFloat"></div>
   <div id="wEnd"><h2 data-t="wDone"></h2><p id="wSum"></p><button class="go" id="wClose2" data-t="wBack"></button></div>
   <button id="wClose" data-t="wLeave"></button></div>
+<div id="sDuel" class="ui pill sheet"><button class="x">×</button><h3 data-t="duelH"></h3><p data-t="duelP"></p>
+  <button class="go" id="duelBot" data-t="duelBot"></button><div id="duelInbox"></div>
+  <button class="go alt3" id="duelInvite" data-t="inviteFriend"></button></div>
+<div id="sTop" class="ui pill sheet"><button class="x">×</button><h3 data-t="topH"></h3><div id="topList"></div></div>
+<div id="sOnline" class="ui pill sheet"><button class="x">×</button><h3 data-t="onH"></h3><p data-t="onP"></p><div id="onList"></div>
+  <button class="go alt3" id="onInvite" data-t="inviteFriend"></button></div>
+<div id="duelWrap"><iframe id="duelFrame" title="duel" allow="autoplay; fullscreen"></iframe></div>
 <div id="sSeat" class="ui pill sheet"><button class="x">×</button><h3 data-t="seatH"></h3><p data-t="seatP"></p>
   <input id="igNick" maxlength="31" autocomplete="off" autocapitalize="off" spellcheck="false"><button class="go" id="seatGo" data-t="seatGo"></button></div>
 <div id="sHome" class="ui pill sheet"><button class="x">×</button><h3 id="homeTitle"></h3><p id="homeInfo"></p>
@@ -2083,7 +2107,7 @@ const T2 = {
 for (const k in T2) Object.assign(T[k], T2[k]);
 if (TG) document.body.classList.add("tg");
 
-const sheets = ["sSeat", "sHome", "sJob", "sJobs", "sShop"].map(id => document.getElementById(id));
+const sheets = ["sSeat", "sHome", "sJob", "sJobs", "sShop", "sDuel", "sTop", "sOnline"].map(id => document.getElementById(id));
 const open = id => { sheets.forEach(s => s.style.display = s.id === id ? "block" : "none"); };
 sheets.forEach(s => s.querySelector(".x").onclick = () => s.style.display = "none");
 async function post(path, body) {
@@ -2357,6 +2381,104 @@ function clubOpen(tab) {
 }
 document.getElementById("cX").onclick = () => document.getElementById("club").classList.remove("on");
 document.getElementById("bClub").onclick = () => clubOpen();
+// ================= DUELS: ⚔️ Duel · 🏆 Liderlar · 🟢 Online (XP comes only from duels and invited friends) =================
+const T3 = {
+  uz: { bDuel: "⚔️ Duel", bTop: "🏆 Liderlar", bOnline: "🟢 Online", duelH: "⚔️ Penalti duel", duelP: "5 ta penalti — kim ko‘p gol uradi? G‘alaba +30 XP, durang +20, mag‘lubiyat +10.",
+    duelBot: "🤖 Bot bilan o‘ynash (tez)", inviteFriend: "👥 Do‘stni taklif qilish (+50 XP)", topH: "🏆 Liderlar", onH: "🟢 Onlayn o‘yinchilar",
+    onP: "Duelga chaqiring. Raqib xabar oladi va xohlagan payt o‘ynaydi.", onEmpty: "Hozir onlayn hech kim yo‘q. Do‘stingizni taklif qiling 👇", play: "▶️ O‘ynash", waiting: "⏳ Raqib kutilmoqda",
+    decline: "✖", inboxH: "Duellaringiz", incoming: "sizni chaqirdi", vs: "bilan", challenge: "⚔️ Chaqirish", offline: "O‘yinchi hozir onlayn emas", wins: "g‘alaba", yourRank: "Sizning o‘rningiz", shareTxt: "ZAMIN FK da penalti duel o‘ynaymiz! ⚽ Kirib, meni yeng 😎", newInvite: n => `⚔️ ${n} sizni duelga chaqirdi!`, netErr: "Aloqa xatosi" },
+  ru: { bDuel: "⚔️ Дуэль", bTop: "🏆 Лидеры", bOnline: "🟢 Онлайн", duelH: "⚔️ Дуэль пенальти", duelP: "5 пенальти — кто забьёт больше? Победа +30 XP, ничья +20, поражение +10.",
+    duelBot: "🤖 Играть с ботом (быстро)", inviteFriend: "👥 Пригласить друга (+50 XP)", topH: "🏆 Лидеры", onH: "🟢 Игроки онлайн",
+    onP: "Вызовите на дуэль. Соперник получит сообщение и сыграет, когда захочет.", onEmpty: "Сейчас никого нет онлайн. Пригласите друга 👇", play: "▶️ Играть", waiting: "⏳ Ждём соперника",
+    decline: "✖", inboxH: "Ваши дуэли", incoming: "вызывает вас", vs: "с", challenge: "⚔️ Вызвать", offline: "Игрок сейчас не онлайн", wins: "побед", yourRank: "Ваше место", shareTxt: "Играем в дуэль пенальти в ZAMIN FK! ⚽ Заходи и победи меня 😎", newInvite: n => `⚔️ ${n} вызывает вас на дуэль!`, netErr: "Ошибка связи" },
+  en: { bDuel: "⚔️ Duel", bTop: "🏆 Leaders", bOnline: "🟢 Online", duelH: "⚔️ Penalty duel", duelP: "5 penalties — who scores more? Win +30 XP, draw +20, loss +10.",
+    duelBot: "🤖 Play the bot (instant)", inviteFriend: "👥 Invite a friend (+50 XP)", topH: "🏆 Leaders", onH: "🟢 Players online",
+    onP: "Challenge someone. They get a message and play whenever they like.", onEmpty: "Nobody is online right now. Invite a friend 👇", play: "▶️ Play", waiting: "⏳ Waiting for opponent",
+    decline: "✖", inboxH: "Your duels", incoming: "challenged you", vs: "vs", challenge: "⚔️ Challenge", offline: "That player is not online", wins: "wins", yourRank: "Your rank", shareTxt: "Penalty duel in ZAMIN FK! ⚽ Join and beat me 😎", newInvite: n => `⚔️ ${n} challenged you to a duel!`, netErr: "Connection error" },
+};
+for (const k in T3) Object.assign(T[k], T3[k]);          // applied to the page by the setLang(L) call further down
+const DUEL = { online: [], inbox: [], xp: 0, tier: "", seen: new Set(), ref: null };
+const $d = id => document.getElementById(id);
+function duelBadges() {
+  const n = DUEL.inbox.filter(d => d.yourTurn).length;
+  $d("bDuel").dataset.n = n; $d("bOnline").dataset.n = DUEL.online.length;
+  $d("xpv").textContent = fmt(DUEL.xp);
+}
+async function duelPing() {
+  if (!TG || document.hidden) return;
+  try {
+    const d = await post("/api/duel/ping", {});
+    DUEL.online = d.online; DUEL.inbox = d.inbox; DUEL.xp = d.xp; DUEL.tier = d.tier ? d.tier.emoji : "";
+    for (const x of d.inbox) if (x.incoming && !DUEL.seen.has(x.id)) { DUEL.seen.add(x.id); say(T[L].newInvite(x.opp)); haptic("ok"); }
+    duelBadges();
+    if ($d("sDuel").style.display === "block") renderDuel();
+    if ($d("sOnline").style.display === "block") renderOnline();
+  } catch (e) {}
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden) duelPing(); });
+setInterval(duelPing, 25000);
+
+// game overlay (same-origin iframe: /duel/index.html talks to this page through window.__zfkDuel)
+function openDuel(id) {
+  sheets.forEach(s => s.style.display = "none");
+  $d("duelFrame").src = "duel/index.html?duel=" + encodeURIComponent(id) + "&v=" + Date.now();
+  $d("duelWrap").classList.add("on");
+}
+function closeDuel() { $d("duelWrap").classList.remove("on"); $d("duelFrame").src = "about:blank"; duelPing(); }
+window.__zfkDuel = { tg: TG, post, close: closeDuel, again: async () => { try { const v = await post("/api/duel/bot", {}); openDuel(v.id); } catch (e) { closeDuel(); } } };
+
+function renderDuel() {
+  const t = T[L], box = $d("duelInbox"); box.innerHTML = "";
+  if (!DUEL.inbox.length) return;
+  const h = document.createElement("p"); h.textContent = t.inboxH; h.style.margin = "12px 0 6px"; box.appendChild(h);
+  for (const d of DUEL.inbox) {
+    const r = document.createElement("div"); r.className = "lrow";
+    r.innerHTML = `<div class="nm">${d.incoming ? "⚔️ " + esc(d.opp) + " " + t.incoming : esc(d.meNick === d.opp ? "" : "") + t.vs + " " + esc(d.opp)}<small>${d.done}/5 · ${d.oppDone}/5</small></div>`;
+    const b = document.createElement("button"); b.textContent = d.yourTurn ? t.play : t.waiting; b.disabled = !d.yourTurn; b.onclick = () => openDuel(d.id); r.appendChild(b);
+    if (d.incoming) { const x = document.createElement("button"); x.className = "no"; x.textContent = t.decline; x.onclick = async () => { try { await post("/api/duel/decline", { id: d.id }); } catch (e) {} duelPing(); }; r.appendChild(x); }
+    box.appendChild(r);
+  }
+}
+function renderOnline() {
+  const t = T[L], box = $d("onList"); box.innerHTML = "";
+  if (!DUEL.online.length) { const p = document.createElement("p"); p.textContent = t.onEmpty; box.appendChild(p); return; }
+  for (const u of DUEL.online) {
+    const r = document.createElement("div"); r.className = "lrow";
+    r.innerHTML = `<div class="nm">${u.tier} ${esc(u.nick)}<small>⭐ ${fmt(u.xp)} XP</small></div>`;
+    const b = document.createElement("button"); b.textContent = t.challenge;
+    b.onclick = async () => { b.disabled = true; try { const d = await post("/api/duel/invite", { to: u.id }); haptic("ok"); openDuel(d.id); } catch (e) { say(e.message === "offline" ? t.offline : t.netErr); b.disabled = false; duelPing(); } };
+    r.appendChild(b); box.appendChild(r);
+  }
+}
+async function shareInvite() {
+  try {
+    if (!DUEL.ref) { const d = await post("/api/club/me", {}); DUEL.ref = { code: d.member.ref_code, bot: d.bot }; }
+    const link = `https://t.me/${DUEL.ref.bot}?start=ref_${DUEL.ref.code}`;
+    const url = "https://t.me/share/url?url=" + encodeURIComponent(link) + "&text=" + encodeURIComponent(T[L].shareTxt);
+    TG.openTelegramLink ? TG.openTelegramLink(url) : window.open(url, "_blank");
+  } catch (e) { say(T[L].netErr); }
+}
+$d("bDuel").onclick = needTg(async () => { open("sDuel"); renderDuel(); duelPing(); });
+$d("bOnline").onclick = needTg(async () => { open("sOnline"); renderOnline(); duelPing(); });
+$d("bTop").onclick = needTg(async () => {
+  open("sTop"); const box = $d("topList"); box.innerHTML = "…";
+  try {
+    const d = await post("/api/duel/top", {}), t = T[L]; box.innerHTML = "";
+    d.top.forEach((u, i) => { const r = document.createElement("div"); r.className = "lrow" + (u.id === d.me.id ? " me" : "");
+      r.innerHTML = `<div class="rk">${i < 3 ? ["🥇", "🥈", "🥉"][i] : i + 1}</div><div class="nm">${u.tier} ${esc(u.nick)}<small>${u.wins} ${t.wins}</small></div><b>${fmt(u.xp)} XP</b>`; box.appendChild(r); });
+    if (d.me.rank > d.top.length) { const r = document.createElement("div"); r.className = "lrow me"; r.innerHTML = `<div class="rk">${d.me.rank}</div><div class="nm">${t.yourRank}</div><b>${fmt(d.me.xp)} XP</b>`; box.appendChild(r); }
+  } catch (e) { box.textContent = T[L].netErr; }
+});
+$d("duelBot").onclick = async () => { try { const v = await post("/api/duel/bot", {}); openDuel(v.id); } catch (e) { say(T[L].netErr); } };
+$d("duelInvite").onclick = $d("onInvite").onclick = shareInvite;
+$d("xpPill").onclick = () => clubOpen("profile");
+if (TG) {
+  duelPing();
+  const sp = (TG.initDataUnsafe && TG.initDataUnsafe.start_param) || "", qd = new URLSearchParams(location.search).get("duel");
+  const id = qd || (sp.startsWith("duel_") ? sp.slice(5) : "");
+  if (/^\d{1,12}$/.test(id)) setTimeout(() => openDuel(id), 900);
+}
+
 function clubTabs() {
   const tabs = TG ? ["card", "profile", "missions", "depts", "club"].concat(CLUB.me && CLUB.me.admin ? ["admin"] : []) : ["club", "depts"];
   document.getElementById("cSub").textContent = PP("sub");

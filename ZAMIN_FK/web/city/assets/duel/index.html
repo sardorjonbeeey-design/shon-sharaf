@@ -67,7 +67,10 @@ const Q = new URLSearchParams(location.search);
 if (Q.get("ballSpeed")) CFG.ballSpeed = +Q.get("ballSpeed");
 if (Q.get("sens")) CFG.sensitivity = +Q.get("sens");
 
-const tg = window.Telegram && Telegram.WebApp;
+const NET = (() => { try { return window.parent !== window && window.parent.__zfkDuel ? window.parent.__zfkDuel : null; } catch (e) { return null; } })();
+const DUEL_ID = Q.get("duel");
+const SERVER = !!(NET && DUEL_ID);
+const tg = (window.Telegram && Telegram.WebApp) || (NET && NET.tg) || null;
 if (tg) { try { tg.ready(); tg.expand(); tg.disableVerticalSwipes && tg.disableVerticalSwipes(); tg.setHeaderColor && tg.setHeaderColor("#06142f"); tg.setBackgroundColor && tg.setBackgroundColor("#06142f"); } catch (e) {} }
 const buzz = (kind) => { try { if (tg && tg.HapticFeedback) { kind === "goal" ? tg.HapticFeedback.notificationOccurred("success") : kind === "miss" ? tg.HapticFeedback.notificationOccurred("error") : tg.HapticFeedback.impactOccurred(kind === "kick" ? "heavy" : "light"); } else if (navigator.vibrate) navigator.vibrate(kind === "goal" ? [30, 40, 60] : 25); } catch (e) {} };
 
@@ -107,9 +110,9 @@ function layout() {
 addEventListener("resize", () => { layout(); G.cache = null; });
 
 // ---------- game state ----------
-const S = { state: "intro", round: 0, me: [], opp: [], oppPlan: [], extra: false, ball: null, kick: null, keeper: null, shooter: "shooter_idle", shake: 0, fx: [], ripple: null, react: null, t0: 0 };
-const myName = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || "Siz";
-const OPP = "Aziz_07";
+const S = { state: "intro", round: 0, me: [], opp: [], oppPlan: [], extra: false, ball: null, kick: null, keeper: { sprite: "keeper_idle", x: 0, y: 0, a: 0, t: 0 }, shooter: "shooter_idle", shake: 0, fx: [], ripple: null, react: null, t0: 0 };
+let myName = (tg && tg.initDataUnsafe && tg.initDataUnsafe.user && tg.initDataUnsafe.user.first_name) || "Siz";
+let OPP = "Aziz_07";
 const $ = id => document.getElementById(id);
 const rnd = (a, b) => a + Math.random() * (b - a), clamp = (v, a, b) => Math.max(a, Math.min(b, v)), lerp = (a, b, t) => a + (b - a) * t;
 const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 0.75;
@@ -124,16 +127,29 @@ function setDots() {
 function toast(txt, color) { const t = $("toast"); t.textContent = txt; t.style.color = color || "#fff"; t.classList.remove("show"); void t.offsetWidth; t.classList.add("show"); }
 function oppToast(txt) { const o = $("opp"); $("oppTxt").textContent = txt; o.style.opacity = 1; clearTimeout(oppToast.t); oppToast.t = setTimeout(() => o.style.opacity = 0, 1400); }
 
-function newMatch() {
+async function newMatch() {
+  if (SERVER) {
+    let st; try { st = await NET.post("/api/duel/get", { id: DUEL_ID }); } catch (e) { return fatal(e); }
+    S.srv = st; myName = (st.meNick || myName).replace(/^@/, ""); OPP = String(st.opp || "Raqib").replace(/^@/, "");
+    S.round = st.done; S.me = st.myOutcomes.map(o => o === "goal"); S.opp = st.oppOutcomes.map(o => o === "goal");
+    S.oppPlan = []; S.extra = false;
+    if (st.result || st.done >= ROUNDS) { setupScene(); return endServer(st.result ? { winner: st.result.winner, me: st.result.me, opp: st.result.opp, xp: st.result.xp } : null); }
+  } else {
   S.round = 0; S.me = []; S.opp = []; S.extra = false;
-  S.oppPlan = Array.from({ length: 12 }, () => Math.random() < 0.68);   // recorded opponent kicks (server data in the real game)
+  S.oppPlan = Array.from({ length: 12 }, () => Math.random() < 0.68);   // local preview only: simulated opponent
+  }
+  setupScene();
+}
+function setupScene() {
   S.state = "intro"; S.shooter = "shooter_idle"; S.keeper = { sprite: "keeper_idle", x: 0, y: 0, a: 0, t: 0 }; S.ball = null; S.react = null; S.fx = [];
   $("nmA").textContent = myName; $("nmB").textContent = OPP;
   $("vsTxt").textContent = myName + "  vs  " + OPP; $("introImg").src = "sprites/shooter_smug.webp";
   $("end").classList.remove("on"); $("intro").classList.add("on"); $("hint").style.opacity = 0;
   setDots(); sfx("whistle");
-  setTimeout(() => { $("intro").classList.remove("on"); S.state = "aim"; $("hint").style.opacity = 1; }, 1700);
+  if (S.state !== "intro") return;
+  setTimeout(() => { $("intro").classList.remove("on"); if (S.state === "intro") { S.state = "aim"; $("hint").style.opacity = 1; } }, 1700);
 }
+function fatal(e) { $("intro").classList.remove("on"); $("end").classList.add("on"); $("endImg").src = "sprites/shooter_sad.webp"; $("endTitle").textContent = "Duel topilmadi"; $("endTitle").style.color = "#ff6b6b"; $("endSub").textContent = "Muddati tugagan yoki bekor qilingan."; $("endXp").textContent = ""; $("bShare").style.display = "none"; $("bAgain").textContent = "Yopish"; $("bAgain").onclick = () => NET ? NET.close() : null; }
 
 // ---------- input: swipe sensor ----------
 let pts = [], dragging = false, aimRing = null;
@@ -166,6 +182,14 @@ function shootFromSwipe() {
 // ---------- kick resolution ----------
 function startKick(k) {
   S.state = "kick"; $("hint").style.opacity = 0;
+  if (SERVER) { S.start = now(); S.shooter = "shooter_runup"; S.kick = { pending: true, launched: false, done: false, t: 0 };
+    const raw = { id: DUEL_ID, u: k.u, v: k.v, power: k.power, curve: k.curve };
+    NET.post("/api/duel/kick", raw).then(r => { S.srvKick = r; buildKick(k, r); }).catch(e => { S.state = "aim"; S.shooter = "shooter_idle"; S.kick = null; $("hint").style.opacity = 1; toast(e && e.message === "finished" ? "Duel tugagan" : "Aloqa xatosi", "#ff6b6b"); });
+    return; }
+  buildKick(k, null);
+}
+function buildKick(k, srv) {
+  if (srv) k = { ...k, u: srv.u, v: srv.v, power: srv.power, curve: srv.curve };
   const tx = G.gl + k.u * G.gw, ty = G.gb - k.v * G.gh;
   const zone = (() => { const r = Math.random(); return r < .4 ? "L" : r < .6 ? "C" : "R"; })();
   const reach = 0.36 * CFG.keeperPower + 0.10 * (1 - k.power);
@@ -176,14 +200,15 @@ function startKick(k) {
   const inX = k.u >= 0 && k.u <= 1, inY = k.v >= 0 && k.v <= 1;
   const nearPost = (Math.abs(k.u) < 0.03 || Math.abs(k.u - 1) < 0.03) && k.v < 1.02 || (Math.abs(k.v - 1) < 0.045 && k.u > -0.02 && k.u < 1.02);
   if (nearPost) outcome = "post"; else if (!inX || !inY) outcome = "wide"; else if (side && !(topBin && k.power > 0.55)) outcome = "save"; else outcome = "goal";
-  S.kick = { ...k, tx, ty, T, zone, outcome, t: 0, launched: false, done: false };
-  S.start = now(); S.shooter = "shooter_runup";
+  if (srv) outcome = srv.outcome;
+  S.kick = { ...k, tx, ty, T, zone: srv ? srv.zone : zone, outcome, t: 0, launched: false, done: false, srv };
+  if (!srv) { S.start = now(); S.shooter = "shooter_runup"; }
 }
 
 function finishKick() {
   const k = S.kick, o = k.outcome, scored = o === "goal";
   S.me.push(scored); const ro = S.round;
-  const oppScored = S.oppPlan[ro]; S.opp.push(oppScored);
+  const oppScored = SERVER ? (k.srv.oppOutcome == null ? null : k.srv.oppOutcome === "goal") : S.oppPlan[ro]; S.opp.push(oppScored);
   setDots();
   const sh = scored ? "shooter_celebrate" : o === "save" ? "shooter_sad" : o === "post" ? "shooter_shocked" : "shooter_sad";
   S.react = { sprite: sh, t: now() };
@@ -192,14 +217,15 @@ function finishKick() {
   else if (o === "save") { toast("SEYV!", "#ff6b6b"); sfx("save"); buzz("miss"); S.shake = 8; }
   else if (o === "post") { toast("SHTANGA!", "#ffd44d"); sfx("post"); buzz("miss"); S.shake = 10; }
   else { toast("OUT!", "#ff6b6b"); buzz("miss"); }
-  setTimeout(() => oppToast(OPP + (oppScored ? ": GOL ⚽" : ": o‘tkazib yubordi ❌")), 650);
+  if (oppScored !== null) setTimeout(() => oppToast(OPP + (oppScored ? ": GOL ⚽" : ": o‘tkazib yubordi ❌")), 650);
   S.state = "result"; S.round++;
   setTimeout(nextRound, 1900);
 }
 function nextRound() {
   const a = S.me.filter(Boolean).length, b = S.opp.filter(Boolean).length, n = S.me.length;
   let over = false;
-  if (n >= ROUNDS) { if (a !== b || n >= ROUNDS + 5) over = true; }
+  if (SERVER) { if (n >= ROUNDS) return endServer(S.srvKick && S.srvKick.result ? S.srvKick.result : null); }
+  else if (n >= ROUNDS) { if (a !== b || n >= ROUNDS + 5) over = true; }
   if (over) return endMatch(a, b);
   setDots(); S.state = "aim"; S.shooter = "shooter_idle"; S.ball = null; S.react = null; S.kick = null;
   S.keeper = { sprite: "keeper_idle", x: 0, y: 0, a: 0, t: 0 }; $("hint").style.opacity = 1; $("hint").firstChild.textContent = "☝️";
@@ -212,6 +238,19 @@ function endMatch(a, b) {
   $("endXp").textContent = "+" + (win ? XP_WIN : XP_LOSS) + " XP";
   $("end").classList.add("on"); $("hint").style.opacity = 0;
   if (win) { sfx("goal"); buzz("goal"); }
+}
+function endServer(r) {
+  S.state = "end"; $("hint").style.opacity = 0; $("intro").classList.remove("on");
+  const mine = S.me.filter(Boolean).length;
+  let img = "shooter_smug", title, color = "#ffd44d", sub, xp = "";
+  if (r) { const w = r.winner === "me", d = r.winner === "draw"; img = w ? "shooter_celebrate" : d ? "shooter_smug" : "shooter_sad";
+    title = w ? "G‘ALABA! 🏆" : d ? "DURANG 🤝" : "MAG‘LUBIYAT"; color = w ? "#2fe27a" : d ? "#ffd44d" : "#ff6b6b";
+    sub = myName + " " + r.me + " : " + r.opp + " " + OPP; xp = r.xp ? "+" + r.xp + " XP" : "XP limiti"; }
+  else { title = "NATIJA KUTILMOQDA ⏳"; sub = mine + " ta gol urdingiz. " + OPP + " o‘ynagach, natija botga keladi."; }
+  $("endImg").src = "sprites/" + img + ".webp"; $("endTitle").textContent = title; $("endTitle").style.color = color; $("endSub").textContent = sub; $("endXp").textContent = xp;
+  $("bShare").textContent = "🤖 Bot bilan yana o‘ynash"; $("bShare").style.display = ""; $("bAgain").textContent = "✖ Yopish";
+  $("bShare").onclick = () => NET.again(); $("bAgain").onclick = () => NET.close();
+  $("end").classList.add("on"); if (r && r.winner === "me") { sfx("goal"); buzz("goal"); }
 }
 $("bAgain").onclick = newMatch;
 $("bShare").onclick = () => {
@@ -231,7 +270,7 @@ function frame(ts) {
 function update(dt) {
   S.shake = Math.max(0, S.shake - dt * 30);
   const k = S.kick;
-  if (S.state === "kick" && k) {
+  if (S.state === "kick" && k && !k.pending) {
     const el = now() - S.start;
     if (!k.launched && el >= 140) { k.launched = true; k.t0 = now(); S.shooter = "shooter_kick"; sfx("kick"); buzz("kick"); k.keeperAt = now() + CFG.keeperDelay; }
     if (k.launched) {

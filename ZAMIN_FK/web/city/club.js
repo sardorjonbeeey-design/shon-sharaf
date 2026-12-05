@@ -26,13 +26,13 @@ const KINDS = {
 };
 const MISSION_SEED = [
   ["Kunlik tashrif — ilovaga kiring", "daily", "checkin", 1, 10],
-  ["10 ta mijozga xizmat qiling", "daily", "serves", 10, 25],
+  ["Kuniga 3 ta duel o‘ynang", "daily", "duels", 3, 20],
   ["Klub fondiga 50 🪙 xayriya qiling", "daily", "donation", 50, 20],
-  ["Haftada 5 ta to‘liq smena", "weekly", "shifts", 5, 80],
+  ["Haftada 5 ta duelda g‘alaba qozoning", "weekly", "duelwins", 5, 100],
   ["Bo‘limga hissa qo‘shing (tasdiqlangan)", "weekly", "contribution", 1, 100],
   ["Do‘stingizni taklif qiling (faol bo‘lsa)", "weekly", "referral", 1, 150],
 ];
-const ACTIONS = ["checkin", "serves", "shifts", "contribution", "referral", "donation"];
+const ACTIONS = ["checkin", "serves", "shifts", "duels", "duelwins", "contribution", "referral", "donation"];
 const MILESTONES = {
   supporters: [[25, "Fan-zona ochiladi"], [100, "Yangi tribuna"], [250, "Ikkinchi LED ekran"], [500, "Klub muzeyi"], [1000, "Akademiya binosi"]],
   funds: [[1000, "Yangi forma"], [5000, "Klub avtobusi"], [20000, "Sun’iy maydon"], [100000, "Yopiq tribuna"]],
@@ -390,6 +390,16 @@ function init({ app, db, auth, bot, nickOf, ready: base }) {
     create table if not exists xp_log (id bigserial primary key, tg_id bigint not null, xp int not null default 0, influence int not null default 0,
       reason text not null, at timestamptz not null default now());
     create index if not exists xp_log_user_idx on xp_log (tg_id, at desc);
+    create table if not exists duels (
+      id bigserial primary key, a_id bigint not null, b_id bigint, a_nick text not null default '', b_nick text not null default '',
+      mode text not null default 'friend' check (mode in ('friend','bot')),
+      status text not null default 'pending' check (status in ('pending','active','done','declined','expired')),
+      a_kicks jsonb not null default '[]', b_kicks jsonb not null default '[]', bot_plan jsonb,
+      winner text, a_xp int not null default 0, b_xp int not null default 0,
+      created_at timestamptz not null default now(), done_at timestamptz);
+    create index if not exists duels_a_idx on duels (a_id, status);
+    create index if not exists duels_b_idx on duels (b_id, status);
+    create table if not exists duel_presence (tg_id bigint primary key, last_seen timestamptz not null default now());
     create table if not exists club (id int primary key default 1 check (id = 1), funds bigint not null default 0);
     insert into club (id) values (1) on conflict do nothing;
     create table if not exists club_funds_log (id bigserial primary key, amount int not null, source text not null, tg_id bigint, at timestamptz not null default now());
@@ -452,6 +462,10 @@ function init({ app, db, auth, bot, nickOf, ready: base }) {
       await db.query("insert into departments (id, emoji, name, description, sort) values ($1,$2,$3,$4,$5) on conflict (id) do nothing", [id, emoji, name, desc, i]);
     const n = (await db.query("select count(*)::int as n from missions")).rows[0].n;
     if (!n) for (const [i, m] of MISSION_SEED.entries()) await db.query("insert into missions (title, period, action, target, xp, sort) values ($1,$2,$3,$4,$5,$6)", [...m, i]);
+    // Jobs are gone: retire the shift missions and add the duel ones (idempotent).
+    await db.query("update missions set active = false where action in ('serves','shifts')");
+    for (const [i, m] of MISSION_SEED.entries()) if (["duels", "duelwins"].includes(m[2]))
+      await db.query("insert into missions (title, period, action, target, xp, sort) select $1,$2,$3,$4,$5,$6 where not exists (select 1 from missions where action = $3)", [...m, i]);
   }).catch(e => console.error("club db init", e.message));
 
   async function tx(fn) {
@@ -695,7 +709,7 @@ function init({ app, db, auth, bot, nickOf, ready: base }) {
   async function qualifyReferral(c, id) {
     const r = await one(c, "select * from referrals where referred_tg = $1 and qualified_at is null for update", [id]);
     if (!r) return;
-    const played = await one(c, "select exists(select 1 from shifts where tg_id = $1 and jsonb_array_length(served) >= $2) as ok", [id, SHIFT_DONE]);
+    const played = await one(c, "select exists(select 1 from duels where status = 'done' and (a_id = $1 or b_id = $1)) as ok", [id]);
     if (!played.ok) return;
     const wk = await one(c, "select count(*)::int as n from referrals where referrer_tg = $1 and rewarded and qualified_at >= $2::timestamptz",
       [r.referrer_tg, tkStart(weekStart(tashkentDay()))]);
@@ -712,6 +726,8 @@ function init({ app, db, auth, bot, nickOf, ready: base }) {
   async function progress(c, id, action, since) {
     const q = {
       checkin: "select 1 as v",
+      duels: "select count(*)::int as v from duels where status = 'done' and done_at >= $2::timestamptz and (a_id = $1 or b_id = $1)",
+      duelwins: "select count(*)::int as v from duels where status = 'done' and done_at >= $2::timestamptz and ((a_id = $1 and winner = 'a') or (b_id = $1 and winner = 'b'))",
       serves: "select coalesce(sum(jsonb_array_length(served)), 0)::int as v from shifts where tg_id = $1 and started_at >= $2::timestamptz",
       shifts: `select count(*)::int as v from shifts where tg_id = $1 and started_at >= $2::timestamptz and jsonb_array_length(served) >= ${SHIFT_DONE}`,
       contribution: "select count(*)::int as v from contributions where tg_id = $1 and status = 'approved' and decided_at >= $2::timestamptz",
@@ -1262,7 +1278,7 @@ function init({ app, db, auth, bot, nickOf, ready: base }) {
   ready.then(() => refreshSquadAutomatically()).then(result => {
     if (result && result.ok) console.log("initial squad sync", result);
   }).catch(e => console.error("initial squad sync", e.message));
-  return { ensureMember, summary, registerReferral, decideApp, isAdmin, tierOf, ready, DEPTS, TIERS, supporterId,
+  return { tx, one, award, qualifyReferral, ensureMember, summary, registerReferral, decideApp, isAdmin, tierOf, ready, DEPTS, TIERS, supporterId,
     createSquadProposal, getSquadStatus, decideSquadProposal, refreshSquadAutomatically, getCurrentSquad,
     notifyAcademyPromotions, setAcademyPromotionPosition, completeAcademyPromotion, getAcademyPromotion };
 }

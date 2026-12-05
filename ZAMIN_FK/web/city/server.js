@@ -179,6 +179,8 @@ app.post("/api/home", async (req, res) => {
 require("./economy").init({ app, db, mem, auth, ensureSeat, ready: () => DB_READY, log: bot.log, who: bot.who });
 // Supporter Portal: membership, permanent seats, Fan XP, departments, missions, referrals, admin (club.js)
 const CLUB = require("./club").init({ app, db, auth, bot, nickOf, ready: () => Promise.all([DB_READY, mem.econReady]) });
+// Penalty duels (duel.js): presence, invites, server-authoritative kicks, XP, leaderboard
+require("./duel").init({ app, db, auth, bot, club: CLUB, nickOf });
 // Bot screens: /karta (player / VIP card image), /admin (applications, feedback, stats) — Postgres only
 const LED = db ? require("./led").init({ app, db }) : null;
 const UI = db ? require("./botui").init({ db, bot, club: CLUB, led: LED }) : null;
@@ -242,6 +244,7 @@ const serveStatic = (route, dir, maxAge = "1d") => {
 serveStatic("/models", path.join(DIST, "models"));
 serveStatic("/vendor", path.join(DIST, "vendor"));
 serveStatic("/map", path.join(DIST, "map"));
+serveStatic("/duel", path.join(__dirname, "assets", "duel"), "1h");      // penalty game page + sprites (opened in an iframe by the Mini App)
 const port = process.env.PORT || 3000;
 app.listen(port, () => {
   console.log("\n" + "=".repeat(60));

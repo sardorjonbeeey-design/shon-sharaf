@@ -58,3 +58,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - Art direction and prompts: `01_Art_Direction/` (`ZFK_PROMPT_PACK_V01.md`, crest spec, sprites). Drafts: `04_Revision_Assets/`. Stadium concepts: `../concepts/`.
 - Virtual stadium page (followers' seats): `web/stadium/` (`fans_instagram.json`, `build.py`), `/add` skill adds followers.
 - Older builders: `tools/anim/` (cartoon engine, Days 1–3), `tools/build_episode.py`, `tools/stadium/`.
+- Penalty duel game (Mini App): `web/city/assets/duel/` (`index.html` game, `sprites/*.webp` Pixar-style keeper Jasur + blue #10 shooter with emotions, `stadium_bg.webp`; generated with Poyo `gpt-image-2.6-fixed`, magenta key). Server logic `web/city/duel.js` (presence, invites, authoritative kicks, XP win 30 / draw 20 / loss 10, leaderboard); UI buttons Klub · Duel · Liderlar · Online in `web/stadium/template.html`. Jobs/coins/home UI are hidden. Still to make: away-kit opponent sprites.
