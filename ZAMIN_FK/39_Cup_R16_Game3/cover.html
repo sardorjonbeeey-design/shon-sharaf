@@ -1,53 +1,32 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
 @font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;font-family:MZ;color:#fff;background:#07132b;overflow:hidden}
-#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;filter:saturate(.9) brightness(.78)}
-#tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,43,.84) 0%,rgba(7,19,43,.50) 42%,rgba(7,19,43,.95) 100%)}
-.crest{position:absolute;right:58px;top:58px;width:116px;height:116px}
-.kick{position:absolute;left:62px;top:62px;font-weight:700;font-size:28px;letter-spacing:.38em;opacity:.8}
-.kubok{position:absolute;left:62px;top:104px;font-weight:900;font-size:62px;letter-spacing:.04em}
-.num{position:absolute;left:58px;top:190px;font-weight:900;font-size:260px;line-height:.82;color:#FFD23F;
-  text-shadow:0 18px 50px rgba(0,0,0,.55)}
-h1{position:absolute;left:62px;right:62px;top:430px;font-weight:900;font-size:104px;line-height:.98}
-h1 span{display:block;color:#FFD23F;font-size:46px;margin-top:18px;letter-spacing:.04em}
-.score{position:absolute;left:62px;right:62px;top:700px;display:flex;align-items:stretch;gap:20px}
-.score .c{flex:1;background:rgba(9,27,66,.92);border:5px solid #FFD23F;border-radius:24px;padding:26px 24px;position:relative}
-.score .c .dot{width:28px;height:28px;border-radius:50%;position:absolute;right:24px;top:24px;box-shadow:0 0 0 5px rgba(255,255,255,.18)}
-.score .c .n{padding-right:30px;font-weight:900;font-size:38px;line-height:1.02;min-height:88px}
-.score .c .a{margin-top:8px;font-weight:700;font-size:26px;color:#FFD23F;word-break:break-all}
-.score .v{flex:0 0 230px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-weight:900;font-size:82px;color:#FFD23F;
-  text-shadow:0 14px 36px rgba(0,0,0,.5)}
-.sc{position:absolute;left:62px;right:62px;top:1000px;display:flex;gap:20px}
-.sc .col{flex:1}
-.sc .ttl{font-weight:900;font-size:28px;letter-spacing:.2em;opacity:.75;margin-bottom:14px}
-.sc .row{font-weight:900;font-size:30px;margin-bottom:12px;word-break:break-all;line-height:1.12}
-.sc .row b{color:#FFD23F;margin-right:12px}
-.sc .col.r{text-align:right}
-.pill{position:absolute;left:62px;right:62px;top:1420px;background:#FFD23F;color:#0b2358;border-radius:999px;
-  text-align:center;font-weight:900;font-size:40px;padding:34px 20px;line-height:1.1}
-.next{position:absolute;left:62px;right:62px;top:1570px;display:flex;gap:18px}
-.next .o{flex:1;background:rgba(9,27,66,.95);border:4px solid rgba(255,255,255,.4);border-radius:20px;padding:22px 10px;text-align:center}
-.next .o b{display:block;font-size:40px;color:#FFD23F}
-.next .o span{display:block;font-weight:700;font-size:24px;margin-top:6px}
-.handle{position:absolute;left:62px;bottom:62px;font-weight:900;font-size:44px}
-.handle i{font-style:normal;color:#FFD23F}
-</style></head><body>
-<img id="bg" src="assets/cel.png"><div id="tint"></div>
-<img class="crest" src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png">
-<div class="kick">ZAMIN FK</div><div class="kubok">KUBOK</div><div class="num">6</div>
-<h1>1/8 FINAL<br>3-O‘YIN<span>UZBEK LIONS CHORAK FINALDA</span></h1>
-<div class="score">
-  <div class="c"><div class="dot" style="background:#b3202a"></div><div class="n">NURAFSHON FC</div></div>
-  <div class="v">0—3</div>
-  <div class="c"><div class="dot" style="background:#c9a100"></div><div class="n">UZBEK<br>LIONS</div></div>
-</div>
-<div class="sc">
-  <div class="col"><div class="ttl">UZBEK LIONS</div>
-    <div class="row"><b>22’</b>@_abdunazarov.me</div><div class="row"><b>49’</b>@real_erkinov</div><div class="row"><b>83’</b>@_abdunazarov.me</div></div>
-</div>
-<div class="pill">3-LIGA TAYYORGARLIGI · 2 392 / 3 000</div>
-<div class="next"><div class="o"><b>DALER FC — LOST BOYS</b><span>keyingi o‘yin · obuna bo‘ling</span></div></div>
-<div class="handle">@<i>fk_zamin</i></div>
-</body></html>
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;font-family:MZ;color:#fff;background:#07132b;overflow:hidden}
+#bg{position:absolute;left:-60px;top:0;width:1200px;height:1920px;object-fit:cover;filter:saturate(1.2) contrast(1.05)}
+#v{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,40,.8) 0%,rgba(6,16,40,0) 26%,rgba(6,16,40,0) 52%,rgba(6,16,40,.92) 78%)}
+.top{position:absolute;left:50px;right:50px;top:50px;display:flex;justify-content:space-between;align-items:center}
+.top .chip{background:#FFD23F;color:#0b2358;font-weight:900;font-size:40px;padding:16px 34px;border-radius:999px;letter-spacing:.04em;transform:rotate(-2deg);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.top img{width:120px}
+.sc{position:absolute;left:0;right:0;top:170px;text-align:center;font-weight:900;font-size:430px;line-height:1;letter-spacing:-.02em;color:#fff;
+  -webkit-text-stroke:26px #0D2557;paint-order:stroke fill;text-shadow:0 30px 60px rgba(0,0,0,.5)}
+.sc em{font-style:normal;color:#FFD23F;font-size:150px;vertical-align:90px;margin:0 20px;-webkit-text-stroke:14px #0D2557}
+.teams{position:absolute;left:0;right:0;top:600px;display:flex;justify-content:center;gap:0;font-weight:900;font-size:52px;transform:rotate(-2deg)}
+.teams div{padding:16px 40px;letter-spacing:.03em}
+.teams .a{background:#b3202a}.teams .b{background:#c9a100;color:#10351c}
+.stats{position:absolute;left:60px;right:60px;top:1130px;font-weight:900;font-size:44px;line-height:1.2;-webkit-text-stroke:9px rgba(6,16,40,.9);paint-order:stroke fill}
+.stats b{color:#FFD23F}
+.rib{position:absolute;left:-40px;right:-40px;top:1380px;height:210px;background:#FFD23F;transform:rotate(-4deg);box-shadow:0 20px 60px rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;gap:40px;padding:0 90px}
+.ring{flex:0 0 150px;height:150px;border-radius:50%;background:conic-gradient(#0D2557 0 79.7%,rgba(13,37,87,.2) 79.7% 100%);display:flex;align-items:center;justify-content:center}
+.ring span{width:112px;height:112px;border-radius:50%;background:#FFD23F;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:34px;color:#0D2557}
+.rib .t{color:#0D2557;font-weight:900;font-size:56px;line-height:1.02}
+.rib .t small{display:block;font-size:34px;font-weight:700;margin-top:8px}
+.foot{position:absolute;left:60px;right:60px;bottom:70px;display:flex;justify-content:space-between;align-items:center;font-weight:900;font-size:44px}
+.foot i{font-style:normal;color:#FFD23F}
+.foot .n{background:#fff;color:#0D2557;border-radius:999px;padding:16px 30px;font-size:30px;white-space:nowrap}
+</style></head><body><img id="bg" src="assets/cel.png"><div id="v"></div>
+<div class="top"><div class="chip">1/8 FINAL · 3-O‘YIN</div><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"></div>
+<div class="sc">0<em>–</em>3</div>
+<div class="teams"><div class="a">NURAFSHON FC</div><div class="b">UZBEK LIONS</div></div>
+<div class="stats">⚽ <b>2 gol</b> @_abdunazarov.me<br>CHORAK FINALDA — <b>UZBEK LIONS</b></div>
+<div class="rib"><div class="ring"><span>2 392</span></div><div class="t">3-LIGAGA TAYYORGARLIK<small>mashq stadioni · 3 000 muxlis kerak</small></div></div>
+<div class="foot"><div>@<i>fk_zamin</i></div><div class="n">KEYINGI: DALER — LOST BOYS</div></div></body></html>
