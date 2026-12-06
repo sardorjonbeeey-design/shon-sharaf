@@ -3,12 +3,12 @@ Order: node render_seq.js ; python3 prep_voice.py 1.0 ; node render.js video bui
 import json, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); Z = os.path.dirname(HERE)
 B, EXP, V = HERE + "/build", HERE + "/exports", HERE + "/voice"
-W = json.load(open(B + "/words.json")); END = 31.5
-CUT = [0.0, 3.9, 7.6, 10.4, 15.2, 18.8, 22.0, 28.6]   # shot boundaries
+W = json.load(open(B + "/words.json")); END = 38.5
+CUT = [0.0, 3.9, 7.6, 10.4, 15.2, 18.8, 21.9, 29.4, 36.0]   # shot boundaries
 KICK = [5.1, 8.5, 12.6]     # the four goals land here (white flash in the cut)
 SAVE = 12.6                            # the winning goal
 ROAR = 15.2                            # the winners run in
-CT   = [22.4, 24.6]            # CTA rows
+CT   = [29.7, 31.5, 33.4]            # CTA rows
 ins, fc, mix, k = ["-i", B + "/silent.mp4"], [], [], 0
 def add(src, at, vol=1.0, pre="", lav=False):
     global k
@@ -52,8 +52,11 @@ open(EXP + "/caption.txt", "w", encoding="utf-8").write("""1/8 FINAL · 3-O‘YI
 
 🟡 UZBEK LIONS — keyingi bosqichda
 
+🏟️ 3-LIGAGA TAYYORGARLIK: MASHQ STADIONI
+3 000 muxlis kerak. Hozir: 2 392. Yana 608 qoldi.
+➕ Obuna bo‘ling — stadionni birga quramiz.
+
 KEYINGI O‘YIN: DALER FC — LOST BOYS
-➕ Obuna bo‘ling — o‘yinni qoldirmang.
 
 Natija seedli va tekshiriladi: seed 20261206.
 

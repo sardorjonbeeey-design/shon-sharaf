@@ -77,12 +77,26 @@ html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#ff
 #vote .c span{display:block;font-weight:700;font-size:36px;margin-top:10px;color:#e6efff}
 #vote .tie{font-weight:900;font-size:56px;opacity:0}
 #vote .win{font-weight:900;font-size:78px;color:#FFD23F;text-align:center;line-height:1.05;opacity:0}
+#pt{position:absolute;left:60px;right:60px;top:110px;text-align:center;opacity:0;font-weight:900;font-size:62px;line-height:1.05;-webkit-text-stroke:11px #0D2557;paint-order:stroke fill}
+#pt span{color:#FFD23F}
+#bar{position:absolute;left:60px;right:60px;top:330px;opacity:0}
+#bar .t{font-weight:900;font-size:36px;letter-spacing:.12em;text-align:center;margin-bottom:14px;-webkit-text-stroke:8px #0D2557;paint-order:stroke fill}
+#bar .tr{height:62px;border-radius:999px;background:rgba(6,18,44,.85);border:6px solid #fff;overflow:hidden}
+#bar .fl{height:100%;width:0;background:linear-gradient(90deg,#1F4FB8,#5aa0ff)}
+#bar .n{display:flex;justify-content:space-between;font-weight:900;font-size:46px;margin-top:12px;-webkit-text-stroke:8px #0D2557;paint-order:stroke fill}
+#bar .n .y{color:#FFD23F}
+#left{position:absolute;left:0;right:0;top:560px;text-align:center;font-weight:900;font-size:150px;color:#FFD23F;-webkit-text-stroke:14px #0D2557;paint-order:stroke fill;opacity:0}
+#left small{display:block;font-size:50px;letter-spacing:.1em;color:#fff}
 </style></head><body><div id="stage">
   <img id="plate"><div id="veil"></div>
   <div id="bug"><div class="t w">NURAFSHON FC</div><div class="n" id="bugn">0 : 0</div><div class="t p">UZBEK LIONS</div></div>
   <div id="min">1’</div>
   <div id="gol">GOOOL!</div>
   <div id="goal"><div class="u" id="gu">@username</div><div class="s" id="gsub"></div></div>
+  <div id="pt">3-LIGA<br><span>TAYYORGARLIGI</span></div>
+  <div id="bar"><div class="t">MASHQ STADIONI · MUXLISLAR</div><div class="tr"><div class="fl" id="fl2"></div></div>
+    <div class="n"><span id="bn">2 392</span><span class="y">3 000</span></div></div>
+  <div id="left">608<small>MUXLIS QOLDI</small></div>
   <div id="sc">
     <div class="res"><div class="c cl">NURAFSHON<br>FC</div><div class="n">0 — 3</div><div class="c cr">UZBEK<br>LIONS</div></div>
     <div class="cols">
@@ -92,28 +106,30 @@ html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#ff
         <div class="row" id="s3"><div class="m">83’</div><div class="u">@_abdunazarov.me</div></div></div></div>
     <div class="fin" id="sfin"><span style="color:#FFD23F">UZBEK LIONS</span><br>CHORAK FINALDA</div></div>
   <div id="cta">
-    <div class="r" id="r1"><div class="h">KEYINGI O‘YIN</div><div class="s">DALER FC — LOST BOYS</div></div>
-    <div class="r" id="r2"><div class="h">OBUNA BO‘LING</div><div class="s">birorta o‘yinni qoldirmang</div></div></div>
-  <div id="end"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">MUXLISLAR KUBOGI</div><div class="s">1/8 final · 3-o‘yin · seed 20261206</div></div>
+    <div class="r" id="r1"><div class="h">OBUNA BO‘LING</div><div class="s">stadionni birga quramiz</div></div>
+    <div class="r" id="r2"><div class="h">3 000 GA YETAMIZ</div><div class="s">hozir 2 392 · yana 608</div></div>
+    <div class="r" id="r3"><div class="h">KEYINGI O‘YIN</div><div class="s">DALER FC — LOST BOYS</div></div></div>
+  <div id="end"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">MUXLISLAR KUBOGI</div><div class="s">3-liga tayyorgarligi · mashq stadioni</div></div>
   <div id="flash"></div><div class="grain"></div><div id="sub"></div>
 </div>
 <script>
-window.END=31.5;
+window.END=38.5;
 const S=[
  ["intro",0.0,3.9,"assets/intro.png",1.14,1.02,30,-20],
  ["g22",3.9,7.6,"assets/g22.png",1.12,1.00,-30,10],
  ["g49",7.6,10.4,"assets/g49.png",1.00,1.10,20,0],
  ["g83",10.4,15.2,"assets/g83.png",1.12,1.02,30,-10],
  ["cel",15.2,18.8,"assets/cel.png",1.00,1.10,0,20],
- ["res",18.8,22.0,null,1,1,0,0],
- ["cta",22.0,28.6,null,1,1,0,0],
- ["end",28.6,31.5,null,1,1,0,0]];
+ ["res",18.8,21.9,null,1,1,0,0],
+ ["prep",21.9,29.4,"assets/before.png",1.02,1.12,0,10],
+ ["cta",29.4,36.0,null,1,1,0,0],
+ ["end",36.0,38.5,null,1,1,0,0]];
 const GOALS={g22:["@_abdunazarov.me","22’ · UZBEK LIONS · LW"],g49:["@real_erkinov","49’ · UZBEK LIONS · CAM"],g83:["@_abdunazarov.me","83’ · UZBEK LIONS · LW · IKKINCHI GOL"]};
 const FL=[5.1,8.5,12.6];
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
 const $=s=>document.querySelector(s);
-function hide(){ for(const id of ["bug","min","goal","gol","sc","cta","end"]) $("#"+id).style.opacity=0;
-  for(const id of ["s1","s2","s3","sfin","r1","r2"]) $("#"+id).style.opacity=0; }
+function hide(){ for(const id of ["bug","min","goal","gol","sc","cta","end","pt","bar","left"]) $("#"+id).style.opacity=0;
+  for(const id of ["s1","s2","s3","sfin","r1","r2","r3"]) $("#"+id).style.opacity=0; }
 function subtitle(t){ let html="";
   for(const b of (window.W||[])) if(t>=b.start-0.05&&t<=b.end+0.35)
     for(const s of b.sents) if(t>=s.a-0.05&&t<=s.b+0.35)
@@ -125,7 +141,7 @@ window.renderAt=function(t){
   const [name,t0,t1,img,z0,z1,px,py]=seg, u=t-t0, k=cl(u/(t1-t0),0,1), p=$("#plate");
   if(img){ p.style.opacity=1; p.src=img; const z=z0+(z1-z0)*k;
     p.style.transform=`translate(-50%,-50%) scale(${z}) translate(${px*k}px,${py*k}px)`; } else p.style.opacity=0;
-  $("#veil").style.opacity=["g22","g49","g83","cel"].includes(name)?0.4:0;
+  $("#veil").style.opacity=["g22","g49","g83","cel"].includes(name)?0.4:(name==="prep"?0.3:0);
   let fl=0; for(const f of FL) fl=Math.max(fl,t>=f&&t<f+0.18?0.55*(1-(t-f)/0.18):0);
   $("#flash").style.opacity=String(fl);
   if(["intro","g22","g49","g83","cel"].includes(name)){
@@ -145,8 +161,12 @@ window.renderAt=function(t){
     [["s1",0.15],["s2",0.4],["s3",0.65]].forEach(([id,d])=>{ const q=sm((u-d)/0.26), left=false;
       $("#"+id).style.opacity=String(q); $("#"+id).style.transform=`translateX(${(1-q)*(left?-40:40)}px)`; });
     $("#sfin").style.opacity=String(sm((u-1.4)/0.35)); }
+  else if(name==="prep"){ $("#pt").style.opacity=String(sm((u-0.2)/0.4));
+    $("#bar").style.opacity=String(sm((u-0.9)/0.4)); const v=2392*sm((u-1.0)/1.6);
+    $("#fl2").style.width=(v/3000*100)+"%"; $("#bn").textContent=Math.round(v).toString().replace(/(\d)(?=(\d{3})$)/,"$1 ");
+    $("#left").style.opacity=String(sm((u-3.0)/0.4)); $("#left").style.transform=`scale(${1+0.15*Math.exp(-(u-3.0)*6)})`; }
   else if(name==="cta"){ $("#cta").style.opacity=String(sm(u/0.3));
-    [22.4,24.6].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
+    [29.7,31.5,33.4].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
   else if(name==="end"){ $("#end").style.opacity=String(sm(u/0.4)); }
   subtitle(t);
 };
