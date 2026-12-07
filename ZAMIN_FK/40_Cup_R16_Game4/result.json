@@ -1,0 +1,42 @@
+{
+ "seed": 20261207,
+ "home": "DALER FC",
+ "away": "LOST BOYS",
+ "result": [
+  2,
+  1
+ ],
+ "winner": "DALER FC",
+ "goals": [
+  {
+   "min": 11,
+   "club": "LOST BOYS",
+   "pos": "CM",
+   "u": "@_rambergenov_0212",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "min": 49,
+   "club": "DALER FC",
+   "pos": "ST",
+   "u": "@085abdujabborov085",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "min": 76,
+   "club": "DALER FC",
+   "pos": "CM",
+   "u": "@_odilov_bm",
+   "score": [
+    2,
+    1
+   ]
+  }
+ ]
+}

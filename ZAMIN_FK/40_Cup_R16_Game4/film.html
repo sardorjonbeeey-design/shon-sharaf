@@ -1,0 +1,177 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden}
+#plate{position:absolute;left:50%;top:50%;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+#veil{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(6,18,44,.80) 0%,rgba(6,18,44,.10) 34%,rgba(6,18,44,.86) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:4px 4px}
+/* live scorebug — never shows the final score early */
+#bug{position:absolute;left:70px;right:70px;top:110px;display:flex;align-items:stretch;border-radius:20px;overflow:hidden;
+  box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;font-weight:900}
+#bug .t{flex:1;padding:22px 26px;font-size:38px;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bug .w{background:#1f8fd8}#bug .p{background:#15161a;color:#d7dbe2;text-align:right}
+#bug .n{background:#fff;color:#0D2557;padding:22px 30px;font-size:46px}
+#min{position:absolute;left:70px;top:200px;background:#0D2557;border:5px solid #1F4FB8;border-radius:16px;padding:12px 24px;
+  font-weight:900;font-size:44px;opacity:0}
+/* hook text */
+#hook{position:absolute;left:60px;right:60px;top:620px;text-align:center;opacity:0}
+#hook .b{font-weight:900;font-size:96px;line-height:1.02;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#hook .y{color:#FFD23F}
+#names{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:40px}
+#names div{font-weight:900;font-size:36px;padding:14px 24px;border-radius:999px;border:4px solid rgba(255,255,255,.45);
+  background:rgba(7,22,62,.9);opacity:0}
+/* goal name card */
+#goal{position:absolute;left:60px;right:60px;bottom:430px;opacity:0;text-align:center}
+#goal .u{font-weight:900;font-size:78px;line-height:1.05;word-break:break-all;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#goal .s{font-weight:900;font-size:40px;color:#FFD23F;margin-top:14px;letter-spacing:.08em}
+#gol{position:absolute;left:0;right:0;top:470px;text-align:center;font-weight:900;font-size:190px;color:#FFD23F;
+  -webkit-text-stroke:12px #0D2557;paint-order:stroke fill;opacity:0}
+/* yesterday's correct guesses */
+#gs{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;
+  background:linear-gradient(180deg,rgba(6,18,44,.93),rgba(6,18,44,.98))}
+#gs .h{font-weight:900;font-size:50px;letter-spacing:.1em;color:#FFD23F;margin-bottom:14px}
+#gs .row{width:880px;background:rgba(10,30,80,.95);border:5px solid rgba(255,255,255,.3);border-radius:22px;padding:28px 26px;
+  text-align:center;font-weight:900;font-size:56px;word-break:break-all;opacity:0}
+#gs .f{font-weight:900;font-size:64px;color:#FFD23F;margin-top:20px;opacity:0}
+/* scorers list: the result line, then each club's scorers by minute */
+#sc{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;
+  background:linear-gradient(180deg,rgba(6,18,44,.93),rgba(6,18,44,.98))}
+#sc .res{display:flex;align-items:center;gap:24px;margin-bottom:60px}
+#sc .res .c{font-weight:900;font-size:44px;line-height:1.05;width:340px}
+#sc .res .cl{text-align:right}#sc .res .cr{text-align:left}
+#sc .res .n{font-weight:900;font-size:96px;color:#FFD23F;-webkit-text-stroke:10px #0D2557;paint-order:stroke fill}
+#sc .cols{display:flex;gap:22px;width:1010px}
+#sc .col{flex:1}
+#sc .row{display:flex;gap:16px;margin-bottom:22px;opacity:0;align-items:baseline}
+#sc .col.r .row{justify-content:flex-end}
+#sc .row .m{font-weight:900;font-size:38px;color:#FFD23F;min-width:92px}
+#sc .col.r .row .m{order:2;min-width:0;text-align:right}
+#sc .row .u{font-weight:900;font-size:36px;white-space:nowrap;line-height:1.1}
+#sc .fin{font-weight:900;font-size:66px;margin-top:40px;opacity:0;text-align:center;line-height:1.06}
+/* semifinal 2 */
+#sf2{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#06122c}
+#sf2 .t{font-weight:900;font-size:50px;letter-spacing:.12em;color:#cfe0ff}
+#sf2 .card{width:880px;border-radius:26px;padding:38px 30px;text-align:center;font-weight:900;font-size:72px;opacity:0}
+#sf2 .v{font-weight:900;font-size:56px;color:#FFD23F}
+#sf2 .d{font-weight:700;font-size:40px;color:#cfe0ff;margin-top:10px}
+/* CTA */
+#cta{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;
+  background:linear-gradient(180deg,#0a1b45 0%,#06122c 100%)}
+#cta .r{width:930px;border-radius:28px;background:rgba(10,30,80,.96);border:7px solid #1F4FB8;padding:38px 32px;text-align:center;opacity:0}
+#cta .r .h{font-weight:900;font-size:66px;line-height:1.06}
+#cta .r .s{font-weight:700;font-size:38px;color:#cfe0ff;margin-top:12px}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#06122c}
+#end img{width:260px}#end .t{font-weight:900;font-size:56px;letter-spacing:.14em}#end .s{font-weight:700;font-size:34px;color:#8fb0ee}
+#sub{position:absolute;left:70px;right:70px;bottom:230px;text-align:center;font-weight:900;font-size:50px;line-height:1.18;
+  -webkit-text-stroke:11px rgba(5,14,60,.92);paint-order:stroke fill}
+#sub i{opacity:.35;font-style:normal}
+
+#vote{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:linear-gradient(180deg,rgba(6,18,44,.93),rgba(6,18,44,.98))}
+#vote .h{font-weight:900;font-size:50px;letter-spacing:.1em;color:#FFD23F}
+#vote .vs{display:flex;gap:22px;width:960px}
+#vote .c{flex:1;border-radius:26px;padding:34px 18px;text-align:center;font-weight:900;font-size:56px;line-height:1.05;opacity:0}
+#vote .c b{display:block;font-size:150px;line-height:1;margin-top:14px}
+#vote .c span{display:block;font-weight:700;font-size:36px;margin-top:10px;color:#e6efff}
+#vote .tie{font-weight:900;font-size:56px;opacity:0}
+#vote .win{font-weight:900;font-size:78px;color:#FFD23F;text-align:center;line-height:1.05;opacity:0}
+#pt{position:absolute;left:60px;right:60px;top:110px;text-align:center;opacity:0;font-weight:900;font-size:62px;line-height:1.05;-webkit-text-stroke:11px #0D2557;paint-order:stroke fill}
+#pt span{color:#FFD23F}
+#bar{position:absolute;left:60px;right:60px;top:330px;opacity:0}
+#bar .t{font-weight:900;font-size:36px;letter-spacing:.12em;text-align:center;margin-bottom:14px;-webkit-text-stroke:8px #0D2557;paint-order:stroke fill}
+#bar .tr{height:62px;border-radius:999px;background:rgba(6,18,44,.85);border:6px solid #fff;overflow:hidden}
+#bar .fl{height:100%;width:0;background:linear-gradient(90deg,#1F4FB8,#5aa0ff)}
+#bar .n{display:flex;justify-content:space-between;font-weight:900;font-size:46px;margin-top:12px;-webkit-text-stroke:8px #0D2557;paint-order:stroke fill}
+#bar .n .y{color:#FFD23F}
+#left{position:absolute;left:0;right:0;top:560px;text-align:center;font-weight:900;font-size:150px;color:#FFD23F;-webkit-text-stroke:14px #0D2557;paint-order:stroke fill;opacity:0}
+#left small{display:block;font-size:50px;letter-spacing:.1em;color:#fff}
+#sc .cols{flex-direction:column-reverse;align-items:center;width:900px;gap:0}
+#sc .col{width:100%}#sc .col.r .row,#sc .col .row{justify-content:flex-start}
+#sc .col.r .row .m{order:0;min-width:92px;text-align:left}
+#goal .u{font-size:62px}
+</style></head><body><div id="stage">
+  <img id="plate"><div id="veil"></div>
+  <div id="bug"><div class="t w">DALER FC</div><div class="n" id="bugn">0 : 0</div><div class="t p">LOST BOYS</div></div>
+  <div id="min">1’</div>
+  <div id="gol">GOOOL!</div>
+  <div id="goal"><div class="u" id="gu">@username</div><div class="s" id="gsub"></div></div>
+  <div id="pt">3-LIGA<br><span>TAYYORGARLIGI</span></div>
+  <div id="bar"><div class="t">MASHQ STADIONI · MUXLISLAR</div><div class="tr"><div class="fl" id="fl2"></div></div>
+    <div class="n"><span id="bn">2 486</span><span class="y">3 000</span></div></div>
+  <div id="left">514<small>MUXLIS QOLDI</small></div>
+  <div id="sc">
+    <div class="res"><div class="c cl">DALER<br>FC</div><div class="n">2 — 1</div><div class="c cr">LOST<br>BOYS</div></div>
+    <div class="cols">
+      <div class="col l"><div class="row" id="s2"><div class="m">49’</div><div class="u">@085abdujabborov085</div></div>
+        <div class="row" id="s3"><div class="m">76’</div><div class="u">@_odilov_bm</div></div></div>
+      <div class="col r"><div class="row" id="s1"><div class="m">11’</div><div class="u">@_rambergenov_0212</div></div></div></div>
+    <div class="fin" id="sfin"><span style="color:#FFD23F">DALER FC</span><br>CHORAK FINALDA</div></div>
+  <div id="cta">
+    <div class="r" id="r1"><div class="h">OBUNA BO‘LING</div><div class="s">stadionni birga quramiz</div></div>
+    <div class="r" id="r2"><div class="h">3 000 GA YETAMIZ</div><div class="s">hozir 2 486 · yana 514</div></div>
+    <div class="r" id="r3"><div class="h">KEYINGI O‘YIN</div><div class="s">XUJUM FC — VOIDRAX</div></div></div>
+  <div id="end"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">MUXLISLAR KUBOGI</div><div class="s">3-liga tayyorgarligi · mashq stadioni</div></div>
+  <div id="flash"></div><div class="grain"></div><div id="sub"></div>
+</div>
+<script>
+window.END=38.5;
+const S=[
+ ["intro",0.0,3.9,"assets/intro.png",1.14,1.02,30,-20],
+ ["g11",3.9,7.6,"assets/g11.png",1.12,1.00,-30,10],
+ ["g49",7.6,10.4,"assets/g49.png",1.00,1.10,20,0],
+ ["g76",10.4,15.0,"assets/g76.png",1.12,1.02,30,-10],
+ ["cel",15.0,18.9,"assets/cel.png",1.00,1.10,0,20],
+ ["res",18.9,22.6,null,1,1,0,0],
+ ["prep",22.6,29.3,"assets/before.png",1.02,1.12,0,10],
+ ["cta",29.3,36.0,null,1,1,0,0],
+ ["end",36.0,38.5,null,1,1,0,0]];
+const GOALS={g11:["@_rambergenov_0212","11’ · LOST BOYS · CM"],g49:["@085abdujabborov085","49’ · DALER FC · ST"],g76:["@_odilov_bm","76’ · DALER FC · CM · G‘ALABA GOLI"]};
+const FL=[5.1,8.5,11.4];
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
+const $=s=>document.querySelector(s);
+function hide(){ for(const id of ["bug","min","goal","gol","sc","cta","end","pt","bar","left"]) $("#"+id).style.opacity=0;
+  for(const id of ["s1","s2","s3","sfin","r1","r2","r3"]) $("#"+id).style.opacity=0; }
+function subtitle(t){ let html="";
+  for(const b of (window.W||[])) if(t>=b.start-0.05&&t<=b.end+0.35)
+    for(const s of b.sents) if(t>=s.a-0.05&&t<=s.b+0.35)
+      html=s.words.map(w=>t>=w.a-0.02?w.w:`<i>${w.w}</i>`).join(" ");
+  $("#sub").innerHTML=html; }
+window.renderAt=function(t){
+  hide(); let seg=S[S.length-1];
+  for(const s of S) if(t>=s[1]&&t<s[2]){ seg=s; break; }
+  const [name,t0,t1,img,z0,z1,px,py]=seg, u=t-t0, k=cl(u/(t1-t0),0,1), p=$("#plate");
+  if(img){ p.style.opacity=1; p.src=img; const z=z0+(z1-z0)*k;
+    p.style.transform=`translate(-50%,-50%) scale(${z}) translate(${px*k}px,${py*k}px)`; } else p.style.opacity=0;
+  $("#veil").style.opacity=["g11","g49","g76","cel"].includes(name)?0.4:(name==="prep"?0.3:0);
+  let fl=0; for(const f of FL) fl=Math.max(fl,t>=f&&t<f+0.18?0.55*(1-(t-f)/0.18):0);
+  $("#flash").style.opacity=String(fl);
+  if(["intro","g11","g49","g76","cel"].includes(name)){
+    $("#bug").style.opacity="1";
+    const SCO={intro:"0 : 0",g11:"0 : 0",g49:"0 : 1",g76:"1 : 1",cel:"2 : 1"};
+    const MIN={intro:"1’",g11:"11’",g49:"49’",g76:"76’",cel:"90’"};
+    let sc=SCO[name];
+    if(name==="g11"&&u>1.2) sc="0 : 1"; if(name==="g49"&&u>0.9) sc="1 : 1"; if(name==="g76"&&u>1.0) sc="2 : 1";
+    $("#bugn").textContent=sc; $("#min").textContent=MIN[name]; $("#min").style.opacity="1"; }
+  if(false){}
+  else if(GOALS[name]){ const [un,sub2]=GOALS[name], late=name==="g11"?1.2:(name==="g49"?0.9:1.0);
+    if(u>late){ $("#goal").style.opacity=String(sm((u-late)/0.3)); $("#gu").textContent=un; $("#gsub").textContent=sub2;
+      $("#goal").style.transform=`scale(${1+0.06*Math.exp(-(u-late)*7)})`;
+      $("#gol").style.opacity=String(sm((u-late)/0.2)*(1-sm((u-late-0.9)/0.4)));
+      $("#gol").style.transform=`scale(${1+0.25*Math.exp(-(u-late)*8)})`; } }
+  else if(name==="res"){ $("#sc").style.opacity=String(sm(u/0.3));
+    [["s1",0.15],["s2",0.4],["s3",0.65]].forEach(([id,d])=>{ const q=sm((u-d)/0.26), left=id!=="s1";
+      $("#"+id).style.opacity=String(q); $("#"+id).style.transform=`translateX(${(1-q)*(left?-40:40)}px)`; });
+    $("#sfin").style.opacity=String(sm((u-1.4)/0.35)); }
+  else if(name==="prep"){ $("#pt").style.opacity=String(sm((u-0.2)/0.4));
+    $("#bar").style.opacity=String(sm((u-0.9)/0.4)); const v=2486*sm((u-1.0)/1.6);
+    $("#fl2").style.width=(v/3000*100)+"%"; $("#bn").textContent=Math.round(v).toString().replace(/(\d)(?=(\d{3})$)/,"$1 ");
+    $("#left").style.opacity=String(sm((u-3.0)/0.4)); $("#left").style.transform=`scale(${1+0.15*Math.exp(-(u-3.0)*6)})`; }
+  else if(name==="cta"){ $("#cta").style.opacity=String(sm(u/0.3));
+    [29.6,31.4,33.3].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
+  else if(name==="end"){ $("#end").style.opacity=String(sm(u/0.4)); }
+  subtitle(t);
+};
+window.ready=async function(){ await document.fonts.load("900 40px MZ"); await document.fonts.load("700 40px MZ"); await new Promise(r=>setTimeout(r,400)); };
+</script></body></html>
