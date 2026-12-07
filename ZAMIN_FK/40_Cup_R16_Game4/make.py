@@ -3,12 +3,12 @@ Order: node render_seq.js ; python3 prep_voice.py 1.0 ; node render.js video bui
 import json, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); Z = os.path.dirname(HERE)
 B, EXP, V = HERE + "/build", HERE + "/exports", HERE + "/voice"
-W = json.load(open(B + "/words.json")); END = 38.5
-CUT = [0.0, 3.9, 7.6, 10.4, 15.0, 18.9, 22.6, 29.3, 36.0]   # shot boundaries
+W = json.load(open(B + "/words.json")); END = 45.9
+CUT = [0.0, 3.9, 7.6, 10.4, 15.0, 18.9, 22.6, 30.0, 36.7, 43.4]   # shot boundaries
 KICK = [5.1, 8.5, 11.4]     # the four goals land here (white flash in the cut)
 SAVE = 11.4                            # the winning goal
 ROAR = 15.0                            # the winners run in
-CT   = [29.6, 31.4, 33.3]            # CTA rows
+CT   = [37.0, 38.8, 40.7]            # CTA rows
 ins, fc, mix, k = ["-i", B + "/silent.mp4"], [], [], 0
 def add(src, at, vol=1.0, pre="", lav=False):
     global k
@@ -51,6 +51,14 @@ open(EXP + "/caption.txt", "w", encoding="utf-8").write("""1/8 FINAL · 4-O‘YI
 ⚽ 76’ @_odilov_bm — DALER FC (CM)
 
 🔵 DALER FC — chorak finalda
+
+🏅 OXIRGI 48 SOATNING ENG FAOL 5 MUXLISI:
+1. @zuhriddinyuldashev13
+2. @muhammad_sobir_x7
+3. @leganes_tkm69
+4. @saydaliyev_quvonchbek
+5. @alijonov.cls
+Tabriklaymiz! 👏
 
 🏟️ 3-LIGAGA TAYYORGARLIK: MASHQ STADIONI
 3 000 muxlis kerak. Hozir: 2 486. Yana 514 qoldi.

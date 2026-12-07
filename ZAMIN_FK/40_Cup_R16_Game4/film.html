@@ -91,12 +91,29 @@ html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#ff
 #sc .col{width:100%}#sc .col.r .row,#sc .col .row{justify-content:flex-start}
 #sc .col.r .row .m{order:0;min-width:92px;text-align:left}
 #goal .u{font-size:62px}
+#top5{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;background:radial-gradient(circle at 50% 30%,#16337a 0%,#06122c 75%)}
+#top5 .h{font-weight:900;font-size:58px;line-height:1.05;text-align:center;color:#FFD23F;margin-bottom:6px}
+#top5 .h small{display:block;font-size:34px;letter-spacing:.14em;color:#cfe0ff;margin-top:8px}
+#top5 .r{width:940px;display:flex;align-items:center;gap:18px;border-radius:24px;background:rgba(10,30,80,.95);border:5px solid rgba(255,255,255,.28);padding:20px 24px;opacity:0}
+#top5 .r .no{flex:0 0 78px;height:78px;border-radius:50%;background:#1F4FB8;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:46px}
+#top5 .r .u{flex:1;font-weight:900;font-size:38px;word-break:break-all;line-height:1.05}
+#top5 .r .st{font-weight:700;font-size:26px;color:#cfe0ff;text-align:right;line-height:1.2;white-space:nowrap}
+#top5 .r.first{background:linear-gradient(120deg,#FFD23F,#ffb81f);color:#0D2557;border-color:#fff;padding:30px 24px}
+#top5 .r.first .no{background:#0D2557;color:#FFD23F}#top5 .r.first .u{font-size:44px}#top5 .r.first .st{color:#0D2557}
+#top5 .nb{font-weight:700;font-size:26px;color:#8fb0ee;margin-top:6px;opacity:0}
 </style></head><body><div id="stage">
   <img id="plate"><div id="veil"></div>
   <div id="bug"><div class="t w">DALER FC</div><div class="n" id="bugn">0 : 0</div><div class="t p">LOST BOYS</div></div>
   <div id="min">1’</div>
   <div id="gol">GOOOL!</div>
   <div id="goal"><div class="u" id="gu">@username</div><div class="s" id="gsub"></div></div>
+  <div id="top5"><div class="h">ENG FAOL 5 MUXLIS<small>OXIRGI 48 SOAT</small></div>
+    <div class="r first" id="t1"><div class="no">1</div><div class="u">@zuhriddinyuldashev13</div><div class="st">2 post<br>5 layk</div></div>
+    <div class="r" id="t2"><div class="no">2</div><div class="u">@muhammad_sobir_x7</div><div class="st">2 post<br>4 layk</div></div>
+    <div class="r" id="t3"><div class="no">3</div><div class="u">@leganes_tkm69</div><div class="st">2 post<br>2 layk</div></div>
+    <div class="r" id="t4"><div class="no">4</div><div class="u">@saydaliyev_quvonchbek</div><div class="st">1 post<br>11 layk</div></div>
+    <div class="r" id="t5"><div class="no">5</div><div class="u">@alijonov.cls</div><div class="st">1 post<br>4 layk</div></div>
+    <div class="nb" id="tn">spam sanalmaydi · virtual o‘yin mexanikasi</div></div>
   <div id="pt">3-LIGA<br><span>TAYYORGARLIGI</span></div>
   <div id="bar"><div class="t">MASHQ STADIONI · MUXLISLAR</div><div class="tr"><div class="fl" id="fl2"></div></div>
     <div class="n"><span id="bn">2 486</span><span class="y">3 000</span></div></div>
@@ -116,7 +133,7 @@ html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#ff
   <div id="flash"></div><div class="grain"></div><div id="sub"></div>
 </div>
 <script>
-window.END=38.5;
+window.END=45.9;
 const S=[
  ["intro",0.0,3.9,"assets/intro.png",1.14,1.02,30,-20],
  ["g11",3.9,7.6,"assets/g11.png",1.12,1.00,-30,10],
@@ -124,15 +141,16 @@ const S=[
  ["g76",10.4,15.0,"assets/g76.png",1.12,1.02,30,-10],
  ["cel",15.0,18.9,"assets/cel.png",1.00,1.10,0,20],
  ["res",18.9,22.6,null,1,1,0,0],
- ["prep",22.6,29.3,"assets/before.png",1.02,1.12,0,10],
- ["cta",29.3,36.0,null,1,1,0,0],
- ["end",36.0,38.5,null,1,1,0,0]];
+ ["top5",22.6,30.0,null,1,1,0,0],
+ ["prep",30.0,36.7,"assets/before.png",1.02,1.12,0,10],
+ ["cta",36.7,43.4,null,1,1,0,0],
+ ["end",43.4,45.9,null,1,1,0,0]];
 const GOALS={g11:["@_rambergenov_0212","11’ · LOST BOYS · CM"],g49:["@085abdujabborov085","49’ · DALER FC · ST"],g76:["@_odilov_bm","76’ · DALER FC · CM · G‘ALABA GOLI"]};
 const FL=[5.1,8.5,11.4];
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
 const $=s=>document.querySelector(s);
-function hide(){ for(const id of ["bug","min","goal","gol","sc","cta","end","pt","bar","left"]) $("#"+id).style.opacity=0;
-  for(const id of ["s1","s2","s3","sfin","r1","r2","r3"]) $("#"+id).style.opacity=0; }
+function hide(){ for(const id of ["bug","min","goal","gol","sc","cta","end","pt","bar","left","top5"]) $("#"+id).style.opacity=0;
+  for(const id of ["s1","s2","s3","sfin","r1","r2","r3","t1","t2","t3","t4","t5","tn"]) $("#"+id).style.opacity=0; }
 function subtitle(t){ let html="";
   for(const b of (window.W||[])) if(t>=b.start-0.05&&t<=b.end+0.35)
     for(const s of b.sents) if(t>=s.a-0.05&&t<=s.b+0.35)
@@ -164,12 +182,15 @@ window.renderAt=function(t){
     [["s1",0.15],["s2",0.4],["s3",0.65]].forEach(([id,d])=>{ const q=sm((u-d)/0.26), left=id!=="s1";
       $("#"+id).style.opacity=String(q); $("#"+id).style.transform=`translateX(${(1-q)*(left?-40:40)}px)`; });
     $("#sfin").style.opacity=String(sm((u-1.4)/0.35)); }
+  else if(name==="top5"){ $("#top5").style.opacity=String(sm(u/0.3));
+    [["t5",0.6],["t4",1.1],["t3",1.6],["t2",2.1],["t1",3.4]].forEach(([id,d])=>{ const q=sm((u-d)/0.35); $("#"+id).style.opacity=String(q); $("#"+id).style.transform=`translateX(${(1-q)*-60}px) scale(${id==="t1"?1+0.05*Math.exp(-(u-d)*5):1})`; });
+    $("#tn").style.opacity=String(sm((u-4.4)/0.4)); }
   else if(name==="prep"){ $("#pt").style.opacity=String(sm((u-0.2)/0.4));
     $("#bar").style.opacity=String(sm((u-0.9)/0.4)); const v=2486*sm((u-1.0)/1.6);
     $("#fl2").style.width=(v/3000*100)+"%"; $("#bn").textContent=Math.round(v).toString().replace(/(\d)(?=(\d{3})$)/,"$1 ");
     $("#left").style.opacity=String(sm((u-3.0)/0.4)); $("#left").style.transform=`scale(${1+0.15*Math.exp(-(u-3.0)*6)})`; }
   else if(name==="cta"){ $("#cta").style.opacity=String(sm(u/0.3));
-    [29.6,31.4,33.3].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
+    [37.0,38.8,40.7].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
   else if(name==="end"){ $("#end").style.opacity=String(sm(u/0.4)); }
   subtitle(t);
 };

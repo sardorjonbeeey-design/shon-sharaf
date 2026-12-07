@@ -43,22 +43,34 @@ O‘yin tugadi.
 3-liga tayyorgarligi davom etmoqda!
 
 12
-00:00:22,700 --> 00:00:24,996
-Mashq stadioni: uch ming muxlis kerak.
+00:00:22,800 --> 00:00:26,127
+Oxirgi qirq sakkiz soatning eng faol besh muxlisi!
 
 13
-00:00:25,016 --> 00:00:27,360
-Hozir — ikki ming to‘rt yuz sakson olti.
+00:00:26,147 --> 00:00:29,000
+Birinchi o‘rin — Zuhriddin Yuldashev o‘n uch.
 
 14
-00:00:27,380 --> 00:00:29,107
-Yana besh yuz o‘n to‘rt.
+00:00:29,020 --> 00:00:30,092
+Tabriklaymiz!
 
 15
-00:00:29,400 --> 00:00:32,005
-Obuna bo‘ling — stadionni birga quramiz.
+00:00:30,200 --> 00:00:32,496
+Mashq stadioni: uch ming muxlis kerak.
 
 16
-00:00:32,059 --> 00:00:35,096
+00:00:32,516 --> 00:00:34,860
+Hozir — ikki ming to‘rt yuz sakson olti.
+
+17
+00:00:34,880 --> 00:00:36,607
+Yana besh yuz o‘n to‘rt.
+
+18
+00:00:36,900 --> 00:00:39,505
+Obuna bo‘ling — stadionni birga quramiz.
+
+19
+00:00:39,559 --> 00:00:42,596
 Keyingi o‘yin: Xujum Fc — Voidrax.
 
