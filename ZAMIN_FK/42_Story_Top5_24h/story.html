@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;font-family:MZ;color:#fff;background:#06122c;overflow:hidden;position:relative}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.6) saturate(1);transform:scale(1.08)}
+#tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,18,44,.85),rgba(6,18,44,.25) 35%,rgba(6,18,44,.55) 65%,rgba(6,18,44,.95))}
+.crest{position:absolute;top:150px;left:50%;transform:translateX(-50%);width:150px}
+.kick{position:absolute;top:322px;left:0;right:0;text-align:center;font-weight:700;font-size:28px;letter-spacing:.34em;color:#cfe0ff}
+.h1{position:absolute;top:370px;left:0;right:0;text-align:center;font-weight:900;font-size:92px;line-height:.98;color:#FFD23F;text-shadow:0 6px 0 #0D2557}
+.h2{position:absolute;top:572px;left:0;right:0;text-align:center;font-weight:900;font-size:46px;letter-spacing:.08em;color:#fff}
+.list{position:absolute;left:70px;right:70px;top:670px;height:880px;display:flex;flex-direction:column;gap:18px}
+.row{flex:1;display:flex;align-items:center;gap:26px;padding:0 34px;border-radius:30px;background:linear-gradient(100deg,rgba(31,79,184,.92),rgba(13,37,87,.92));border:5px solid rgba(255,255,255,.35)}
+.row.first{background:linear-gradient(100deg,#FFD23F,#f2a900);border:5px solid #fff;color:#0D2557}
+.n{width:84px;height:84px;border-radius:50%;background:#FFD23F;color:#0D2557;font-weight:900;font-size:50px;display:flex;align-items:center;justify-content:center;flex:none}
+.first .n{background:#0D2557;color:#FFD23F}
+.u{font-weight:900;font-size:46px;line-height:1.05;word-break:break-all;flex:1}
+.pt{font-weight:900;font-size:30px;opacity:.85;flex:none}
+.foot{position:absolute;left:0;right:0;bottom:200px;text-align:center;font-weight:900;font-size:40px;color:#FFD23F;-webkit-text-stroke:8px #0D2557;paint-order:stroke fill}
+.sub{position:absolute;left:0;right:0;bottom:140px;text-align:center;font-weight:700;font-size:24px;color:#9fb8ee}
+</style></head><body>
+<img id="bg" src="assets/stadium.png"><div id="tint"></div>
+<img class="crest" src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png">
+<div class="kick">ZAMIN FK · VIRTUAL KLUB</div>
+<div class="h1">ENG FAOL<br>MUXLISLAR</div>
+<div class="h2">OXIRGI KUN · TOP 5</div>
+<div class="list" id="list"></div>
+<div class="foot">Rahmat, jamoa! 💙</div>
+<div class="sub">virtual o‘yin mexanikasi · @fk_zamin</div>
+<script>
+const U=["zuhriddinyuldashev13","alijonov.cls","leganes_tkm69","boboyeva927","muhammad_sobir_x7"];
+document.getElementById("list").innerHTML=U.map((u,i)=>`<div class="row${i?"":" first"}"><div class="n">${i+1}</div><div class="u">@${u}</div>${i?"":'<div class="pt">★ №1</div>'}</div>`).join("");
+</script></body></html>
