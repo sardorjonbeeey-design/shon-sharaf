@@ -1,0 +1,42 @@
+{
+ "seed": 20261208,
+ "home": "XUJUM FC",
+ "away": "VOIDRAX",
+ "result": [
+  2,
+  1
+ ],
+ "winner": "XUJUM FC",
+ "goals": [
+  {
+   "min": 18,
+   "club": "VOIDRAX",
+   "pos": "ST",
+   "u": "@vip.rajabboyvv",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "min": 49,
+   "club": "XUJUM FC",
+   "pos": "RW",
+   "u": "@abdurashid0798",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "min": 51,
+   "club": "XUJUM FC",
+   "pos": "LW",
+   "u": "@madsadjon5",
+   "score": [
+    2,
+    1
+   ]
+  }
+ ]
+}
