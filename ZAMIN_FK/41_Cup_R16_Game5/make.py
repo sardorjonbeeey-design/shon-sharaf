@@ -3,12 +3,12 @@ Order: node render_seq.js ; python3 prep_voice.py 1.0 ; node render.js video bui
 import json, os, subprocess
 HERE = os.path.dirname(os.path.abspath(__file__)); Z = os.path.dirname(HERE)
 B, EXP, V = HERE + "/build", HERE + "/exports", HERE + "/voice"
-W = json.load(open(B + "/words.json")); END = 45.9
-CUT = [0.0, 3.9, 7.6, 10.4, 15.0, 18.9, 22.6, 30.0, 36.7, 43.4]   # shot boundaries
+W = json.load(open(B + "/words.json")); END = 46.8
+CUT = [0.0, 3.9, 7.6, 10.4, 15.0, 18.9, 22.6, 30.6, 37.6, 44.3]   # shot boundaries
 KICK = [5.1, 8.5, 11.4]     # the four goals land here (white flash in the cut)
 SAVE = 11.4                            # the winning goal
 ROAR = 15.0                            # the winners run in
-CT   = [37.0, 38.8, 40.7]            # CTA rows
+CT   = [37.9, 39.7, 41.6]            # CTA rows
 ins, fc, mix, k = ["-i", B + "/silent.mp4"], [], [], 0
 def add(src, at, vol=1.0, pre="", lav=False):
     global k

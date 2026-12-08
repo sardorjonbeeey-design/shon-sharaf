@@ -133,7 +133,7 @@ html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#ff
   <div id="flash"></div><div class="grain"></div><div id="sub"></div>
 </div>
 <script>
-window.END=45.9;
+window.END=46.8;
 const S=[
  ["intro",0.0,3.9,"assets/intro.png",1.14,1.02,30,-20],
  ["g18",3.9,7.6,"assets/g18.png",1.12,1.00,-30,10],
@@ -141,10 +141,10 @@ const S=[
  ["g51",10.4,15.0,"assets/g51.png",1.12,1.02,30,-10],
  ["cel",15.0,18.9,"assets/cel.png",1.00,1.10,0,20],
  ["res",18.9,22.6,null,1,1,0,0],
- ["top5",22.6,30.0,null,1,1,0,0],
- ["prep",30.0,36.7,"assets/before.png",1.02,1.12,0,10],
- ["cta",36.7,43.4,null,1,1,0,0],
- ["end",43.4,45.9,null,1,1,0,0]];
+ ["top5",22.6,30.6,null,1,1,0,0],
+ ["prep",30.6,37.6,"assets/before.png",1.02,1.12,0,10],
+ ["cta",37.6,44.3,null,1,1,0,0],
+ ["end",44.3,46.8,null,1,1,0,0]];
 const GOALS={g18:["@vip.rajabboyvv","18’ · VOIDRAX · ST"],g49:["@abdurashid0798","49’ · XUJUM FC · RW"],g51:["@madsadjon5","51’ · XUJUM FC · LW · G‘ALABA GOLI"]};
 const FL=[5.1,8.5,11.4];
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
@@ -190,7 +190,7 @@ window.renderAt=function(t){
     $("#fl2").style.width=(v/3000*100)+"%"; $("#bn").textContent=Math.round(v).toString().replace(/(\d)(?=(\d{3})$)/,"$1 ");
     $("#left").style.opacity=String(sm((u-3.0)/0.4)); $("#left").style.transform=`scale(${1+0.15*Math.exp(-(u-3.0)*6)})`; }
   else if(name==="cta"){ $("#cta").style.opacity=String(sm(u/0.3));
-    [37.0,38.8,40.7].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
+    [37.9,39.7,41.6].forEach((c,i)=>{ const q=sm((t-c)/0.3); $("#r"+(i+1)).style.opacity=String(q); $("#r"+(i+1)).style.transform=`translateY(${(1-q)*40}px)`; }); }
   else if(name==="end"){ $("#end").style.opacity=String(sm(u/0.4)); }
   subtitle(t);
 };
