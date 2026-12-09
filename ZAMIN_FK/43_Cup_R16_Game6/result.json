@@ -1,0 +1,42 @@
+{
+ "seed": 20261209,
+ "home": "CLUB JUNIORS",
+ "away": "UNITED KIDS",
+ "result": [
+  1,
+  2
+ ],
+ "winner": "VOIDRAX",
+ "goals": [
+  {
+   "min": 25,
+   "club": "UNITED KIDS",
+   "pos": "LW",
+   "u": "@dinamo_fan_27_72",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "min": 26,
+   "club": "UNITED KIDS",
+   "pos": "ST",
+   "u": "@_abdubasirov_lvl",
+   "score": [
+    0,
+    2
+   ]
+  },
+  {
+   "min": 49,
+   "club": "CLUB JUNIORS",
+   "pos": "CM",
+   "u": "@aralovamahsuda",
+   "score": [
+    1,
+    2
+   ]
+  }
+ ]
+}
