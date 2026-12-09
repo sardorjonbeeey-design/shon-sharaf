@@ -1,0 +1,32 @@
+{
+ "seed": 20261210,
+ "home": "BLACK STAR",
+ "away": "IJTIMOYAT FC",
+ "result": [
+  2,
+  0
+ ],
+ "winner": "BLACK STAR",
+ "goals": [
+  {
+   "min": 21,
+   "club": "BLACK STAR",
+   "pos": "LW",
+   "u": "@ahmadov._.1",
+   "score": [
+    1,
+    0
+   ]
+  },
+  {
+   "min": 29,
+   "club": "BLACK STAR",
+   "pos": "LW",
+   "u": "@ahmadov._.1",
+   "score": [
+    2,
+    0
+   ]
+  }
+ ]
+}
