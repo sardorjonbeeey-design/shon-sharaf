@@ -1,0 +1,24 @@
+{
+ "seed": 20261211,
+ "home": "BURGUT TEAM",
+ "away": "GLADIATOR FC",
+ "result": [
+  1,
+  0
+ ],
+ "stage": "90",
+ "pens": null,
+ "winner": "BURGUT TEAM",
+ "goals": [
+  {
+   "min": 22,
+   "club": "BURGUT TEAM",
+   "pos": "LW",
+   "u": "@_erkinboyevich_012",
+   "score": [
+    1,
+    0
+   ]
+  }
+ ]
+}
