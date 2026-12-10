@@ -1,0 +1,103 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#050d22;font-family:MZ;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 18%,#1b3f94 0%,#0a1a45 45%,#050d22 85%)}
+#beams{position:absolute;left:50%;top:-300px;width:2400px;height:2400px;margin-left:-1200px;opacity:.28;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,rgba(255,210,63,.55) 0deg 6deg,transparent 6deg 30deg);
+  -webkit-mask:radial-gradient(circle at 50% 50%,#000 0,transparent 55%);mask:radial-gradient(circle at 50% 50%,#000 0,transparent 55%)}
+#grid{position:absolute;inset:0;opacity:.10;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:60px 60px}
+.head{position:absolute;left:0;right:0;top:70px;text-align:center}
+.head img{width:120px}
+.head .k{font-weight:700;font-size:28px;letter-spacing:.34em;color:#cfe0ff;margin-top:6px}
+.head .t{font-weight:900;font-size:104px;line-height:.95;color:#FFD23F;text-shadow:0 8px 0 #0D2557;margin-top:10px}
+.head .s{font-weight:900;font-size:50px;letter-spacing:.2em;margin-top:8px}
+.card{position:absolute;width:470px;height:250px;border-radius:30px;background:linear-gradient(160deg,rgba(31,79,184,.95),rgba(13,37,87,.97));
+  border:6px solid rgba(255,255,255,.35);padding:16px 18px;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.card .tag{font-weight:900;font-size:26px;letter-spacing:.2em;color:#FFD23F;margin-bottom:8px}
+.pl{height:78px;border-radius:18px;background:rgba(5,13,34,.75);display:flex;align-items:center;gap:14px;padding:0 16px;font-weight:900;font-size:36px;margin-bottom:10px;white-space:nowrap;overflow:hidden}
+.pl b{flex:0 0 46px;height:46px;border-radius:50%;background:#FFD23F;color:#0D2557;display:flex;align-items:center;justify-content:center;font-size:24px}
+.pl.q{color:rgba(255,255,255,.35)}.pl.q b{background:rgba(255,255,255,.2);color:rgba(255,255,255,.5)}
+.sf{height:180px}.sf .pl{height:56px;font-size:26px;color:rgba(255,255,255,.55);margin-bottom:8px}
+.sf .tag{font-size:24px}
+#fin{position:absolute;left:290px;width:500px;top:1300px;height:262px;border-radius:30px;text-align:center;border:7px solid #FFD23F;
+  background:linear-gradient(160deg,#16337a,#0a1a45);padding-top:22px;box-shadow:0 0 60px rgba(255,210,63,.35)}
+#fin img{width:96px}#fin .t{font-weight:900;font-size:68px;color:#FFD23F;letter-spacing:.14em;line-height:1}#fin .s{font-weight:700;font-size:26px;color:#cfe0ff;margin-top:6px}
+.ln{position:absolute;background:rgba(255,210,63,.35);width:6px;border-radius:3px}
+.hl{position:absolute;height:6px;background:rgba(255,210,63,.35);border-radius:3px}
+#veil{position:absolute;inset:0;background:rgba(3,8,22,.88);opacity:0}
+#slam{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px}
+#slam .n{font-weight:900;font-size:40px;letter-spacing:.3em;color:#FFD23F}
+#slam .t{width:920px;border-radius:34px;padding:64px 20px;text-align:center;font-weight:900;font-size:104px;line-height:1;border:8px solid #fff}
+#slam .a{background:linear-gradient(120deg,#1F4FB8,#0D2557)}#slam .b{background:linear-gradient(120deg,#8b1e2f,#4a0f1a)}
+#slam .v{font-weight:900;font-size:64px;color:#FFD23F}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#bar{position:absolute;left:60px;right:60px;bottom:90px}
+#bar .l{display:flex;justify-content:space-between;font-weight:900;font-size:30px;margin-bottom:10px}#bar .l b{color:#FFD23F}
+#bar .tr{height:34px;border-radius:999px;background:rgba(255,255,255,.12);border:4px solid #fff;overflow:hidden}
+#bar .fl{height:100%;width:90.4%;background:linear-gradient(90deg,#1F4FB8,#5aa0ff)}
+#sub{position:absolute;left:70px;right:70px;bottom:230px;text-align:center;font-weight:900;font-size:48px;line-height:1.18;-webkit-text-stroke:11px rgba(5,14,60,.92);paint-order:stroke fill}
+#sub i{opacity:.35;font-style:normal}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#06122c}
+#end img{width:260px}#end .t{font-weight:900;font-size:56px;letter-spacing:.14em}#end .s{font-weight:700;font-size:34px;color:#8fb0ee}
+</style></head><body><div id="stage"><div id="beams"></div><div id="grid"></div>
+<div class="head"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="k">ZAMIN FK · MUXLISLAR KUBOGI</div><div class="t">CHORAK FINAL</div><div class="s">QUR‘A</div></div>
+<div id="lines"></div><div id="cards"></div>
+<div id="fin"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">FINAL</div><div class="s">kubok uchun</div></div>
+<div id="bar"><div class="l"><span>3-LIGAGA MASHQ STADIONI</span><b>2 712 / 3 000</b></div><div class="tr"><div class="fl"></div></div></div>
+<div id="veil"></div>
+<div id="slam"><div class="n" id="sn">1-JUFTLIK</div><div class="t a" id="sa">A</div><div class="v">VS</div><div class="t b" id="sb">B</div></div>
+<div id="flash"></div><div id="sub"></div>
+<div id="end"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">MUXLISLAR KUBOGI</div><div class="s">chorak final · tez orada</div></div></div>
+<script>
+window.END=25.6;
+const P=[["BURGUT TEAM","DALER FC"],["UNITED KIDS","INSTA FC"],["LEGENDS FC","BLACK STAR"],["UZBEK LIONS","XUJUM FC"]];
+const T=[4.0,7.4,10.8,14.2];            // slam start for each pair (voice-synced)
+const POS=[[50,450],[50,750],[560,450],[560,750]];
+const SFP=[[50,1050],[560,1050]];
+let h="",l="";
+P.forEach((p,i)=>{ const [x,y]=POS[i];
+  h+=`<div class="card" id="c${i}" style="left:${x}px;top:${y}px"><div class="tag">${i+1}-JUFTLIK</div>
+   <div class="pl q" id="c${i}a"><b>?</b><span>?</span></div><div class="pl q" id="c${i}b"><b>?</b><span>?</span></div></div>`; });
+SFP.forEach((p,i)=>{ const [x,y]=p; h+=`<div class="card sf" id="s${i}" style="left:${x}px;top:${y}px"><div class="tag">YARIM FINAL ${i+1}</div>
+   <div class="pl"><span>${2*i+1}-juftlik g‘olibi</span></div><div class="pl"><span>${2*i+2}-juftlik g‘olibi</span></div></div>`; });
+document.getElementById("cards").innerHTML=h;
+// connectors: QF cards -> SF cards -> FINAL
+l+=`<div class="ln" style="left:282px;top:1000px;height:50px"></div><div class="ln" style="left:792px;top:1000px;height:50px"></div>`;
+l+=`<div class="ln" style="left:282px;top:1230px;height:70px"></div><div class="ln" style="left:792px;top:1230px;height:70px"></div>`;
+l+=`<div class="hl" style="left:282px;top:1262px;width:516px"></div>`;
+document.getElementById("lines").innerHTML=l;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
+const $=s=>document.querySelector(s), ini=n=>n.split(" ").map(w=>w[0]).join("").slice(0,2);
+function subtitle(t){ let html="";
+  for(const b of (window.W||[])) if(t>=b.start-0.05&&t<=b.end+0.35)
+    for(const s of b.sents) if(t>=s.a-0.05&&t<=s.b+0.35)
+      html=s.words.map(w=>t>=w.a-0.02?w.w:`<i>${w.w}</i>`).join(" ");
+  $("#sub").innerHTML=html; }
+window.renderAt=function(t){
+  $("#beams").style.transform=`rotate(${t*9}deg)`;
+  // cards appear
+  P.forEach((p,i)=>{ const e=$("#c"+i), a=$("#c"+i+"a"), b=$("#c"+i+"b"), rev=t>=T[i]+2.2;
+    const q=sm((t-0.4-i*0.12)/0.5); e.style.opacity=q; e.style.transform=`translateY(${(1-q)*40}px) scale(${rev&&t<T[i]+2.9?1+0.08*Math.sin((t-T[i]-2.2)/0.7*Math.PI):1})`;
+    e.style.borderColor=rev?"#FFD23F":"rgba(255,255,255,.35)";
+    for(const [el,nm] of [[a,p[0]],[b,p[1]]]){ el.className="pl"+(rev?"":" q"); el.innerHTML=`<b>${rev?ini(nm):"?"}</b><span>${rev?nm:"?"}</span>`; } });
+  SFP.forEach((p,i)=>{ const q=sm((t-1.4-i*0.15)/0.5); $("#s"+i).style.opacity=q; });
+  $("#fin").style.opacity=sm((t-1.9)/0.5);
+  // slam overlay for the active pair
+  let on=-1,u=0; P.forEach((p,i)=>{ if(t>=T[i]&&t<T[i]+2.4){on=i;u=t-T[i];} });
+  if(on>=0){ const a=sm(u/0.2)*(1-sm((u-2.0)/0.4));
+    $("#veil").style.opacity=a*0.9; $("#slam").style.opacity=a;
+    $("#sn").textContent=(on+1)+"-JUFTLIK"; $("#sa").textContent=P[on][0]; $("#sb").textContent=P[on][1];
+    $("#sa").style.transform=`translateX(${(1-sm(u/0.35))*-900}px)`; $("#sb").style.transform=`translateX(${(1-sm((u-0.25)/0.35))*900}px)`;
+    $("#flash").style.opacity=u<0.15?0.5*(1-u/0.15):(u>0.25&&u<0.42?0.4*(1-(u-0.25)/0.17):0);
+  } else { $("#veil").style.opacity=0; $("#slam").style.opacity=0; $("#flash").style.opacity=0; }
+  // finale pulse on the whole bracket
+  const fp=t>=17.8&&t<23.2?0.5+0.5*Math.sin((t-17.8)*4):0;
+  $("#fin").style.boxShadow=`0 0 ${40+fp*60}px rgba(255,210,63,${0.35+fp*0.4})`;
+  document.querySelectorAll(".ln,.hl").forEach(e=>e.style.background=`rgba(255,210,63,${0.35+(t>=17.8?0.4*fp+0.2:0)})`);
+  $("#end").style.opacity=sm((t-23.2)/0.4);
+  subtitle(t);
+};
+window.ready=async function(){ await document.fonts.load("900 40px MZ"); await document.fonts.load("700 40px MZ"); await new Promise(r=>setTimeout(r,400)); };
+</script></body></html>

@@ -1,0 +1,36 @@
+1
+00:00:00,250 --> 00:00:01,282
+Sakkiz klub.
+
+2
+00:00:01,302 --> 00:00:02,372
+To‘rtta juftlik.
+
+3
+00:00:02,392 --> 00:00:03,980
+Chorak final qur‘asi!
+
+4
+00:00:04,000 --> 00:00:07,380
+Birinchi juftlik: Burgut Team — Daler Fc.
+
+5
+00:00:07,400 --> 00:00:10,780
+Ikkinchi juftlik: United Kids — Insta Fc.
+
+6
+00:00:10,800 --> 00:00:14,180
+Uchinchi juftlik: Legends Fc — Black Star.
+
+7
+00:00:14,200 --> 00:00:17,646
+To‘rtinchi juftlik: Uzbek Lions — Xujum Fc.
+
+8
+00:00:17,800 --> 00:00:20,138
+Yarim finalga yo‘l shu yerdan boshlanadi.
+
+9
+00:00:20,158 --> 00:00:22,758
+Obuna bo‘ling — birinchi o‘yin tez orada!
+
