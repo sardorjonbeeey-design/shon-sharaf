@@ -14,3 +14,6 @@ firecrawl_search (news, tbs=qdr:d): "Uzbekistan football", "O'zbekiston terma ja
 3. Lokomotiv win Uzbekistan Cup (kursiv.media, 3 h; Uzbek) -> 6, pending 2nd source.
 4. Real Madrid/Barca/Chelsea race for Ruben Dias if Man City relegated (goal.com, transfermarkt) -> 7.
 Dropped: Sindarov chess title (not football), Cuper leaving (unclear), ACL Neftchi (3 days old), UEFA Youth League, ticket packages.
+## Photo policy (v1)
+Real photos only from openly licensed sources (Wikimedia Commons: CC0 / CC BY / CC BY-SA). Always credit on the slide: "Foto: <author>, <licence>, Wikimedia Commons". CC BY-SA: credit + link + same licence; no editing that implies endorsement. Agency/press photos (Getty, Reuters, club media) are NOT usable even with credit. Fallback: club-neutral designed cards.
+Candidates found: File:Khusanov ASSE RCL 2425.jpg (CC0), File:Abdukodir Khusanov.jpg (CC BY 4.0, olympic.uz), File:Erling Haaland 2023.jpg (CC BY-SA 4.0, Jacek Stanislawek). Fetch blocked: Wikimedia rate-limits the shared proxy IP (HTTP 429 / error page).
