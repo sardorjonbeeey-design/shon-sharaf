@@ -8,27 +8,31 @@
   },
   {
    "t": "facts",
-   "title": "NIMA BO‘LDI",
+   "title": "NIMA BO‘LDI?",
    "facts": [
     [
      "0",
-     "bitta ham g‘alaba — butun hafta"
+     "Angliyaning 5 ta klubi bu hafta bitta ham o‘yinda yutmadi"
     ],
     [
-     "8",
-     "Liverpool — top-8 dagi yagona ingliz"
+     "4",
+     "gol: Real Madrid Arsenalga shuncha gol urdi"
     ],
     [
-     "La Liga",
-     "Real Madrid Arsenalga katta hisobda yutdi"
+     "11",
+     "yil ichida birinchi marta shunday bo‘ldi"
     ]
    ],
-   "src": "AS, Dongqiudi, Bozeman Chronicle (11 dekabr)"
+   "src": "AS, Dongqiudi, Bozeman Chronicle · 11-dekabr"
   },
   {
    "t": "ask",
-   "big": "ENG KUCHLI<br>LIGA QAYSI?",
-   "mid": "1 — Premier League · 2 — La Liga 👇"
+   "big": "ENG KUCHLI LIGA QAYSI?",
+   "opts": [
+    "Premier League",
+    "La Liga"
+   ],
+   "mid": "Izohga 1 yoki 2 yozing 👇"
   }
  ],
  "photo": "../photos/ucl_night_allianz.jpg",

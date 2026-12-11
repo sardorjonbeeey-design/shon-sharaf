@@ -11,8 +11,10 @@ html,body{width:1080px;height:1350px;font-family:MZ;color:#fff;background:#06122
 .main{position:absolute;left:70px;right:70px;top:200px;bottom:180px;display:flex;flex-direction:column;justify-content:center;gap:34px}
 .big{font-weight:900;font-size:104px;line-height:1.0;color:#FFD23F;text-shadow:0 6px 0 #0D2557}
 .mid{font-weight:900;font-size:60px;line-height:1.1}
-.fact{display:flex;gap:24px;align-items:center;padding:30px 34px;border-radius:28px;background:linear-gradient(100deg,rgba(31,79,184,.92),rgba(13,37,87,.92));border:4px solid rgba(255,255,255,.3);font-weight:700;font-size:40px;line-height:1.2}
-.fact b{font-size:64px;color:#FFD23F;font-weight:900;flex:none;min-width:150px}
+.fact{display:flex;gap:28px;align-items:center;padding:30px 34px;border-radius:28px;background:rgba(6,18,44,.78);border:4px solid rgba(255,210,63,.55);font-weight:700;font-size:44px;line-height:1.18}
+.fact b{font-size:84px;color:#FFD23F;font-weight:900;flex:none;width:210px;text-align:center;line-height:1}
+.opt{display:flex;gap:28px;align-items:center;padding:34px 38px;border-radius:30px;background:rgba(6,18,44,.8);border:5px solid #FFD23F;font-weight:900;font-size:54px}
+.opt i{font-style:normal;width:96px;height:96px;border-radius:50%;background:#FFD23F;color:#0D2557;display:flex;align-items:center;justify-content:center;font-size:62px;flex:none}
 .src{position:absolute;left:70px;right:70px;bottom:128px;font-weight:700;font-size:24px;color:#9fb8ee}
 .foot{position:absolute;left:0;right:0;bottom:56px;text-align:center;font-weight:700;font-size:26px;color:#9fb8ee}
 .dots{position:absolute;right:70px;bottom:56px;font-weight:900;font-size:26px;color:#FFD23F}
@@ -25,9 +27,9 @@ const q=new URLSearchParams(location.search);const D=window.POST;const i=+q.get(
 let h="";
 if(s.t=="hook")h=`<div class="pill">${s.pill}</div><div class="big">${s.big}</div><div class="mid">${s.mid||""}</div>`;
 if(s.t=="facts")h=`<div class="mid" style="color:#FFD23F">${s.title}</div>`+s.facts.map(f=>`<div class="fact"><b>${f[0]}</b><span>${f[1]}</span></div>`).join("");
-if(s.t=="ask")h=`<div class="pill">KIM HAQ?</div><div class="big">${s.big}</div><div class="mid">${s.mid}</div>`;
+if(s.t=="ask")h=`<div class="pill">KIM HAQ?</div><div class="big" style="font-size:88px">${s.big}</div>`+(s.opts||[]).map((o,k)=>`<div class="opt"><i>${k+1}</i>${o}</div>`).join("")+`<div class="mid" style="font-size:46px">${s.mid}</div>`;
 document.getElementById("m").innerHTML=h;
-if(D.photo){const b=document.getElementById("bg");b.src=D.photo;b.style.filter=i==0?"brightness(.75)":"blur(14px) brightness(.45)";b.style.objectPosition="center 30%";document.getElementById("tint").style.background=i==0?"linear-gradient(180deg,rgba(6,18,44,.55),rgba(6,18,44,.15) 30%,rgba(6,18,44,.75) 62%,rgba(6,18,44,.97))":"linear-gradient(180deg,rgba(6,18,44,.85),rgba(6,18,44,.6))";if(i==0)document.getElementById("m").style.justifyContent="flex-end";document.getElementById("c").textContent="Foto: "+D.credit}
+if(D.photo){const b=document.getElementById("bg");b.src=D.photo;b.style.filter=i==0?"brightness(.75)":"blur(6px) brightness(.55)";b.style.objectPosition="center 30%";document.getElementById("tint").style.background=i==0?"linear-gradient(180deg,rgba(6,18,44,.55),rgba(6,18,44,.15) 30%,rgba(6,18,44,.75) 62%,rgba(6,18,44,.97))":"linear-gradient(180deg,rgba(6,18,44,.8),rgba(6,18,44,.45) 40%,rgba(6,18,44,.85))";if(i==0)document.getElementById("m").style.justifyContent="flex-end";document.getElementById("c").textContent="Foto: "+D.credit}
 document.getElementById("s").textContent=s.src?"Manba: "+s.src:"";
 document.getElementById("d").textContent=(i+1)+" / "+n;
 </script></body></html>
