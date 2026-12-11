@@ -1,9 +1,9 @@
 # News filter v1 (ZAMIN FK -> football analysis page)
-Focus: (A) Uzbek football incl. Uzbek players/clubs/national team in international tournaments (AFC CL Elite, World Cup qualifiers, European clubs); (B) main clubs: Real Madrid, Barcelona, Man City, Liverpool, Arsenal, Man United, Chelsea, Bayern, PSG + Messi/Ronaldo.
-## Hard drops
+Focus: (A) Uzbek football incl. Uzbek players/clubs/national team in international tournaments (AFC CL Elite, World Cup qualifiers) AND Uzbek players in ANY foreign league (Europe, Russia, Turkey, Gulf, Asia, MLS...): Shomurodov, Khusanov, Fayzullaev, Urunov, Masharipov, Abdixoliqov, Zaynutdinov etc. (watchlist auto-extended from news); (B) main clubs: Real Madrid, Barcelona, Man City, Liverpool, Arsenal, Man United, Chelsea, Bayern, PSG + Messi/Ronaldo.
+## Hard drops (except Uzbek players abroad)
 Non-football sports (chess included), youth/women/lower leagues, betting/odds, ticket/travel ads, items older than 36 h, items with a single source.
 ## Score 0-10
-+4 Uzbek angle | +3 main club or Messi/Ronaldo/Mbappe | +2 debatable (claim possible) | +1 <12 h | +1 >=3 sources. Need >=2 sources. Take top 1-2 per day (tie: Uzbek first).
++4 Uzbek angle (incl. Uzbek player abroad, any league/club size; lower-league rule waived for them) | +3 main club or Messi/Ronaldo/Mbappe | +2 debatable (claim possible) | +1 <12 h | +1 >=3 sources. Need >=2 sources. Take top 1-2 per day (tie: Uzbek first).
 ## Reel structure (30-45 s)
 5 s news hook -> 1 bold take + 2-3 sourced facts -> "Kim haq?" question. Weekly: prediction round + top-5 fans.
 ## Daily run (scheduled session)
