@@ -28,6 +28,6 @@ Sizningcha, Arsenal nimani xato qildi? 👇 Izohda yozing.
 🔖 Saqlab qo‘ying, do‘stingizga yuboring.
 
 Manba: Sky Sports, UEFA (9-dekabr 2026).
-#football #futbol #uzbekistan #championsleague #realmadrid #arsenal #taktika #reels
+#futbol #championsleague #realmadrid #arsenal #taktika
 """)
 print("OK", out, round(END, 1))
