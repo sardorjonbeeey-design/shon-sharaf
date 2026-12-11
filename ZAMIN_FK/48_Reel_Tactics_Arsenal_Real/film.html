@@ -1,88 +1,131 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
 @font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:1080px;height:1920px;background:#04140c;font-family:MZ;color:#fff;overflow:hidden}
-#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 40%,#0f5a32 0,#093a20 55%,#031208 100%)}
-#st:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 90px,transparent 90px 180px)}
-.top{position:absolute;left:0;right:0;top:64px;text-align:center}
-.top img{width:100px}.top .k{font-weight:700;font-size:26px;letter-spacing:.32em;color:#bfe8cf;margin-top:6px}
-.chip{display:inline-block;margin-top:14px;background:#FFD23F;color:#0D2557;font-weight:900;font-size:34px;padding:10px 28px;border-radius:40px;letter-spacing:.06em}
-.sc{position:absolute;left:0;right:0;opacity:0}
-.big{font-weight:900;line-height:.95;color:#FFD23F;text-shadow:0 8px 0 #0D2557;text-align:center}
-.pitch{position:absolute;left:90px;right:90px;border:6px solid rgba(255,255,255,.55);border-radius:10px}
-.mid{position:absolute;left:0;right:0;top:50%;height:6px;background:rgba(255,255,255,.55)}
-.circ{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border:6px solid rgba(255,255,255,.55);border-radius:50%}
-.box{position:absolute;left:25%;right:25%;height:150px;border:6px solid rgba(255,255,255,.55)}
-.dot{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.5)}
-.red{background:#e33b3b}.wht{background:#f2f2f2;border-color:#0D2557}
-.ball{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;border:4px solid #111}
-.bar{height:62px;border-radius:14px;margin-bottom:16px;display:flex;align-items:center;padding:0 22px;font-weight:900;font-size:38px;white-space:nowrap}
-.stat{position:absolute;left:70px;right:70px}
-.stat .l{font-weight:900;font-size:34px;letter-spacing:.08em;color:#bfe8cf;margin-bottom:14px}
-.tl{position:absolute;left:100px;right:100px;height:14px;border-radius:7px;background:rgba(255,255,255,.25)}
-.ev{position:absolute;text-align:center;font-weight:900;font-size:34px;transform:translateX(-50%);white-space:nowrap}
-.ev i{display:block;width:8px;height:60px;margin:0 auto 8px;background:#FFD23F}
-.rec{position:relative;margin-left:70px;margin-right:70px;border-radius:30px;background:rgba(3,18,8,.82);border:5px solid rgba(255,210,63,.7);padding:26px 34px;font-weight:700;font-size:44px;line-height:1.2;margin-bottom:22px}
-.rec b{color:#FFD23F;font-weight:900;font-size:52px}
-#sub{position:absolute;left:70px;right:70px;bottom:150px;text-align:center;font-weight:900;font-size:50px;line-height:1.18;-webkit-text-stroke:11px rgba(3,18,8,.95);paint-order:stroke fill}
-#sub i{opacity:.35;font-style:normal}
-#flash{position:absolute;inset:0;background:#fff;opacity:0}
-#src{position:absolute;left:70px;right:70px;bottom:70px;font-weight:700;font-size:24px;color:#9fd1b3;text-align:center}
-</style></head><body><div id="st">
-<div class="top"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="k">ZAMIN FK · TAKTIKA TAHLILI</div><div class="chip">ARSENAL 2–4 REAL MADRID</div></div>
-
-<div class="sc" id="s1" style="top:420px"><div class="big" style="font-size:300px" id="n4">4</div><div class="big" style="font-size:96px;color:#fff;text-shadow:0 6px 0 #0D2557">GOL · 1-BO‘LIM</div>
- <div class="big" style="font-size:230px;margin-top:70px" id="n5">5</div><div class="big" style="font-size:96px;color:#fff;text-shadow:0 6px 0 #0D2557">DARVOZAGA ZARBA</div></div>
-
-<div class="sc" id="s2" style="top:430px"><div class="stat"><div class="l">HUJUM ZONASIDA PASLAR</div>
- <div class="bar" id="b1" style="background:#f2f2f2;color:#0D2557;width:0">REAL · 49</div>
- <div class="bar" id="b2" style="background:#e33b3b;width:0">ARSENAL · 114</div></div>
- <div class="stat" style="top:380px"><div class="big" style="font-size:112px;color:#fff;text-shadow:0 6px 0 #0D2557">KO‘P PAS<br><span style="color:#FFD23F">≠ KO‘P GOL</span></div></div></div>
-
-<div class="sc" id="s3" style="top:430px"><div class="stat"><div class="l">1-BO‘LIM · VAQT TO‘G‘RI CHIZIG‘I</div></div>
- <div class="tl" style="top:300px"></div>
- <div class="ev" style="left:117px;top:150px;color:#fff"><i></i>1:26<br><span style="color:#FFD23F">MBAPPE</span></div>
- <div class="ev" style="left:380px;top:150px;color:#ff8c8c"><i style="background:#e33b3b"></i>13'<br>Ødegaard</div>
- <div class="ev" style="left:850px;top:150px;color:#ff8c8c"><i style="background:#e33b3b"></i>38'<br>Gyökeres</div>
- <div class="big" style="font-size:150px;margin-top:420px;position:relative">2–4<br><span style="font-size:60px;color:#fff;text-shadow:none">tanaffusda</span></div></div>
-
-<div class="sc" id="s4" style="top:380px"><div class="pitch" id="pt" style="top:0;height:900px"><div class="mid"></div><div class="circ"></div><div class="box" style="top:0"></div><div class="box" style="bottom:0"></div></div>
- <div id="dots"></div><div class="ball" id="bl"></div>
- <div class="big" style="position:absolute;left:0;right:0;top:960px;font-size:74px;color:#fff;text-shadow:0 5px 0 #0D2557">ARSENAL BOSIMI <span style="color:#FFD23F">BUZILDI</span></div>
- <div class="chip" style="position:absolute;left:50%;transform:translateX(-50%);top:1090px;font-size:30px;background:#fff;white-space:nowrap">TAHLILCHI FIKRI — mening xulosam emas</div></div>
-
-<div class="sc" id="s5" style="top:420px"><div class="big" style="font-size:96px;margin-bottom:40px;margin-top:0">XULOSA</div>
- <div class="rec"><b>1.</b> 5 zarba → 4 gol</div><div class="rec"><b>2.</b> 49 pas Real · 114 pas Arsenal</div><div class="rec"><b>3.</b> Tezlik pasdan ustun keldi</div>
- <div class="big" style="font-size:80px;margin-top:40px">SAQLAB QO‘YING 🔖</div></div>
-
-<div id="src"></div><div id="flash"></div><div id="sub"></div></div>
+html,body{margin:0;width:1080px;height:1920px;background:#02061a;overflow:hidden}canvas{display:block}
+</style></head><body><canvas id="c" width="1080" height="1920"></canvas>
 <script>
-const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),sm=x=>{x=cl(x,0,1);return x*x*(3-2*x)};const $=s=>document.querySelector(s);
-const B=()=>window.W; let ST=[0,0,0,0,0],EN=[0,0,0,0,0];
-function init(){ B().forEach((b,i)=>{ST[i]=b.start;EN[i]=i<4?B()[i+1].start-0.05:b.end+1.2}); window.END=EN[4]; }
-// tactics-board dots (abstract, no real players)
-const A=[[300,300],[540,300],[780,300],[420,400],[660,400],[540,500]], R=[[300,380],[540,420],[780,380],[420,560],[660,560],[540,640]];
-$("#dots").innerHTML=A.map((p,i)=>`<div class="dot red" id="a${i}"></div>`).join("")+R.map((p,i)=>`<div class="dot wht" id="r${i}"></div>`).join("");
-const SRC=["Manba: Sky Sports (9-dekabr)","Manba: Sky Sports (9-dekabr)","Manba: Sky Sports (9-dekabr)","Manba: tahlilchi fikri, Sky Sports (9-dekabr)","Manba: Sky Sports, UEFA (9-dekabr)"];
-window.renderAt=function(t){
-  if(!ST[1])init();
-  let cur=0;ST.forEach((s,i)=>{if(t>=s-0.05)cur=i});
-  for(let i=0;i<5;i++){const e=$("#s"+(i+1));const a=sm((t-ST[i]+0.05)/0.35)*(1-sm((t-EN[i]+0.1)/0.3));e.style.opacity=i===cur?a:0;e.style.transform=`translateY(${(1-sm((t-ST[i])/0.4))*50}px)`}
-  const u=t-ST[cur];$("#flash").style.opacity=u>=0&&u<0.18?0.55*(1-u/0.18):0;
-  $("#src").textContent=SRC[cur];
-  // s1 count-up
-  $("#n4").textContent=Math.round(4*sm((t-ST[0])/0.7)); $("#n5").textContent=Math.round(5*sm((t-ST[0]-0.9)/0.7));
-  // s2 bars
-  const w=sm((t-ST[1]-0.3)/0.8);$("#b1").style.width=(w*49/114*900)+"px";$("#b2").style.width=(w*900)+"px";
-  // s4 dots: arsenal squeeze, real breaks with a long ball
-  const k=sm((t-ST[3]-0.3)/1.2),k2=sm((t-ST[3]-1.8)/1.6);
-  A.forEach((p,i)=>{const e=$("#a"+i);e.style.left=(p[0]+0)+"px";e.style.top=(p[1]-k*0+ -(k*(i<3?0:0)))+"px";e.style.top=(p[1]-k*60*(i>2?1:0)+k2*(120))+"px"});
-  R.forEach((p,i)=>{const e=$("#r"+i);e.style.left=(p[0])+"px";e.style.top=(p[1]+k*40*(i<3?1:0)-k2*(i<3?260:80))+"px"});
-  const bx=540+k2*0,by=620-k2*560;$("#bl").style.left=bx+"px";$("#bl").style.top=by+"px";
-  // subtitles
-  let html="";for(const b of (window.W||[]))if(t>=b.start-0.05&&t<=b.end+0.35)for(const s of b.sents)if(t>=s.a-0.05&&t<=s.b+0.35)html=s.words.map(x=>t>=x.a-0.02?x.w:`<i>${x.w}</i>`).join(" ");
-  $("#sub").innerHTML=html;
-};
-window.ready=async function(){init();await document.fonts.load("900 40px MZ");await document.fonts.load("700 40px MZ");await new Promise(r=>setTimeout(r,400))};
+const cv=document.getElementById("c"),g=cv.getContext("2d");
+const crest=new Image();crest.src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png";
+// ---- SAFE FRAME (Instagram UI): content x 80..960, y 270..1270, captions 1300..1440
+const SX=80,SR=960,CX=(SX+SR)/2,STOP=270,SBOT=1270;
+const CY="#19e3ff",MG="#ff4d4d",GO="#ffffff",WH="#eaf6ff";
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),sm=x=>{x=cl(x,0,1);return x*x*(3-2*x)};
+const eo=x=>1-Math.pow(1-cl(x,0,1),3), eb=x=>{x=cl(x,0,1);const c=1.70158;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}, ex=x=>x>=1?1:1-Math.pow(2,-10*cl(x,0,1));
+const lerp=(a,b,u)=>a+(b-a)*u;
+let ST=[0,0,0,0,0],EN=[0,0,0,0,0];
+function init(){window.W.forEach((b,i)=>{ST[i]=b.start;EN[i]=i<4?window.W[i+1].start:b.end+1.2});window.END=EN[4]}
+function font(w,s){g.font=`${w} ${s}px MZ`}
+function glow(c,b){g.shadowColor=c;g.shadowBlur=b}
+function noglow(){g.shadowBlur=0}
+function text(s,x,y,size,col,al="center",w=900,gl=0){font(w,size);g.textAlign=al;g.textBaseline="middle";g.fillStyle=col;if(gl)glow(col,gl);g.fillText(s,x,y);noglow()}
+function rr(x,y,w,h,r){g.beginPath();g.roundRect(x,y,w,h,r)}
+function panel(x,y,w,h,col,a=1){g.save();g.globalAlpha=a;rr(x,y,w,h,26);g.fillStyle="rgba(6,22,66,.78)";g.fill();glow(col,24);g.lineWidth=4;g.strokeStyle=col;g.stroke();g.restore()}
+// ---- background: deep blue gradient, moving perspective grid, particles, scan
+function bg(t){
+  const gr=g.createLinearGradient(0,0,0,1920);gr.addColorStop(0,"#020617");gr.addColorStop(.5,"#06153b");gr.addColorStop(1,"#030a22");g.fillStyle=gr;g.fillRect(0,0,1080,1920);
+  const rg=g.createRadialGradient(540+Math.sin(t*.5)*120,700,50,540,760,900);rg.addColorStop(0,"rgba(31,90,255,.38)");rg.addColorStop(1,"rgba(2,6,26,0)");g.fillStyle=rg;g.fillRect(0,0,1080,1920);
+  g.save();g.globalAlpha=.30;g.strokeStyle="#2b6bff";g.lineWidth=2;
+  const vy=1000,vx=540;for(let i=-14;i<=14;i++){g.beginPath();g.moveTo(vx+i*14,vy);g.lineTo(vx+i*190,1920);g.stroke()}
+  for(let k=0;k<14;k++){const p=((k+t*.5)%14)/14,y=vy+Math.pow(p,2.2)*(1920-vy);g.globalAlpha=.08+.3*p;g.beginPath();g.moveTo(0,y);g.lineTo(1080,y);g.stroke()}
+  g.restore();
+  for(let i=0;i<70;i++){const sx=(i*137.5)%1080,sp=18+(i%7)*9,y=1920-((i*263+t*sp)%1920),a=.15+.35*((i*53)%10)/10;g.fillStyle=`rgba(${i%3?"120,190,255":"25,227,255"},${a})`;g.beginPath();g.arc(sx+Math.sin(t+i)*14,y,1+(i%3),0,7);g.fill()}
+  g.fillStyle="rgba(0,0,0,.10)";for(let y=0;y<1920;y+=6)g.fillRect(0,y,1080,2);
+}
+function frame(t){ // neon safe-frame corners
+  g.save();g.strokeStyle="rgba(25,227,255,.55)";g.lineWidth=4;glow(CY,16);const x1=60,x2=1000,y1=240,y2=1480,L=46;
+  [[x1,y1,1,1],[x2,y1,-1,1],[x1,y2,1,-1],[x2,y2,-1,-1]].forEach(([x,y,a,b])=>{g.beginPath();g.moveTo(x,y+b*L);g.lineTo(x,y);g.lineTo(x+a*L,y);g.stroke()});g.restore()}
+function header(t){const q=eo(t/.6);g.save();g.globalAlpha=q;g.drawImage(crest,SX,STOP-18,70,70);text("ZAMIN FK · TAKTIKA",SX+86,STOP+4,26,"#9fc4ff","left",700);
+  const x=SR-420;panel(x,STOP-12,420,60,CY,1);text("ARSENAL 2–4 REAL MADRID",x+210,STOP+19,23,WH,"center",900);g.restore()}
+function sceneAlpha(i,t){return sm((t-ST[i]+.02)/.28)*(1-sm((t-EN[i]+.2)/.3))}
+function counter(v,u){return Math.round(v*cl(u,0,1))}
+// ---- scenes
+function s1(t){const u=t-ST[0],a=sceneAlpha(0,t);g.save();g.globalAlpha=a;
+  const z=1+.012*u;g.translate(CX,700);g.scale(z,z);g.translate(-CX,-700);
+  // pulse rings
+  for(let r=0;r<3;r++){const p=((u*.6+r/3)%1);g.globalAlpha=a*(1-p)*.5;g.strokeStyle=CY;glow(CY,20);g.lineWidth=5;g.beginPath();g.arc(CX,560,120+p*380,0,7);g.stroke()}noglow();g.globalAlpha=a;
+  const s4=eb(u/.6),n4=counter(4,u/.7);text(String(n4),CX,560,420*s4,GO,"center",900,60);
+  text("GOL · 1-BO‘LIM",CX,800,70,WH,"center",900,12);
+  const u2=u-1.0,s5=eb(u2/.6);if(u2>0){text(String(counter(5,u2/.6)),CX-210,950,210*s5,CY,"center",900,50);text("DARVOZAGA",CX+130,915,56,WH,"center",900,10);text("ZARBA",CX+130,978,56,WH,"center",900,10)}
+  const u3=u-2.6;if(u3>0){const q=eo(u3/.4);g.globalAlpha=a*q;panel(SX,1090,SR-SX,92,MG,1);text("4 GOL · 5 ZARBA — QANDAY?!",CX,1136,40,"#ffe3ec","center",900,14)}
+  g.restore()}
+function s2(t){const u=t-ST[1],a=sceneAlpha(1,t);g.save();g.globalAlpha=a;
+  text("HUJUM ZONASIDA PASLAR",CX,380,42,"#9fc4ff","center",900,10);
+  const w=ex((u-.4)/.9),mx=SR-SX-40;
+  // real
+  panel(SX,450,SR-SX,190,CY,1);text("REAL",SX+36,500,40,CY,"left",900,14);
+  rr(SX+36,540,mx*(49/114)*w,56,28);g.fillStyle=CY;glow(CY,30);g.fill();noglow();text(String(counter(49,w)),SX+36+mx*(49/114)*w+16,568,70,WH,"left",900,20);
+  panel(SX,680,SR-SX,190,MG,1);text("ARSENAL",SX+36,730,40,MG,"left",900,14);
+  rr(SX+36,770,mx*.78*w,56,28);g.fillStyle=MG;glow(MG,30);g.fill();noglow();
+  g.save();g.globalAlpha=a;text(String(counter(114,w)),SX+36+mx*.78*w+16,798,70,WH,"left",900,20);g.restore();
+  const u2=u-2.4;if(u2>0){const q=eb(u2/.5);g.save();g.translate(CX,1040);g.scale(q,q);text("KO‘P PAS ≠ KO‘P GOL",0,0,64,GO,"center",900,36);g.restore()}
+  g.restore()}
+function s3(t){const u=t-ST[2],a=sceneAlpha(2,t);g.save();g.globalAlpha=a;
+  text("BIRINCHI GOL",CX,380,42,"#9fc4ff","center",900,10);
+  // game clock counting to 1:26
+  const clk=cl((u-.3)/1.2,0,1)*86,mm=Math.floor(clk/60),ss=Math.floor(clk%60);
+  text(`${mm}:${String(ss).padStart(2,"0")}`,CX,640,300,WH,"center",900,40);
+  const hit=u>1.6;text(hit?"MBAPPE":"",CX,860,110*eb((u-1.6)/.4),hit?GO:WH,"center",900,40);
+  if(hit&&u<1.9){g.globalAlpha=.5*(1-(u-1.6)/.3);g.fillStyle="#fff";g.fillRect(0,0,1080,1920);g.globalAlpha=a}
+  // timeline
+  const y=1010,x0=SX+20,x1=SR-20;g.lineWidth=10;g.lineCap="round";g.strokeStyle="rgba(120,170,255,.35)";g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke();
+  const prog=cl((u-.4)/2.6,0,1);g.strokeStyle=CY;glow(CY,22);g.beginPath();g.moveTo(x0,y);g.lineTo(x0+(x1-x0)*prog,y);g.stroke();noglow();
+  const ev=[[86/2700,"1:26",CY,"Real"],[13/45,"13'",MG,"Ødegaard"],[38/45,"38'",MG,"Gyökeres"]];
+  ev.forEach(([p,lab,col,who],k)=>{const px=x0+(x1-x0)*p;if(prog>=p||k==0&&u>1.6){const q=eb((u-(.4+2.6*p))/.4);if(k==0&&u<1.6)return;g.save();g.translate(px,y);g.scale(cl(q,0,1.2),cl(q,0,1.2));g.fillStyle=col;glow(col,24);g.beginPath();g.arc(0,0,20,0,7);g.fill();noglow();g.restore();text(lab,px,y-60,40,col,"center",900,10);text(who,px,y+62,30,WH,"center",700)}});
+  const u2=u-3.2;if(u2>0){const q=eb(u2/.4);g.save();g.translate(CX,1180);g.scale(q,q);text("TANAFFUSDA: 2–4",0,0,60,GO,"center",900,30);g.restore()}
+  g.restore()}
+// tactics board
+const PX=SX+30,PW=SR-SX-60,PY=410,PH=690;
+function P(u,v){return[PX+PW*u,PY+PH*v]}
+function pitch(){g.save();rr(PX,PY,PW,PH,24);g.fillStyle="rgba(4,18,58,.72)";g.fill();glow(CY,18);g.strokeStyle="rgba(25,227,255,.65)";g.lineWidth=4;g.stroke();noglow();
+  g.strokeStyle="rgba(25,227,255,.35)";g.lineWidth=3;g.beginPath();g.moveTo(PX,PY+PH/2);g.lineTo(PX+PW,PY+PH/2);g.stroke();g.beginPath();g.arc(PX+PW/2,PY+PH/2,90,0,7);g.stroke();
+  g.strokeRect(PX+PW*.22,PY,PW*.56,150);g.strokeRect(PX+PW*.22,PY+PH-150,PW*.56,150);g.restore()}
+const AR=[[.18,.34],[.39,.32],[.61,.32],[.82,.34],[.30,.46],[.70,.46]];      // Arsenal start
+const AR2=[[.18,.52],[.39,.55],[.61,.55],[.82,.52],[.30,.62],[.70,.62]];     // press steps up
+const RE=[[.15,.80],[.35,.74],[.65,.74],[.85,.80],[.42,.88],[.58,.88]];
+const BALL=[[.42,.88],[.35,.74],[.5,.86],[.5,.30]];                              // ball route: GK->CB->CB->long vertical
+function ballAt(u){ // u seconds in scene
+  const k=[[0.4,0],[1.1,1],[1.8,2],[2.9,3]];if(u<=k[0][0])return BALL[0];for(let i=1;i<k.length;i++)if(u<=k[i][0]){const q=sm((u-k[i-1][0])/(k[i][0]-k[i-1][0]));return[lerp(BALL[k[i-1][1]][0],BALL[k[i][1]][0],q),lerp(BALL[k[i-1][1]][1],BALL[k[i][1]][1],q)]}return BALL[3]}
+function dot(x,y,col,r=17,a=1){g.save();g.globalAlpha*=a;g.fillStyle=col;glow(col,28);g.beginPath();g.arc(x,y,r,0,7);g.fill();g.fillStyle="#fff";g.beginPath();g.arc(x,y,r*.35,0,7);g.fill();g.restore()}
+function s4(t){const u=t-ST[3],a=sceneAlpha(3,t);g.save();g.globalAlpha=a;
+  text("PRESS BUZILDI",CX,368,42,"#9fc4ff","center",900,10);
+  const cz=1+.012*u;g.translate(CX,795);g.scale(cz,cz);g.translate(-CX,-795);
+  pitch();
+  const k=sm((u-.5)/1.1),brk=sm((u-2.6)/.8);
+  // press zone
+  const zy=P(0,lerp(.38,.5,k))[1];g.save();g.globalAlpha=a*(.18+.12*Math.sin(u*6))*(1-brk);g.fillStyle=MG;g.fillRect(PX+8,zy-70,PW-16,150);g.restore();
+  AR.forEach((p,i)=>{const [x,y]=P(lerp(p[0],AR2[i][0],k),lerp(p[1],AR2[i][1],k)+(brk*.14));
+    for(let tr=1;tr<=5;tr++){const kk=sm((u-tr*.05-.5)/1.1);const [tx,ty]=P(lerp(p[0],AR2[i][0],kk),lerp(p[1],AR2[i][1],kk)+brk*.14);g.save();g.globalAlpha=a*.12*(6-tr)/5;dot(tx,ty,MG,14);g.restore()}
+    dot(x,y,MG)});
+  RE.forEach((p,i)=>{const [x,y]=P(p[0],p[1]);dot(x,y,CY)});
+  // striker runs beyond the line
+  const sk=sm((u-1.9)/1.0);const [sx,sy]=P(lerp(.5,.5,sk),lerp(.52,.22,sk));dot(sx,sy,GO,20);
+  // ball + trail
+  for(let tr=8;tr>=1;tr--){const b=ballAt(u-tr*.04),[bx,by]=P(b[0],b[1]);g.save();g.globalAlpha=a*.5*(1-tr/9);g.fillStyle="#fff";glow("#fff",14);g.beginPath();g.arc(bx,by,9,0,7);g.fill();g.restore()}
+  const b=ballAt(u),[bx,by]=P(b[0],b[1]);g.fillStyle="#fff";glow("#fff",26);g.beginPath();g.arc(bx,by,12,0,7);g.fill();noglow();
+  // dashed vertical pass arrow
+  if(u>1.8){const [ax,ay]=P(.5,.86),[bx2,by2]=P(.5,.30);g.save();g.strokeStyle=GO;glow(GO,20);g.lineWidth=6;g.setLineDash([22,16]);g.lineDashOffset=-u*160;g.globalAlpha=a*sm((u-1.8)/.3);g.beginPath();g.moveTo(ax,ay);g.lineTo(ax+(bx2-ax)*sm((u-1.8)/.9),ay+(by2-ay)*sm((u-1.8)/.9));g.stroke();g.restore()}
+  if(u>2.9&&u<3.2){g.save();g.globalAlpha=.4*(1-(u-2.9)/.3);g.fillStyle="#fff";g.fillRect(0,0,1080,1920);g.restore()}
+  g.restore();
+  g.save();g.globalAlpha=a;const q=eo((u-.2)/.4);panel(SX,1236-4,SR-SX,0.01,CY,0);
+  g.restore()}
+function s4tag(t){const u=t-ST[3],a=sceneAlpha(3,t);g.save();g.globalAlpha=a*eo((u-.3)/.4);rr(SX+60,1140,SR-SX-120,50,25);g.fillStyle="#eaf6ff";g.fill();text("TAHLILCHI FIKRI — mening xulosam emas",CX,1166,24,"#06153b","center",900);g.restore()}
+function s5(t){const u=t-ST[4],a=sceneAlpha(4,t);g.save();g.globalAlpha=a;
+  text("XULOSA",CX,370,70,GO,"center",900,30);
+  const R=[["5 → 4","zarba — gol",CY],["49 vs 114","hujum zonasida pas",MG],["TEZLIK","pasdan ustun keldi",GO]];
+  R.forEach((r,i)=>{const q=eb((u-.3-i*.35)/.5),x=lerp(-700,SX,cl(q,0,1)),y=450+i*190;g.save();panel(x,y,SR-SX,160,r[2],1);text(r[0],x+36,y+58,64,r[2],"left",900,22);text(r[1],x+36,y+120,34,WH,"left",700);g.restore()});
+  const u2=u-1.7;if(u2>0){const pul=1+.05*Math.sin(u*7);g.save();g.translate(CX,1110);g.scale(pul,pul);text("SAQLAB QO‘YING",0,0,66,GO,"center",900,34);g.restore();
+    g.save();g.translate(CX,1190);text("va izohda yozing 👇",0,0,40,WH,"center",700);g.restore()}
+  g.restore()}
+// captions inside safe zone
+function subs(t){let cur=null;for(const b of window.W)if(t>=b.start-.05&&t<=b.end+.35)for(const s of b.sents)if(t>=s.a-.05&&t<=s.b+.35)cur=s;if(!cur)return;
+  font(900,46);const lines=[],words=cur.words;let line=[],wd=0;for(const w of words){const ww=g.measureText(w.w+" ").width;if(wd+ww>SR-SX&&line.length){lines.push(line);line=[];wd=0}line.push(w);wd+=ww}lines.push(line);
+  const y0=1382-(lines.length-1)*60;lines.forEach((ln,li)=>{const tw=ln.reduce((s,w)=>s+g.measureText(w.w+" ").width,0);let x=CX-tw/2;ln.forEach(w=>{const on=t>=w.a-.02;g.textAlign="left";g.textBaseline="middle";g.lineJoin="round";g.lineWidth=12;g.strokeStyle="rgba(2,6,26,.95)";g.strokeText(w.w,x,y0+li*60);g.fillStyle=on?"#fff":"rgba(160,190,255,.4)";g.fillText(w.w,x,y0+li*60);x+=g.measureText(w.w+" ").width})})}
+function src(t){const a=["Sky Sports (9-dekabr)","Sky Sports (9-dekabr)","Sky Sports (9-dekabr)","tahlilchi fikri · Sky Sports","Sky Sports, UEFA (9-dekabr)"];let c=0;ST.forEach((s,i)=>{if(t>=s-.05)c=i});text("Manba: "+a[c],CX,1452,24,"#7fa6e8","center",700)}
+window.renderAt=function(t){if(!ST[1])init();g.clearRect(0,0,1080,1920);bg(t);
+  let cur=0;ST.forEach((s,i)=>{if(t>=s-.05)cur=i});
+  [s1,s2,s3,s4,s5][cur](t);if(cur==3)s4tag(t);
+  // transition streak at each beat start
+  const u=t-ST[cur];if(cur>0&&u<.35){const p=u/.35;g.save();g.globalAlpha=.7*(1-p);const x=-200+p*1500;const gr=g.createLinearGradient(x-160,0,x+160,0);gr.addColorStop(0,"rgba(25,227,255,0)");gr.addColorStop(.5,"rgba(25,227,255,.9)");gr.addColorStop(1,"rgba(25,227,255,0)");g.fillStyle=gr;g.fillRect(x-160,0,320,1920);g.restore()}
+  frame(t);header(t);subs(t);src(t)};
+window.ready=async function(){init();await document.fonts.load("900 40px MZ");await document.fonts.load("700 40px MZ");await new Promise(r=>{if(crest.complete)r();else crest.onload=r});await new Promise(r=>setTimeout(r,300))};
 </script></body></html>
