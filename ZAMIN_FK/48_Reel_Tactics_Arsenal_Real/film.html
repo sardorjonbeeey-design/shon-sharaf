@@ -1,0 +1,88 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#04140c;font-family:MZ;color:#fff;overflow:hidden}
+#st{position:absolute;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 40%,#0f5a32 0,#093a20 55%,#031208 100%)}
+#st:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 90px,transparent 90px 180px)}
+.top{position:absolute;left:0;right:0;top:64px;text-align:center}
+.top img{width:100px}.top .k{font-weight:700;font-size:26px;letter-spacing:.32em;color:#bfe8cf;margin-top:6px}
+.chip{display:inline-block;margin-top:14px;background:#FFD23F;color:#0D2557;font-weight:900;font-size:34px;padding:10px 28px;border-radius:40px;letter-spacing:.06em}
+.sc{position:absolute;left:0;right:0;opacity:0}
+.big{font-weight:900;line-height:.95;color:#FFD23F;text-shadow:0 8px 0 #0D2557;text-align:center}
+.pitch{position:absolute;left:90px;right:90px;border:6px solid rgba(255,255,255,.55);border-radius:10px}
+.mid{position:absolute;left:0;right:0;top:50%;height:6px;background:rgba(255,255,255,.55)}
+.circ{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border:6px solid rgba(255,255,255,.55);border-radius:50%}
+.box{position:absolute;left:25%;right:25%;height:150px;border:6px solid rgba(255,255,255,.55)}
+.dot{position:absolute;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;border:4px solid #fff;box-shadow:0 4px 12px rgba(0,0,0,.5)}
+.red{background:#e33b3b}.wht{background:#f2f2f2;border-color:#0D2557}
+.ball{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;background:#fff;border:4px solid #111}
+.bar{height:62px;border-radius:14px;margin-bottom:16px;display:flex;align-items:center;padding:0 22px;font-weight:900;font-size:38px;white-space:nowrap}
+.stat{position:absolute;left:70px;right:70px}
+.stat .l{font-weight:900;font-size:34px;letter-spacing:.08em;color:#bfe8cf;margin-bottom:14px}
+.tl{position:absolute;left:100px;right:100px;height:14px;border-radius:7px;background:rgba(255,255,255,.25)}
+.ev{position:absolute;text-align:center;font-weight:900;font-size:34px;transform:translateX(-50%);white-space:nowrap}
+.ev i{display:block;width:8px;height:60px;margin:0 auto 8px;background:#FFD23F}
+.rec{position:relative;margin-left:70px;margin-right:70px;border-radius:30px;background:rgba(3,18,8,.82);border:5px solid rgba(255,210,63,.7);padding:26px 34px;font-weight:700;font-size:44px;line-height:1.2;margin-bottom:22px}
+.rec b{color:#FFD23F;font-weight:900;font-size:52px}
+#sub{position:absolute;left:70px;right:70px;bottom:150px;text-align:center;font-weight:900;font-size:50px;line-height:1.18;-webkit-text-stroke:11px rgba(3,18,8,.95);paint-order:stroke fill}
+#sub i{opacity:.35;font-style:normal}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+#src{position:absolute;left:70px;right:70px;bottom:70px;font-weight:700;font-size:24px;color:#9fd1b3;text-align:center}
+</style></head><body><div id="st">
+<div class="top"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="k">ZAMIN FK · TAKTIKA TAHLILI</div><div class="chip">ARSENAL 2–4 REAL MADRID</div></div>
+
+<div class="sc" id="s1" style="top:420px"><div class="big" style="font-size:300px" id="n4">4</div><div class="big" style="font-size:96px;color:#fff;text-shadow:0 6px 0 #0D2557">GOL · 1-BO‘LIM</div>
+ <div class="big" style="font-size:230px;margin-top:70px" id="n5">5</div><div class="big" style="font-size:96px;color:#fff;text-shadow:0 6px 0 #0D2557">DARVOZAGA ZARBA</div></div>
+
+<div class="sc" id="s2" style="top:430px"><div class="stat"><div class="l">HUJUM ZONASIDA PASLAR</div>
+ <div class="bar" id="b1" style="background:#f2f2f2;color:#0D2557;width:0">REAL · 49</div>
+ <div class="bar" id="b2" style="background:#e33b3b;width:0">ARSENAL · 114</div></div>
+ <div class="stat" style="top:380px"><div class="big" style="font-size:112px;color:#fff;text-shadow:0 6px 0 #0D2557">KO‘P PAS<br><span style="color:#FFD23F">≠ KO‘P GOL</span></div></div></div>
+
+<div class="sc" id="s3" style="top:430px"><div class="stat"><div class="l">1-BO‘LIM · VAQT TO‘G‘RI CHIZIG‘I</div></div>
+ <div class="tl" style="top:300px"></div>
+ <div class="ev" style="left:117px;top:150px;color:#fff"><i></i>1:26<br><span style="color:#FFD23F">MBAPPE</span></div>
+ <div class="ev" style="left:380px;top:150px;color:#ff8c8c"><i style="background:#e33b3b"></i>13'<br>Ødegaard</div>
+ <div class="ev" style="left:850px;top:150px;color:#ff8c8c"><i style="background:#e33b3b"></i>38'<br>Gyökeres</div>
+ <div class="big" style="font-size:150px;margin-top:420px;position:relative">2–4<br><span style="font-size:60px;color:#fff;text-shadow:none">tanaffusda</span></div></div>
+
+<div class="sc" id="s4" style="top:380px"><div class="pitch" id="pt" style="top:0;height:900px"><div class="mid"></div><div class="circ"></div><div class="box" style="top:0"></div><div class="box" style="bottom:0"></div></div>
+ <div id="dots"></div><div class="ball" id="bl"></div>
+ <div class="big" style="position:absolute;left:0;right:0;top:960px;font-size:74px;color:#fff;text-shadow:0 5px 0 #0D2557">ARSENAL BOSIMI <span style="color:#FFD23F">BUZILDI</span></div>
+ <div class="chip" style="position:absolute;left:50%;transform:translateX(-50%);top:1090px;font-size:30px;background:#fff;white-space:nowrap">TAHLILCHI FIKRI — mening xulosam emas</div></div>
+
+<div class="sc" id="s5" style="top:420px"><div class="big" style="font-size:96px;margin-bottom:40px;margin-top:0">XULOSA</div>
+ <div class="rec"><b>1.</b> 5 zarba → 4 gol</div><div class="rec"><b>2.</b> 49 pas Real · 114 pas Arsenal</div><div class="rec"><b>3.</b> Tezlik pasdan ustun keldi</div>
+ <div class="big" style="font-size:80px;margin-top:40px">SAQLAB QO‘YING 🔖</div></div>
+
+<div id="src"></div><div id="flash"></div><div id="sub"></div></div>
+<script>
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),sm=x=>{x=cl(x,0,1);return x*x*(3-2*x)};const $=s=>document.querySelector(s);
+const B=()=>window.W; let ST=[0,0,0,0,0],EN=[0,0,0,0,0];
+function init(){ B().forEach((b,i)=>{ST[i]=b.start;EN[i]=i<4?B()[i+1].start-0.05:b.end+1.2}); window.END=EN[4]; }
+// tactics-board dots (abstract, no real players)
+const A=[[300,300],[540,300],[780,300],[420,400],[660,400],[540,500]], R=[[300,380],[540,420],[780,380],[420,560],[660,560],[540,640]];
+$("#dots").innerHTML=A.map((p,i)=>`<div class="dot red" id="a${i}"></div>`).join("")+R.map((p,i)=>`<div class="dot wht" id="r${i}"></div>`).join("");
+const SRC=["Manba: Sky Sports (9-dekabr)","Manba: Sky Sports (9-dekabr)","Manba: Sky Sports (9-dekabr)","Manba: tahlilchi fikri, Sky Sports (9-dekabr)","Manba: Sky Sports, UEFA (9-dekabr)"];
+window.renderAt=function(t){
+  if(!ST[1])init();
+  let cur=0;ST.forEach((s,i)=>{if(t>=s-0.05)cur=i});
+  for(let i=0;i<5;i++){const e=$("#s"+(i+1));const a=sm((t-ST[i]+0.05)/0.35)*(1-sm((t-EN[i]+0.1)/0.3));e.style.opacity=i===cur?a:0;e.style.transform=`translateY(${(1-sm((t-ST[i])/0.4))*50}px)`}
+  const u=t-ST[cur];$("#flash").style.opacity=u>=0&&u<0.18?0.55*(1-u/0.18):0;
+  $("#src").textContent=SRC[cur];
+  // s1 count-up
+  $("#n4").textContent=Math.round(4*sm((t-ST[0])/0.7)); $("#n5").textContent=Math.round(5*sm((t-ST[0]-0.9)/0.7));
+  // s2 bars
+  const w=sm((t-ST[1]-0.3)/0.8);$("#b1").style.width=(w*49/114*900)+"px";$("#b2").style.width=(w*900)+"px";
+  // s4 dots: arsenal squeeze, real breaks with a long ball
+  const k=sm((t-ST[3]-0.3)/1.2),k2=sm((t-ST[3]-1.8)/1.6);
+  A.forEach((p,i)=>{const e=$("#a"+i);e.style.left=(p[0]+0)+"px";e.style.top=(p[1]-k*0+ -(k*(i<3?0:0)))+"px";e.style.top=(p[1]-k*60*(i>2?1:0)+k2*(120))+"px"});
+  R.forEach((p,i)=>{const e=$("#r"+i);e.style.left=(p[0])+"px";e.style.top=(p[1]+k*40*(i<3?1:0)-k2*(i<3?260:80))+"px"});
+  const bx=540+k2*0,by=620-k2*560;$("#bl").style.left=bx+"px";$("#bl").style.top=by+"px";
+  // subtitles
+  let html="";for(const b of (window.W||[]))if(t>=b.start-0.05&&t<=b.end+0.35)for(const s of b.sents)if(t>=s.a-0.05&&t<=s.b+0.35)html=s.words.map(x=>t>=x.a-0.02?x.w:`<i>${x.w}</i>`).join(" ");
+  $("#sub").innerHTML=html;
+};
+window.ready=async function(){init();await document.fonts.load("900 40px MZ");await document.fonts.load("700 40px MZ");await new Promise(r=>setTimeout(r,400))};
+</script></body></html>
