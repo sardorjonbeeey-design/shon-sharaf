@@ -97,3 +97,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 | 47_News_Engine/week_plan.md | 7-day format calendar for the football-analysis niche | 47_News_Engine/week_plan.md |
 | 47_News_Engine/reel_format.md | Tactics/clash reel format + hook formulas | 47_News_Engine/reel_format.md |
 | 48_Reel_Tactics_Arsenal_Real | EP43 example tactics reel (Arsenal 2-4 Real Madrid, 9 Dec 2026): animated board, 30.6 s, sourced stats | 48_Reel_Tactics_Arsenal_Real/exports/ |
+| 47_News_Engine/photos/khusanov.jpg | CC BY-SA 4.0 photo of Khusanov via Wikipedia (credit in .json) |
