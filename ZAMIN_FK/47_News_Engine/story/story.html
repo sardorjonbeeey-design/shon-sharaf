@@ -1,27 +1,30 @@
 <!DOCTYPE html><html><head><meta charset="utf-8"><style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{width:1080px;height:1920px;overflow:hidden;background:#050d24;font-family:"DejaVu Sans",Arial,sans-serif;color:#fff;position:relative}
-.bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,#12307a 0%,#0a1a4a 45%,#050d24 100%)}
-.grid{position:absolute;left:0;right:0;bottom:0;height:900px;background:
- repeating-linear-gradient(90deg,rgba(0,229,255,.10) 0 2px,transparent 2px 90px),
- repeating-linear-gradient(0deg,rgba(0,229,255,.10) 0 2px,transparent 2px 90px);
- transform:perspective(700px) rotateX(62deg);transform-origin:bottom;opacity:.7}
-.tag{position:absolute;top:270px;left:80px;font-size:38px;font-weight:800;letter-spacing:6px;color:#00e5ff}
-.name{position:absolute;top:330px;left:80px;right:80px;font-size:118px;font-weight:900;line-height:1.02}
-.name b{color:#00e5ff}
-.photo{position:absolute;left:50%;top:640px;width:440px;height:588px;margin-left:-220px;border-radius:36px;overflow:hidden;border:5px solid #00e5ff;box-shadow:0 0 60px rgba(0,229,255,.55)}
-.photo img{width:100%;height:100%;object-fit:cover}
-.stat{position:absolute;top:1270px;left:80px;right:80px;display:flex;gap:24px}
-.box{flex:1;background:rgba(8,20,60,.92);border:3px solid rgba(0,229,255,.6);border-radius:26px;padding:22px 10px;text-align:center}
-.box i{display:block;font-style:normal;font-size:86px;font-weight:900;color:#00e5ff;line-height:1}
-.box span{font-size:30px;font-weight:700;color:#cfe8ff}
-.q{position:absolute;top:1475px;left:80px;right:80px;text-align:center;font-size:46px;font-weight:900}
-.credit{position:absolute;top:1560px;left:80px;right:80px;text-align:center;font-size:24px;color:#8fb3e8}
-</style></head><body><div class="bg"></div><div class="grid"></div>
-<div class="tag">● ZAMIN FK · TAHLIL</div>
-<div class="name">XUSANOV<br><b>MAN CITY'DA</b></div>
-<div class="photo"><img src="../photos/khusanov.jpg"></div>
-<div class="stat"><div class="box"><i>45</i><span>raqam</span></div><div class="box"><i>36</i><span>o'yin</span></div><div class="box"><i>21</i><span>yosh</span></div></div>
-<div class="q">Top-5 himoyachi bo'ladimi? 👇</div>
-<div class="credit">Foto: olympic.uz / CC BY-SA 4.0 (Wikimedia Commons) · Manba: Wikipedia</div>
+body{width:1080px;height:1920px;overflow:hidden;background:#04091c;font-family:"DejaVu Sans",Arial,sans-serif;color:#fff;position:relative}
+.back{position:absolute;inset:-60px;background:url(../photos/khusanov.jpg) center 20%/cover;filter:blur(38px) saturate(1.2) brightness(.55)}
+.tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,9,28,.55) 0%,rgba(8,28,80,.35) 45%,rgba(4,9,28,.96) 82%)}
+.beam{position:absolute;top:-200px;left:-300px;width:1200px;height:420px;background:linear-gradient(90deg,transparent,rgba(0,229,255,.16),transparent);transform:rotate(-24deg)}
+.hero{position:absolute;left:50%;top:300px;width:800px;height:1071px;margin-left:-400px;top:250px;background:url(../photos/khusanov.jpg) center/cover;
+ -webkit-mask-image:radial-gradient(ellipse 56% 60% at 50% 42%,#000 52%,transparent 100%);mask-image:radial-gradient(ellipse 56% 60% at 50% 42%,#000 52%,transparent 100%);filter:contrast(1.08) saturate(1.1)}
+.top{position:absolute;top:262px;left:80px;right:80px;display:flex;justify-content:space-between;font-size:26px;font-weight:700;letter-spacing:7px;color:#00e5ff}
+.top span:last-child{color:#fff;opacity:.8}
+.label{position:absolute;top:1010px;left:80px;font-size:32px;font-weight:800;letter-spacing:8px;color:#00e5ff}
+.label:before{content:"";display:inline-block;width:70px;height:4px;background:#00e5ff;vertical-align:middle;margin-right:20px}
+.name{position:absolute;top:1070px;left:76px;font-size:158px;font-weight:900;letter-spacing:-4px;line-height:1}
+.stats{position:absolute;top:1275px;left:80px;right:80px;display:flex;border-top:2px solid rgba(255,255,255,.25);border-bottom:2px solid rgba(255,255,255,.25)}
+.s{flex:1;padding:22px 0 20px;text-align:center;border-right:2px solid rgba(255,255,255,.25)}
+.s:last-child{border:0}
+.s i{display:block;font-style:normal;font-size:92px;font-weight:900;line-height:1;letter-spacing:-2px}
+.s span{font-size:24px;font-weight:700;letter-spacing:5px;color:#00e5ff}
+.q{position:absolute;top:1450px;left:80px;right:80px;background:#00e5ff;color:#04091c;text-align:center;padding:26px 0;font-size:44px;font-weight:900;letter-spacing:1px;border-radius:6px}
+.credit{position:absolute;top:1560px;left:80px;right:80px;font-size:21px;color:#9db8e6;letter-spacing:.5px}
+</style></head><body>
+<div class="back"></div><div class="tint"></div>
+<div class="hero"></div>
+<div class="top"><span>ZAMIN FK · TAHLIL</span><span>11.12.2026</span></div>
+<div class="label">MAN CITY · #45</div>
+<div class="name">XUSANOV</div>
+<div class="stats"><div class="s"><i>36</i><span>O'YIN</span></div><div class="s"><i>21</i><span>YOSH</span></div><div class="s"><i>1.86</i><span>BO'Y (M)</span></div></div>
+<div class="q">TOP-5 HIMOYACHI BO'LADIMI?</div>
+<div class="credit">Foto: olympic.uz / CC BY-SA 4.0 (Wikimedia Commons) · Ma'lumot: Wikipedia</div>
 </body></html>
