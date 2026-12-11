@@ -94,3 +94,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 | 47_News_Engine | News filter v1 + first test run (2026-12-11) for the football-analysis niche | 47_News_Engine/filter.md |
 | 47_News_Engine/cards | Photo/carousel card template (1080x1350, 3 slides: hook, facts, question) + 2 examples | 47_News_Engine/cards/render_cards.js |
 | 47_News_Engine/photos | Licensed photo library (Unsplash free licence; Commons when reachable) + credits json; cards support photo bg + credit line | 47_News_Engine/cards/card.html |
+| 47_News_Engine/week_plan.md | 7-day format calendar for the football-analysis niche | 47_News_Engine/week_plan.md |
