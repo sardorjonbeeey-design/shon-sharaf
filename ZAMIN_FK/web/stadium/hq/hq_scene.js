@@ -151,5 +151,15 @@ window.ZHQ = (() => {
       const fps = n / ((t - t0) / 1000);
       if (fps < 18 && !low && !/[?&]fx=force/.test(location.search)) { renderer.shadowMap.enabled = false; sun.castShadow = false; Z.beams.forEach(b => b.visible = false); scene.traverse(o => { if (o.material) { [].concat(o.material).forEach(m => m.needsUpdate = true); } }); console.warn("ZHQ: low fps (" + fps.toFixed(1) + "), shadows off"); } };
     setTimeout(() => requestAnimationFrame(tick), 6000); }
+
+  // ---------- sculpted fans (models/hq/fan_parts.glb): swap the toy primitives, keep pivots/instancing ----------
+  if (THREE.GLTFLoader && !/[?&]fan=lo/.test(location.search)) {
+    new THREE.GLTFLoader().load("models/hq/fan_parts.glb", g => {
+      const geo = {}; g.scene.traverse(o => { if (o.isMesh) geo[o.name.replace(/\..*$/, "")] = o.geometry; });
+      const map = { body: bodies, head: heads, shorts, leg: legs, arm: arms, hand: hands, shoe: shoes, hair, afro };
+      for (const k in map) { const m = map[k], ng = geo[k]; if (!m || !ng) continue;
+        m.geometry.dispose(); m.geometry = ng; m.material.vertexColors = !!ng.attributes.color; m.material.needsUpdate = true; }
+    }, undefined, () => {});
+  }
   return Z;
 })();
