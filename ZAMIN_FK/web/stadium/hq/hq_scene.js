@@ -53,6 +53,38 @@ window.ZHQ = (() => {
     make(PH + 6.4, [gx, 0], -Math.PI / 2); make(PH + 6.4, [-gx, 0], Math.PI / 2);
   }
 
+  // ---------- image-based light for glass / steel / panels ----------
+  Z.envMats = [];
+  try {
+    const pm = new THREE.PMREMGenerator(renderer), es = new THREE.Scene();
+    es.add(new THREE.Mesh(new THREE.SphereGeometry(50, 32, 16), new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: false,
+      uniforms: {}, vertexShader: "varying vec3 p; void main(){ p = normalize(position); gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
+      fragmentShader: "varying vec3 p; void main(){ float h = p.y; vec3 top = vec3(.10,.17,.34), hor = vec3(.42,.48,.58), bot = vec3(.06,.08,.06); vec3 c = h > 0. ? mix(hor, top, pow(h, .6)) : mix(hor, bot, clamp(-h * 3., 0., 1.)); c += vec3(1.,.82,.6) * pow(max(dot(p, normalize(vec3(-.5,.6,.45))), 0.), 24.) * 0.9; gl_FragColor = vec4(c, 1.); }" })));
+    Z.env = pm.fromScene(es, 0.02).texture; pm.dispose();
+  } catch (e) { Z.env = null; }
+
+  // ---------- Blender stadium shell: facade, roof trusses, bowl tiers, plaza (valid for 24 rings) ----------
+  Z.shellOK = seats[seats.length - 1].ring + 1 === 24 && !!THREE.GLTFLoader && !/[?&]shell=proc/.test(location.search);
+  if (Z.shellOK) {
+    const gl2 = new THREE.GLTFLoader();
+    Promise.all(["facade", "roof", "bowl", "plaza"].map(n => new Promise(r => gl2.load("models/hq/shell_" + n + ".glb", g => r(g.scene), undefined, () => r(null))))).then(parts => {
+      if (parts.some(p => !p)) { console.warn("ZHQ: shell glb missing, keeping the procedural shell"); return; }
+      const grp = new THREE.Group(); grp.name = "ZHQ_SHELL"; parts.forEach(p => grp.add(p));
+      grp.traverse(o => {
+        if (!o.isMesh) return;
+        const m = o.material; if (!m) return;
+        for (const k of ["map", "normalMap"]) if (m[k]) { m[k].anisotropy = renderer.capabilities.getMaxAnisotropy(); if (k === "map") m[k].encoding = THREE.LinearEncoding; m[k].needsUpdate = true; }
+        if (/^LAMP/i.test(m.name)) { m.userData.nightI = /led/i.test(m.name) ? 0.62 : /window/i.test(m.name) ? 0.68 : 1.5; Z.lamps.push(m); }
+        else if (Z.env && !/[?&]noenv/.test(location.search) && (m.metalness > 0.3 || /glass/i.test(m.name))) { m.envMap = Z.env; Z.envMats.push(m); m.envMapIntensity = 0.8; }
+        if (!/^LAMP/i.test(m.name) && !m.transparent && m.map !== undefined) m.color.multiplyScalar(0.8);
+        if (m.transparent) { m.depthWrite = false; o.renderOrder = 2; }
+        o.frustumCulled = true;
+      });
+      scene.add(grp); (window.__procShell || []).forEach(o => { o.visible = false; });
+      Z.markShadows(grp); Z.sync();
+    });
+  }
+
   // ---------- Blender props (models/hq/*.glb) ----------
   if (THREE.GLTFLoader) {
     const gl = new THREE.GLTFLoader();
@@ -87,7 +119,8 @@ window.ZHQ = (() => {
   }
   Z.sync = () => {
     const night = document.documentElement.dataset.night === "1";
-    for (const m of Z.lamps) { m.emissiveIntensity = night ? 1.6 : 0.12; }
+    for (const m of Z.lamps) { m.emissiveIntensity = night ? (m.userData.nightI || 1.6) : 0.1; }
+    for (const m of Z.envMats) m.envMapIntensity = 0.8 * (night ? 0.28 : 1);
     for (const b of Z.beams) b.material.opacity = night ? 1 : 0;
     if (Z.pitch) Z.pitch.material.emissiveIntensity = night ? 0.5 : 0.06;
     for (const m of Z.boards) m.color.setScalar(night ? 1 : 0.82);

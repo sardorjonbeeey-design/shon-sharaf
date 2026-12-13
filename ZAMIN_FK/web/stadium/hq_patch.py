@@ -24,13 +24,16 @@ h = h[:a] + h[b:]
 # 3) lighting / post
 sub('new THREE.PointLight(0xfff4dc, 0, 190, 1.4)', 'new THREE.PointLight(0xfff4dc, 0, 200, 1.6)')
 sub('pitchLight.intensity = (1 - day) * 1.6;', 'pitchLight.intensity = (1 - day) * 1.25;')
-sub('hemi.intensity = .3 + .45 * day;', 'hemi.intensity = .46 + .4 * day;')
+sub('hemi.intensity = .3 + .45 * day;', 'hemi.intensity = .36 + .42 * day;')
 sub('composer = new THREE.EffectComposer(renderer);',
     'let rt = null; try { if (renderer.capabilities.isWebGL2 && THREE.WebGLMultisampleRenderTarget && !ZHQ.low) { rt = new THREE.WebGLMultisampleRenderTarget(innerWidth * ZHQ.pr, innerHeight * ZHQ.pr, { format: THREE.RGBAFormat }); rt.samples = 4; } } catch (e) { rt = null; }\n'
     '      composer = rt ? new THREE.EffectComposer(renderer, rt) : new THREE.EffectComposer(renderer);')
-sub('      composer.addPass(bloom);\n', '      composer.addPass(bloom);\n      composer.addPass(new THREE.ShaderPass(ZHQ.gradeShader));\n')
+sub('      composer.addPass(bloom);\n', '      composer.addPass(bloom); window.__bloom = bloom;\n      composer.addPass(new THREE.ShaderPass(ZHQ.gradeShader));\n')
 sub('composer.setPixelRatio(Math.min(devicePixelRatio, 1.5))', 'composer.setPixelRatio(Math.min(devicePixelRatio, ZHQ.pr))')
-sub('bloom.strength = .12 + (1 - day) * 1.05; bloom.threshold = .55 + day * .35;', 'bloom.strength = .10 + (1 - day) * .5; bloom.threshold = .8 + day * .12;')
+sub('bloom.strength = .12 + (1 - day) * 1.05; bloom.threshold = .55 + day * .35;', 'bloom.strength = .12 + (1 - day) * .45; bloom.threshold = 1.2 + day * .2;')
+# 3b) procedural shell stays as fallback; remember its meshes so the Blender shell can hide them
+sub('sheet.renderOrder = 2; scene.add(conc, glass, sheet);', 'sheet.renderOrder = 2; scene.add(conc, glass, sheet); (window.__procShell = window.__procShell || []).push(conc, glass, sheet);')
+sub('m.instanceColor.needsUpdate = true; scene.add(m); });\n}', 'm.instanceColor.needsUpdate = true; scene.add(m); (window.__procShell = window.__procShell || []).push(m); });\n}')
 # 4) HQ block before DN.init
 sub('try { DN.init(); } catch (e) { console.error("DN.init failed:", e); }', rd("hq_scene.js") + '\ntry { DN.init(); } catch (e) { console.error("DN.init failed:", e); }')
 open(os.path.join(DST, "index.html"), "w", encoding="utf8").write(h)
