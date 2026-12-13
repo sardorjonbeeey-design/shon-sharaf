@@ -99,3 +99,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 | 48_Reel_Tactics_Arsenal_Real | EP43 example tactics reel (Arsenal 2-4 Real Madrid, 9 Dec 2026): animated board, 30.6 s, sourced stats | 48_Reel_Tactics_Arsenal_Real/exports/ |
 | 47_News_Engine/photos/khusanov.jpg | CC BY-SA 4.0 photo of Khusanov via Wikipedia (credit in .json) |
 | 49_Cup_QF_Game1 | EP44: Quarterfinal 1, Burgut Team 0-3 Daler Fc (seed 20261213), 70% other content, fresh top-5 fans (not featured before) | 49_Cup_QF_Game1/exports/ |
+| 50_Cup_QF_Game2 | EP45: Quarterfinal 2, United Kids 3-3 Insta Fc (pen. 3-5, seed 20261214), fresh top-5 fans, 3rd-league bar | 50_Cup_QF_Game2/exports/ |
