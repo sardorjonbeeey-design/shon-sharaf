@@ -67,7 +67,7 @@ Tabriklaymiz! 👏
 3 000 muxlis kerak. Hozir: 2 750. Yana 250 qoldi.
 ➕ Obuna bo‘ling — stadionni birga quramiz.
 
-Sizningcha, yarim finalda kim kuchli: Legends Fc yoki Daler Fc? Izohda yozing 👇
+Birinchi yarim final: Daler Fc — Insta Fc. Sizningcha, kim yutadi? Izohda yozing 👇
 🔖 Saqlab qo‘ying, do‘stingizga yuboring.
 
 Natija seedli va tekshiriladi: seed 20261215.
