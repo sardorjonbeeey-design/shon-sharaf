@@ -101,3 +101,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 | 49_Cup_QF_Game1 | EP44: Quarterfinal 1, Burgut Team 0-3 Daler Fc (seed 20261213), 70% other content, fresh top-5 fans (not featured before) | 49_Cup_QF_Game1/exports/ |
 | 50_Cup_QF_Game2 | EP45: Quarterfinal 2, United Kids 3-3 Insta Fc (pen. 3-5, seed 20261214), fresh top-5 fans, 3rd-league bar | 50_Cup_QF_Game2/exports/ |
 | 51_Cup_QF_Game3 | EP46: Quarterfinal 3, Legends Fc 1-0 Black Star (seed 20261215, @hojimuroodd 58 min), fresh top-5 fans, 3rd-league bar 2750/3000 | 51_Cup_QF_Game3/exports/ |
+| 52_Story_Gold_Active | Gold story "ENG FAOL MUXLISLAR / OLTIN RO‘YXAT", 30 most active commenters (30 days, no stats), posted 2026-12-16 | 52_Story_Gold_Active/story_gold_active.jpg |
