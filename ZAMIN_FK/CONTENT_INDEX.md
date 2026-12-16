@@ -102,3 +102,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 | 50_Cup_QF_Game2 | EP45: Quarterfinal 2, United Kids 3-3 Insta Fc (pen. 3-5, seed 20261214), fresh top-5 fans, 3rd-league bar | 50_Cup_QF_Game2/exports/ |
 | 51_Cup_QF_Game3 | EP46: Quarterfinal 3, Legends Fc 1-0 Black Star (seed 20261215, @hojimuroodd 58 min), fresh top-5 fans, 3rd-league bar 2750/3000 | 51_Cup_QF_Game3/exports/ |
 | 52_Story_Gold_Active | Gold story "ENG FAOL MUXLISLAR / OLTIN RO‘YXAT", 30 most active commenters (30 days, no stats), posted 2026-12-16 | 52_Story_Gold_Active/story_gold_active.jpg |
+| 53_Cup_QF_Game4 | EP47: Quarterfinal 4, Uzbek Lions 1-3 Xujum Fc (seed 20261229) = 25% match; 75% story case (@_abdubasirov_lvl: 4 goals, hat-trick, out on pens), cup numbers, semifinal pairings | 53_Cup_QF_Game4/exports/ |

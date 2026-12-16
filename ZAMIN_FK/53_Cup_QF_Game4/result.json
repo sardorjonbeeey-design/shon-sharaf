@@ -1,0 +1,54 @@
+{
+ "seed": 20261229,
+ "home": "UZBEK LIONS",
+ "away": "XUJUM FC",
+ "result": [
+  1,
+  3
+ ],
+ "stage": "90",
+ "pens": null,
+ "winner": "XUJUM FC",
+ "goals": [
+  {
+   "min": 1,
+   "club": "XUJUM FC",
+   "pos": "ST",
+   "u": "@13_.new",
+   "score": [
+    0,
+    1
+   ]
+  },
+  {
+   "min": 32,
+   "club": "XUJUM FC",
+   "pos": "CM",
+   "u": "@only10u",
+   "score": [
+    0,
+    2
+   ]
+  },
+  {
+   "min": 49,
+   "club": "UZBEK LIONS",
+   "pos": "CAM",
+   "u": "@real_erkinov",
+   "score": [
+    1,
+    2
+   ]
+  },
+  {
+   "min": 61,
+   "club": "XUJUM FC",
+   "pos": "CAM",
+   "u": "@melinorov10",
+   "score": [
+    1,
+    3
+   ]
+  }
+ ]
+}
