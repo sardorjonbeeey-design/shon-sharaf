@@ -1,0 +1,44 @@
+{
+ "seed": 20261246,
+ "home": "DALER FC",
+ "away": "INSTA FC",
+ "result": [
+  1,
+  2
+ ],
+ "stage": "ET",
+ "pens": null,
+ "winner": "INSTA FC",
+ "goals": [
+  {
+   "min": 26,
+   "club": "DALER FC",
+   "pos": "RW",
+   "u": "@zohd1vcc.l7",
+   "score": [
+    1,
+    0
+   ]
+  },
+  {
+   "min": 38,
+   "club": "INSTA FC",
+   "pos": "CM",
+   "u": "@haidarovv.05",
+   "score": [
+    1,
+    1
+   ]
+  },
+  {
+   "min": 118,
+   "club": "INSTA FC",
+   "pos": "ST",
+   "u": "@murodjon.mahamadjonov",
+   "score": [
+    1,
+    2
+   ]
+  }
+ ]
+}
