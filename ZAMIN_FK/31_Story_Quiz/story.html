@@ -1,0 +1,35 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;font-family:MZ;color:#fff;background:#07132b;overflow:hidden}
+#bg{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;filter:saturate(.85) brightness(.5)}
+#tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,19,43,.93) 0%,rgba(7,19,43,.66) 34%,rgba(7,19,43,.97) 100%)}
+.crest{position:absolute;right:58px;top:72px;width:110px}
+.kick{position:absolute;left:62px;top:76px;font-weight:700;font-size:28px;letter-spacing:.38em;opacity:.85}
+.kubok{position:absolute;left:62px;top:118px;font-weight:900;font-size:56px;letter-spacing:.04em}
+.num{position:absolute;left:62px;top:270px;background:#FFD23F;color:#0b2358;font-weight:900;font-size:40px;border-radius:999px;padding:10px 34px}
+h1{position:absolute;left:62px;right:62px;top:370px;font-weight:900;font-size:88px;line-height:1.04}
+.list{position:absolute;left:62px;right:62px;top:880px;display:flex;flex-direction:column;gap:22px}
+.o{display:flex;align-items:center;gap:28px;background:rgba(9,27,66,.94);border:6px solid #FFD23F;border-radius:28px;padding:22px 30px}
+.o .l{flex:none;width:92px;height:92px;border-radius:50%;background:#FFD23F;color:#0b2358;font-weight:900;font-size:56px;display:flex;align-items:center;justify-content:center}
+.o .t{font-weight:900;font-size:56px;line-height:1.05}
+.how{position:absolute;left:62px;right:62px;top:1620px;background:#FFD23F;color:#0b2358;border-radius:999px;text-align:center;font-weight:900;font-size:40px;padding:30px 20px;white-space:nowrap;line-height:1.1}
+.sub{position:absolute;left:62px;right:62px;top:1775px;text-align:center;font-weight:700;font-size:32px;color:#cfe0ff}
+.handle{position:absolute;left:62px;bottom:46px;font-weight:900;font-size:38px}
+.handle i{font-style:normal;color:#FFD23F}
+</style></head><body>
+<img id="bg" src="../28_Cup_SF1_Wakanda_PrimeFc/assets/hook_shot.png"><div id="tint"></div>
+<img class="crest" src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png">
+<div class="kick">ZAMIN FK</div><div class="kubok">FUTBOL BILIMDONI</div>
+<div class="num" id="num"></div><h1 id="q"></h1><div class="list" id="list"></div>
+<div class="how">JAVOBNI STORYGA YOZING: A B C D</div>
+<div class="sub">To‘g‘ri javob keyingi storyda</div>
+<div class="handle">@<i>fk_zamin</i></div>
+<script>
+const i=+new URLSearchParams(location.search).get("i");
+fetch("quiz.json").then(r=>r.json()).then(d=>{const x=d[i];
+num.textContent=`${i+1} / ${d.length}`;q.innerHTML=x.q.join("<br>");
+list.innerHTML=x.o.map((t,k)=>`<div class="o"><div class="l">${"ABCD"[k]}</div><div class="t">${t}</div></div>`).join("");
+document.title="ready";});
+</script></body></html>
