@@ -104,3 +104,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 | 52_Story_Gold_Active | Gold story "ENG FAOL MUXLISLAR / OLTIN RO‘YXAT", 30 most active commenters (30 days, no stats), posted 2026-12-16 | 52_Story_Gold_Active/story_gold_active.jpg |
 | 53_Cup_QF_Game4 | EP47: Quarterfinal 4, Uzbek Lions 1-3 Xujum Fc (seed 20261229) = 25% match; 75% story case (@_abdubasirov_lvl: 4 goals, hat-trick, out on pens), cup numbers, semifinal pairings | 53_Cup_QF_Game4/exports/ |
 | 54_Cup_SF_Game1 | EP48 semifinal 1: Daler Fc 1–2 Insta Fc (ET, seed 20261246, 118' winner @murodjon.mahamadjonov); 25% match + Insta route case + cup records + final slate + CTA (2 759/3 000); reel 44 s, cover, caption | node render.js video build/silent.mp4; python3 make.py |
+| 55_Stories_Set2 | 4 story designs (final prediction, best-goal vote, club-name owners, content poll), scheduled 10 min apart | 55_Stories_Set2/exports/story*.jpg; node 55_Stories_Set2/shoot.js |
