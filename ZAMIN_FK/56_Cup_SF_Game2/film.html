@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden}
+#plate{position:absolute;left:50%;top:50%;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+#veil{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(6,18,44,.80) 0%,rgba(6,18,44,.05) 30%,rgba(6,18,44,.80) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:4px 4px}
+#bug{position:absolute;left:70px;right:70px;top:110px;display:flex;align-items:stretch;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;font-weight:900}
+#bug .t{flex:1;padding:22px 26px;font-size:38px;white-space:nowrap}
+#bug .w{background:#12804a}#bug .p{background:#d9731a;text-align:right}
+#bug .n{background:#fff;color:#0D2557;padding:22px 30px;font-size:46px}
+#min{position:absolute;left:70px;top:200px;background:#0D2557;border:5px solid #1F4FB8;border-radius:16px;padding:12px 24px;font-weight:900;font-size:44px;opacity:0}
+#gol{position:absolute;left:0;right:0;top:760px;text-align:center;font-weight:900;font-size:206px;line-height:1;color:#FFD23F;-webkit-text-stroke:14px #0D2557;paint-order:stroke fill;opacity:0}
+#hk{position:absolute;left:50px;right:50px;top:1040px;text-align:center;opacity:0}
+#hk .u{font-weight:900;font-size:70px;line-height:1.05;word-break:break-all;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#hk .s{font-weight:900;font-size:56px;color:#FFD23F;margin-top:14px;-webkit-text-stroke:10px #0D2557;paint-order:stroke fill;letter-spacing:.04em}
+#tk{position:absolute;left:70px;right:70px;top:300px;opacity:0}
+#tk .e{display:flex;gap:18px;align-items:center;margin-bottom:14px;font-weight:900;font-size:42px;background:rgba(6,18,44,.86);border-radius:16px;padding:16px 22px;opacity:0;border-left:12px solid #12804a}
+#tk .e b{color:#FFD23F;min-width:92px}#tk .e i{font-style:normal;margin-left:auto;font-size:36px}
+#tk .e small{font-size:26px;color:#9fc4ff;font-weight:900}
+#adv{position:absolute;left:50px;right:50px;top:1000px;text-align:center;font-weight:900;font-size:96px;line-height:1.04;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill;opacity:0}
+#adv span{color:#FFD23F}
+/* XI scenes */
+.xi{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 18%,#16337a 0%,#06122c 78%)}
+.xi .h{position:absolute;left:0;right:0;top:92px;text-align:center;font-weight:900;font-size:92px;line-height:1;color:#FFD23F;-webkit-text-stroke:10px #0D2557;paint-order:stroke fill}
+.xi .h small{display:block;font-size:34px;letter-spacing:.14em;color:#cfe0ff;margin-top:12px;-webkit-text-stroke:0}
+.xi .lg{position:absolute;left:0;right:0;top:300px;text-align:center;font-weight:700;font-size:26px;color:#cfe0ff;letter-spacing:.06em}
+.pitch{position:absolute;left:40px;top:350px;width:1000px;height:1230px;border-radius:30px;border:6px solid rgba(255,255,255,.55);
+  background:repeating-linear-gradient(180deg,#1a7a3a 0 123px,#198236 123px 246px)}
+.pitch:before{content:"";position:absolute;left:0;right:0;top:50%;height:6px;background:rgba(255,255,255,.5)}
+.pitch:after{content:"";position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;border:6px solid rgba(255,255,255,.5)}
+.pitch .bx{position:absolute;left:25%;right:25%;height:16%;border:6px solid rgba(255,255,255,.5)}
+.pitch .b1{top:-6px;border-top:none}.pitch .b2{bottom:-6px;border-bottom:none}
+.chip{position:absolute;width:250px;margin-left:-125px;margin-top:-48px;text-align:center;border-radius:20px;padding:10px 8px 12px;background:rgba(7,22,62,.94);border:4px solid #fff;opacity:0;box-shadow:0 8px 22px rgba(0,0,0,.45)}
+.chip .p{font-weight:900;font-size:22px;letter-spacing:.14em;color:#FFD23F}
+.chip .u{font-weight:900;font-size:27px;line-height:1.05;word-break:break-all;margin-top:2px}
+.chip.g{background:linear-gradient(120deg,#FFD23F,#ffb81f);color:#0D2557;border-color:#fff}.chip.g .p{color:#0D2557}
+/* ask */
+#ask{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:radial-gradient(circle at 50% 30%,#16337a 0%,#06122c 78%)}
+#ask .q{font-weight:900;font-size:150px;line-height:1.02;text-align:center;color:#FFD23F;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#ask .a{font-weight:900;font-size:76px;text-align:center;line-height:1.1;border:7px solid #1F4FB8;border-radius:28px;background:rgba(10,30,80,.96);padding:34px 40px;opacity:0}
+#ask .a b{color:#FFD23F;font-size:120px;display:block}
+/* final + cta */
+#fin{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:radial-gradient(circle at 50% 24%,#16337a 0%,#06122c 75%)}
+#fin .h{font-weight:900;font-size:60px;letter-spacing:.2em;color:#cfe0ff}
+#fin .m{width:930px;border-radius:28px;padding:48px 20px;text-align:center;font-weight:900;font-size:92px;line-height:1;opacity:0}
+#fin .m.a{background:linear-gradient(120deg,#c1278a,#7a1f8a)}#fin .m.b{background:linear-gradient(120deg,#12804a,#0a5a33)}
+#fin .v{font-weight:900;font-size:80px;color:#FFD23F;opacity:0}
+#fin .k{font-weight:900;font-size:110px;color:#fff;-webkit-text-stroke:10px #0D2557;paint-order:stroke fill;text-align:center;opacity:0}
+#cta{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:34px;background:linear-gradient(180deg,#0a1b45 0%,#06122c 100%)}
+#cta .r{width:930px;border-radius:28px;background:rgba(10,30,80,.96);border:7px solid #1F4FB8;padding:40px 32px;text-align:center;opacity:0}
+#cta .r .h{font-weight:900;font-size:68px;line-height:1.06}#cta .r .s{font-weight:700;font-size:40px;color:#cfe0ff;margin-top:12px}
+#cta .tr{height:64px;border-radius:999px;background:rgba(6,18,44,.85);border:6px solid #fff;overflow:hidden;margin-top:22px}
+#cta .fl{height:100%;width:0;background:linear-gradient(90deg,#1F4FB8,#5aa0ff)}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#06122c}
+#end img{width:260px}#end .t{font-weight:900;font-size:56px;letter-spacing:.14em}#end .s{font-weight:700;font-size:34px;color:#8fb0ee}
+#sub{position:absolute;left:70px;right:70px;bottom:200px;text-align:center;font-weight:900;font-size:50px;line-height:1.18;-webkit-text-stroke:11px rgba(5,14,60,.92);paint-order:stroke fill}
+#sub i{opacity:.35;font-style:normal}
+</style></head><body><div id="stage">
+  <img id="plate"><div id="veil"></div>
+  <div id="bug"><div class="t w">LEGENDS FC</div><div class="n" id="bugn">2 : 0</div><div class="t p">XUJUM FC</div></div>
+  <div id="min">58’</div>
+  <div id="gol">GOOOL!</div>
+  <div id="hk"><div class="u">@uzb_.x9</div><div class="s">LEGENDS FC FINALDA</div></div>
+  <div id="tk">
+    <div class="e" id="e1"><b>37’</b><span>@leopard.5216593 <small>LW</small></span><i>1–0</i></div>
+    <div class="e" id="e2"><b>58’</b><span>@uzb_.x9 <small>CM</small></span><i>2–0</i></div></div>
+  <div id="adv"><span>LEGENDS FC</span><br>FINALDA</div>
+  <div class="xi" id="x1"><div class="h" id="x1h"></div><div class="lg">⚽ — o‘z yarim finalida gol urgan muxlis</div><div class="pitch"><div class="bx b1"></div><div class="bx b2"></div></div></div>
+  <div class="xi" id="x2"><div class="h" id="x2h"></div><div class="lg">⚽ — o‘z yarim finalida gol urgan muxlis</div><div class="pitch"><div class="bx b1"></div><div class="bx b2"></div></div></div>
+  <div id="ask"><div class="q">ISMINGIZ<br>BORMI?</div><div class="a" id="ask1">IZOHGA YOZING<b>HA</b></div></div>
+  <div id="fin"><div class="h">FINAL</div>
+    <div class="m a" id="fa">INSTA FC</div><div class="v" id="fv">VS</div><div class="m b" id="fb">LEGENDS FC</div>
+    <div class="k" id="fk">KIM YUTADI?<small style="display:block;font-size:56px;color:#FFD23F;margin-top:10px;letter-spacing:.08em">IZOHDA YOZING</small></div></div>
+  <div id="cta">
+        <div class="r" id="r2"><div class="h">OBUNA BO‘LING</div><div class="s">mashq stadioni 3 000 muxlisda ochiladi</div>
+      <div class="tr"><div class="fl" id="fl"></div></div><div class="s" style="font-size:44px;margin-top:16px">hozir 2 733 · yana 267</div></div></div>
+  <div id="end"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">MUXLISLAR KUBOGI</div><div class="s">final: Insta Fc — Legends Fc</div></div>
+  <div id="flash"></div><div class="grain"></div><div id="sub"></div>
+</div>
+<script>
+window.END=41.0;
+const XI={
+ l:{name:"LEGENDS FC",gold:["@leopard.5216593","@uzb_.x9"],xi:[["GK","@12.sxw"],["RB","@umaraliyev_nurilla"],["CB","@11x_stayil"],["CB","@elmatov_elshod"],["LB","@nuridin721_"],["CM","@uzb_.x9"],["CM","@hojimuroodd"],["RW","@hasanjon.me"],["CAM","@iqboljonsaydahmadov"],["LW","@leopard.5216593"],["ST","@abduxolisov_fc"]]},
+ i:{name:"INSTA FC",gold:["@haidarovv.05","@murodjon.mahamadjonov"],xi:[["GK","@humo.yun90"],["RB","@_gayratovicc_1"],["CB","@shoh_r_u_h_7_7_7_j_r"],["CB","@kqayumov_7"],["LB","@johongir37778"],["CM","@haidarovv.05"],["CM","@muhammadali_.509"],["RW","@1spts"],["CAM","@____behruz____007"],["LW","@laziz_.100k"],["ST","@murodjon.mahamadjonov"]]}};
+const POS=[[50,90],[86,70],[63,79],[37,79],[14,70],[30,53],[70,53],[86,32],[50,35],[14,32],[50,12]];
+function build(id,team,hid){ const x=XI[team], pitch=document.querySelector("#"+id+" .pitch"); document.getElementById(hid).innerHTML=x.name+"<small>FINAL TARKIBI · 11 MUXLIS</small>";
+  x.xi.forEach(([p,u],k)=>{ const c=document.createElement("div"); c.className="chip"+(x.gold.includes(u)?" g":""); c.id=id+"c"+k;
+    c.style.left=POS[k][0]+"%"; c.style.top=POS[k][1]+"%"; c.innerHTML=`<div class="p">${p}${x.gold.includes(u)?" ⚽":""}</div><div class="u">${u}</div>`; pitch.appendChild(c); }); }
+build("x1","l","x1h"); build("x2","i","x2h");
+const T_O=(()=>{ for(const b of (window.W||[])) for(const w of b.words) if(/^Obuna/.test(w.w)) return w.a; return 35.0; });
+const S=[["hook",0,3.5,"assets/hook.png",1.28,1.06,0,0],["goals",3.5,9.8,"assets/goal.png",1.04,1.16,-20,10],["x1",9.8,17.6,null],["x2",17.6,25.6,null],["ask",25.6,29.2,null],["fin",29.2,0,null],["cta",0,38.5,null],["end",38.5,41,null]];
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
+const $=s=>document.querySelector(s);
+const FL=[0.0,4.6,6.6,9.8,17.6,25.6,29.2];
+function hide(){ for(const id of ["bug","min","gol","hk","tk","adv","x1","x2","ask","fin","cta","end","e1","e2","ask1","fa","fv","fb","fk","r2"]) $("#"+id).style.opacity=0; }
+function subtitle(t){ let html="";
+  for(const b of (window.W||[])) if(t>=b.start-0.05&&t<=b.end+0.35)
+    for(const s of b.sents) if(t>=s.a-0.05&&t<=s.b+0.35) html=s.words.map(w=>t>=w.a-0.02?w.w:`<i>${w.w}</i>`).join(" ");
+  $("#sub").innerHTML=html; }
+function chips(id,t0,t){ for(let k=0;k<11;k++){ const d=t0+0.5+k*0.34, q=sm((t-d)/0.22), e=document.getElementById(id+"c"+k); e.style.opacity=String(q); e.style.transform=`scale(${0.8+0.2*q+0.07*Math.exp(-(t-d)*9)*(t>d?1:0)})`; } }
+window.renderAt=function(t){
+  hide(); const tO=T_O(); const SEG=S.map(s=>s.slice()); SEG[5][2]=tO-0.1; SEG[6][1]=tO-0.1;
+  let seg=SEG[SEG.length-1]; for(const s of SEG) if(t>=s[1]&&t<s[2]){ seg=s; break; }
+  const [name,t0,t1,img,z0,z1,px,py]=seg, u=t-t0, k=cl(u/Math.max(.01,t1-t0),0,1), p=$("#plate");
+  if(img){ p.style.opacity=1; p.src=img; const z=z0+(z1-z0)*k; p.style.transform=`translate(-50%,-50%) scale(${z}) translate(${px*k}px,${py*k}px)`; } else p.style.opacity=0;
+  $("#veil").style.opacity=(name==="hook"||name==="goals")?0.5:0;
+  let fl=0; for(const f of FL) fl=Math.max(fl,t>=f&&t<f+0.18?0.6*(1-(t-f)/0.18):0); $("#flash").style.opacity=String(fl);
+  if(name==="hook"){ $("#bug").style.opacity=1; $("#bugn").textContent="2 : 0"; $("#min").style.opacity=1; $("#min").textContent="58’";
+    $("#gol").style.opacity=1; $("#gol").style.transform=`scale(${1+0.35*Math.exp(-t*7)})`;
+    $("#hk").style.opacity=String(sm((t-0.2)/0.2)); }
+  else if(name==="goals"){ $("#bug").style.opacity=1; const a=t>=6.6;
+    $("#bugn").textContent=t<4.6?"0 : 0":t<6.6?"1 : 0":"2 : 0"; $("#min").style.opacity=1; $("#min").textContent=t<4.6?"1’":t<6.6?"37’":"58’";
+    $("#tk").style.opacity=1; [4.6,6.6].forEach((d,i)=>{ const q=sm((t-d)/0.25),e=$("#e"+(i+1)); e.style.opacity=String(q); e.style.transform=`translateX(${(1-q)*-50}px)`; });
+    const q=sm((t-8.3)/0.3); $("#adv").style.opacity=String(q); $("#adv").style.transform=`scale(${1+0.08*Math.exp(-(t-8.3)*6)})`; }
+  else if(name==="x1"){ $("#x1").style.opacity=String(sm(u/0.25)); chips("x1",t0,t); }
+  else if(name==="x2"){ $("#x2").style.opacity=String(sm(u/0.25)); chips("x2",t0,t); }
+  else if(name==="ask"){ $("#ask").style.opacity=String(sm(u/0.2)); $("#ask1").style.opacity=String(sm((t-t0-1.3)/0.3)); }
+  else if(name==="fin"){ $("#fin").style.opacity=String(sm(u/0.2));
+    [["fa",0.15],["fv",0.7],["fb",1.0]].forEach(([id,d])=>{ const q=sm((u-d)/0.3),e=$("#"+id); e.style.opacity=String(q); e.style.transform=`scale(${0.9+0.1*q})`; });
+    const q=sm((u-2.8)/0.3); $("#fk").style.opacity=String(q); $("#fk").style.transform=`scale(${1+0.1*Math.exp(-(u-2.8)*6)})`; }
+  else if(name==="cta"){ $("#cta").style.opacity=String(sm(u/0.25));
+    const q2=sm((u-0.0)/0.3); $("#r2").style.opacity=String(q2); $("#r2").style.transform=`translateY(${(1-q2)*40}px)`;
+    $("#fl").style.width=(2733/3000*100*sm((u-0.4)/1.4))+"%"; }
+  else if(name==="end"){ $("#end").style.opacity=String(sm(u/0.4)); }
+  subtitle(t);
+};
+window.ready=async function(){ await document.fonts.load("900 40px MZ"); await document.fonts.load("700 40px MZ"); await new Promise(r=>setTimeout(r,400)); };
+</script></body></html>
