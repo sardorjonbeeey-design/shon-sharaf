@@ -1,0 +1,143 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden}
+#plate{position:absolute;left:50%;top:50%;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+#veil{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(6,18,44,.80) 0%,rgba(6,18,44,.08) 30%,rgba(6,18,44,.82) 100%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:4px 4px}
+.cf{position:absolute;width:16px;height:24px;background:#FFD23F;opacity:0}
+/* hook */
+#hk{position:absolute;inset:0;opacity:0}
+#hk .t{position:absolute;left:0;right:0;top:250px;text-align:center;font-weight:900;font-size:40px;letter-spacing:.22em;color:#FFD23F;-webkit-text-stroke:8px #0D2557;paint-order:stroke fill}
+#hk .q{position:absolute;left:0;right:0;top:430px;text-align:center;font-weight:900;font-size:150px;line-height:1;-webkit-text-stroke:14px #0D2557;paint-order:stroke fill}
+#hk .vs{position:absolute;left:50px;right:50px;top:800px;display:flex;align-items:center;gap:20px;font-weight:900}
+#hk .vs div{flex:1;border-radius:26px;padding:44px 10px;text-align:center;font-size:56px}
+#hk .vs .a{background:linear-gradient(120deg,#c1278a,#7a1f8a)}#hk .vs .b{background:linear-gradient(120deg,#12804a,#0a5a33)}#hk .vs b{flex:0 0 auto;font-size:60px;color:#FFD23F}
+#cd{position:absolute;left:0;right:0;top:1060px;text-align:center;font-weight:900;font-size:520px;line-height:1;color:#FFD23F;-webkit-text-stroke:24px #0D2557;paint-order:stroke fill;opacity:0}
+#win{position:absolute;left:40px;right:40px;top:1000px;text-align:center;opacity:0}
+#win .s{font-weight:900;font-size:56px;letter-spacing:.2em;color:#FFD23F;-webkit-text-stroke:10px #0D2557;paint-order:stroke fill}
+#win .n{font-weight:900;font-size:150px;line-height:1;margin-top:10px;-webkit-text-stroke:16px #0D2557;paint-order:stroke fill}
+/* scorebug */
+#bug{position:absolute;left:70px;right:70px;top:110px;display:flex;align-items:stretch;border-radius:20px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.55);opacity:0;font-weight:900}
+#bug .t{flex:1;padding:22px 26px;font-size:38px;white-space:nowrap}
+#bug .w{background:#c1278a}#bug .p{background:#12804a;text-align:right}
+#bug .n{background:#fff;color:#0D2557;padding:22px 30px;font-size:46px}
+#min{position:absolute;left:70px;top:200px;background:#0D2557;border:5px solid #1F4FB8;border-radius:16px;padding:12px 24px;font-weight:900;font-size:44px;opacity:0}
+#gol{position:absolute;left:0;right:0;top:700px;text-align:center;font-weight:900;font-size:206px;line-height:1;color:#FFD23F;-webkit-text-stroke:14px #0D2557;paint-order:stroke fill;opacity:0}
+#tk{position:absolute;left:70px;right:70px;top:1000px;opacity:0}
+#tk .e{display:flex;gap:18px;align-items:center;margin-bottom:12px;font-weight:900;font-size:40px;background:rgba(6,18,44,.88);border-radius:16px;padding:14px 22px;opacity:0;border-left:12px solid #c1278a}
+#tk .e.l{border-left-color:#12804a}#tk .e b{color:#FFD23F;min-width:92px}#tk .e i{font-style:normal;margin-left:auto;font-size:34px}
+#tk .e small{font-size:24px;color:#9fc4ff}
+#fast{position:absolute;left:0;right:0;top:880px;text-align:center;font-weight:900;font-size:60px;color:#FFD23F;-webkit-text-stroke:10px #0D2557;paint-order:stroke fill;opacity:0}
+/* champions */
+#ch{position:absolute;inset:0;opacity:0}
+#ch .h{position:absolute;left:0;right:0;top:140px;text-align:center;font-weight:900;font-size:84px;line-height:1.02;color:#FFD23F;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#ch .h small{display:block;font-size:46px;letter-spacing:.14em;color:#fff;margin-top:10px}
+#ch .g{position:absolute;left:40px;right:40px;top:560px;display:grid;grid-template-columns:1fr 1fr;gap:16px 16px}
+#ch .c{border-radius:20px;padding:16px 12px 18px;text-align:center;background:linear-gradient(120deg,#FFD23F,#ffb81f);color:#0D2557;opacity:0;box-shadow:0 8px 24px rgba(0,0,0,.5);border:4px solid #fff}
+#ch .c .p{font-weight:900;font-size:24px;letter-spacing:.16em}#ch .c .u{font-weight:900;font-size:30px;line-height:1.05;word-break:break-all;margin-top:2px}
+/* numbers */
+#nm{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 28%,#16337a 0%,#06122c 75%)}
+#nm .h{position:absolute;left:0;right:0;top:420px;text-align:center;font-weight:900;font-size:66px;letter-spacing:.14em;color:#FFD23F}
+#nm .g{position:absolute;left:50px;right:50px;top:570px;display:grid;grid-template-columns:1fr 1fr;gap:22px}
+#nm .t{border-radius:26px;background:rgba(10,30,80,.96);border:5px solid rgba(255,255,255,.3);padding:46px 10px;text-align:center;opacity:0}
+#nm .t b{display:block;font-weight:900;font-size:170px;line-height:1;color:#FFD23F;-webkit-text-stroke:8px #0D2557;paint-order:stroke fill}
+#nm .t span{display:block;font-weight:900;font-size:34px;letter-spacing:.08em;margin-top:12px}
+#nm .t small{display:block;font-weight:700;font-size:26px;color:#9fc4ff;margin-top:8px}
+#nm .t.gold{background:linear-gradient(120deg,#FFD23F,#ffb81f);color:#0D2557;border-color:#fff}#nm .t.gold b{color:#0D2557;-webkit-text-stroke:0}#nm .t.gold small{color:#0D2557}
+/* cta */
+#cta{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:linear-gradient(180deg,#0a1b45 0%,#06122c 100%)}
+#cta .r{width:930px;border-radius:28px;background:rgba(10,30,80,.96);border:7px solid #1F4FB8;padding:34px 32px;text-align:center;opacity:0}
+#cta .r .h{font-weight:900;font-size:64px;line-height:1.06}#cta .r .s{font-weight:700;font-size:38px;color:#cfe0ff;margin-top:10px}
+#cta .tr{height:64px;border-radius:999px;background:rgba(6,18,44,.85);border:6px solid #fff;overflow:hidden;margin-top:20px}
+#cta .fl{height:100%;width:0;background:linear-gradient(90deg,#1F4FB8,#5aa0ff)}
+#cta .r.y{background:linear-gradient(120deg,#FFD23F,#ffb81f);color:#0D2557;border-color:#fff}#cta .r.y .s{color:#0D2557}
+#end{position:absolute;inset:0;opacity:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;background:#06122c}
+#end img{width:260px}#end .t{font-weight:900;font-size:56px;letter-spacing:.14em}#end .s{font-weight:700;font-size:34px;color:#8fb0ee}
+#sub{position:absolute;left:70px;right:70px;bottom:200px;text-align:center;font-weight:900;font-size:50px;line-height:1.18;-webkit-text-stroke:11px rgba(5,14,60,.92);paint-order:stroke fill}
+#sub i{opacity:.35;font-style:normal}
+</style></head><body><div id="stage">
+  <img id="plate"><div id="veil"></div>
+  <div id="hk"><div class="t">MUXLISLAR KUBOGI · FINAL</div><div class="q">KUBOK<br>KIMNIKI?</div>
+    <div class="vs"><div class="a">INSTA FC</div><b>?</b><div class="b">LEGENDS FC</div></div></div>
+  <div id="cd">3</div>
+  <div id="win"><div class="s">KUBOK EGASI</div><div class="n">INSTA FC</div></div>
+  <div id="bug"><div class="t w">INSTA FC</div><div class="n" id="bugn">0 : 0</div><div class="t p">LEGENDS FC</div></div>
+  <div id="min">1’</div><div id="gol">GOOOL!</div>
+  <div id="tk">
+    <div class="e" id="e1"><b>1’</b><span>@murodjon.mahamadjonov <small>ST</small></span><i>1–0</i></div>
+    <div class="e l" id="e2"><b>13’</b><span>@leopard.5216593 <small>LW</small></span><i>1–1</i></div>
+    <div class="e" id="e3"><b>29’</b><span>@haidarovv.05 <small>CM</small></span><i>2–1</i></div>
+    <div class="e" id="e4"><b>79’</b><span>@1spts <small>RW</small></span><i>3–1</i></div></div>
+  <div id="ch"><div class="h">KUBOK<br>CHEMPIONLARI<small>INSTA FC · 11 MUXLIS</small></div><div class="g" id="chg"></div></div>
+  <div id="nm"><div class="h">KUBOK RAQAMLARDA</div><div class="g">
+    <div class="t" id="n1"><b id="n1v">15</b><span>O‘YIN</span><small>1/8 FINALDAN FINALGACHA</small></div>
+    <div class="t" id="n2"><b id="n2v">42</b><span>GOL</span><small>BARCHASI — MUXLISLARDAN</small></div>
+    <div class="t" id="n3"><b id="n3v">1’</b><span>ENG TEZ GOL</span><small>@13_.new</small></div>
+    <div class="t gold" id="n4"><b id="n4v">118’</b><span>ENG KECH GOL</span><small>@murodjon.mahamadjonov</small></div></div></div>
+  <div id="cta">
+    <div class="r" id="r1"><div class="h">KUBOK TUGADI</div><div class="s">endi — 3-LIGA tayyorgarligi</div></div>
+    <div class="r" id="r2"><div class="h">OBUNA BO‘LING</div><div class="s">mashq stadioni 3 000 muxlisda ochiladi</div>
+      <div class="tr"><div class="fl" id="fl"></div></div><div class="s" style="font-size:44px;margin-top:14px">hozir 2 693 · yana 307</div></div>
+    <div class="r y" id="r3"><div class="h">YANGI KUBOK BO‘LSINMI?</div><div class="s">izohga yozing: HA</div></div></div>
+  <div id="end"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div class="t">MUXLISLAR KUBOGI</div><div class="s">chempion: Insta Fc</div></div>
+  <div id="flash"></div><div class="grain"></div><div id="sub"></div>
+</div>
+<script>
+window.END=46.5;
+const XI=[["GK","@humo.yun90"],["RB","@_gayratovicc_1"],["CB","@shoh_r_u_h_7_7_7_j_r"],["CB","@kqayumov_7"],["LB","@johongir37778"],["CM","@haidarovv.05"],["CM","@muhammadali_.509"],["RW","@1spts"],["CAM","@____behruz____007"],["LW","@laziz_.100k"],["ST","@murodjon.mahamadjonov"]];
+const g=document.getElementById("chg"); XI.forEach(([p,u],k)=>{ const c=document.createElement("div"); c.className="c"; c.id="c"+k; if(k===10) c.style.gridColumn="1 / span 2";
+  c.innerHTML=`<div class="p">${p}</div><div class="u">${u}</div>`; g.appendChild(c); });
+const cf=[]; for(let i=0;i<46;i++){ const d=document.createElement("div"); d.className="cf"; d.dataset.x=(i*97%100); d.dataset.s=0.6+((i*37)%10)/10; d.dataset.o=(i*53)%100; d.style.background=["#FFD23F","#fff","#c1278a","#ffb81f"][i%4]; document.getElementById("stage").appendChild(d); cf.push(d); }
+const S=[["hook",0,5.0],["reveal",5.0,7.0,"assets/trophy.png",1.16,1.04,0,0],["match",7.0,16.0,"assets/celebrate.png",1.04,1.16,-20,10],["ch",16.0,24.6,"assets/trophy.png",1.04,1.12,0,0],["nm",24.6,33.4],["cta",33.4,44.2],["end",44.2,46.5]];
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
+const $=s=>document.querySelector(s);
+const wt=(re,from=0)=>{ for(const b of (window.W||[])) for(const w of b.words) if(w.a>=from&&re.test(w.w)) return w.a; return null; };
+const CD=[["Uch",2.68],["Ikki",3.48],["Bir",4.36]].map(([r,d])=>wt(new RegExp("^"+r))??d);
+const GO=[8.2,9.4,10.6,11.8], SC=["1 : 0","1 : 1","2 : 1","3 : 1"], MN=["1’","13’","29’","79’"];
+const NT=[26.07,26.95,29.15,31.15], CTT=[33.6,36.2,40.4], OB=39.37;
+const FL=[CD[0],CD[1],CD[2],5.0,GO[0],GO[1],GO[2],GO[3],16.0,24.6,33.4];
+function hide(){ for(const id of ["hk","cd","win","bug","min","gol","tk","ch","nm","cta","end","e1","e2","e3","e4","n1","n2","n3","n4","r1","r2","r3"]) $("#"+id).style.opacity=0; for(let k=0;k<11;k++) document.getElementById("c"+k).style.opacity=0; cf.forEach(c=>c.style.opacity=0); }
+function subtitle(t){ let html="";
+  for(const b of (window.W||[])) if(t>=b.start-0.05&&t<=b.end+0.35)
+    for(const s of b.sents) if(t>=s.a-0.05&&t<=s.b+0.35) html=s.words.map(w=>t>=w.a-0.02?w.w:`<i>${w.w}</i>`).join(" ");
+  $("#sub").innerHTML=html; }
+function confetti(t,t0,dur){ cf.forEach((c,i)=>{ const u=(t-t0)*c.dataset.s*0.55+c.dataset.o/100; const y=((u%1)*2100)-120; c.style.opacity=(t>=t0&&t<=t0+dur)?"0.95":"0"; c.style.left=(+c.dataset.x*10.8)+"px"; c.style.top=y+"px"; c.style.transform=`rotate(${(t*260+i*40)%360}deg)`; }); }
+window.renderAt=function(t){
+  hide(); let seg=S[S.length-1]; for(const s of S) if(t>=s[1]&&t<s[2]){ seg=s; break; }
+  const [name,t0,t1,img,z0,z1,px,py]=seg, u=t-t0, k=cl(u/Math.max(.01,t1-t0),0,1), p=$("#plate");
+  let filt="none";
+  if(name==="hook"||name==="reveal"||name==="ch"||name==="match"){ p.style.opacity=1;
+    const src=name==="hook"?"assets/trophy.png":img; p.src=src;
+    let z,tx=0,ty=0; if(name==="hook"){ z=1.0+0.18*k; filt=`blur(${30-6*k}px) brightness(${0.30+0.1*k})`; }
+    else { z=z0+(z1-z0)*k; tx=(px||0)*k; ty=(py||0)*k; }
+    p.style.filter=filt; p.style.transform=`translate(-50%,-50%) scale(${z}) translate(${tx}px,${ty}px)`; }
+  else p.style.opacity=0;
+  $("#veil").style.opacity=(name==="match")?0.45:(name==="ch")?0.75:0;
+  let fl=0; for(const f of FL) fl=Math.max(fl,t>=f&&t<f+0.18?0.6*(1-(t-f)/0.18):0); $("#flash").style.opacity=String(fl);
+  if(name==="hook"){ $("#hk").style.opacity=1;
+    const pulse=1+0.03*Math.sin(t*9); $("#hk .q").style.transform=`scale(${pulse})`;
+    let n=-1; CD.forEach((d,i)=>{ if(t>=d) n=i; });
+    if(n>=0){ const d=CD[n]; $("#cd").textContent=String(3-n); $("#cd").style.opacity=String(1-sm((t-d-0.6)/0.2)); $("#cd").style.transform=`scale(${1+0.45*Math.exp(-(t-d)*9)})`; $("#hk .q").style.opacity=String(0.25); } }
+  else if(name==="reveal"){ confetti(t,5.0,6); const q=sm((t-5.0)/0.2); $("#win").style.opacity=String(q); $("#win").style.transform=`scale(${1+0.2*Math.exp(-(t-5.0)*6)})`; }
+  else if(name==="match"){ $("#bug").style.opacity=1; $("#min").style.opacity=1; let sc="0 : 0",mn="1’";
+    GO.forEach((e,i)=>{ if(t>=e){ sc=SC[i]; mn=MN[i]; } }); $("#bugn").textContent=sc; $("#min").textContent=mn;
+    $("#tk").style.opacity=1; GO.forEach((e,i)=>{ const q=sm((t-e)/0.25),el=$("#e"+(i+1)); el.style.opacity=String(q); el.style.transform=`translateX(${(1-q)*-50}px)`; if(t>=e&&t<e+0.9){ $("#gol").style.opacity=String(sm((t-e)/0.1)*(1-sm((t-e-0.4)/0.3))); $("#gol").style.transform=`scale(${1+0.25*Math.exp(-(t-e)*8)})`; } }); }
+  else if(name==="ch"){ confetti(t,16.0,8.6); $("#ch").style.opacity=String(sm(u/0.3));
+    XI.forEach((_,k)=>{ const d=16.6+k*0.33, q=sm((t-d)/0.22), e=document.getElementById("c"+k); e.style.opacity=String(q); e.style.transform=`scale(${0.85+0.15*q+0.06*Math.exp(-(t-d)*9)*(t>d?1:0)})`; }); }
+  else if(name==="nm"){ $("#nm").style.opacity=String(sm(u/0.3));
+    NT.forEach((d,i)=>{ const q=sm((t-d)/0.3),e=$("#n"+(i+1)); e.style.opacity=String(q); e.style.transform=`translateY(${(1-q)*40}px) scale(${1+0.06*Math.exp(-(t-d)*8)})`; });
+    $("#n1v").textContent=String(Math.round(15*cl((t-NT[0])/0.5,0,1))); $("#n2v").textContent=String(Math.round(42*cl((t-NT[1])/0.6,0,1)));
+    $("#n4v").textContent=Math.round(60+58*cl((t-NT[3])/0.8,0,1))+"’"; }
+  else if(name==="cta"){ $("#cta").style.opacity=String(sm(u/0.25));
+    CTT.forEach((d,i)=>{ const q=sm((t-d)/0.3),e=$("#r"+(i+1)); e.style.opacity=String(q); e.style.transform=`translateY(${(1-q)*40}px)`; });
+    $("#r2").style.transform+=` scale(${1+0.05*Math.exp(-Math.max(0,t-OB)*6)*(t>=OB?1:0)})`;
+    $("#fl").style.width=(2693/3000*100*sm((t-CTT[1]-0.2)/1.4))+"%"; }
+  else if(name==="end"){ $("#end").style.opacity=String(sm(u/0.4)); }
+  subtitle(t);
+};
+window.ready=async function(){ await document.fonts.load("900 40px MZ"); await document.fonts.load("700 40px MZ"); await new Promise(r=>setTimeout(r,500)); };
+</script></body></html>
