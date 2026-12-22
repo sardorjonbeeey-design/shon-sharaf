@@ -1,0 +1,132 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#06122c;font-family:MZ;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden}
+#plate{position:absolute;left:50%;top:50%;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%}
+#red{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 40%,rgba(255,30,50,.55),rgba(120,0,10,.75) 80%);mix-blend-mode:multiply}
+#redb{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 50% 30%,rgba(255,40,60,.5),transparent 70%)}
+#flash{position:absolute;inset:0;background:#fff;opacity:0}
+.grain{position:absolute;inset:0;opacity:.05;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:4px 4px}
+.siren{position:absolute;top:60px;width:120px;height:120px;border-radius:50%;background:radial-gradient(#ff8a8a,#e0001a 60%,#600);box-shadow:0 0 90px 40px rgba(255,0,30,.6);opacity:0}
+.big{position:absolute;left:30px;right:30px;text-align:center;font-weight:900;line-height:1;-webkit-text-stroke:14px #0D2557;paint-order:stroke fill;opacity:0}
+#h1{top:330px;font-size:150px;color:#ff3b4e;-webkit-text-stroke:16px #2a0006}
+#goat{position:absolute;left:0;top:1090px;width:560px;opacity:0;transform-origin:50% 100%}
+#sack{position:absolute;left:0;top:1060px;width:250px;height:250px;opacity:0}
+#sack .b{position:absolute;inset:40px 0 0 0;background:radial-gradient(circle at 35% 30%,#c79a5a,#8a5f2c);border-radius:46% 46% 40% 40%;border:6px solid #3d2710}
+#sack .t{position:absolute;left:70px;top:6px;width:110px;height:70px;background:#8a5f2c;border:6px solid #3d2710;border-radius:40% 40% 10% 10%}
+#sack .n{position:absolute;left:0;right:0;top:120px;text-align:center;font-weight:900;font-size:34px;color:#FFD23F;-webkit-text-stroke:6px #3d2710;paint-order:stroke fill}
+#num{position:absolute;left:0;right:0;top:820px;text-align:center;font-weight:900;font-size:190px;line-height:1;color:#FFD23F;-webkit-text-stroke:16px #2a0006;paint-order:stroke fill;opacity:0}
+#num small{display:block;font-size:64px;color:#fff;-webkit-text-stroke:10px #2a0006;letter-spacing:.06em}
+.panel{position:absolute;inset:0;opacity:0}
+#bd{background:radial-gradient(circle at 50% 30%,#2b1a1a 0%,#0c0608 80%)}
+#bd .h{position:absolute;left:0;right:0;top:220px;text-align:center;font-weight:900;font-size:76px;letter-spacing:.1em;color:#ff4d5e}
+#bd .h small{display:block;font-size:34px;letter-spacing:.16em;color:#cfb0b0;margin-top:10px}
+#bd .row{position:absolute;left:60px;right:60px;top:520px;display:flex;gap:24px}
+#bd .s{flex:1;border-radius:24px;background:rgba(60,18,22,.9);border:5px solid #ff4d5e;height:520px;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
+#bd .s b{font-size:260px;line-height:1;color:#ff4d5e;-webkit-text-stroke:0}#bd .s span{font-weight:900;font-size:32px;letter-spacing:.12em;margin-top:10px}
+#bd .s img{width:250px}
+#bd .stamp{position:absolute;left:0;right:0;top:1180px;text-align:center;font-weight:900;font-size:86px;color:#ff4d5e;transform:rotate(-5deg);-webkit-text-stroke:12px #2a0006;paint-order:stroke fill;opacity:0}
+#bd svg{position:absolute;inset:0}
+#calc{background:radial-gradient(circle at 50% 30%,#16337a 0%,#06122c 78%)}
+#calc .l{position:absolute;left:0;right:0;text-align:center;font-weight:900;opacity:0;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill}
+#c1{top:460px;font-size:190px;color:#fff}#c2{top:760px;font-size:120px;color:#cfe0ff}#c3{top:960px;font-size:170px;color:#FFD23F}
+#c1 small,#c2 small,#c3 small{display:block;font-size:50px;letter-spacing:.14em;-webkit-text-stroke:8px #0D2557}
+.tag{position:absolute;left:0;right:0;text-align:center;font-weight:900;font-size:80px;color:#FFD23F;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill;opacity:0}
+#l3 .tag{top:330px}
+#x3l{position:absolute;left:0;right:0;top:800px;text-align:center;font-weight:900;font-size:120px;color:#ff4d5e;-webkit-text-stroke:14px #2a0006;paint-order:stroke fill;opacity:0}
+#tw .q{position:absolute;left:0;right:0;top:250px;text-align:center;font-weight:900;font-size:88px;line-height:1.04;color:#fff;-webkit-text-stroke:12px #0D2557;paint-order:stroke fill;opacity:0}
+#tw .q span{color:#FFD23F}
+#tw .n{position:absolute;left:0;right:0;top:640px;text-align:center;font-weight:900;font-size:300px;line-height:1;color:#FFD23F;-webkit-text-stroke:18px #0D2557;paint-order:stroke fill;opacity:0}
+#tw .m{position:absolute;left:0;right:0;top:960px;text-align:center;font-weight:900;font-size:70px;letter-spacing:.06em;-webkit-text-stroke:11px #0D2557;paint-order:stroke fill;opacity:0}
+#tw .bar{position:absolute;left:80px;right:80px;top:1100px;opacity:0}
+#tw .tr{height:68px;border-radius:999px;background:rgba(6,18,44,.85);border:7px solid #fff;overflow:hidden}
+#tw .fl{height:100%;width:0;background:linear-gradient(90deg,#1F4FB8,#5aa0ff)}
+#tw .bt{display:flex;justify-content:space-between;font-weight:900;font-size:44px;margin-top:14px;-webkit-text-stroke:8px #0D2557;paint-order:stroke fill}
+#goatT{position:absolute;right:20px;top:1250px;width:360px;opacity:0}
+.dot{position:absolute;width:26px;height:26px;border-radius:50%;background:#8fd0ff;box-shadow:0 0 30px 14px rgba(120,200,255,.8);opacity:0}
+#lk{background:radial-gradient(circle at 50% 28%,#16337a 0%,#06122c 78%)}
+#lk .h{position:absolute;left:0;right:0;top:260px;text-align:center;font-weight:900;font-size:62px;letter-spacing:.1em;color:#cfe0ff}
+#lk .heart{position:absolute;left:0;right:0;top:430px;text-align:center;font-size:260px;line-height:1}
+#lk .v{position:absolute;left:0;right:0;top:760px;text-align:center;font-weight:900;font-size:170px;color:#FFD23F;-webkit-text-stroke:14px #0D2557;paint-order:stroke fill}
+#lk .v small{display:block;font-size:56px;color:#fff;-webkit-text-stroke:9px #0D2557;letter-spacing:.08em}
+#lk img{position:absolute;left:30px;top:1180px;width:520px;opacity:0}
+#lkS{position:absolute;right:60px;top:1330px;width:230px;height:230px;opacity:0}
+#cta .r{position:absolute;left:50px;right:50px;border-radius:30px;padding:44px 20px;text-align:center;font-weight:900;font-size:74px;line-height:1.05;opacity:0;border:7px solid #fff}
+#cta .r small{display:block;font-size:40px;letter-spacing:.1em;margin-top:12px}
+#cta #k1{top:330px;background:linear-gradient(120deg,#ff3b4e,#b01d2e)}#cta #k2{top:670px;background:linear-gradient(120deg,#1F4FB8,#0D2557)}#cta #k3{top:1010px;background:linear-gradient(120deg,#FFD23F,#ffb81f);color:#0D2557}
+#cta{background:radial-gradient(circle at 50% 30%,#12122e 0%,#05060f 80%)}
+#end{background:#000}
+#sub{position:absolute;left:70px;right:70px;bottom:200px;text-align:center;font-weight:900;font-size:50px;line-height:1.18;-webkit-text-stroke:11px rgba(5,14,60,.92);paint-order:stroke fill}
+#sub i{opacity:.35;font-style:normal}
+</style></head><body><div id="stage">
+  <img id="plate"><div id="red"></div><div id="redb"></div>
+  <div class="siren" id="s1" style="left:40px"></div><div class="siren" id="s2" style="right:40px"></div>
+  <div class="big" id="h1">KLUB PULI<br>O‘G‘IRLANDI</div>
+  <img id="goat" src="assets/goat_side.png"><div id="sack"><div class="t"></div><div class="b"></div><div class="n">2 655 000</div></div>
+  <div id="num">2 655 000<small>SO‘M</small></div>
+  <div class="panel" id="bd"><div class="h">KAZYOL TERGOVI<small>KIM OLIB QOCHDI?</small></div>
+    <svg viewBox="0 0 1080 1920"><path id="p1" d="M250 640 L540 640 L830 640" stroke="#ff4d5e" stroke-width="8" fill="none" stroke-dasharray="1200" stroke-dashoffset="1200"/></svg>
+    <div class="row"><div class="s" id="s_a"><b>?</b><span>GUMONDOR 1</span></div><div class="s" id="s_b"><img src="assets/goat_chew.png"><span>GUMONDOR 2</span></div><div class="s" id="s_c"><b>?</b><span>GUMONDOR 3</span></div></div>
+    <div class="stamp" id="stamp">PUL YO‘Q!</div></div>
+  <div class="panel" id="calc"><div class="l" id="c1">177<small>LAYK · 7 KUNDA</small></div><div class="l" id="c2">× 15 000<small>SO‘M HAR BIRI</small></div><div class="l" id="c3">= 2 655 000<small>SO‘M</small></div></div>
+  <div class="panel" id="l3"><div class="tag" id="t1">3-LIGA</div><div class="tag" id="t2" style="top:480px">MASHQ STADIONI</div><div class="tag" id="t3" style="top:630px">YANGI O‘YINCHILAR</div><div id="x3l">ECHKI<br>OLIB QOCHDI!</div></div>
+  <div class="panel" id="tw"><div class="q" id="tq">ECHKI NIMADAN<br>QO‘RQADI?<br><span>TO‘LA STADIONDAN</span></div><div class="n" id="tn">319</div><div class="m" id="tm">MUXLIS KERAK</div>
+    <div class="bar" id="tb"><div class="tr"><div class="fl" id="tf"></div></div><div class="bt"><span>2 681</span><span style="color:#FFD23F">3 000</span></div></div><img id="goatT" src="assets/goat_talk.png"></div>
+  <div class="panel" id="lk"><div class="h">HAR BIR LAYK</div><div class="heart" id="ht">❤️</div><div class="v" id="lv">+15 000<small>SO‘M QAYTADI</small></div><img id="lkG" src="assets/goat_chew.png"></div>
+  <div class="panel" id="cta"><div class="r" id="k1">1 · LAYK ❤️<small>PUL QAYTADI</small></div><div class="r" id="k2">2 · OBUNA<small>ECHKI QO‘RQADI</small></div><div class="r" id="k3">3 · IZOHGA<br>«ECHKI»<small>BIRGA TUTAMIZ</small></div></div>
+  <div id="flash"></div><div class="grain"></div><div id="sub"></div>
+</div>
+<script>
+window.END=37.0;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)), sm=x=>{x=cl(x,0,1);return x*x*(3-2*x);};
+const $=s=>document.querySelector(s);
+const sent=(b,i,d)=>{ try{ return window.W[b].sents[i].a; }catch(e){ return d; } };
+const T3=[sent(2,0,5.3),sent(2,1,7.7),sent(2,2,10.0)];
+const T4=[sent(3,0,11.7),sent(3,1,13.8),sent(3,2,16.4)];
+const T5=[sent(4,0,18.3),sent(4,1,22.5)];
+const T6=[sent(5,0,25.6),sent(5,1,28.0)];
+const T7=[sent(6,0,30.0),sent(6,1,31.0),sent(6,2,31.9)];
+const SC=[["hook",0,5.3],["bd",5.3,T3[1]-0.05],["calc",T3[1]-0.05,11.7],["l3",11.7,18.3],["tw",18.3,25.6],["lk",25.6,30.0],["cta",30.0,35.4],["end",35.4,37.0]];
+const FL=[0.0,2.5,T3[1],T3[2],T4[0],T4[2],T5[0],T5[1],T6[0],T7[0],T7[1],T7[2],35.4];
+const PLATES={hook:"assets/K1_empty.png",bd:null,calc:null,l3:"assets/K5_wide.png",tw:"assets/K3_stand_empty.png"};
+const dots=[]; for(let i=0;i<30;i++){ const d=document.createElement("div"); d.className="dot"; d.style.left=(110+((i*173)%860))+"px"; d.style.top=(1220+((i*97)%300))+"px"; document.getElementById("tw").appendChild(d); dots.push(d); }
+function hide(){ for(const s of [".panel","#red","#redb",".siren",".big","#goat","#sack","#num","#flash"]) document.querySelectorAll(s).forEach(e=>e.style.opacity=0); ["s_a","s_b","s_c","stamp","c1","c2","c3","t1","t2","t3","x3l","tq","tn","tm","tb","goatT","lkG","k1","k2","k3"].forEach(i=>document.getElementById(i).style.opacity=0); dots.forEach(d=>d.style.opacity=0); }
+function subtitle(t){ let html=""; for(const b of (window.W||[])) if(t>=b.start-0.05&&t<=b.end+0.35) for(const s of b.sents) if(t>=s.a-0.05&&t<=s.b+0.35) html=s.words.map(w=>t>=w.a-0.02?w.w:`<i>${w.w}</i>`).join(" "); $("#sub").innerHTML=html; }
+function siren(t){ const ph=Math.sin(t*14)>0; $("#red").style.opacity=ph?0.85:0.45; $("#redb").style.opacity=ph?1:0.2; $("#s1").style.opacity=ph?1:0.15; $("#s2").style.opacity=ph?0.15:1; }
+window.renderAt=function(t){
+  hide(); let seg=SC[SC.length-1]; for(const s of SC) if(t>=s[1]&&t<s[2]){ seg=s; break; }
+  const [name,t0,t1]=seg,u=t-t0,k=cl(u/(t1-t0),0,1),p=$("#plate"), src=PLATES[name];
+  if(src){ p.style.opacity=1; p.src=src; const z=1.05+0.12*k; const shake=name==="hook"?(Math.sin(t*60)*5):0;
+    p.style.filter=name==="hook"?"brightness(.45) saturate(1.2)":name==="tw"?"brightness(.55)":"brightness(.5)";
+    p.style.transform=`translate(-50%,-50%) scale(${z}) translate(${shake}px,${shake*0.6}px)`; } else p.style.opacity=0;
+  let fl=0; for(const f of FL) fl=Math.max(fl,t>=f&&t<f+0.16?0.55*(1-(t-f)/0.16):0); $("#flash").style.opacity=String(fl);
+  if(name==="hook"){ siren(t); const q=sm(t/0.12); $("#h1").style.opacity=String(q); $("#h1").style.transform=`scale(${1+0.35*Math.exp(-t*8)}) rotate(${Math.sin(t*50)*0.6}deg)`;
+    const gx=-560+1700*sm(t/5.0); $("#goat").style.opacity=1; $("#goat").style.transform=`translateX(${gx}px) translateY(${Math.abs(Math.sin(t*11))*-36}px) scaleX(-1)`; $("#goat").style.left="0px";
+    $("#sack").style.opacity=t>=0.3?1:0; $("#sack").style.transform=`translateX(${gx+120}px) translateY(${Math.abs(Math.sin(t*11))*-36}px)`;
+    const q2=sm((t-2.5)/0.15); $("#num").style.opacity=String(q2); $("#num").style.transform=`scale(${1+0.3*Math.exp(-(t-2.5)*7)})`; }
+  else if(name==="bd"){ $("#bd").style.opacity=String(sm(u/0.2));
+    [["s_a",0.35],["s_b",0.9],["s_c",1.4]].forEach(([id,d])=>{ const q=sm((u-d)/0.25),e=document.getElementById(id); e.style.opacity=String(q); e.style.transform=`translateY(${(1-q)*40}px)`; });
+    document.getElementById("p1").style.strokeDashoffset=String(1200-1200*sm((u-1.0)/0.9)); const q=sm((u-1.7)/0.2); document.getElementById("stamp").style.opacity=String(q); document.getElementById("stamp").style.transform=`rotate(-5deg) scale(${1+0.4*Math.exp(-(u-1.7)*8)})`; }
+  else if(name==="calc"){ $("#calc").style.opacity=1;
+    [["c1",T3[1]],["c2",T3[2]],["c3",T3[2]+1.3]].forEach(([id,d])=>{ const q=sm((t-d)/0.25),e=document.getElementById(id); e.style.opacity=String(q); e.style.transform=`scale(${1+0.2*Math.exp(-(t-d)*7)*(t>d?1:0)})`; }); }
+  else if(name==="l3"){ $("#l3").style.opacity=1;
+    [["t1",T4[0]],["t2",T4[1]],["t3",T4[1]+1.0]].forEach(([id,d])=>{ const q=sm((t-d)/0.25),e=document.getElementById(id); e.style.opacity=String(q); e.style.transform=`scale(${1+0.2*Math.exp(-(t-d)*7)*(t>d?1:0)})`; });
+    if(t>=T4[2]){ siren(t); const q=sm((t-T4[2])/0.15); $("#x3l").style.opacity=String(q); $("#x3l").style.transform=`scale(${1+0.3*Math.exp(-(t-T4[2])*7)})`;
+      const gx=-100+1300*sm((t-T4[2])/1.9); $("#goat").style.opacity=1; $("#goat").style.top="1140px"; $("#goat").style.transform=`translateX(${gx}px) translateY(${Math.abs(Math.sin(t*11))*-36}px) scaleX(-1)`; $("#sack").style.opacity=1; $("#sack").style.top="1110px"; $("#sack").style.transform=`translateX(${gx+120}px) translateY(${Math.abs(Math.sin(t*11))*-36}px)`; } }
+  else if(name==="tw"){ $("#tw").style.opacity=1;
+    const q=sm((t-T5[0])/0.3); $("#tq").style.opacity=String(q); $("#tq").style.transform=`scale(${1+0.1*Math.exp(-(t-T5[0])*6)})`;
+    $("#goatT").style.opacity=String(sm((t-T5[0]-0.5)/0.3)); $("#goatT").style.transform=`translateX(${Math.sin(t*40)*6}px)`;
+    if(t>=T5[1]-0.2){ const w=sm((t-T5[1])/0.3); $("#tq").style.opacity=String(0.25); $("#tn").style.opacity=String(w); $("#tm").style.opacity=String(w); $("#tb").style.opacity=String(w); $("#tn").textContent=String(Math.round(319*sm((t-T5[1])/0.9)));
+      $("#tf").style.width=(2681/3000*100*sm((t-T5[1]-0.3)/1.2))+"%"; dots.forEach((d,i)=>{ const a=sm((t-T5[1]-0.2-i*0.05)/0.3); d.style.opacity=String(a*(0.5+0.5*Math.sin(t*6+i))); }); } }
+  else if(name==="lk"){ $("#lk").style.opacity=1; const n=Math.floor((t-T6[0])/0.45); $("#ht").style.transform=`scale(${1+0.25*Math.exp(-((t-T6[0])%0.45)*8)})`;
+    $("#lv").innerHTML=`+${Math.min(15*(n+1),150)} 000<small>SO‘M QAYTADI</small>`; $("#lkG").style.opacity=String(sm((t-T6[0])/0.4)); }
+  else if(name==="cta"){ $("#cta").style.opacity=1;
+    [["k1",T7[0]],["k2",T7[1]],["k3",T7[2]]].forEach(([id,d])=>{ const q=sm((t-d)/0.22),e=document.getElementById(id); e.style.opacity=String(q); e.style.transform=`scale(${0.92+0.08*q+0.06*Math.exp(-(t-d)*8)*(t>d?1:0)})`; }); }
+  else if(name==="end"){ siren(t); const ph=sm(u/0.12); $("#h1").style.opacity=String(ph); $("#h1").style.transform=`scale(${1+0.25*Math.exp(-u*8)})`; p.style.opacity=1; p.src="assets/K1_empty.png"; p.style.filter="brightness(.45) saturate(1.2)";
+    const gx=-560+300*u; $("#goat").style.opacity=1; $("#goat").style.transform=`translateX(${gx}px) scaleX(-1)`; $("#goat").style.top="1090px"; $("#sack").style.opacity=1; $("#sack").style.top="1060px"; $("#sack").style.transform=`translateX(${gx+120}px)`; }
+  subtitle(t);
+};
+window.ready=async function(){ await document.fonts.load("900 40px MZ"); await new Promise(r=>setTimeout(r,500)); };
+</script></body></html>
