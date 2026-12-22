@@ -1,0 +1,52 @@
+1
+00:00:00,100 --> 00:00:00,903
+Diqqat!
+
+2
+00:00:00,923 --> 00:00:03,583
+Uchinchi ligaga faqat o‘n bir kishi chiqadi.
+
+3
+00:00:03,603 --> 00:00:05,480
+Va bitta o‘rin — bo‘sh!
+
+4
+00:00:05,500 --> 00:00:07,342
+Klubda ikkita jamoa bo‘ladi.
+
+5
+00:00:07,362 --> 00:00:09,822
+Asosiy tarkib — uchinchi ligada o‘ynaydi.
+
+6
+00:00:09,842 --> 00:00:12,180
+Zaxira jamoa — o‘z navbatini kutadi.
+
+7
+00:00:12,200 --> 00:00:13,983
+O‘rinlar doimiy emas!
+
+8
+00:00:14,003 --> 00:00:16,343
+Kim faol bo‘lsa — asosiyga chiqadi.
+
+9
+00:00:16,363 --> 00:00:18,780
+Faolligi pasaysa — zaxiraga tushadi.
+
+10
+00:00:18,800 --> 00:00:25,780
+Murabbiy Rustam aka esa har pozitsiyaga eng kuchlisini qidiradi: darvozabon, himoya, markaz va hujum.
+
+11
+00:00:25,800 --> 00:00:29,494
+Uchinchi liga uchun yana uch yuz o‘n to‘qqiz muxlis kerak.
+
+12
+00:00:29,600 --> 00:00:34,956
+Izohga pozitsiyangizni yozing: darvozabon, himoya, markaz yoki hujum.
+
+13
+00:00:34,976 --> 00:00:37,776
+Obuna bo‘ling — tarkibni birga tuzamiz!
+
