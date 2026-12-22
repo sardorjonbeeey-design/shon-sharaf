@@ -16,20 +16,20 @@ def add(src, at, vol=1.0, pre="", lav=False):
     fc.append(f"[{k}:a]aresample=48000,{pre}volume={vol},adelay={ms}|{ms}[a{k}]"); mix.append(f"[a{k}]")
 for x in W: add(f"{V}/{x['beat']:02d}_fit.wav", x["start"], 1.0,
                 "highpass=f=90,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,")
-BOOM  = "aevalsrc='0.9*sin(2*PI*(46+70*exp(-t*16))*t)*exp(-t*3.4)+0.25*sin(2*PI*110*t)*exp(-t*9)':d=1.5:s=48000"
-SHINE = "aevalsrc='0.4*sin(2*PI*(1800+900*exp(-t*9))*t)*exp(-t*5)':d=0.9:s=48000"
-WAIL  = "aevalsrc='0.35*sin(2*PI*(650+420*sin(2*PI*1.1*t))*t)':d=5.0:s=48000"
-COIN  = "aevalsrc='0.5*sin(2*PI*1568*t)*exp(-t*9)+0.4*sin(2*PI*2093*t)*exp(-(t-0.07)*9)*gt(t,0.07)':d=0.6:s=48000"
-for c in CUT:  add(["-f", "lavfi", "-i", BOOM], c, .9, lav=True)
-add(["-f", "lavfi", "-i", WAIL], 0.0, .55, "afade=t=out:st=4.2:d=0.8,", lav=True)
-add(["-f", "lavfi", "-i", WAIL], 11.7, .4, "afade=t=out:st=4.2:d=0.8,atrim=0:3.0,", lav=True)
-for c in HITS + CT: add(["-f", "lavfi", "-i", SHINE], c, .45, lav=True)
-for i in range(10): add(["-f", "lavfi", "-i", COIN], 25.7 + i * 0.45, .5, lav=True)
-for c in CUT[1:]:
-    add(["-f", "lavfi", "-t", "0.5", "-i", "anoisesrc=color=pink:amplitude=0.9:seed=7"], c - .42, .6,
-        "bandpass=f=1800:w=2600,volume='pow(min(t/0.42,1),2.2)':eval=frame,afade=t=out:st=0.4:d=0.1,", lav=True)
+SUB   = "aevalsrc='0.8*sin(2*PI*(55+40*exp(-t*14))*t)*exp(-t*4.5)':d=1.2:s=48000"
+TICK  = "aevalsrc='0.35*sin(2*PI*1400*t)*exp(-t*70)':d=0.12:s=48000"
+COIN  = "aevalsrc='0.45*sin(2*PI*1568*t)*exp(-t*10)+0.3*sin(2*PI*2349*t)*exp(-(t-0.05)*10)*gt(t,0.05)':d=0.6:s=48000"
+CHIME = "aevalsrc='0.4*sin(2*PI*880*t)*exp(-t*5)+0.25*sin(2*PI*1320*t)*exp(-t*6)':d=0.9:s=48000"
+for c in [0.0, 2.5, 22.58, 30.0]: add(["-f", "lavfi", "-i", SUB], c, .8, lav=True)
+for c in [2.55 + i * 0.1 for i in range(15)] + [11.12 + i * 0.1 for i in range(10)] + [22.68 + i * 0.1 for i in range(10)]:
+    add(["-f", "lavfi", "-i", TICK], c, .5, lav=True)
+for i in range(7): add(["-f", "lavfi", "-i", COIN], 25.7 + i * 0.45, .45, lav=True)
+for c in [30.0, 30.99, 31.91]: add(["-f", "lavfi", "-i", CHIME], c, .5, lav=True)
+for c in [5.3, 11.7, 18.3, 25.6, 30.0]:
+    add(["-f", "lavfi", "-t", "0.7", "-i", "anoisesrc=color=pink:amplitude=0.9:seed=7"], c - .3, .55,
+        "bandpass=f=1100:w=1800,afade=t=in:d=0.3,afade=t=out:st=0.35:d=0.35,", lav=True)
 k += 1; ins += ["-stream_loop", "-1", "-i", Z + "/03_Episode_03/sfx/crowd_bed.wav"]
-fc.append(f"[{k}:a]aresample=48000,atrim=0:{END:.2f},volume='0.06+0.18*between(t,18.3,25.6)',afade=t=in:d=0.4,afade=t=out:st={END-1.2:.2f}:d=1.2[cr]")
+fc.append(f"[{k}:a]aresample=48000,atrim=0:{END:.2f},volume=0.05,afade=t=in:d=0.4,afade=t=out:st={END-1.2:.2f}:d=1.2[cr]")
 mix.append("[cr]")
 k += 1; ins += ["-i", Z + "/06_Episode_06/sfx/music.mp3"]
 fc.append(f"[{k}:a]aresample=48000,aloop=loop=-1:size=2e9,atrim=0:{END:.2f},volume=0.17,afade=t=in:d=0.5,"
@@ -45,7 +45,7 @@ cues = [(s["a"], s["b"] + .2, " ".join(w["w"] for w in s["words"])) for x in W f
 with open(EXP + "/ZFK_EP51_echki.srt", "w", encoding="utf-8") as f:
     for n, (a, c, t) in enumerate(cues, 1):
         f.write(f"{n}\n{ts(a)} --> {ts(min(c, cues[n][0]-.02) if n < len(cues) else c)}\n{t}\n\n")
-open(EXP + "/caption.txt", "w", encoding="utf-8").write("""🚨 KLUB PULI O‘G‘IRLANDI! 2 655 000 so‘m… Echki olib qochdi 🐐💰
+open(EXP + "/caption.txt", "w", encoding="utf-8").write("""KLUB PULI O‘G‘IRLANDI: 2 655 000 so‘m… Echki olib qochdi 🐐💰
 
 Pul qayerdan? Sizning laykingizdan: oxirgi 5 ta reel — 177 layk × 15 000 so‘m = 2 655 000 so‘m.
 Bu pul — 3-liga uchun: mashq stadioni va yangi o‘yinchilar. Echki hammasini olib qochdi!
