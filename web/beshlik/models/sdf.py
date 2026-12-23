@@ -27,7 +27,7 @@ def rot(g):
 class Rocks:
     """Union of bevelled blocky boulders; hard joins leave natural cracks."""
     def __init__(s,items,seed,core=()):
-        g=np.random.default_rng(seed); s.b=[]; s.core=core
+        g=np.random.default_rng(seed); s.b=[]; s.core=core; s.clip=None
         for c,r in items:
             r=np.ones(3)*r if np.isscalar(r) else np.array(r)
             R=rot(g); ax=np.vstack([R,-R]); d=g.uniform(.76,.86,6)
@@ -39,9 +39,28 @@ class Rocks:
         for c,r,n,d,t in s.b:
             q=(p-c)/r; m=r.min(); far=(ln(q)-1)*m; near=far<.12; v=np.maximum(far,.02)
             if near.any():
-                a=(q[near]@n.T-d)*30; mx=a.max(1); v[near]=(mx+np.log(np.exp(a-mx[:,None]).sum(1)))/30*m
+                a=(q[near]@n.T-d)*44; mx=a.max(1); v[near]=(mx+np.log(np.exp(a-mx[:,None]).sum(1)))/44*m
             w=v<out; out[w]=v[w]; who[w]=t
+        if s.clip: out=np.maximum(out,s.clip(p))
         return (out,who) if ids else out
+def pack(body,lo,hi,n,seed,extra=(),core=(),gap=.003,clip=None):
+    """Tightly packed, bevelled blocks covering a body shape (Voronoi cells with a flat face each)."""
+    g=np.random.default_rng(seed); p=g.uniform(lo,hi,(9000,3)).astype(F); E=np.eye(3,dtype=F)*.01
+    gr=lambda q:(lambda v:v/(ln(v)[:,None]+1e-9))(np.stack([body(q+e)-body(q-e) for e in E],-1))
+    for _ in range(6): p=(p-gr(p)*body(p)[:,None]).astype(F)
+    p=p[np.abs(body(p))<.01]; idx=[int(g.integers(len(p)))]; d=ln(p-p[idx[0]])*g.uniform(.7,1.3,len(p))
+    for _ in range(n-1): i=int(d.argmax()); idx.append(i); d=np.minimum(d,ln(p-p[i])*g.uniform(.62,1.2))
+    c=p[idx]; N=gr(c); R=Rocks(extra,seed+1,core); R.clip=clip
+    for i in range(n):
+        v=c-c[i]; L=ln(v); o=np.argsort(L)[1:11]; r=float(L[o[:4]].mean())*.5; S=r*1.75; ns,ds=[],[]
+        for j in o: ns.append(v[j]/L[j]); ds.append((L[j]/2-gap)/S)
+        a=np.cross(N[i],[.31,.87,.39]); a/=np.linalg.norm(a); b=np.cross(N[i],a); w=g.uniform(0,6.28); q=int(g.integers(4,6))
+        ns.append(N[i]); ds.append((.02+.3*r*g.uniform(.6,1.1))/S)
+        for m in range(q):
+            t=w+m*6.2832/q+g.uniform(-.2,.2); u=N[i]+g.uniform(.45,.95)*(np.cos(t)*a+np.sin(t)*b); ns.append(u/np.linalg.norm(u)); ds.append(.56*r*g.uniform(.85,1.15)/S)
+        ns.append(-N[i]); ds.append(min(.3,1.1*r)/S)
+        R.b.append((c[i],np.full(3,S,F),np.array(ns,F),np.array(ds,F),g.uniform(-1,1)))
+    return R
 def around(c,r,n,size,seed,skip=None):
     g=np.random.default_rng(seed); o=[]
     for i in range(n):
