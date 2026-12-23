@@ -121,3 +121,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 | Story | `57_Story_Game_Vote` | 4 stories where followers choose the game (characters, 3v3/5v5, first power, name). `exports/vote_1..4.jpg`; stickers by hand, see README. Not posted. |
 - `../web/beshlik/art/human_*.jpg` — same human footballer in 4 styles (toy 3D / anime / low-poly / realistic; Poyo, 6.8 cr); style not chosen yet.
 - `../web/beshlik/art/animal_*.jpg`, `other_*.jpg` — goat in the same 4 styles + 4 other concepts (5 robot, 6 batyr, 7 human in goat hood, 8 ice; Poyo, 13.6 cr); not chosen yet.
+- `../web/beshlik/art/element_*.jpg` — **chosen style**: 10 elemental footballers (Muz, Olov, Tosh GK, Chaqmoq, Suv, Shamol, Qum, Soya, Daraxt, Temir); overview `element_all.jpg` (Poyo edits of the ice character, 15.3 cr).
