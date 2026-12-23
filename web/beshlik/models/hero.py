@@ -196,12 +196,14 @@ for s,k in((-1,'R'),(1,'L')):
      ('open'+k,'open'+k,openh(s),*a((.65,.5,-.55),(3.15,2.8,.8)),.014,26000,rock,'rock'),('fist'+k,'fist'+k,fist(s),*a((1.15,1.1,-.75),(2.9,2.8,1.2)),.015,28000,rock,'rock'),('thigh'+k,'leg'+k,thigh(s),*a((.05,1.1,-.6),(1.3,2.8,.7)),.022,6000,rock,'rock'),('shin'+k,'shin'+k,shin(s),*a((.1,.35,-.7),(1.35,1.85,.85)),.016,20000,rock,'rock'),
      ('boot'+k,'boot'+k,sc(boot(s)),*a((.1,-.02,-.8),(1.4,1.3,1.35)),.0115,60000,leather,'boot'),('flash'+k,'boot'+k,sc(flash(s)),*a((.1,.1,-.8),(1.4,.9,1.3)),.011,9000,flat((.36,.47,.8)),'boot'),
      ('eye'+k,'head',eye(s),(s*.21-.24,4.1,.45),(s*.21+.24,4.65,.9),.012,3000,glow2,'eye'),('pupil'+k,'head',pupil(s),(s*.21-.2,4.25,.55),(s*.21+.2,4.6,.85),.007,900,flat((.3,.085,.0)),'pupil')]
+SLV=(.03,.34,.6)                # shirt: where the sleeve starts, blend width, inner limit
 tosh.P=P; tosh.LO=V(-3,-.1,-1.4); tosh.SHP=(121,109,62)
 import os
 LITE=float(os.environ.get('LITE',1))                 # LITE=.055 hero.py 2.2 -> light match version, stone_lite.bin
 def run(i):
+    if hasattr(P[i][2],'exact'): v,t,nn,c=P[i][2].exact(P[i][7]); return i,v,t,nn,np.c_[c*(tosh.contact(v,nn)[:,None]**V(.6,.5,.4)),np.ones(len(v))]   # cut gems: exact flat facets
     n,g,f,lo,hi,h,k,col,m=P[i]; v,t,nn=mesh(f,lo,hi,h*tosh.S,max(200,int(k*LITE))); c=np.clip(col(f,v,nn),0,1); a=c[:,3] if c.shape[1]==4 else np.ones(len(c)); c=c[:,:3]
-    if g=='shirt': u=np.clip((core(v.astype(F))-.03)/.34,0,1)*(np.abs(v[:,0])>.6); a=(u*u*(3-2*u))**2
+    if g=='shirt': u=np.clip((core(v.astype(F))-SLV[0])/SLV[1],0,1)*(np.abs(v[:,0])>SLV[2]); a=(u*u*(3-2*u))**2
     if n.startswith('boot'):                                        # smooth mesh normals: clean creases
         w_=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]); nn=np.zeros_like(v)
         for q in range(3): np.add.at(nn,t[:,q],w_)
@@ -222,8 +224,10 @@ def pack_file(L,path):
         hi=np.maximum.accumulate(np.r_[-1,t[:-1]])+1; z=hi-t                 # distance back from the newest vertex
         assert z.min()>=0 and z.max()<2**24; data+=[(z>>s_&255).astype(np.uint8).tobytes() for s_ in(0,8,16)]
     j=json.dumps(head).encode(); raw=len(j).to_bytes(4,'little')+j+b''.join(data); open(path,'wb').write(gzip.compress(raw,9)); return len(raw)
-if __name__=='__main__':
-    with Pool(4) as pool: G0=np.min(pool.map(tosh.field,[i for i in range(len(P)) if not P[i][0].startswith('open')],chunksize=1)   # the spare open hands cast no contact shade
-                  ,0)
-    with Pool(4,tosh.init,(G0,)) as pool: R_=sorted(pool.imap_unordered(run,range(len(P)),chunksize=1),key=lambda x:x[0])
-    pack_file([((P[i][0],P[i][1],P[i][-1]),v,t,n,c) for i,v,t,n,c in R_],'stone_hero.bin' if LITE==1 else 'stone_lite.bin'); json.dump({k:dict(parent=p,pos=list(w)) for k,(p,w) in J.items()},open('stone_bones.json','w')); print('faces',sum(len(x[2]) for x in R_))
+WARP=None
+def run2(i): r=run(i); return r if WARP is None else (r[0],WARP(r[1]),*r[2:])
+def build(out,J):
+    with Pool(4) as pool: G0=np.min(pool.map(tosh.field,[i for i in range(len(P)) if not P[i][0].startswith('open')],chunksize=1),0)   # the spare open hands cast no contact shade
+    with Pool(4,tosh.init,(G0,)) as pool: R_=sorted(pool.imap_unordered(run2,range(len(P)),chunksize=1),key=lambda x:x[0])
+    pack_file([((P[i][0],P[i][1],P[i][-1]),v,t,n,c) for i,v,t,n,c in R_],f'{out}_hero.bin' if LITE==1 else f'{out}_lite.bin'); json.dump({k:dict(parent=p,pos=[float(x) for x in w]) for k,(p,w) in J.items()},open(f'{out}_bones.json','w')); print(out,'faces',sum(len(x[2]) for x in R_))
+if __name__=='__main__': build('stone',J)

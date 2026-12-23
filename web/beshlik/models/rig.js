@@ -1,17 +1,19 @@
 // Shared by every Stone page: skeleton, cloth weights, file unpacking and the moves.
 import * as T from 'three';
-import J from './stone_bones.json';
-for(const k of'RL'){J['sho'+k]={parent:'chest',pos:J['arm'+k].pos};J['open'+k]={parent:'fore'+k,pos:J['fist'+k].pos}}
-const names=Object.keys(J),id=k=>names.indexOf(k);
+let J,names; const id=k=>names.indexOf(k);
+// choose the character's skeleton before anything else
+let UPY=0;
+export function setBones(j,up=0){J=j;UPY=up;for(const k of'RL'){J['sho'+k]={parent:'chest',pos:J['arm'+k].pos};J['open'+k]={parent:'fore'+k,pos:J['fist'+k].pos}} names=Object.keys(J)}
 export const LEG=.24, ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
-export function makeRig(){const B={},root=new T.Group();
+export function makeRig(leg=LEG){const B={},root=new T.Group();
   for(const k of names){const {parent:p,pos}=J[k],q=p?J[p].pos:[0,0,0],g=B[k]=new T.Bone(); g.position.set(pos[0]-q[0],pos[1]-q[1],pos[2]-q[2]); (p?B[p]:root).add(g)}
   root.updateMatrixWorld(true); const skel=new T.Skeleton(names.map(k=>B[k]));
-  for(const k of'RL'){B['shin'+k].scale.y=1+LEG;B['boot'+k].scale.y=1/(1+LEG)}      // longer shins
+  for(const k of'RL'){B['shin'+k].scale.y=1+leg;B['boot'+k].scale.y=1/(1+leg)}      // longer shins
   return {B,root,skel}}
 function weigh(g,b){const cl=g.attributes.color;const p=g.attributes.position,n=p.count,I=new Uint8Array(n*4),W=new Float32Array(n*4);
   for(let i=0;i<n;i++){const x=p.getX(i),y=p.getY(i),s=x<0?'R':'L',ax=Math.abs(x); let a,w=0,c;
-    if(b==='shirt'){const q=Math.sqrt(cl.getW(i)); if(q<.004){c='chest';a='hips';w=ss(2.75,2.3,y)*.35}else if(q<.5){c='chest';a='sho'+s;w=q*2}else{c='sho'+s;a='arm'+s;w=q*2-1}}
+    if(b==='shirt'){const q=Math.sqrt(cl.getW(i)); if(q<.004){c='chest';a='hips';w=ss(2.75+UPY,2.3+UPY,y)*.35}else if(q<.5){c='chest';a='sho'+s;w=q*2}else{c='sho'+s;a='arm'+s;w=q*2-1}}
+    else if(b==='pants'){c='hips';a='leg'+s;w=ss(2.27,1.8,y)*ss(.0,.16,ax)}
     else if(b==='shorts'){c='hips';a='leg'+s;w=ss(2.3,1.8,y)*ss(.0,.22,ax)} else {c=b;a=b}
     I.set([id(c),id(a),0,0],i*4);W.set([1-w,w,0,0],i*4)}
   g.setAttribute('skinIndex',new T.BufferAttribute(I,4));g.setAttribute('skinWeight',new T.BufferAttribute(W,4));return g}
@@ -31,7 +33,7 @@ const s=Math.sin,PI=Math.PI; export const POSES={
  block:t=>{const u=t<.22?ss(0,.22,t):1-ss(1.1,1.6,t),k=t>.22&&t<1.1?.05*s(t*38)*(1.1-t):0;return {y:-.14*u,hips:[.1*u,0,0],chest:[.12*u,k,0],head:[.05*u,0,0],armR:[-1.0*u,k,.12*u],armL:[-1.0*u,k,-.12*u],foreR:[-.35*u,0,.3*u],foreL:[-.35*u,0,-.3*u],legR:[-.3*u,0,-.16*u],legL:[-.3*u,0,.16*u],shinR:[.42*u,0,0],shinL:[.42*u,0,0],bootR:[-.14*u,0,.1*u],bootL:[-.14*u,0,-.1*u]}},
  dive:t=>{const u=Math.min(1,(t%2.6)/.55),e=u*u*(3-2*u),b=Math.min(1,Math.max(0,(t%2.6-1.7)/.7)),k=e*(1-b*b*(3-2*b));return {open:k,x:-2.3*k,y:1.35*s(Math.min(1,k)*PI*.62),roll:-1.05*k,chest:[0,0,-.12*k],head:[0,0,.45*k],armL:[-.25*k,0,2.15*k],foreL:[-.15*k,0,.3*k],armR:[-.35*k,0,-2.0*k],foreR:[-.3*k,0,-.3*k],legR:[-.25*k,0,-.42*k],shinR:[.75*k,0,0],legL:[-.75*k,0,.05*k],shinL:[1.15*k,0,0]}}};
 // blend the bones towards a move; body offset and roll stay in cur (x, y, roll) for the caller
-export function movePose(B,cur,pose,t,f){const o=POSES[pose](t);
+export function movePose(B,cur,pose,t,f){const o=typeof pose==='string'?POSES[pose](t):pose;
   for(const k in B){const r=o[k]||[0,0,0],c=cur[k]??=[0,0,0];r.forEach((v,i)=>c[i]+=(v-c[i])*f);B[k].rotation.set(...c)}
   for(const k of['x','y','roll','open'])cur[k]=(cur[k]||0)+((o[k]||0)-(cur[k]||0))*f;
   const w=ss(.25,.75,cur.open);

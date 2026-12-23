@@ -1,7 +1,8 @@
 // Speed test: light Stones play a small match. One mesh and one draw call per player, no glow pass.
 import * as T from 'three';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
-import {LEG,makeRig,unpack,gunzip,movePose} from './rig.js';
+import {setBones,LEG,makeRig,unpack,gunzip,movePose} from './rig.js';
+import J from './stone_bones.json'; setBones(J);
 const $=i=>document.getElementById(i), W=8, L=12.5, SC=.44;            // half pitch width, half length, player scale
 const R=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance',preserveDrawingBuffer:!!window.SHOT}); document.body.prepend(R.domElement);
 R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=1; R.shadowMap.enabled=true; R.shadowMap.type=T.PCFShadowMap;
