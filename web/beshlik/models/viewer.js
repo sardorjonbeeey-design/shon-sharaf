@@ -26,9 +26,9 @@ const ring=new T.Mesh(new T.RingGeometry(1.98,2.05,128),new T.MeshBasicMaterial(
 // surface detail and rim light, in object space so it moves with him
 const time={value:0};
 function skin(kind){
-  const m=new T.MeshStandardMaterial({vertexColors:true,roughness:{rock:.78,cloth:.82,boot:.42,eye:.3,pupil:.3}[kind],metalness:0});
+  const m=new T.MeshStandardMaterial({vertexColors:true,roughness:{vox:.85,rock:.78,cloth:.82,boot:.42,eye:.3,pupil:.3}[kind],metalness:0});
   if(kind==='eye'){m.emissive.set(0xff9a1c);m.emissiveIntensity=1.1}
-  if(kind==='eye'||kind==='pupil')return m;
+  if(kind==='eye'||kind==='pupil'||kind==='vox')return m;
   const amp={rock:'.007',cloth:'.0012',boot:'.0008'}[kind],fr={rock:'19.',cloth:'95.',boot:'40.'}[kind];
   m.onBeforeCompile=s=>{
     s.vertexShader=s.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vO;').replace('#include <begin_vertex>','#include <begin_vertex>\nvO=position;');
@@ -58,7 +58,7 @@ const stones=[]; const sm=new T.MeshStandardMaterial({color:0x8fa3cf,roughness:.
 for(let i=0;i<11;i++){const q=new T.Mesh(new T.IcosahedronGeometry(.045+.07*((i*7%5)/5),0),sm),a=i*2.4;q.userData={a,r:2.1+.35*(i%3),y:.7+3.4*((i*5%11)/11)};stones.push(q);S.add(q)}
 const comp=new EffectComposer(R,new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4})); comp.addPass(new RenderPass(S,C)); const bl=new UnrealBloomPass(new T.Vector2(4,4),.3,.6,1.); comp.addPass(bl); comp.addPass(new OutputPass());
 function size(){const w=innerWidth,h=innerHeight,p=Math.min(devicePixelRatio,2);R.setPixelRatio(p);R.setSize(w,h);comp.setPixelRatio(p);comp.setSize(w,h);C.aspect=w/h;
-  const d=Math.max(9.5,5./(2*Math.tan(.2618)*Math.min(C.aspect,1))); O.maxDistance=d*1.4; C.position.sub(O.target).setLength(d).add(O.target); C.updateProjectionMatrix()}
+  const d=Math.max(9.5,5.5/(2*Math.tan(.2618)*Math.min(C.aspect,1))); O.maxDistance=d*1.4; C.position.sub(O.target).setLength(d).add(O.target); C.updateProjectionMatrix()}
 C.position.set(2.2,.95,8.6); addEventListener('resize',size); size();
 let idle=0; O.addEventListener('start',()=>{O.autoRotate=false;idle=-1}); O.addEventListener('end',()=>idle=0);
 let hit=9; document.getElementById('b').onclick=()=>hit=0;
