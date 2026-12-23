@@ -115,3 +115,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/kuch/mock.html` — «Tug‘ma kuch» 5v5 board-football concept, screen mockups only (`node shoot.js <outdir>`); no playable game yet.
 - `56_Game_Design/OXIRGI_BESHLIK.md` — full 5v5 game design (working name «Oxirgi beshlik»), not built.
 - `../web/beshlik/mock.html` — «Oxirgi beshlik» 5 iPhone 16 screen mockups (`node shoot.js <outdir>`).
+- `../web/beshlik/play/` — playable 3D 5v5 prototype (WIP; `python3 build.py` makes data.js, then serve index.html).
