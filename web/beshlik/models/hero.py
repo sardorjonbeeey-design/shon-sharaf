@@ -95,26 +95,31 @@ def fore(s):
     b=lambda p:cone(p,(s*1.72,3.0,0),(s*1.95,2.45,.07),.42,.56); ex=mir(s,[((2.28,3.0,-.02),.2),((2.44,2.74,.02),.21)])
     return mossy(bould(b,*bx(s,(.9,1.6,-.9),(2.8,3.6,.9)),15,121+s,ex,[lambda p:b(p)+.06]),[((s*1.95,3.0,.44),.3),((s*2.24,2.78,.36),.24),((s*1.74,2.84,.52),.14)],9)
 def fist(s):
-    b=lambda p:ell(p,(s*2.0,1.93,.02),(.62,.64,.6))
-    ex=mir(s,[((2.2,2.24,.5),(.31,.28,.27)),((1.74,2.2,.52),(.27,.26,.25)),((2.3,1.8,.52),(.28,.27,.27)),((1.86,1.76,.62),(.29,.27,.26)),((2.12,1.45,.42),(.32,.24,.27)),((1.68,1.46,.4),(.24,.23,.25)),((1.45,1.92,.36),(.24,.33,.27))])
-    return mossy(bould(b,*bx(s,(1.1,1.1,-.9),(2.9,2.8,1.)),15,144+s,ex,[lambda p:b(p)+.05]),[],11)
+    """closed hand: back of the hand, three thick fingers curled in two rows, thumb across the inner side"""
+    b=lambda p:ell(p,(s*2.0,1.95,-.08),(.6,.62,.5))
+    fg=[]
+    for k in range(3):
+        x=1.62+.39*k; dy=(.0,.05,-.02)[k]; fg+=[((x,2.12+dy,.46),(.235,.3,.3)),((x+.01,1.6+dy,.42),(.225,.28,.31))]
+    ex=mir(s,fg+[((1.38,2.1,.28),(.25,.4,.3)),((1.45,1.72,.5),(.21,.24,.24))])
+    return mossy(bould(b,*bx(s,(1.1,1.1,-.9),(2.9,2.8,1.)),12,144+s,ex,[lambda p:b(p)+.05]),[],11)
 def thigh(s):
     b=lambda p:cone(p,(s*.56,2.3,.02),(s*.68,1.62,.05),.33,.4); return mossy(bould(b,*bx(s,(.05,1.1,-.6),(1.3,2.8,.7)),14,161+s,(),[lambda p:b(p)+.05]),[],13)
 def shin(s):
     core=lambda p:cone(p,(s*.68,1.4,.02),(s*.7,.55,-.02),.36,.25); g=np.random.default_rng(173+s); R=Cut([],1,[core])
     for (x,y,z),q in [((.62,1.5,.26),.36),((.98,1.42,.06),.28),((.7,1.5,-.2),.34),((.38,1.34,.0),.25),((.62,1.0,.24),.33),((.98,1.02,.1),.29),((.84,.98,-.24),.3),((.5,1.0,-.18),.3),((.78,.72,.12),.27),((.62,.7,-.1),.27)]:
         boulder(R,(s*x,y,z),q,g,(s*(x-.68),0,z))
-    R.clip=lambda p:np.sqrt((p[:,0]-s*.7)**2+p[:,2]**2)-np.interp(p[:,1],[.4,.84,.93,2.],[.27,.33,.8,.9])
+    R.clip=lambda p:np.sqrt((p[:,0]-s*.7)**2+p[:,2]**2)-np.interp(p[:,1],[.4,.62,.74,2.],[.27,.32,.8,.9])
     return mossy(R,[((s*.62,1.76,.46),.2),((s*.66,1.2,.52),.2),((s*.88,1.0,.42),.14)],15)
 HO_,HK=V(0,.45,.08),1.1; hq=lambda p:((p-HO_)/HK).astype(F)
 def wedge(R,c,r,seed,up):
-    """pointed cut stone"""
-    g=np.random.default_rng(seed); n=9; a=np.arange(n)*2.39996+g.uniform(0,6); y=np.linspace(-.8,.75,n); h=np.sqrt(1-y*y); N=np.stack([h*np.cos(a),y,h*np.sin(a)],-1)+g.normal(size=(n,3))*.12
-    u=np.array(up)/np.linalg.norm(up); e=np.eye(3); N=np.vstack([N,-e[1]]); N/=np.linalg.norm(N,axis=1)[:,None]; R.b.append((V(*c),V(*r),N.astype(F),np.r_[g.uniform(.62,.8,n),.9].astype(F),g.uniform(-1,1)))
+    """pointed cut stone, tip along `up`"""
+    g=np.random.default_rng(seed); u=np.array(up,float)/np.linalg.norm(up); e=np.cross(u,[.3,.2,1]); e/=np.linalg.norm(e); w=np.cross(u,e); n=6; a=np.arange(n)*2*np.pi/n+g.uniform(0,6)+g.uniform(-.25,.25,n); k=g.uniform(.75,1.25,n)
+    N=np.cos(a)[:,None]*e+np.sin(a)[:,None]*w+k[:,None]*u; N2=np.cos(a+.5)[:,None]*e+np.sin(a+.5)[:,None]*w-.25*u; N=np.vstack([N,N2,-u]); N/=np.linalg.norm(N,axis=1)[:,None]
+    R.b.append((V(*c),V(*r),N.astype(F),np.r_[g.uniform(.6,.72,n),g.uniform(.74,.86,n),.8].astype(F),g.uniform(-1,1)))
 def head0():
     hb=lambda p:ell(p,(0,3.76,.06),(.5,.45,.45))
     top=bould(lambda p:hb(p)+.06,(-.6,3.2,-.5),(.6,4.3,.7),13,43,(),[lambda p:hb(p)+.07])
-    for i,(c,q) in enumerate([((.13,4.2,.16),(.32,.34,.3)),((-.12,4.2,.02),(.22,.24,.24)),((-.42,4.05,.06),(.27,.25,.27)),((-.52,3.78,.06),(.2,.2,.24)),((.42,4.0,.04),(.24,.26,.28)),((.5,3.74,.06),(.19,.2,.24))]): wedge(top,c,q,60+i,(c[0],1,.2))
+    for i,(c,q,u) in enumerate([((.1,4.13,.12),(.42,.42,.38),(.12,1,.1)),((-.2,4.1,.0),(.28,.32,.3),(-.25,1,0)),((-.44,3.98,.08),(.27,.3,.28),(-.7,1,.15)),((-.5,3.72,.08),(.22,.24,.25),(-1,.35,.2)),((.42,3.95,.04),(.27,.3,.3),(.7,1,.1)),((.5,3.72,.06),(.2,.24,.25),(1,.35,.2))]): wedge(top,c,q,60+i,u)
     face=Cut([],52,[lambda p:smin(ell(p,(0,3.6,.2),(.49,.44,.5)),ell(p,(0,3.4,.2),(.5,.34,.5)),.1)])
     fp=[(V(*n)/ln(V(*n)),o) for n,o in [((0,.05,1),.6),((-.75,-.1,.7),.545),((.75,-.1,.7),.545),((-.5,-.75,.6),.62),((.5,-.75,.6),.62),((-1,.1,.1),.44),((1,.1,.1),.44)]]
     chin=Cut([],53); boulder(chin,(.0,3.315,.33),(.36,.19,.33),np.random.default_rng(9),(0,.1,1))
@@ -128,62 +133,66 @@ def head0():
         c0=V(0,3.6,.1); fc=face(p)
         for n,o in fp: fc=smax(fc,(p-c0*V(1,1,0))@n-o,.02)
         x=p[:,0]; ax=np.abs(x)
-        for sx in(-1,1): fc=smax(fc,-np.maximum((np.sqrt(((x-sx*.2)/.166)**2+((p[:,1]-3.65)/.148)**2)-1)*.15,.4-p[:,2]),.02)
+        for sx in(-1,1): fc=smax(fc,-np.maximum((np.sqrt(((x-sx*.2)/.152)**2+((p[:,1]-3.65)/.136)**2)-1)*.15,.4-p[:,2]),.02)
         my=3.468-.5*x*x-.02*x; lip=np.sqrt((p[:,1]-my)**2+np.maximum(.45-p[:,2],0)**2)
         ch=smax(fc-.022,p[:,1]-my+.006,.02); 
-        j=np.minimum(fc,ch); j=smax(j,-np.maximum(lip-.009,ax-.27),.012)
+        j=np.minimum(fc,ch); j=smax(j,-np.maximum(lip-.006,ax-.27),.012)
         a,w=top(p,True); a=smax(a,np.minimum(p[:,2]-.4,3.9-p[:,1]),.03); b=brow(p)
         d=np.minimum(np.minimum(a,j),b); return d,np.where(d==a,w,.25*np.sign(x)*(d==b))
-    return mossy(rk,[((-.16,4.03,.36),.17),((.06,4.06,.42),.15),((-.36,4.0,.28),.13),((.3,4.0,.36),.11),((-.5,3.8,.26),.1)],19)
+    return mossy(rk,[((-.2,4.04,.32),.17),((.02,4.06,.4),.15),((.24,4.0,.4),.12),((-.52,3.78,.24),.1)],19)
 H0=head0()
 def head(p,parts=False):
     if parts: d,w,m=H0(hq(p),True); return d*HK,w,m
     return H0(hq(p))*HK
 def eq(p): q=hq(p).copy(); q[:,2]+=.32*(np.abs(q[:,0])-.2); return q
-def eye(s): return lambda p: ell(eq(p),(s*.2,3.65,.465),(.172,.154,.1))*HK
-def pupil(s): return lambda p: np.maximum(np.abs(eye(s)(p))-.007,(ln((hq(p)-V(s*.2-s*.04,3.665,.6))[:,:2])-.056)*HK)
+def eye(s): return lambda p: ell(eq(p),(s*.2,3.65,.465),(.158,.142,.1))*HK
+def pupil(s): return lambda p: np.maximum(np.abs(eye(s)(p))-.007,(ln((hq(p)-V(s*.2-s*.04,3.665,.6))[:,:2])-.052)*HK)
 def glow2(f,v,n):
-    q=hq(v); t=np.clip((q[:,1]-3.53)/.17,0,1)[:,None]; c=V(1,.6,.11)*(1-t)+V(1,.27,.005)*t; e=np.sqrt(((np.abs(q[:,0])-.2)/.166)**2+((q[:,1]-3.65)/.148)**2); return c*(1-.55*np.clip((e-.82)/.16,0,1))[:,None]
+    q=hq(v); t=np.clip((q[:,1]-3.535)/.145,0,1)[:,None]**1.4; c=V(1,.56,.09)*(1-t)+V(.95,.25,.005)*t; e=np.sqrt(((np.abs(q[:,0])-.2)/.152)**2+((q[:,1]-3.65)/.136)**2); return c*(1-.7*np.clip((e-.82)/.16,0,1))[:,None]
 # ---------- boots (tosh.py's boot, on the new foot)
 BK=1.1; tosh.bl=lambda p,s: (np.stack([(p[:,0]-s*.72)*s,p[:,1],p[:,2]-.02],-1)/BK).astype(F)
 def last(q):
-    """boot body: tall padded ankle, instep sloping down to a round toe"""
-    d=smin(cap(q,(0,.34,-.16),(0,.9,-.12),.37,.335),ell(q,(0,.3,-.2),(.385,.34,.37)),.1); d=smin(d,cap(q,(0,.6,.05),(0,.3,.64),.31,.27),.14)
-    d=smin(d,ell(q,(0,.24,.16),(.4,.26,.6)),.08); return smin(d,ell(q,(0,.23,.62),(.39,.27,.38)),.1)
+    """low football boot: round heel, instep sloping to a long wide toe"""
+    d=smin(cap(q,(0,.35,-.14),(0,.64,-.12),.375,.345),ell(q,(0,.29,-.2),(.395,.34,.38)),.1); d=smin(d,cap(q,(0,.5,.08),(0,.27,.66),.33,.27),.12)
+    d=smin(d,ell(q,(0,.23,.18),(.41,.27,.62)),.08); return smin(d,ell(q,(0,.22,.64),(.43,.255,.39)),.12)
 def boot(s):
     def f(p):
-        q=tosh.bl(p,s); u0=smax(last(q),.14-q[:,1],.03); top=.8+.12*np.clip(q[:,2]+.1,-.3,.4)
-        d=smax(u0,q[:,1]-top,.05); d=smax(d,-cap(q,(0,.62,-.12),(0,1.2,-.12),.27,.33),.04); d=smin(d,smax(np.abs(u0-.01)-.05,np.abs(q[:,1]-top+.05)-.07,.06),.04)
-        t=np.stack([q[:,0],(q[:,1]-.9)*.93+(q[:,2]-.24)*-.36,(q[:,2]-.24)*.93+(q[:,1]-.9)*.36],-1).astype(F); d=smin(d,box(t,(0,0,0),(.21,.17,.065),.06),.03)
-        for y,z in((.83,.3),(.74,.47),(.65,.64)):
-            d=np.minimum(d,smax(np.sqrt((u0-.028)**2+((q[:,2]-z)*.9-(q[:,1]-y)*.43+.5*q[:,0]**2)**2)-.05,np.maximum(np.abs(q[:,0])-.29,-q[:,2]),.05))
-        r2=ln((q-V(0,.1,1.02))*V(.8,1,1)); g1=np.exp(-((r2-.5)/.013)**2)*(q[:,1]>.27); sd=np.abs(q[:,0]); g2=np.exp(-((q[:,2]-.3+.75*(q[:,1]-.7))/.012)**2)*(sd>.2)*(q[:,1]>.27); g3=np.exp(-((q[:,1]-.36-.12*np.sin(3*q[:,2]))/.012)**2)*(q[:,2]<.35)
-        d=d+.012*np.maximum(np.maximum(g1,g2),g3)
-        sole=smax(tosh.foot2(q,.12),np.abs(q[:,1]-.17)-.07,.04); d=np.minimum(d,sole)
-        for x,z in((-.26,.7),(.26,.7),(0,.88),(-.35,.32),(.35,.32),(-.26,-.32),(.26,-.32)):
-            d=np.minimum(d,smax(ln((q-V(x,0,z))[:,[0,2]])-.065-.3*np.clip(q[:,1],0,.12),np.abs(q[:,1]-.07)-.07,.015))
+        q=tosh.bl(p,s); u0=smax(last(q),.14-q[:,1],.03); x,y,z=q.T; ax=np.abs(x); top=.58+.42*np.clip(z+.08,0,.4)+.1*np.clip(-z-.3,0,.3); al=lambda y0,z0:(z-z0)*.93-(y-y0)*.37
+        d=smax(u0,y-top,.04); d=smax(d,-cap(q,(0,.5,-.12),(0,1.2,-.12),.28,.33),.04); d=smin(d,smax(np.abs(u0-.005)-.05,np.abs(y-top+.04)-.06,.06),.05)      # padded collar
+        d=d+.008*np.exp(-(al(.6,.62+0)+.9*ax**2-.12)**2/.00012)*(y>.27)+.007*np.exp(-((y-.33-.35*np.clip(.35-z,0,.3))/.011)**2)*(z<.35)*(z>-.35)                  # two soft seams
+        t=np.stack([x,(y-.8)*.99+(z-.43)*-.12,(z-.43)*.99+(y-.8)*.12+.35*x*x],-1).astype(F); d=smin(d,box(t,(0,-.13+.12*0,0),(.25,.19,.07),.068),.13); d0=d                         # big tongue
+        for y0,z0 in((.775,.33),(.70,.445),(.635,.56),(.57,.675)):
+            d=smin(d,smax(np.sqrt((np.maximum(np.abs(d0-.008)-.012,0)*1.1)**2+np.maximum(np.abs(al(y0,z0)+.55*x*x)-.02,0)**2)-.024,ax-.3,.03),.008)              # flat straps
+        q2=q.copy(); q2[:,1]=.25; sole=smax(last(q2)-.03,np.abs(y-.175)-.065,.035); d=smin(d,sole,.018)
+        for a,b in((-.27,.72),(.27,.72),(0,.9),(-.35,.32),(.35,.32),(-.26,-.32),(.26,-.32)):
+            d=np.minimum(d,smax(ln((q-V(a,0,b))[:,[0,2]])-.07-.3*np.clip(y,0,.12),np.abs(y-.07)-.07,.015))
         return d
     return f
 def flash(s):
     def f(p):
-        q=tosh.bl(p,s); k=q[:,2]-.55*(q[:,1]-.3); b=np.minimum(np.abs(k-.02)-.035,np.minimum(np.abs(k-.13)-.035,np.abs(k-.24)-.03))
-        return np.maximum(np.maximum(np.abs(last(q))-.014,b),np.maximum(np.abs(q[:,1]-.42)-.12,.1-q[:,0]))
+        q=tosh.bl(p,s); k=q[:,2]+.75*(q[:,1]-.4); b=np.minimum(np.abs(k-.0)-.034,np.minimum(np.abs(k-.12)-.034,np.abs(k-.24)-.034))
+        return np.maximum(np.maximum(np.abs(last(q))-.012,b),np.maximum(np.abs(q[:,1]-.42)-.1,.1-np.abs(q[:,0])))
     return f
-def leather(f,v,n): ao,e=shade(f,v,n); return np.outer((.3+.7*ao)*(1-.4*np.clip(-e*1.5,0,1)),(.68,.72,.9))
+def leather(f,v,n): ao,e=shade(f,v,n); return np.outer((.42+.58*ao)*(1-.15*np.clip(-e*1.5,0,1)),(.68,.72,.9))
 sc=lambda f:(lambda p:f(p)*BK)
 ROCKC=lambda f,v,n: rock(f,v,n)
 P=[('shirt','shirt',shirt,(-2.35,2.2,-1.),(2.35,4.5,1.1),.022,22000,cloth((.007,.05,.5)),'cloth'),('cuffs','shirt',cuff,(-2.5,2.6,-.85),(2.5,3.8,.85),.017,9000,cloth((.72,.75,.9)),'cloth'),('collar','shirt',collar,(-.9,3.6,-.75),(.9,4.5,1.15),.014,7000,cloth((.72,.75,.9)),'cloth'),
  ('one','shirt',one,(-.4,2.7,-1.),(.4,3.75,1.1),.011,5000,cloth((.72,.75,.9)),'cloth'),('shorts','shorts',shorts,(-1.45,1.35,-.85),(1.45,2.7,.95),.02,16000,cloth((.72,.75,.9)),'cloth'),('stripes','shorts',stripes,(-1.45,1.35,-.1),(1.45,2.7,.95),.013,5000,cloth((.007,.05,.5)),'cloth'),
- ('skull','head',head,(-.75,3.8,-.5),(.75,5.2,1.),.013,26000,rock,'rock')]
+ ('skull','head',head,(-.75,3.8,-.5),(.75,5.35,1.),.013,26000,rock,'rock')]
 for s,k in((-1,'R'),(1,'L')):
     a=lambda lo,hi:((min(s*lo[0],s*hi[0]),lo[1],lo[2]),(max(s*lo[0],s*hi[0]),hi[1],hi[2]))
-    P+=[('pad'+k,'arm'+k,pad(s),*a((.45,3.45,-.85),(2.2,5.,.85)),.016,20000,rock,'rock'),('upper'+k,'arm'+k,upper(s),*a((.8,2.4,-.6),(2.3,4.1,.6)),.022,5000,rock,'rock'),('fore'+k,'fore'+k,fore(s),*a((1.0,1.7,-.8),(2.8,3.55,.9)),.016,20000,rock,'rock'),
+    P+=[('pad'+k,'sho'+k,pad(s),*a((.45,3.45,-.85),(2.2,5.,.85)),.016,20000,rock,'rock'),('upper'+k,'arm'+k,upper(s),*a((.8,2.4,-.6),(2.3,4.1,.6)),.022,5000,rock,'rock'),('fore'+k,'fore'+k,fore(s),*a((1.0,1.7,-.8),(2.8,3.55,.9)),.016,20000,rock,'rock'),
      ('fist'+k,'fist'+k,fist(s),*a((1.15,1.1,-.75),(2.9,2.8,1.2)),.015,28000,rock,'rock'),('thigh'+k,'leg'+k,thigh(s),*a((.05,1.1,-.6),(1.3,2.8,.7)),.022,6000,rock,'rock'),('shin'+k,'shin'+k,shin(s),*a((.1,.35,-.7),(1.35,1.85,.85)),.016,20000,rock,'rock'),
-     ('boot'+k,'boot'+k,sc(boot(s)),*a((.1,-.02,-.8),(1.4,1.3,1.35)),.0155,20000,leather,'boot'),('flash'+k,'boot'+k,sc(flash(s)),*a((.1,.1,-.8),(1.4,.9,1.3)),.013,3000,cloth((.3,.4,.68)),'boot'),
-     ('eye'+k,'head',eye(s),(s*.21-.24,4.1,.45),(s*.21+.24,4.65,.85),.012,3000,glow2,'eye'),('pupil'+k,'head',pupil(s),(s*.21-.2,4.25,.55),(s*.21+.2,4.6,.85),.007,900,flat((.3,.075,.0)),'pupil')]
+     ('boot'+k,'boot'+k,sc(boot(s)),*a((.1,-.02,-.8),(1.4,1.3,1.35)),.0115,60000,leather,'boot'),('flash'+k,'boot'+k,sc(flash(s)),*a((.1,.1,-.8),(1.4,.9,1.3)),.011,9000,flat((.36,.47,.8)),'boot'),
+     ('eye'+k,'head',eye(s),(s*.21-.24,4.1,.45),(s*.21+.24,4.65,.9),.012,3000,glow2,'eye'),('pupil'+k,'head',pupil(s),(s*.21-.2,4.25,.55),(s*.21+.2,4.6,.85),.007,900,flat((.3,.085,.0)),'pupil')]
 tosh.P=P; tosh.LO=V(-3,-.1,-1.4); tosh.SHP=(121,109,62)
 def run(i):
     n,g,f,lo,hi,h,k,col,m=P[i]; v,t,nn=mesh(f,lo,hi,h*tosh.S,int(k)); c=np.clip(col(f,v,nn),0,1); a=c[:,3] if c.shape[1]==4 else np.ones(len(c)); c=c[:,:3]
+    if g=='shirt': u=np.clip((core(v.astype(F))-.03)/.34,0,1)*(np.abs(v[:,0])>.6); a=(u*u*(3-2*u))**2
+    if n.startswith('boot'):                                        # smooth mesh normals: clean creases
+        w_=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]); nn=np.zeros_like(v)
+        for q in range(3): np.add.at(nn,t[:,q],w_)
+        nn/=np.maximum(ln(nn),1e-12)[:,None]
     if m not in('eye','pupil'): c=c*(tosh.contact(v,nn)[:,None]**V(.85,.8,.7))
     return i,v,t,nn,np.c_[c,a]
 def pack_file(L,path):
