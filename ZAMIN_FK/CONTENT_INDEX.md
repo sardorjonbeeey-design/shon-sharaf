@@ -120,3 +120,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/liga_*.jpg` — «Echki Liga» 3v3 look (working name): full board, match, card, home (Poyo gpt-image-2.6-fixed, 10.2 cr). Teams: Echki/Toshbaqa/Qo‘shoyoq vs Bo‘ri/Ayiq/Tulki. Images only.
 | Story | `57_Story_Game_Vote` | 4 stories where followers choose the game (characters, 3v3/5v5, first power, name). `exports/vote_1..4.jpg`; stickers by hand, see README. Not posted. |
 - `../web/beshlik/art/human_*.jpg` — same human footballer in 4 styles (toy 3D / anime / low-poly / realistic; Poyo, 6.8 cr); style not chosen yet.
+- `../web/beshlik/art/animal_*.jpg`, `other_*.jpg` — goat in the same 4 styles + 4 other concepts (5 robot, 6 batyr, 7 human in goat hood, 8 ice; Poyo, 13.6 cr); not chosen yet.
