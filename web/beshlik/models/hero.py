@@ -12,7 +12,7 @@ m1=lambda p: np.stack([-np.abs(p[:,0]),p[:,1],p[:,2]],-1).astype(F)       # fold
 # ---------- shirt: one cloth, body and sleeves
 OP=V(-1.6,3.2,0); ON=V(-.52,-.854,0)
 def core(p):
-    d=smin(ell(p,(0,3.42,.04),(1.27,.9,.86)),ell(p,(0,2.66,.1),(1.17,.86,.92)),.35); return smin(d,cap(m1(p),(-.7,3.8,0),(-.95,3.8,0),.45),.3)
+    d=smin(ell(p,(0,3.42,.04),(1.27,.88,.82)),ell(p,(0,2.72,.2),(1.13,.78,.92)),.35); d=smin(d,ell(p,(0,3.66,-.32),(.98,.62,.62)),.3); d=smin(d,ell(p,(0,2.6,-.2),(1.0,.62,.72)),.3); d=smin(d,ell(m1(p),(-.48,3.5,.42),(.56,.42,.52)),.22); return smin(d,cap(m1(p),(-.7,3.8,0),(-.95,3.8,0),.45),.3)
 def slv(p): return cone(m1(p),(-1.05,3.82,0),(-1.68,3.06,0),.54,.68)
 def torso(p,cut=None):
     b=slv(p); d=smin(core(p),b if cut is None else smax(b,cut,.03),.14)
@@ -33,7 +33,7 @@ def one(p):
 # ---------- shorts: one cloth
 HN=V(-.12,-.99,.03); HO=V(-.7,1.71,.05)
 def pants(p):
-    q=m1(p); d=smin(ell(p,(0,2.4,.06),(1.0,.62,.79)),cone(q,(-.54,2.2,.04),(-.7,1.5,.06),.53,.63),.14)
+    q=m1(p); d=smin(smin(ell(p,(0,2.4,.06),(1.0,.62,.79)),ell(q,(-.42,2.16,-.2),(.54,.46,.5)),.2),cone(q,(-.54,2.2,.04),(-.7,1.5,.06),.53,.63),.14)
     return d+.012*np.sin(8*np.abs(p[:,0])+9*p[:,1])*np.exp(-(np.abs(p[:,0])-.2)**2/.07)
 def hem(p): return (m1(p)-HO)@HN
 def shorts(p):
@@ -88,20 +88,20 @@ def bould(body,lo,hi,n,seed,extra=(),core=(),sink=.42,fat=.64):
 def pad(s):
     b=lambda p:ell(p,(s*1.27,4.08,0),(.6,.44,.58))
     ex=mir(s,[((1.56,4.5,-.04),.25),((1.02,4.52,-.12),.23),((1.84,4.22,.0),.2)])
-    return mossy(bould(b,*bx(s,(.4,3.4,-.9),(2.1,4.8,.9)),11,133+s,ex,[lambda p:b(p)+.06]),[((s*1.25,4.62,.26),.4),((s*.84,4.42,.4),.2),((s*1.62,4.36,.38),.2)],5)
+    return mossy(bould(b,*bx(s,(.4,3.4,-.9),(2.1,4.8,.9)),11,133+s,ex,[lambda p:b(p)+.06]),[((s*1.25,4.62,.26),.4),((s*.84,4.42,.4),.2),((s*1.62,4.36,.38),.2),((s*1.2,4.6,-.34),.36),((s*1.66,4.3,-.42),.2)],5)
 def upper(s):
     b=lambda p:cone(p,(s*1.3,3.62,0),(s*1.68,3.02,0),.38,.44); return mossy(bould(b,*bx(s,(.8,2.4,-.6),(2.3,4.1,.6)),14,151+s,(),[lambda p:b(p)+.05]),[],7)
 def fore(s):
     b=lambda p:cone(p,(s*1.72,3.0,0),(s*1.95,2.45,.07),.42,.56); ex=mir(s,[((2.28,3.0,-.02),.2),((2.44,2.74,.02),.21)])
-    return mossy(bould(b,*bx(s,(.9,1.6,-.9),(2.8,3.6,.9)),15,121+s,ex,[lambda p:b(p)+.06]),[((s*1.95,3.0,.44),.3),((s*2.24,2.78,.36),.24),((s*1.74,2.84,.52),.14)],9)
+    return mossy(bould(b,*bx(s,(.9,1.6,-.9),(2.8,3.6,.9)),15,121+s,ex,[lambda p:b(p)+.06]),[((s*1.95,3.0,.44),.3),((s*2.24,2.78,.36),.24),((s*1.74,2.84,.52),.14),((s*2.05,2.92,-.46),.3)],9)
 def fist(s):
     """closed hand: back of the hand, three thick fingers curled in two rows, thumb across the inner side"""
     b=lambda p:ell(p,(s*2.0,1.95,-.08),(.6,.62,.5))
     fg=[]
     for k in range(3):
-        x=1.62+.39*k; dy=(.0,.05,-.02)[k]; fg+=[((x,2.12+dy,.46),(.235,.3,.3)),((x+.01,1.6+dy,.42),(.225,.28,.31))]
+        x=1.62+.39*k; dy=(.0,.05,-.02)[k]; fg+=[((x,2.1+dy,.5),(.205,.36,.3)),((x+.01,1.56+dy,.47),(.2,.25,.32))]
     ex=mir(s,fg+[((1.38,2.1,.28),(.25,.4,.3)),((1.45,1.72,.5),(.21,.24,.24))])
-    return mossy(bould(b,*bx(s,(1.1,1.1,-.9),(2.9,2.8,1.)),12,144+s,ex,[lambda p:b(p)+.05]),[],11)
+    return mossy(bould(b,*bx(s,(1.1,1.1,-.9),(2.9,2.8,1.)),9,144+s,ex,[lambda p:b(p)+.05]),[],11)
 def openh(s):
     """open goalkeeper hand: wide palm, three spread fingers of three stones each, thumb out to the inner side"""
     g=np.random.default_rng(77+s); chain=[]
@@ -120,7 +120,7 @@ def shin(s):
     for (x,y,z),q in [((.62,1.5,.26),.36),((.98,1.42,.06),.28),((.7,1.5,-.2),.34),((.38,1.34,.0),.25),((.62,1.0,.24),.33),((.98,1.02,.1),.29),((.84,.98,-.24),.3),((.5,1.0,-.18),.3),((.78,.72,.12),.27),((.62,.7,-.1),.27)]:
         boulder(R,(s*x,y,z),q,g,(s*(x-.68),0,z))
     R.clip=lambda p:np.sqrt((p[:,0]-s*.7)**2+p[:,2]**2)-np.interp(p[:,1],[.4,.62,.74,2.],[.27,.32,.8,.9])
-    return mossy(R,[((s*.62,1.76,.46),.2),((s*.66,1.2,.52),.2),((s*.88,1.0,.42),.14)],15)
+    return mossy(R,[((s*.62,1.76,.46),.2),((s*.66,1.2,.52),.2),((s*.88,1.0,.42),.14),((s*.7,1.2,-.5),.24)],15)
 HO_,HK=V(0,.45,.08),1.1; hq=lambda p:((p-HO_)/HK).astype(F)
 def wedge(R,c,r,seed,up):
     """pointed cut stone, tip along `up`"""
@@ -150,7 +150,7 @@ def head0():
         j=np.minimum(fc,ch); j=smax(j,-np.maximum(lip-.006,ax-.27),.012)
         a,w=top(p,True); a=smax(a,np.minimum(p[:,2]-.4,3.9-p[:,1]),.03); b=brow(p)
         d=np.minimum(np.minimum(a,j),b); return d,np.where(d==a,w,.25*np.sign(x)*(d==b))
-    return mossy(rk,[((-.2,4.04,.32),.17),((.02,4.06,.4),.15),((.24,4.0,.4),.12),((-.52,3.78,.24),.1)],19)
+    return mossy(rk,[((-.2,4.04,.32),.17),((.02,4.06,.4),.15),((.24,4.0,.4),.12),((-.52,3.78,.24),.1),((.05,4.08,-.3),.24),((-.3,3.8,-.42),.15)],19)
 H0=head0()
 def head(p,parts=False):
     if parts: d,w,m=H0(hq(p),True); return d*HK,w,m
@@ -187,8 +187,8 @@ def flash(s):
 def leather(f,v,n): ao,e=shade(f,v,n); return np.outer((.42+.58*ao)*(1-.15*np.clip(-e*1.5,0,1)),(.68,.72,.9))
 sc=lambda f:(lambda p:f(p)*BK)
 ROCKC=lambda f,v,n: rock(f,v,n)
-P=[('shirt','shirt',shirt,(-2.35,2.2,-1.),(2.35,4.5,1.1),.022,22000,cloth((.007,.05,.5)),'cloth'),('cuffs','shirt',cuff,(-2.5,2.6,-.85),(2.5,3.8,.85),.017,9000,cloth((.72,.75,.9)),'cloth'),('collar','shirt',collar,(-.9,3.6,-.75),(.9,4.5,1.15),.014,7000,cloth((.72,.75,.9)),'cloth'),
- ('one','shirt',one,(-.4,2.7,-1.),(.4,3.75,1.1),.011,5000,cloth((.72,.75,.9)),'cloth'),('shorts','shorts',shorts,(-1.45,1.35,-.85),(1.45,2.7,.95),.02,16000,cloth((.72,.75,.9)),'cloth'),('stripes','shorts',stripes,(-1.45,1.35,-.1),(1.45,2.7,.95),.013,5000,cloth((.007,.05,.5)),'cloth'),
+P=[('shirt','shirt',shirt,(-2.35,2.2,-1.15),(2.35,4.5,1.25),.022,22000,cloth((.007,.05,.5)),'cloth'),('cuffs','shirt',cuff,(-2.5,2.6,-.85),(2.5,3.8,.85),.017,9000,cloth((.72,.75,.9)),'cloth'),('collar','shirt',collar,(-.9,3.6,-1.1),(.9,4.5,1.25),.014,7000,cloth((.72,.75,.9)),'cloth'),
+ ('one','shirt',one,(-.4,2.7,-1.15),(.4,3.75,1.25),.011,5000,cloth((.72,.75,.9)),'cloth'),('shorts','shorts',shorts,(-1.45,1.35,-1.),(1.45,2.7,1.),.02,16000,cloth((.72,.75,.9)),'cloth'),('stripes','shorts',stripes,(-1.45,1.35,-.1),(1.45,2.7,.95),.013,5000,cloth((.007,.05,.5)),'cloth'),
  ('skull','head',head,(-.75,3.8,-.5),(.75,5.35,1.),.013,26000,rock,'rock')]
 for s,k in((-1,'R'),(1,'L')):
     a=lambda lo,hi:((min(s*lo[0],s*hi[0]),lo[1],lo[2]),(max(s*lo[0],s*hi[0]),hi[1],hi[2]))

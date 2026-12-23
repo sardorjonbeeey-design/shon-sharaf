@@ -17,7 +17,7 @@ def hair():
      # crown and back, same sweep
      ((.25,4.7,.1),(-.55,5.95,-.5),.42,(0,.6,-1)),((.45,4.7,.0),(.3,5.8,-.7),.38,(.2,.6,-1)),((-.2,4.7,.0),(-1.1,5.3,-.75),.38,(-.4,.6,-1)),((.1,4.7,-.2),(-.4,5.35,-1.2),.42,(0,.7,-1)),((.45,4.6,-.15),(.85,5.15,-1.),.36,(.5,.5,-1)),((-.45,4.5,-.1),(-1.15,4.6,-1.),.34,(-.6,.3,-1)),((.1,4.55,-.35),(-.05,4.65,-1.35),.4,(0,1,-.6)),((.45,4.35,-.2),(1.0,4.45,-1.),.32,(.7,.3,-1)),((-.25,4.25,-.35),(-.55,4.0,-1.1),.32,(-.4,.4,-1)),((.25,4.25,-.35),(.42,4.0,-1.1),.32,(.4,.4,-1)),((0,4.1,-.35),(-.05,3.55,-.85),.28,(0,.3,-1))]
     g=Facets([leaf(a,b,w,300+i,f) for i,(a,b,w,f) in enumerate(H)]); g.edge=.007; g.lift=.05; g.line=(.5,.84,1.); return g
-def skull(): return Skin(gems([face],[80],21,jit=.09,sink=.022).q)
+def skull(): return Skin(gems([face0]+[(lambda p,c=c,r=r:ell(p,c,r)) for c,r in BUMPS],[80,14,20,20,18],21,jit=.09,sink=.022).q)
 def ear(s):
     """smooth round ear with a hollow, standing a little forward of the hair"""
     def f(p):
@@ -34,9 +34,9 @@ def seat(g,n):
 P=kit('10')+features((.02,.42,.95),(.006,.018,.085))
 bx2=lambda f:(lambda q:(q.min(0)-.12,q.max(0)+.12))((lambda g:g[f(g)<.06])(np.stack(np.meshgrid(np.arange(-1.9,1.9,.05),np.arange(-.1,6.3,.05),np.arange(-1.5,1.2,.05),indexing='ij'),-1).reshape(-1,3).astype(F)))
 def part(n,b,f,h,k): P.append((n,b,f,*bx2(f),h,k,skin,'ice'))
-part('skull','head',skull(),.013,24000); P.extend(('ear'+SG[s],'head',ear(s),(min(s*.5,s*1.15),3.9,-.1),(max(s*.5,s*1.15),4.65,.6),.009,5000,earskin,'ice') for s in(-1,1)); part('hair','head',hair(),.014,46000); part('neck','chest',gems([lambda p:cap(p,(0,3.35,-.02),(0,3.95,.0),.27,.25)],[26],41),.016,3000)
+part('skull','head',skull(),.013,24000); P.extend(('ear'+SG[s],'head',ear(s),(min(s*.5,s*1.15),3.9,-.1),(max(s*.5,s*1.15),4.65,.6),.009,5000,earskin,'ice') for s in(-1,1)); part('hair','head',hair(),.014,46000); part('neck','chest',gems([lambda p:cap(p,(0,3.35,-.02),(0,3.95,.0),.31,.29)],[26],41),.016,3000)
 for s in(-1,1):
-    for i,(n,b,B) in enumerate(limbs(s)): part(n,b,seat(gems(B,[34,30][:len(B)],60+7*i+s,sink=.02,jit=.16),n),.0125,9000)
+    for i,(n,b,B) in enumerate(limbs(s)): part(n,b,seat(gems(B,[34,30,20][:len(B)],60+7*i+s,sink=.02,jit=.16),n),.0125,9000)
     part('ankle'+SG[s],'boot'+SG[s],seat(gems([lambda p,s=s:cap(p,(s*.42,.28,-.055),(s*.415,.47,-.05),.262,.25)],[30],140+s,sink=.004,jit=.06),'ankle'),.0125,3000)   # fills the boot opening however the foot turns
     part('fist'+SG[s],'fist'+SG[s],hand(s),.0095,16000)
 if __name__=='__main__': build('ice',P)

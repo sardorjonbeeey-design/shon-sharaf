@@ -10,6 +10,6 @@ html,body{margin:0;height:100%;background:#04103a;overflow:hidden;font-family:sy
 .r{position:fixed;left:12px;right:12px;display:flex;gap:8px;justify-content:center}#a{top:calc(14px + env(safe-area-inset-top))}#c{bottom:calc(20px + env(safe-area-inset-bottom))}
 button{flex:1;max-width:120px;min-height:52px;border:0;border-radius:12px;background:#22397f;color:#fff;font:600 15px system-ui}button.on{background:#ffd23f;color:#10245c}small{display:block;font-weight:500;opacity:.75;font-size:12px}#n{position:fixed;top:calc(20px + env(safe-area-inset-top));left:0;right:0;text-align:center;pointer-events:none}#n b{display:block;font-size:26px}#n span{opacity:.75}</style></head><body>
 <div id="load">Loading…</div>
-<div id="n"><b>Stone</b><span>Камень</span></div><div class="r" id="c"><button data-p="picture">Pose<small>Поза</small></button><button data-p="run">Run<small>Бег</small></button><button data-p="dive">Dive<small>Прыжок</small></button><button data-p="block">Block<small>Блок</small></button></div>
+<div id="n"><b>Stone</b><span>Камень</span></div><div class="r" id="c"><button data-p="stand">Stand<small>Стойка</small></button><button data-p="picture">Pose<small>Поза</small></button><button data-p="run">Run<small>Бег</small></button><button data-p="dive">Dive<small>Прыжок</small></button><button data-p="block">Block<small>Блок</small></button></div>
 <script>window.GLB="'''+g+'"</script><script>'+j+'</script></body></html>')
 P
