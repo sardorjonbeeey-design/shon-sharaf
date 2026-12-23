@@ -1,6 +1,6 @@
 // Moves of the slim footballers: [x,y,z] turns per bone, body offset x/y/z, and where the ball is.
 const s=Math.sin,c=Math.cos,PI=Math.PI,ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)},mix=(a,b,k)=>a+(b-a)*k;
-export const BALL=.38; const L1=.93,L2=.722;
+export const BALL=.45; const L1=.93,L2=.722;
 // two-bone leg: ankle wanted `down` below the hip and `fwd` in front of it -> [thigh, knee]
 function leg(down,fwd){const D=Math.min(L1+L2-.002,Math.hypot(down,fwd)),a=Math.atan2(fwd,down),h=Math.acos((L1*L1+D*D-L2*L2)/(2*L1*D)),k=PI-Math.acos((L1*L1+L2*L2-D*D)/(2*L1*L2));return[-(a+h),k]}
 const blend=(A,B,k)=>{const o={};for(const n of new Set([...Object.keys(A),...Object.keys(B)])){if(n==='ball')continue;const a=A[n]??(typeof B[n]==='number'?0:[0,0,0]),b=B[n]??(typeof A[n]==='number'?0:[0,0,0]);o[n]=typeof a==='number'?mix(a,b,k):a.map((v,i)=>mix(v,b[i],k))}return o};

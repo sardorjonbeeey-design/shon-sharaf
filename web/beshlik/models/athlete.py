@@ -71,14 +71,14 @@ EX,EY,EA,EB=.325,4.42,.232,.25; browl=lambda ax:4.505+.56*(ax-EX)            # s
 def eye2(p): ax=np.abs(p[:,0]); return np.maximum((np.sqrt(((ax-EX)/EA)**2+((p[:,1]-EY)/EB)**2)-1)*.22,(p[:,1]-browl(ax)-.03)*.87)
 def side(f,s): return lambda p:np.maximum(f(p),-s*p[:,0])
 def eye(p): d=face(p); return smax(np.maximum(np.abs(d+.03)-.042,.1-p[:,2]),eye2(p),.012)
-def eyecol(iris,pup=(.004,.016,.09),line=(.006,.022,.13),white=(.93,.96,1.)):
+def eyecol(iris,pup=(.004,.016,.09),line=(.006,.022,.13),white=(.93,.96,1.),sh=((.28,.42,.8),(.55,.68,.95)),hi=(.8,.93,1.)):
     """iris close to the nose and cut by the brow; dark line only on the outer side"""
     st=lambda d,e=.006:np.clip(.5-d/(2*e),0,1)[:,None]; sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
     def g(f,v,n):
         x=np.abs(v[:,0])-EX; y=v[:,1]-EY; m=eye2(v); mix=lambda c,q,k:c*(1-q)+np.asarray(k)*q; E=lambda cx,cy,a,b:(np.sqrt(((x-cx)/a)**2+((y-cy)/b)**2)-1)*min(a,b); top=browl(x+EX)-v[:,1]
-        c=np.tile(V(*white),(len(v),1)); c=mix(c,(.55*(1-sm(.0,.12,top)))[:,None],V(.28,.42,.8)); c=mix(c,(.3*sm(.08,.2,-y+.25*x))[:,None],V(.55,.68,.95))
+        c=np.tile(V(*white),(len(v),1)); c=mix(c,(.55*(1-sm(.0,.12,top)))[:,None],V(*sh[0])); c=mix(c,(.3*sm(.08,.2,-y+.25*x))[:,None],V(*sh[1]))
         I=V(*iris); k=sm(-.17,.1,y)[:,None]; q=st(E(-.045,-.015,.122,.175)); c=mix(c,q,I*(1.25*(1-k)+.28*k)); q=q*(1-st(E(-.045,-.022,.098,.148),.012)); c=mix(c,q*.55,I*.3)
-        q=st(E(-.045,.02,.066,.122)); c=mix(c,q,V(*pup)); q=np.exp(-((x+.045-.06*np.sign(v[:,0]))**2/.0006+(y-.045)**2/.0011))[:,None]*.75; c=mix(c,q,V(.8,.93,1.))
+        q=st(E(-.045,.02,.066,.122)); c=mix(c,q,V(*pup)); q=np.exp(-((x+.045-.06*np.sign(v[:,0]))**2/.0006+(y-.045)**2/.0011))[:,None]*.75; c=mix(c,q,V(*hi))
         q=1-st(m+.005+.04*sm(.02,.19,x)*sm(-.24,.0,y)); return mix(c,q,V(*line))
     return g
 def brow(p):
@@ -88,10 +88,10 @@ def brow(p):
 mt=lambda x:4.08+.28*x*x+.08*x; mb=lambda x:3.865+1.35*x*x+.08*x
 def mouth2(p): x=p[:,0]; y=p[:,1]; return np.maximum((y-mt(x))/np.sqrt(1+(.6*x)**2),(mb(x)-y)/np.sqrt(1+(3.1*x)**2))
 def mouth(p): d=face(p); return smax(np.maximum(np.abs(d+.03)-.042,.1-p[:,2]),mouth2(p),.01)
-def grin(line=(.006,.022,.13)):
+def grin(line=(.006,.022,.13),white=(.95,.97,1.),gap=(.16,.27,.62)):
     """two clean rows of teeth, dark corners"""
     def g(f,v,n):
-        x,y=v[:,0],v[:,1]; m=mouth2(v); T=smax(m+.02,np.abs(x+.0)-.375,.05); c=np.tile(V(.95,.97,1.),(len(v),1))*(1-.2*np.clip((y-mt(x)+.07)/.07,0,1))[:,None]; q=np.exp(-((y-(mt(x)*.5+mb(x)*.5))/.008)**2)[:,None]*.75; c=c*(1-q)+V(.16,.27,.62)*q; q=np.clip(.5+T/.01,0,1)[:,None]; return c*(1-q)+V(*line)*q
+        x,y=v[:,0],v[:,1]; m=mouth2(v); T=smax(m+.02,np.abs(x+.0)-.375,.05); c=np.tile(V(*white),(len(v),1))*(1-.2*np.clip((y-mt(x)+.07)/.07,0,1))[:,None]; q=np.exp(-((y-(mt(x)*.5+mb(x)*.5))/.008)**2)[:,None]*.75; c=c*(1-q)+V(*gap)*q; q=np.clip(.5+T/.01,0,1)[:,None]; return c*(1-q)+V(*line)*q
     return g
 # ---------- body volumes for the skin: (name, bone, distance, low, high)
 def limbs(s):
@@ -189,8 +189,8 @@ def kit(num):
      ('shorts','pants',shorts,(-1.,1.2,-.65),(1.,2.45,.65),.0135,18000,wh,'cloth'),('stripes','pants',stripes,(-1.,1.2,-.2),(1.,2.4,.65),.0095,7000,blue,'cloth')]
     for s in(-1,1): k=SG[s]; P+=[('boot'+k,'boot'+k,hero.sc(boot(s)),*a(s,(.0,-.02,-.6),(.86,.92,.92)),.0076,60000,hero.leather,'boot'),('flash'+k,'boot'+k,hero.sc(flash(s)),*a(s,(.0,.05,-.6),(.86,.65,.9)),.0088,7000,flat((.36,.47,.8)),'boot')]
     return P
-def features(iris,browc):
-    return [('eye'+SG[s],'head',side(eye,s),(min(0,s*.68),4.05,.2),(max(0,s*.68),4.8,.95),.006,26000,eyecol(iris),'eye') for s in(-1,1)]+[('brows','head',brow,(-.7,4.25,.2),(.7,4.95,.95),.0095,6000,flat(browc),'brow'),('mouth','head',mouth,(-.6,3.75,.2),(.6,4.45,.9),.0052,30000,grin(),'eye')]
+def features(iris,browc,eyes={},teeth={}):
+    return [('eye'+SG[s],'head',side(eye,s),(min(0,s*.68),4.05,.2),(max(0,s*.68),4.8,.95),.006,26000,eyecol(iris,**eyes),'eye') for s in(-1,1)]+[('brows','head',brow,(-.7,4.25,.2),(.7,4.95,.95),.0095,6000,flat(browc),'brow'),('mouth','head',mouth,(-.6,3.75,.2),(.6,4.45,.9),.0052,30000,grin(**teeth),'eye')]
 TH=.25                        # longer thighs: everything above the knee moves up
 def longer(v): v=np.array(v,F); v[...,1]+=TH*np.clip((v[...,1]-1.22)/.68,0,1); return v
 def build(name,P): hero.WARP=longer; hero.P=tosh.P=P; hero.core=trunk; hero.SLV=(.02,.2,.4); tosh.LO=V(-3,-.1,-1.4); tosh.SHP=(121,130,62); hero.build(name,{k:(p,longer(w)) for k,(p,w) in J.items()})
