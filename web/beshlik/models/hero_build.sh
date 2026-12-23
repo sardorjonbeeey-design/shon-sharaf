@@ -1,10 +1,10 @@
 #!/bin/sh
-# hero_build.sh <dir with node_modules/three+esbuild> : stone_hero.glb + hero_viewer.js -> stone_hero.html
+# hero_build.sh <dir with node_modules/three+esbuild> : stone_hero.bin + hero_viewer.js -> stone_hero.html
 set -e
 NODE_PATH=$1/node_modules $1/node_modules/.bin/esbuild hero_viewer.js --bundle --minify --format=iife --outfile=$1/hv.js --log-level=error
 python3 - "$1" <<'P'
 import base64,sys
-g=base64.b64encode(open('stone_hero.glb','rb').read()).decode(); j=open(sys.argv[1]+'/hv.js').read().replace('</script','<\\/script')
+g=base64.b64encode(open('stone_hero.bin','rb').read()).decode(); j=open(sys.argv[1]+'/hv.js').read().replace('</script','<\\/script')
 open('stone_hero.html','w').write('''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Stone 3D</title><meta name="claude:search" content="The Stone footballer in full 3D detail: turn him, zoom in, and try the stand, picture, run, dive and block moves."><style>
 html,body{margin:0;height:100%;background:#04103a;overflow:hidden;font-family:system-ui,sans-serif;color:#fff}canvas{position:fixed;inset:0;touch-action:none}#load{position:fixed;inset:0;display:grid;place-items:center}
 .r{position:fixed;left:12px;right:12px;display:flex;gap:8px;justify-content:center}#a{top:calc(14px + env(safe-area-inset-top))}#c{bottom:calc(20px + env(safe-area-inset-bottom))}

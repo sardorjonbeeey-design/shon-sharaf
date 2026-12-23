@@ -47,13 +47,13 @@ def mossy(rk,blobs,seed):
     def f(p,parts=False):
         d,w=rk(p,True); m=np.full(len(p),9,F)
         for c,q in blobs: m=np.minimum(m,ln(p-V(*c))-q)
-        m=m+.07*noise(p,9,seed+1); g=smax(d-.026-.012*noise(p,34,seed+2),m,.02)
-        return (np.minimum(d,g),w,g<d+.012) if parts else np.minimum(d,g)
+        m=m+.07*noise(p,9,seed+1); g=smax(d-.013-.007*noise(p,34,seed+2),m+.02,.03)
+        return (np.minimum(d,g),w,m) if parts else np.minimum(d,g)
     return f
 def rock(f,v,n):
     ao,e=shade(f,v,n); d,w,m=f(v,True)
     k=.3*(1+.17*w+.07*noise(v,6,2))*(.12+.88*ao)*(1+.2*n[:,1])*(1+2.2*np.clip(e*1.5-.22,0,.8)-.5*np.clip(-e,0,1)); c=np.outer(k,(.94,1.,1.24))
-    g=np.outer((.5+.5*ao)*(1+.25*noise(v,14,6)),(.13,.21,.025)); return np.where(m[:,None],g,c)
+    return np.c_[c,np.clip(.5-m*2.2,0,1)]
 class Cut(Rocks):
     def __call__(s,p,ids=False):
         out=np.full(len(p),9,F); who=np.zeros(len(p),F)
@@ -106,32 +106,50 @@ def shin(s):
         boulder(R,(s*x,y,z),q,g,(s*(x-.68),0,z))
     R.clip=lambda p:np.sqrt((p[:,0]-s*.7)**2+p[:,2]**2)-np.interp(p[:,1],[.4,.84,.93,2.],[.27,.33,.8,.9])
     return mossy(R,[((s*.62,1.76,.46),.2),((s*.66,1.2,.52),.2),((s*.88,1.0,.42),.14)],15)
-HO_,HK=V(0,.42,.06),1.08; hq=lambda p:((p-HO_)/HK).astype(F)
+HO_,HK=V(0,.45,.08),1.1; hq=lambda p:((p-HO_)/HK).astype(F)
+def wedge(R,c,r,seed,up):
+    """pointed cut stone"""
+    g=np.random.default_rng(seed); n=9; a=np.arange(n)*2.39996+g.uniform(0,6); y=np.linspace(-.8,.75,n); h=np.sqrt(1-y*y); N=np.stack([h*np.cos(a),y,h*np.sin(a)],-1)+g.normal(size=(n,3))*.12
+    u=np.array(up)/np.linalg.norm(up); e=np.eye(3); N=np.vstack([N,-e[1]]); N/=np.linalg.norm(N,axis=1)[:,None]; R.b.append((V(*c),V(*r),N.astype(F),np.r_[g.uniform(.62,.8,n),.9].astype(F),g.uniform(-1,1)))
 def head0():
-    hb=lambda p:ell(p,(0,3.76,.1),(.5,.45,.47)); ex=[((.1,4.2,.14),(.23,.19,.22)),((-.2,4.14,.06),(.18,.17,.18)),((-.42,3.94,-.02),(.17,.18,.2)),((.42,3.92,-.04),(.16,.17,.2))]
-    top=bould(lambda p:hb(p)+.06,(-.6,3.2,-.5),(.6,4.3,.7),15,43,[(c,max(q)) for c,q in ex],[lambda p:hb(p)+.08]); jaw=Cut([],49); g=np.random.default_rng(4); boulder(jaw,(-.17,3.4,.36),(.32,.2,.28),g,(-.3,-.2,1)); boulder(jaw,(.2,3.4,.36),(.3,.2,.28),g,(.3,-.2,1))
-    def brow(p): x=np.abs(p[:,0]); return box(np.stack([x,p[:,1]+.3*x*x-.12*np.clip(.14-x,0,1)+.012*np.sign(p[:,0])+.035*noise(p,5,6),p[:,2]+.3*x],-1),(.215,3.785,.66),(.195,.072,.13),.035)
+    hb=lambda p:ell(p,(0,3.76,.06),(.5,.45,.45))
+    top=bould(lambda p:hb(p)+.06,(-.6,3.2,-.5),(.6,4.3,.7),13,43,(),[lambda p:hb(p)+.07])
+    for i,(c,q) in enumerate([((.13,4.2,.16),(.32,.34,.3)),((-.12,4.2,.02),(.22,.24,.24)),((-.42,4.05,.06),(.27,.25,.27)),((-.52,3.78,.06),(.2,.2,.24)),((.42,4.0,.04),(.24,.26,.28)),((.5,3.74,.06),(.19,.2,.24))]): wedge(top,c,q,60+i,(c[0],1,.2))
+    face=Cut([],52,[lambda p:smin(ell(p,(0,3.6,.2),(.49,.44,.5)),ell(p,(0,3.4,.2),(.5,.34,.5)),.1)])
+    fp=[(V(*n)/ln(V(*n)),o) for n,o in [((0,.05,1),.6),((-.75,-.1,.7),.545),((.75,-.1,.7),.545),((-.5,-.75,.6),.62),((.5,-.75,.6),.62),((-1,.1,.1),.44),((1,.1,.1),.44)]]
+    chin=Cut([],53); boulder(chin,(.0,3.315,.33),(.36,.19,.33),np.random.default_rng(9),(0,.1,1))
+    def brow(p):
+        """two overhanging cut slabs: flat straight underside, sloped top face, meeting in a deep frown"""
+        x=np.abs(p[:,0]); q=np.stack([x-.225,p[:,1]-3.765-.13*(x-.2)-.03*np.sign(p[:,0])*x,p[:,2]-.56+.36*np.maximum(x-.12,0)],-1); d=np.full(len(p),-9.,F)
+        for n,o in [((0,-1,.0),.085),((0,.5,.86),.155),((0,-.35,.94),.165),((-1,0,.12),.2),((-.6,.55,.6),.2),((1,.1,.25),.235),((.6,.65,.45),.2),((.55,-.2,.8),.205),((0,1,0),.15),((0,0,-1),.3)]:
+            n=V(*n); n=n/ln(n); d=smax(d,q@n-o,.012)
+        return d
     def rk(p,ids=True):
-        fc=ell(p,(0,3.6,.24),(.46,.43,.42)); fc=smax(fc,plane(p,(0,.05,1),(0,3.6,.6)),.06)
-        for sx in(-1,1): fc=smax(fc,-ell(p,(sx*.2,3.645,.64),(.165,.105,.12)),.02)
-        a,w=top(p,True); a=smax(a,np.minimum(p[:,2]-.42,3.87-p[:,1]),.03); j=smin(fc,jaw(p),.05); x=p[:,0]; my=3.475-.42*x*x
-        j=smax(j,-(np.maximum(np.sqrt((p[:,1]-my)**2+np.maximum(.5-p[:,2],0)**2)-.01,np.abs(x)-.21)),.015); b=brow(p)
-        for sx in(-1,1): b=np.minimum(b,smax(ell(p,(sx*.2,3.645,.57),(.185,.13,.135)),3.662-.1*(x*sx-.2)-p[:,1],.012))
-        d=np.minimum(np.minimum(a,j),b); return d,np.where(d==a,w,0)
-    return mossy(rk,[((-.08,4.1,.32),.18),((-.36,4.0,.24),.15),((.14,4.05,.38),.15)],19)
+        c0=V(0,3.6,.1); fc=face(p)
+        for n,o in fp: fc=smax(fc,(p-c0*V(1,1,0))@n-o,.02)
+        x=p[:,0]; ax=np.abs(x)
+        for sx in(-1,1): fc=smax(fc,-np.maximum((np.sqrt(((x-sx*.2)/.166)**2+((p[:,1]-3.65)/.148)**2)-1)*.15,.4-p[:,2]),.02)
+        my=3.468-.5*x*x-.02*x; lip=np.sqrt((p[:,1]-my)**2+np.maximum(.45-p[:,2],0)**2)
+        ch=smax(fc-.022,p[:,1]-my+.006,.02); 
+        j=np.minimum(fc,ch); j=smax(j,-np.maximum(lip-.009,ax-.27),.012)
+        a,w=top(p,True); a=smax(a,np.minimum(p[:,2]-.4,3.9-p[:,1]),.03); b=brow(p)
+        d=np.minimum(np.minimum(a,j),b); return d,np.where(d==a,w,.25*np.sign(x)*(d==b))
+    return mossy(rk,[((-.16,4.03,.36),.17),((.06,4.06,.42),.15),((-.36,4.0,.28),.13),((.3,4.0,.36),.11),((-.5,3.8,.26),.1)],19)
 H0=head0()
 def head(p,parts=False):
     if parts: d,w,m=H0(hq(p),True); return d*HK,w,m
     return H0(hq(p))*HK
-def eye(s): return lambda p: ell(hq(p),(s*.2,3.645,.57),(.155,.105,.1))*HK
-def pupil(s): return lambda p: np.maximum(np.abs(eye(s)(p))-.007,(ln((hq(p)-V(s*.2+.04,3.645,.6))[:,:2])-.05)*HK)
-def glow2(f,v,n): t=np.clip((hq(v)[:,1]-3.56)/.11,0,1)[:,None]; return V(1,.66,.2)*(1-t)+V(1,.36,.03)*t
+def eq(p): q=hq(p).copy(); q[:,2]+=.32*(np.abs(q[:,0])-.2); return q
+def eye(s): return lambda p: ell(eq(p),(s*.2,3.65,.465),(.172,.154,.1))*HK
+def pupil(s): return lambda p: np.maximum(np.abs(eye(s)(p))-.007,(ln((hq(p)-V(s*.2-s*.04,3.665,.6))[:,:2])-.056)*HK)
+def glow2(f,v,n):
+    q=hq(v); t=np.clip((q[:,1]-3.53)/.17,0,1)[:,None]; c=V(1,.6,.11)*(1-t)+V(1,.27,.005)*t; e=np.sqrt(((np.abs(q[:,0])-.2)/.166)**2+((q[:,1]-3.65)/.148)**2); return c*(1-.55*np.clip((e-.82)/.16,0,1))[:,None]
 # ---------- boots (tosh.py's boot, on the new foot)
 BK=1.1; tosh.bl=lambda p,s: (np.stack([(p[:,0]-s*.72)*s,p[:,1],p[:,2]-.02],-1)/BK).astype(F)
 def last(q):
     """boot body: tall padded ankle, instep sloping down to a round toe"""
     d=smin(cap(q,(0,.34,-.16),(0,.9,-.12),.37,.335),ell(q,(0,.3,-.2),(.385,.34,.37)),.1); d=smin(d,cap(q,(0,.6,.05),(0,.3,.64),.31,.27),.14)
-    return smin(d,ell(q,(0,.27,.6),(.37,.28,.38)),.1)
+    d=smin(d,ell(q,(0,.24,.16),(.4,.26,.6)),.08); return smin(d,ell(q,(0,.23,.62),(.39,.27,.38)),.1)
 def boot(s):
     def f(p):
         q=tosh.bl(p,s); u0=smax(last(q),.14-q[:,1],.03); top=.8+.12*np.clip(q[:,2]+.1,-.3,.4)
@@ -139,6 +157,8 @@ def boot(s):
         t=np.stack([q[:,0],(q[:,1]-.9)*.93+(q[:,2]-.24)*-.36,(q[:,2]-.24)*.93+(q[:,1]-.9)*.36],-1).astype(F); d=smin(d,box(t,(0,0,0),(.21,.17,.065),.06),.03)
         for y,z in((.83,.3),(.74,.47),(.65,.64)):
             d=np.minimum(d,smax(np.sqrt((u0-.028)**2+((q[:,2]-z)*.9-(q[:,1]-y)*.43+.5*q[:,0]**2)**2)-.05,np.maximum(np.abs(q[:,0])-.29,-q[:,2]),.05))
+        r2=ln((q-V(0,.1,1.02))*V(.8,1,1)); g1=np.exp(-((r2-.5)/.013)**2)*(q[:,1]>.27); sd=np.abs(q[:,0]); g2=np.exp(-((q[:,2]-.3+.75*(q[:,1]-.7))/.012)**2)*(sd>.2)*(q[:,1]>.27); g3=np.exp(-((q[:,1]-.36-.12*np.sin(3*q[:,2]))/.012)**2)*(q[:,2]<.35)
+        d=d+.012*np.maximum(np.maximum(g1,g2),g3)
         sole=smax(tosh.foot2(q,.12),np.abs(q[:,1]-.17)-.07,.04); d=np.minimum(d,sole)
         for x,z in((-.26,.7),(.26,.7),(0,.88),(-.35,.32),(.35,.32),(-.26,-.32),(.26,-.32)):
             d=np.minimum(d,smax(ln((q-V(x,0,z))[:,[0,2]])-.065-.3*np.clip(q[:,1],0,.12),np.abs(q[:,1]-.07)-.07,.015))
@@ -149,7 +169,7 @@ def flash(s):
         q=tosh.bl(p,s); k=q[:,2]-.55*(q[:,1]-.3); b=np.minimum(np.abs(k-.02)-.035,np.minimum(np.abs(k-.13)-.035,np.abs(k-.24)-.03))
         return np.maximum(np.maximum(np.abs(last(q))-.014,b),np.maximum(np.abs(q[:,1]-.42)-.12,.1-q[:,0]))
     return f
-def leather(f,v,n): ao,e=shade(f,v,n); return np.outer(.3+.7*ao,(.68,.72,.9))
+def leather(f,v,n): ao,e=shade(f,v,n); return np.outer((.3+.7*ao)*(1-.4*np.clip(-e*1.5,0,1)),(.68,.72,.9))
 sc=lambda f:(lambda p:f(p)*BK)
 ROCKC=lambda f,v,n: rock(f,v,n)
 P=[('shirt','shirt',shirt,(-2.35,2.2,-1.),(2.35,4.5,1.1),.022,22000,cloth((.007,.05,.5)),'cloth'),('cuffs','shirt',cuff,(-2.5,2.6,-.85),(2.5,3.8,.85),.017,9000,cloth((.72,.75,.9)),'cloth'),('collar','shirt',collar,(-.9,3.6,-.75),(.9,4.5,1.15),.014,7000,cloth((.72,.75,.9)),'cloth'),
@@ -160,12 +180,27 @@ for s,k in((-1,'R'),(1,'L')):
     P+=[('pad'+k,'arm'+k,pad(s),*a((.45,3.45,-.85),(2.2,5.,.85)),.016,20000,rock,'rock'),('upper'+k,'arm'+k,upper(s),*a((.8,2.4,-.6),(2.3,4.1,.6)),.022,5000,rock,'rock'),('fore'+k,'fore'+k,fore(s),*a((1.0,1.7,-.8),(2.8,3.55,.9)),.016,20000,rock,'rock'),
      ('fist'+k,'fist'+k,fist(s),*a((1.15,1.1,-.75),(2.9,2.8,1.2)),.015,28000,rock,'rock'),('thigh'+k,'leg'+k,thigh(s),*a((.05,1.1,-.6),(1.3,2.8,.7)),.022,6000,rock,'rock'),('shin'+k,'shin'+k,shin(s),*a((.1,.35,-.7),(1.35,1.85,.85)),.016,20000,rock,'rock'),
      ('boot'+k,'boot'+k,sc(boot(s)),*a((.1,-.02,-.8),(1.4,1.3,1.35)),.0155,20000,leather,'boot'),('flash'+k,'boot'+k,sc(flash(s)),*a((.1,.1,-.8),(1.4,.9,1.3)),.013,3000,cloth((.3,.4,.68)),'boot'),
-     ('eye'+k,'head',eye(s),(s*.21-.24,4.2,.45),(s*.21+.24,4.6,.85),.014,2000,glow2,'eye'),('pupil'+k,'head',pupil(s),(s*.21-.1,4.3,.6),(s*.21+.2,4.55,.85),.007,900,flat((.1,.028,.005)),'pupil')]
+     ('eye'+k,'head',eye(s),(s*.21-.24,4.1,.45),(s*.21+.24,4.65,.85),.012,3000,glow2,'eye'),('pupil'+k,'head',pupil(s),(s*.21-.2,4.25,.55),(s*.21+.2,4.6,.85),.007,900,flat((.3,.075,.0)),'pupil')]
 tosh.P=P; tosh.LO=V(-3,-.1,-1.4); tosh.SHP=(121,109,62)
+def run(i):
+    n,g,f,lo,hi,h,k,col,m=P[i]; v,t,nn=mesh(f,lo,hi,h*tosh.S,int(k)); c=np.clip(col(f,v,nn),0,1); a=c[:,3] if c.shape[1]==4 else np.ones(len(c)); c=c[:,:3]
+    if m not in('eye','pupil'): c=c*(tosh.contact(v,nn)[:,None]**V(.85,.8,.7))
+    return i,v,t,nn,np.c_[c,a]
+def pack_file(L,path):
+    import gzip
+    head=[]; data=[]; d8=lambda a:np.diff(a.astype(np.int64),axis=0,prepend=0)
+    for (nm,b,mat),v,t,n,c in L:
+        t=t.reshape(-1); u,first=np.unique(t,return_index=True); o=u[np.argsort(first)]; inv=np.zeros(len(v),int); inv[o]=np.arange(len(o)); t=inv[t]; v,n,c=v[o],n[o],c[o]      # order of first use
+        lo=v.min(0); sz=(v.max(0)-lo).max(); q=np.round((v-lo)/sz*65535).astype(int); head.append(dict(n=nm,b=b,m=mat,v=len(v),i=len(t),lo=[round(float(x),6) for x in lo],s=float(sz)))
+        two=lambda a:(lambda z:[(z&255).astype(np.uint8).tobytes(),(z>>8&255).astype(np.uint8).tobytes()])(a.astype(np.int64)&65535)
+        for k in range(3): data+=two(d8(q[:,k]))
+        for k in range(3): data.append((d8(np.round(n[:,k]*127))&255).astype(np.uint8).tobytes())
+        c8=np.round(np.sqrt(c)*255)                                   # sqrt keeps dark colours smooth
+        for k in range(4): data.append((d8(c8[:,k])&255).astype(np.uint8).tobytes())
+        hi=np.maximum.accumulate(np.r_[-1,t[:-1]])+1; z=hi-t                 # distance back from the newest vertex
+        assert z.min()>=0 and z.max()<2**24; data+=[(z>>s_&255).astype(np.uint8).tobytes() for s_ in(0,8,16)]
+    j=json.dumps(head).encode(); raw=len(j).to_bytes(4,'little')+j+b''.join(data); open(path,'wb').write(gzip.compress(raw,9)); return len(raw)
 if __name__=='__main__':
-    sc_=trimesh.Scene(); nf=0
     with Pool(4) as pool: G0=np.min(pool.map(tosh.field,range(len(P)),chunksize=1),0)
-    with Pool(4,tosh.init,(G0,)) as pool:
-        for i,v,t,n,c in pool.imap_unordered(tosh.run,range(len(P)),chunksize=1):
-            nm,b,*_,mat=P[i]; nf+=len(t); m=trimesh.Trimesh(v,t,vertex_normals=n,process=False); m.visual=trimesh.visual.ColorVisuals(m,vertex_colors=np.c_[(c*255).astype(np.uint8),np.full(len(c),255,np.uint8)]); sc_.add_geometry(m,node_name=f'{b}__{nm}__{mat}',geom_name=nm)
-    sc_.export('stone_hero.glb'); json.dump({k:dict(parent=p,pos=list(w)) for k,(p,w) in J.items()},open('stone_bones.json','w')); print('faces',nf)
+    with Pool(4,tosh.init,(G0,)) as pool: R_=sorted(pool.imap_unordered(run,range(len(P)),chunksize=1),key=lambda x:x[0])
+    pack_file([((P[i][0],P[i][1],P[i][-1]),v,t,n,c) for i,v,t,n,c in R_],'stone_hero.bin'); json.dump({k:dict(parent=p,pos=list(w)) for k,(p,w) in J.items()},open('stone_bones.json','w')); print('faces',sum(len(x[2]) for x in R_))
