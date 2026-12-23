@@ -12,8 +12,8 @@ SG={-1:'R',1:'L'}
 AA,AB=(-.7,3.24,0),(-1.03,2.7,0); AN=V(-.52,-.854,0)
 def trunk(p):
     """boy's build: broad square shoulders, one flat chest plate, straight sides narrowing a little to the hem"""
-    q=m1(p); d=smin(ell(p,(0,3.08,.0),(.9,.56,.5)),ell(p,(0,2.55,.01),(.735,.72,.53)),.3); d=smin(d,ell(p,(0,3.1,.1),(.68,.42,.46)),.25); d=smin(d,ell(p,(0,3.14,-.12),(.7,.44,.44)),.25)
-    d=smin(d,ell(p,(0,2.2,-.02),(.7,.42,.58)),.25); return smin(d,cap(q,(-.2,3.3,-.01),(-.7,3.26,-.01),.32),.2)
+    q=m1(p); d=smin(ell(p,(0,3.08,.0),(.9,.56,.5)),ell(p,(0,2.55,.01),(.70,.72,.52)),.3); d=smin(d,ell(p,(0,3.1,.1),(.68,.42,.46)),.25); d=smin(d,ell(p,(0,3.14,-.12),(.7,.44,.44)),.25)
+    d=smin(d,ell(p,(0,2.2,-.02),(.65,.42,.55)),.25); return smin(d,cap(q,(-.2,3.3,-.01),(-.7,3.26,-.01),.32),.2)
 def slv(p): return cap(m1(p),AA,AB,.35,.35)
 def cutsl(p): return (m1(p)-V(*AB))@AN
 def torso(p):
@@ -31,21 +31,23 @@ def digit(c,x,y):
     seg=dict(t=r(0,H-a,WD,a),m=r(0,0,WD-.02,a),b=r(0,a-H,WD,a),l=r(a-WD,0,a,H),r=r(WD-a,0,a,H),lt=r(a-WD,H/2,a,H/2),lb=r(a-WD,-H/2,a,H/2),rt=r(WD-a,H/2,a,H/2),rb=r(WD-a,-H/2,a,H/2))
     if c=='1': return u(u(r(.01,0,.055,H),r(.01,a-H,.12,a*.9)),np.maximum(np.maximum(np.abs((x+.06)*.75+(y-.17)*.66)-.1,np.abs((y-.17)*.75-(x+.06)*.66)-.045),y-H))
     if c=='7': return u(seg['t'],np.maximum(np.abs((x-.03-(y)*.32)*.95)-.058,np.abs(y)-H))
+    if c=='4':
+        s=lambda ax_,ay,bx_,by,w:(lambda h:np.sqrt((x-ax_-h*(bx_-ax_))**2+(y-ay-h*(by-ay))**2)-w)(np.clip(((x-ax_)*(bx_-ax_)+(y-ay)*(by-ay))/((bx_-ax_)**2+(by-ay)**2),0,1)); return np.maximum(u(u(r(.045,0,.055,.3),r(-.005,-.105,.17,.05)),s(.02,.3,-.15,-.09,.05)),np.abs(y)-H)
     S={'0':'t b l r','3':'t m b r','4':'lt m r','5':'t lt m rb b','6':'t l m rb b','8':'t m b l r','9':'t lt m r b'}[c].split(); d=seg[S[0]]
     for k in S[1:]: d=u(d,seg[k])
     return d if c=='4' else ch(d)
 def number(txt):
     def f(p):
-        k=1.05; x=np.where(p[:,2]>0,p[:,0],-p[:,0])/k; y=(p[:,1]-2.88)/k; n=len(txt); d=np.full(len(p),9.,F)
+        k=1.38 if len(txt)==1 else 1.16; x=np.where(p[:,2]>0,p[:,0],-p[:,0])/k; y=(p[:,1]-2.88)/k; n=len(txt); d=np.full(len(p),9.,F)
         for i,c in enumerate(txt): d=np.minimum(d,digit(c,x-(i-(n-1)/2)*.33,y))
         t=torso(p); return smax(np.maximum(t-.012,-(t+.03)),d*k,.008)
     return f
 # ---------- shorts
-HN=V(-.1,-.99,.03); HO=V(-.44,1.37,.02); hem=lambda p:(m1(p)-HO)@HN
+HN=V(-.1,-.99,.03); HO=V(-.44,1.26,.02); hem=lambda p:(m1(p)-HO)@HN
 DZ=V(1,1,1/1.16)              # legs are deeper than they are wide
 def pants(p): q=m1(p); return smin(smin(ell(p,(0,2.1,.02),(.61,.46,.5)),ell(p,(0,2.04,-.05),(.58,.42,.48)),.2),cap((q*DZ).astype(F),(-.3,1.98,.01),(-.42,1.25,.03),.35,.365),.1)+.008*np.sin(12*np.abs(p[:,0])+13*p[:,1])*np.exp(-(np.abs(p[:,0])-.12)**2/.03)
 def shorts(p):
-    s=hem(p); d=smax(pants(p),s,.02); d=smax(d,-np.maximum(cap((m1(p)*DZ).astype(F),(-.34,1.85,.02),(-.425,1.15,.03),.315,.33),-(s+.25)),.02); d=smax(d,p[:,1]-2.33,.02); return d+.007*np.exp(-((s+.08)/.009)**2)+.008*np.exp(-(p[:,0]/.009)**2)*(p[:,2]>0)
+    s=hem(p); d=smax(pants(p),s,.02); d=smax(d,-np.maximum(cap((m1(p)*DZ).astype(F),(-.34,1.85,.02),(-.43,1.02,.03),.315,.335),-(s+.25)),.02); d=smax(d,p[:,1]-2.33,.02); return d+.007*np.exp(-((s+.08)/.009)**2)+.008*np.exp(-(p[:,0]/.009)**2)*(p[:,2]>0)
 def stripes(p): d=pants(p); a=np.arctan2(p[:,2]-.02,np.abs(p[:,0])-.1); return smax(np.maximum(np.maximum(d-.014,-(d+.02)),np.maximum(hem(p)+.015,p[:,1]-2.25)),np.minimum(np.abs(a-.62)-.065,np.abs(a-.88)-.065)*.42,.008)
 # ---------- boots: Stone's boot, smaller
 hero.BK=.76; tosh.bl=lambda p,s:(np.stack([(p[:,0]-s*.42)*s,p[:,1],p[:,2]-.03],-1)/hero.BK).astype(F)
@@ -57,7 +59,7 @@ def boot(s):
         d=smax(u0,y-top,.04); d=smax(d,-cap(q,(0,.5,-.12),(0,1.2,-.12),.28,.33),.04); d=smin(d,smax(np.abs(u0-.008)-.055,np.abs(y-top+.045)-.065,.07),.05)
         a=al(.7,.42); d=smin(d,smax(np.abs(u0-.004)-.022,smax(np.abs(ax-.235-.02*a)-.075,np.abs(a-.15)-.27,.04),.02),.02)                     # eyelet strips
         d=d+.008*np.exp(-(al(.6,.62)+.9*ax**2-.16)**2/.00012)*(y>.27)
-        ty=(y-.83)*.985+(z-.37)*-.17; tz=(z-.37)*.985+(y-.83)*.17+.3*x*x; e=np.stack([ax-.13,np.abs(ty)-.11],1); t2=ln(np.maximum(e,0))+np.minimum(e.max(1),0)-.11; d=smin(d,smax(t2,np.abs(tz)-.062,.055),.03)
+        ty=(y-.76)*.985+(z-.37)*-.17; tz=(z-.37)*.985+(y-.76)*.17+.3*x*x; e=np.stack([ax-.13,np.abs(ty)-.11],1); t2=ln(np.maximum(e,0))+np.minimum(e.max(1),0)-.11; d=smin(d,smax(t2,np.abs(tz)-.062,.055),.03)
         for k in(0,.165,.33):
             w=np.sqrt((u0-.034-.03*np.clip(1-(ax/.26)**2,0,1))**2+(a-k+.35*x*x)**2+np.maximum(ax-.25,0)**2)-.04; d=smin(d,w,.012)
         q2=q.copy(); q2[:,1]=.25; d=smin(d,smax(last(q2)-.03,np.abs(y-.175)-.065,.035),.018)
@@ -76,7 +78,7 @@ def face(p):
     d=face0(p)
     for c,r in BUMPS: d=smin(d,ell(p,c,r),.12)
     return d
-EX,EY,EA,EB=.35,4.43,.25,.255; browl=lambda ax:4.505+.56*(ax-EX)            # straight brow line, low at the nose
+EX,EY,EA,EB,BY,BS=.35,4.43,.25,.255,4.505,.56; browl=lambda ax:BY+BS*(ax-EX)            # straight brow line, low at the nose
 def eye2(p): ax=np.abs(p[:,0]); return np.maximum((np.sqrt(((ax-EX)/EA)**2+((p[:,1]-EY)/EB)**2)-1)*.22,(p[:,1]-browl(ax)-.03)*.87)
 def side(f,s): return lambda p:np.maximum(f(p),-s*p[:,0])
 def eye(p): d=face(p); return smax(np.maximum(np.abs(d+.03)-.042,.1-p[:,2]),eye2(p),.012)
@@ -106,7 +108,7 @@ def grin(line=(.006,.022,.13),white=(.95,.97,1.),gap=(.16,.27,.62)):
 def limbs(s):
     c=lambda a,b,r1,r2:(lambda p:cap(p,(s*a[0],a[1],a[2]),(s*b[0],b[1],b[2]),r1,r2)); e=lambda q,r:(lambda p:ell(p,(s*q[0],q[1],q[2]),r)); k=SG[s]
     return [('upper'+k,'arm'+k,[c((.9,3.0,0),(1.1,2.68,0),.19,.255),e((1.03,2.78,.06),(.24,.27,.27))]),('fore'+k,'fore'+k,[c((1.1,2.72,0),(1.31,2.22,.04),.27,.23),e((1.18,2.52,.0),(.31,.36,.32))]),
-     ('thigh'+k,'leg'+k,[c((.385,1.4,.02),(.39,1.24,.03),.265,.265),e((.38,1.38,.05),(.265,.3,.31))]),('shin'+k,'shin'+k,[c((.39,1.24,.03),(.42,.0,-.06),.262,.236),e((.41,.9,-.11),(.3,.37,.31)),e((.39,1.2,.13),(.21,.21,.2))])]
+     ('thigh'+k,'leg'+k,[c((.385,1.4,.02),(.39,1.24,.03),.265,.245),e((.38,1.38,.05),(.265,.3,.31))]),('shin'+k,'shin'+k,[c((.39,1.24,.03),(.42,.0,-.06),.245,.236),e((.41,.9,-.11),(.3,.37,.31)),e((.39,1.17,.08),(.2,.2,.2))])]
 def block(a,b,w,t,c,g):
     """chamfered block from a to b (half width w across, half thickness t) as cutting planes"""
     a,b=np.array(a,float),np.array(b,float); L=np.linalg.norm(b-a); u=(b-a)/L; z=np.array([0,0,1.]) if abs(u[2])<.7 else np.array([0,1.,0]); k=np.cross(u,z); k/=np.linalg.norm(k); z=np.cross(k,u); m=(a+b)/2; A=[(u,L/2+t*.8),(k,t),(z,w)]; N,o=[],[]
@@ -194,14 +196,14 @@ class Skin(Facets):
         n=n*.45+gr(v)*.55; return v,t,(n/ln(n)[:,None]).astype(F),c
 def kit(num):
     blue,wh=cloth((.007,.05,.5)),cloth((.72,.75,.9)); a=lambda s,lo,hi:((min(s*lo[0],s*hi[0]),lo[1],lo[2]),(max(s*lo[0],s*hi[0]),hi[1],hi[2]))
-    P=[('shirt','shirt',shirt,(-1.55,1.95,-.85),(1.55,3.75,.85),.0145,24000,blue,'cloth'),('cuffs','shirt',cuff,(-1.6,2.4,-.6),(1.6,3.3,.6),.011,9000,wh,'cloth'),('collar','shirt',collar,(-.6,3.1,-.6),(.6,3.8,.75),.0095,8000,wh,'cloth'),('num','shirt',number(num),(-.45,2.5,-.85),(.45,3.25,.85),.0062,9000,wh,'cloth'),
-     ('shorts','pants',shorts,(-1.,1.2,-.75),(1.,2.45,.75),.0135,18000,wh,'cloth'),('stripes','pants',stripes,(-1.,1.2,-.2),(1.,2.4,.75),.0095,7000,blue,'cloth')]
+    P=[('shirt','shirt',shirt,(-1.55,1.95,-.85),(1.55,3.75,.85),.0145,24000,blue,'cloth'),('cuffs','shirt',cuff,(-1.6,2.4,-.6),(1.6,3.3,.6),.011,9000,wh,'cloth'),('collar','shirt',collar,(-.6,3.1,-.6),(.6,3.8,.75),.0095,8000,wh,'cloth'),('num','shirt',number(num),(-.5,2.42,-.85),(.5,3.34,.85),.0062,9000,wh,'cloth'),
+     ('shorts','pants',shorts,(-1.,1.08,-.75),(1.,2.45,.75),.0135,18000,wh,'cloth'),('stripes','pants',stripes,(-1.,1.08,-.2),(1.,2.4,.75),.0095,7000,blue,'cloth')]
     for s in(-1,1): k=SG[s]; P+=[('boot'+k,'boot'+k,hero.sc(boot(s)),*a(s,(.0,-.02,-.6),(.86,.92,.92)),.0076,60000,hero.leather,'boot'),('flash'+k,'boot'+k,hero.sc(flash(s)),*a(s,(.0,.05,-.6),(.86,.65,.9)),.0088,7000,flat((.36,.47,.8)),'boot')]
     return P
 def features(iris,browc,eyes={},teeth={}):
     return [('eye'+SG[s],'head',side(eye,s),(min(0,s*.68),4.05,.2),(max(0,s*.68),4.8,.95),.006,26000,eyecol(iris,**eyes),'eye') for s in(-1,1)]+[('brows','head',brow,(-.7,4.25,.2),(.7,4.95,.95),.0095,6000,flat(browc),'brow'),('mouth','head',mouth,(-.6,3.75,.2),(.6,4.45,.9),.0052,30000,grin(**teeth),'eye')]
-TH=.25                        # longer thighs: everything above the knee moves up
+TH,SHN=.45,.28                # longer thighs and shins, measured on the art: hips at 44% of the height
 def longer(v):
     """longer thighs, and the natural S of a standing body: knees soft, seat back, chest up, head forward"""
-    v=np.array(v,F); v[...,2]+=np.interp(v[...,1],[.5,1.22,1.9,2.5,3.05,3.45,3.75],[0,.03,.0,.0,.015,-.01,.05]).astype(F); v[...,1]+=TH*np.clip((v[...,1]-1.22)/.68,0,1); return v
+    v=np.array(v,F); v[...,2]+=np.interp(v[...,1],[.5,1.22,1.9,2.5,3.05,3.45,3.75],[0,.03,.0,.0,.015,-.01,.05]).astype(F); y=v[...,1].copy(); v[...,1]+=TH*np.clip((y-1.22)/.68,0,1)+SHN*np.clip((y-.8)/.36,0,1); return v
 def build(name,P): hero.WARP=longer; hero.P=tosh.P=P; hero.core=trunk; hero.SLV=(.02,.2,.4); tosh.LO=V(-3,-.1,-1.4); tosh.SHP=(121,130,62); hero.build(name,{k:(p,longer(w)) for k,(p,w) in J.items()})

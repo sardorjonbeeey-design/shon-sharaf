@@ -1,27 +1,7 @@
 #!/usr/bin/env python3
 """Fire (Olov / Огонь), number 7: molten skin and flame hair on the shared athlete -> fire_hero.bin.
 Shape and colours are both traced from the art; the viewer adds the moving heat."""
-from athlete import *
-class Tongue:
-    """one lick of flame: a smooth curved, tapering body along control points"""
-    def __init__(s,pts,w,thin=.85,n=22,root=1.):
-        P=np.array(pts,float); m=len(P); t=np.linspace(0,m-1,n); i=np.minimum(t.astype(int),m-2); u=(t-i)[:,None]; G=lambda k:P[np.clip(k,0,m-1)]; a,b,c,d=G(i-1),G(i),G(i+1),G(i+2)
-        s.c=(.5*(2*b+(c-a)*u+(2*a-5*b+4*c-d)*u*u+(3*b-a-3*c+d)*u**3)).astype(F); x=np.linspace(0,1,n); s.r=(w*(1.02-.25*x)*(1-x**1.7)**1.05+.012).astype(F); y=np.clip(x/.38,0,1); s.r*=(root+(1-root)*y*y*(3-2*y)).astype(F); s.x=x; s.th=thin; s.lo=s.c.min(0)-w*1.2-.2; s.hi=s.c.max(0)+w*1.2+.2
-    def __call__(s,p):
-        d=np.full(len(p),.2,F); t=np.zeros(len(p),F); k=((p>s.lo)&(p<s.hi)).all(1)
-        if k.any():
-            q=p[k]; D=np.full(len(q),9,F); X=np.zeros(len(q),F)
-            for i in range(len(s.c)-1):
-                a,b=s.c[i],s.c[i+1]; ab=b-a; h=np.clip((q-a)@ab/(ab@ab),0,1); e=q-a-h[:,None]*ab; r=s.r[i]+(s.r[i+1]-s.r[i])*h; z=np.sqrt(e[:,0]**2+e[:,1]**2+(e[:,2]/s.th)**2)-r; w=z<D; D[w]=z[w]; X[w]=s.x[i]+(s.x[i+1]-s.x[i])*h[w]
-            d[k]=np.minimum(D*s.th**.5,.2); t[k]=X
-        return d,t
-def flames(core,T,k=.05,keep=None):
-    def f(p,tip=False):
-        d=core(p) if core else np.full(len(p),9,F); g=np.zeros(len(p),F)
-        for q in T:
-            a,t=q(p); a=smax(a,-keep(p),.28) if keep else a; w=np.clip(.5+(d-a)/(2*k),0,1); g=g*(1-w)+t*w; d=smin(d,a,k)
-        return (d,g) if tip else d
-    return f
+from flow import *
 # ---------- colours: read from the art itself
 from PIL import Image
 from scipy import ndimage as nd
@@ -70,19 +50,6 @@ DK=(.022,.006,.003); P=kit('7')+features((1.1,.21,.003),DK,dict(pup=(.03,.006,.0
 P.append(('skull','head',head(),(-2.15,3.3,-2.65),(2.15,7.65,1.),.0145,110000,fromart,'flame'))
 P.append(('neck','chest',flames(lambda p:cap(p,(0,3.35,-.02),(0,3.95,.0),.31,.29),[]),(-.4,3.,-.4),(.4,4.3,.4),.014,3000,SK['neck'],'flame'))
 # ---------- arms, fists, legs: rounded muscle with a hint of cut planes, licks trailing off them
-def soft(polys,k=42,j=.02):
-    def f(p):
-        d=np.full(len(p),9,F)
-        for N,o,_ in polys: a=p@N.T-o; m=a.max(1); d=smin(d,m+np.log(np.exp((a-m[:,None])*k).sum(1))/k,j)
-        return d
-    return f
-def limb(B,seed):
-    G=[soft([poly(b,(-1.9,-.3,-.8),(1.9,3.6,.8),26,seed+i,sink=.0,jit=.12)],60) for i,b in enumerate(B)]
-    def f(p):
-        a=b=np.full(len(p),9,F)
-        for x,g in zip(B,G): a=smin(a,x(p),.06); b=smin(b,g(p),.04)
-        return a*.5+b*.5
-    return f
 def tg(s,P,w,**k): return Tongue([(s*x,y,z) for x,y,z in P],w,**k)
 TL={'upper':[([(1.0,2.8,-.18),(1.2,2.98,-.34),(1.3,3.22,-.4),(1.2,3.45,-.4),(1.24,3.68,-.42)],.13)],
  'fore':[([(1.2,2.55,-.12),(1.46,2.6,-.2),(1.6,2.8,-.24),(1.52,3.02,-.26),(1.6,3.28,-.28)],.15),([(1.28,2.28,-.1),(1.54,2.26,-.16),(1.68,2.42,-.2),(1.64,2.6,-.2),(1.74,2.8,-.22)],.12),([(1.15,2.5,-.2),(1.2,2.6,-.42),(1.14,2.8,-.5),(1.2,3.02,-.56)],.11)],

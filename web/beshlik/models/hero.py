@@ -208,7 +208,7 @@ def run(i):
         w_=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]); nn=np.zeros_like(v)
         for q in range(3): np.add.at(nn,t[:,q],w_)
         nn/=np.maximum(ln(nn),1e-12)[:,None]
-    if m not in('eye','pupil') and not n.startswith('open'): c=c*(tosh.contact(v,nn)[:,None]**V(.85,.8,.7))
+    if m not in('eye','pupil') and not n.startswith(('open','thigh')): c=c*(tosh.contact(v,nn)[:,None]**V(.85,.8,.7))
     return i,v,t,nn,np.c_[c,a]
 def pack_file(L,path):
     import gzip

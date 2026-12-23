@@ -2,8 +2,8 @@
 import * as T from 'three';
 let J,names; const id=k=>names.indexOf(k);
 // choose the character's skeleton before anything else
-let UPY=0;
-export function setBones(j,up=0){J=j;UPY=up;for(const k of'RL'){J['sho'+k]={parent:'chest',pos:J['arm'+k].pos};J['open'+k]={parent:'fore'+k,pos:J['fist'+k].pos}} names=Object.keys(J)}
+let UPY=0,UNW=y=>y;
+export function setBones(j,up=0,unwarp){J=j;UPY=up;if(unwarp)UNW=unwarp;for(const k of'RL'){J['sho'+k]={parent:'chest',pos:J['arm'+k].pos};J['open'+k]={parent:'fore'+k,pos:J['fist'+k].pos}} names=Object.keys(J)}
 export const LEG=.24, ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
 export function makeRig(leg=LEG){const B={},root=new T.Group();
   for(const k of names){const {parent:p,pos}=J[k],q=p?J[p].pos:[0,0,0],g=B[k]=new T.Bone(); g.position.set(pos[0]-q[0],pos[1]-q[1],pos[2]-q[2]); (p?B[p]:root).add(g)}
@@ -11,7 +11,7 @@ export function makeRig(leg=LEG){const B={},root=new T.Group();
   for(const k of'RL'){B['shin'+k].scale.y=1+leg;B['boot'+k].scale.y=1/(1+leg)}      // longer shins
   return {B,root,skel}}
 function weigh(g,b){const cl=g.attributes.color;const p=g.attributes.position,n=p.count,I=new Uint8Array(n*4),W=new Float32Array(n*4);
-  for(let i=0;i<n;i++){const x=p.getX(i),y=p.getY(i),s=x<0?'R':'L',ax=Math.abs(x); let a,w=0,c;
+  for(let i=0;i<n;i++){const x=p.getX(i),y=b==='pants'?UNW(p.getY(i))+.25*Math.min(1,Math.max(0,(UNW(p.getY(i))-1.22)/.68)):p.getY(i),s=x<0?'R':'L',ax=Math.abs(x); let a,w=0,c;
     if(b==='shirt'){const q=Math.sqrt(cl.getW(i)); if(q<.004){c='chest';a='hips';w=ss(2.75+UPY,2.3+UPY,y)*.35}else if(q<.5){c='chest';a='sho'+s;w=q*2}else{c='sho'+s;a='arm'+s;w=q*2-1}}
     else if(b==='pants'){c='hips';a='leg'+s;const lo=ss(1.74,1.56,y);w=ss(2.3,1.85,y)*(lo+(1-lo)*ss(.0,.3,ax))}      // below the crotch each leg of the shorts belongs to its own thigh
     else if(b==='shorts'){c='hips';a='leg'+s;w=ss(2.3,1.8,y)*ss(.0,.22,ax)} else {c=b;a=b}
