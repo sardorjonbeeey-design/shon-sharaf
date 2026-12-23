@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><style>
+@font-face{font-family:M;font-weight:900;src:url(../../web/city/assets/fonts/Montserrat_900Black.ttf)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;color:#fff;text-align:center;font-family:M,Inter,sans-serif;font-weight:900;background:radial-gradient(circle at 50% 38%,#1F4FB8,#07143c 72%)}
+.k{position:absolute;top:240px;left:0;right:0;font-size:34px;color:#ffd23f;letter-spacing:2px}
+h1{position:absolute;top:296px;left:50px;right:50px;font-size:78px;line-height:1.08}
+.w{position:absolute;top:520px;left:40px;right:40px;height:800px;display:grid;gap:26px;grid-template-columns:1fr 1fr}
+.b{position:relative;border-radius:40px;overflow:hidden;border:7px solid #fff;background:#0a1c52}
+.b img{position:absolute}
+.t{position:absolute;left:0;right:0;bottom:0;padding:15px 6px;font-size:39px;background:#fff;color:#10245c;z-index:2}
+.n{position:absolute;top:18px;left:18px;width:84px;height:84px;border-radius:50%;background:#ffd23f;color:#10245c;font-size:50px;line-height:84px;z-index:2}
+.f{position:absolute;bottom:230px;left:0;right:0;font-size:30px;opacity:.85}
+</style><body><script>
+const n=+location.hash.slice(1)||1,A='../../web/beshlik/art/';
+// crop helper: show source rect (x,y,w) of a 941px-wide picture filling a box of width bw
+const crop=(f,x,y,w,bw)=>`<img src="${A+f}" style="width:${941*bw/w}px;left:${-x*bw/w}px;top:${-y*bw/w}px">`;
+const box=(l,t,inner)=>`<div class="b"><div class="n">${l}</div>${inner}<div class="t">${t}</div></div>`;
+const pitch=k=>{const s=k==3?[[50,20],[25,58],[75,58]]:[[50,12],[22,36],[78,36],[30,68],[70,68]];const d=(c,f)=>s.map(([x,y])=>`<circle cx="${x*4.8}" cy="${f(y*2.9+22)}" r="25" fill="${c}" stroke="#fff" stroke-width="6"/>`).join('');
+return `<svg style="position:absolute;inset:0" width="480" height="690" viewBox="0 0 480 690"><rect width="480" height="690" fill="#2f9a45"/>${[0,2,4,6].map(i=>`<rect y="${i*98}" width="480" height="98" fill="#37a950"/>`).join('')}<g fill="none" stroke="#fffc" stroke-width="6"><path d="M0 345H480M130 0V70H350V0M130 690V620H350V690"/><circle cx="240" cy="345" r="75"/></g>${d('#e5394a',y=>y)}${d('#1F4FB8',y=>690-y)}</svg>`};
+const S={
+1:['1-SAVOL','O‘yinda kim bo‘lib o‘ynaysiz?',box('A','FUTBOLCHI',crop('cartoon.jpg',215,300,640,486))+box('B','HAYVON',crop('liga_4_home.jpg',250,385,480,486))],
+2:['2-SAVOL','Nechtaga nechta o‘ynaymiz?',box('A','3 GA 3',pitch(3))+box('B','5 GA 5',pitch(5))],
+3:['3-SAVOL','Birinchi kuch qaysi bo‘lsin?',[['A','TEZLIK',38],['B','DEVOR',214],['C','MUZ',392],['D','MAGNIT',570]].map(([l,t,x])=>box(l,t,crop('liga_1_board.jpg',x-4,1262,172,486).replace('top:','top:'))).join('')],
+4:['4-SAVOL','O‘yinga nomni siz qo‘yasiz!',`<div class="b" style="grid-column:1/3">${crop('liga_2_match.jpg',90,130,760,1000)}<div class="t">ENG ZO‘R NOM QAYSI?</div></div>`]};
+const [k,h,w]=S[n];
+document.body.innerHTML=`<div class="k">O‘YINNI BIRGA YARATAMIZ · ${k}</div><h1>${h}</h1><div class="w">${w}</div><div class="f">@fk_zamin</div>`;
+</script></body></html>
