@@ -8,7 +8,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
-import J from './stone_bones.json';
+import {LEG,makeRig,unpack,gunzip,movePose,ss} from './rig.js';
 const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:!!window.SHOT}); document.body.prepend(R.domElement);
 R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap; R.toneMapping=T.ACESFilmicToneMapping; R.toneMappingExposure=.64;
 const S=new T.Scene(); S.background=new T.Color(0x04103a); S.fog=new T.Fog(0x04103a,16,30);
@@ -58,28 +58,8 @@ float rim=1.;${kind==='rock'?`{vec3 gn=normalize(vNormal);float cv=length(fwidth
 }
 const hull=new T.MeshBasicMaterial({color:new T.Color(.6,1.05,3.2),side:T.BackSide,depthWrite:false});
 hull.onBeforeCompile=s=>{s.vertexShader=s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=position+normal*.012;')};
-// skeleton
-for(const k of'RL'){J['sho'+k]={parent:'chest',pos:J['arm'+k].pos};J['open'+k]={parent:'fore'+k,pos:J['fist'+k].pos}}
-const B={},root=new T.Group(),names=Object.keys(J); S.add(root);
-for(const k of names){const {parent:p,pos}=J[k],q=p?J[p].pos:[0,0,0],g=B[k]=new T.Bone(); g.position.set(pos[0]-q[0],pos[1]-q[1],pos[2]-q[2]); (p?B[p]:root).add(g)}
-root.updateMatrixWorld(true); const skel=new T.Skeleton(names.map(k=>B[k])), id=k=>names.indexOf(k), ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
-function weigh(g,b){const cl=g.attributes.color;const p=g.attributes.position,n=p.count,I=new Uint8Array(n*4),W=new Float32Array(n*4);
-  for(let i=0;i<n;i++){const x=p.getX(i),y=p.getY(i),s=x<0?'R':'L',ax=Math.abs(x); let a,w=0,c;
-    if(b==='shirt'){const q=Math.sqrt(cl.getW(i)); if(q<.004){c='chest';a='hips';w=ss(2.75,2.3,y)*.35}else if(q<.5){c='chest';a='sho'+s;w=q*2}else{c='sho'+s;a='arm'+s;w=q*2-1}}
-    else if(b==='shorts'){c='hips';a='leg'+s;w=ss(2.3,1.8,y)*ss(.0,.22,ax)} else {c=b;a=b}
-    I.set([id(c),id(a),0,0],i*4);W.set([1-w,w,0,0],i*4)}
-  g.setAttribute('skinIndex',new T.BufferAttribute(I,4));g.setAttribute('skinWeight',new T.BufferAttribute(W,4));return g}
-const LEG=.24;for(const k of'RL'){B['shin'+k].scale.y=1+LEG;B['boot'+k].scale.y=1/(1+LEG)}
-function unpack(u){const dv=new DataView(u.buffer,u.byteOffset),hl=dv.getUint32(0,true),H=JSON.parse(new TextDecoder().decode(u.subarray(4,4+hl))),M={};let o=4+hl; const take=n=>u.subarray(o,o+=n);
-  for(const h of H){const n=h.v,p=new Float32Array(n*3),no=new Int8Array(n*3),c=new Uint16Array(n*4),ix=new Uint32Array(h.i);
-    for(let k=0;k<3;k++){const a=take(n),b=take(n);let x=0;for(let i=0;i<n;i++){x=(x+(a[i]|b[i]<<8))&65535;p[i*3+k]=h.lo[k]+x/65535*h.s}}
-    for(let k=0;k<3;k++){const a=take(n);let x=0;for(let i=0;i<n;i++){x=(x+a[i])&255;no[i*3+k]=x<<24>>24}}
-    for(let k=0;k<4;k++){const a=take(n);let x=0;for(let i=0;i<n;i++){x=(x+a[i])&255;c[i*4+k]=x*x/65025*65535}}
-    const a=take(h.i),b=take(h.i),d=take(h.i);let mx=-1;for(let i=0;i<h.i;i++){const x=mx+1-(a[i]|b[i]<<8|d[i]<<16);ix[i]=x;if(x>mx)mx=x}
-    const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(no,3,true));g.setAttribute('color',new T.BufferAttribute(c,4,true));g.setIndex(new T.BufferAttribute(ix,1));(M[h.m]??=[]).push(weigh(g,h.b))}
-  return M}
-(async()=>{const z=Uint8Array.from(atob(window.GLB),c=>c.charCodeAt(0)); window.GLB=null;
-  const M=unpack(new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()));
+const {B,root,skel}=makeRig(); S.add(root);
+(async()=>{const M=unpack(await gunzip(window.GLB)); window.GLB=null;
   for(const mat in M){const g=mergeGeometries(M[mat]),mk=m=>{const q=new T.SkinnedMesh(g,m);q.frustumCulled=false;root.add(q);q.bind(skel,new T.Matrix4());return q},q=mk(skin(mat));q.castShadow=q.receiveShadow=mat!=='eye'; if(mat!=='eye'&&mat!=='pupil')mk(hull).renderOrder=-1}
   document.getElementById('load').remove(); window.READY=true})().catch(e=>{console.error(e);document.getElementById('load').textContent='Could not load. Please update your browser.'});
 const hc=document.createElement('canvas');hc.width=hc.height=256;{const q=hc.getContext('2d'),a=q.createRadialGradient(128,128,10,128,128,128);a.addColorStop(0,'rgba(60,110,255,.55)');a.addColorStop(.55,'rgba(35,75,220,.2)');a.addColorStop(1,'rgba(20,50,180,0)');q.fillStyle=a;q.fillRect(0,0,256,256)}
@@ -95,14 +75,9 @@ const ob=new T.Object3D(); function burst(){const u=(hit-.2)/1.15,on=u>0&&u<1,e=
   Q.forEach((q,i)=>{ob.position.set(q.p[0]+q.d[0]*e,q.p[1]+q.d[1]*e,q.p[2]+q.d[2]*e);ob.rotation.set(q.w*e,q.w*e*.7,0);ob.scale.setScalar(q.s*Math.min(1,e*3));ob.updateMatrix();bm.setMatrixAt(i,ob.matrix)});bm.instanceMatrix.needsUpdate=true}
 const comp=new EffectComposer(R,new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4})); comp.addPass(new RenderPass(S,C)); const bl=new UnrealBloomPass(new T.Vector2(4,4),.5,.95,1.05); comp.addPass(bl); comp.addPass(new OutputPass());
 // poses
-const s=Math.sin,PI=Math.PI, POSES={
- stand:t=>({chest:[.02*s(t*1.8),0,0],head:[0,.15*s(t*.6),0],armR:[.03*s(t*1.8),0,-.05],armL:[.03*s(t*1.8),0,.05]}),
- picture:()=>({hips:[.02,.1,0],chest:[.1,.06,-.06],head:[.1,-.16,.03],armR:[-.24,0,.05],foreR:[-.2,0,.12],fistR:[-.1,.1,0],armL:[.1,0,.02],foreL:[-.16,0,-.06],legR:[-.12,-.12,-.13],shinR:[.1,0,.03],bootR:[-.02,0,.1],legL:[-.02,.35,.13],shinL:[.02,0,-.03],bootL:[-.02,0,-.1]}),
- run:t=>{const a=t*8.5,o={y:.09*Math.abs(s(a)),hips:[.16,.14*s(a),0],chest:[.14,-.3*s(a),0],head:[-.2,.16*s(a),0]};for(const [S,q] of[['R',0],['L',PI]]){const w=s(a+q),k=Math.max(0,s(a+q+1.35));Object.assign(o,{['leg'+S]:[-.8*w-.1,0,0],['shin'+S]:[.15+1.15*Math.max(0,s(a+q-1.5+PI*2)*-1*0+k*(w<.4?1:.6)),0,0],['boot'+S]:[-.15+.35*Math.max(0,-w),0,0],['arm'+S]:[.75*w,0,S==='R'?-.12:.12],['fore'+S]:[-.75-.25*w,0,0]})}return o},
- block:t=>{const u=t<.22?ss(0,.22,t):1-ss(1.1,1.6,t),k=t>.22&&t<1.1?.05*s(t*38)*(1.1-t):0;return {y:-.14*u,hips:[.1*u,0,0],chest:[.12*u,k,0],head:[.05*u,0,0],armR:[-1.0*u,k,.12*u],armL:[-1.0*u,k,-.12*u],foreR:[-.35*u,0,.3*u],foreL:[-.35*u,0,-.3*u],legR:[-.3*u,0,-.16*u],legL:[-.3*u,0,.16*u],shinR:[.42*u,0,0],shinL:[.42*u,0,0],bootR:[-.14*u,0,.1*u],bootL:[-.14*u,0,-.1*u]}},
- dive:t=>{const u=Math.min(1,(t%2.6)/.55),e=u*u*(3-2*u),b=Math.min(1,Math.max(0,(t%2.6-1.7)/.7)),k=e*(1-b*b*(3-2*b));return {open:k,x:-2.3*k,y:1.35*s(Math.min(1,k)*PI*.62),roll:-1.05*k,chest:[0,0,-.12*k],head:[0,0,.45*k],armL:[-.25*k,0,2.15*k],foreL:[-.15*k,0,.3*k],armR:[-.35*k,0,-2.0*k],foreR:[-.3*k,0,-.3*k],legR:[-.25*k,0,-.42*k],shinR:[.75*k,0,0],legL:[-.75*k,0,.05*k],shinL:[1.15*k,0,0]}}};
+const s=Math.sin,PI=Math.PI;
 let hit=9,pose='picture',cur={};
-function apply(t,snap){hit=pose==='block'?t:9;const o=POSES[pose](t),f=snap?1:.25;for(const k in B){const r=o[k]||[0,0,0],c=cur[k]??=[0,0,0];r.forEach((v,i)=>c[i]+=(v-c[i])*f);B[k].rotation.set(...c)} for(const k of'RL')B['sho'+k].quaternion.identity().slerp(B['arm'+k].quaternion,.42); for(const k of['x','y','roll','open'])cur[k]=(cur[k]||0)+((o[k]||0)-(cur[k]||0))*f; root.position.set(cur.x,cur.y+LEG*.74,0);root.rotation.z=cur.roll;const w=ss(.25,.75,cur.open);for(const k of'RL'){B['open'+k].quaternion.copy(B['fist'+k].quaternion);B['open'+k].scale.setScalar(Math.max(.001,w));B['fist'+k].scale.setScalar(Math.max(.001,1-w))}}
+function apply(t,snap){hit=pose==='block'?t:9;movePose(B,cur,pose,t,snap?1:.25);root.position.set(cur.x,cur.y+LEG*.74,0);root.rotation.z=cur.roll}
 function fx(t){burst();stones.forEach((q,i)=>{const u=q.userData,a=u.a+t*.12;q.position.set(Math.cos(a)*u.r,u.y+.1*Math.sin(t+i),Math.sin(a)*u.r);q.rotation.set(t*.4+i,t*.3,0);q.visible=q.position.x*C.position.x+q.position.z*C.position.z<.35*u.r*Math.hypot(C.position.x,C.position.z)});haze.position.copy(O.target).sub(C.position).setY(0).normalize().multiplyScalar(4).add(O.target);ring.material.color.setRGB(2.6+.3*s(t*1.7),1.25+.14*s(t*1.7),.16)}
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pose=b.dataset.p;t0=t;mark()});
 function mark(){document.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.p===pose))} mark();
