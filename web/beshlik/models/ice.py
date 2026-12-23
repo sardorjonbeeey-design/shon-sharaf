@@ -19,6 +19,7 @@ def hair():
     return Facets(L)
 def skull(): return Skin(gems([face],[80],21,jit=.09,sink=.022).q)
 def ears(): return Facets(gems([lambda p,s=s:ell(p,(s*.84,4.3,-.02),(.15,.25,.2)) for s in(-1,1)],[14,14],31).q)
+def hand(s): g=Facets(fist(s)); g.edge=.006; g.lift=.05; g.groove=.075; g.line=(.42,.8,1.); return g
 def seat(g,n):
     """shins run straight down into the boot and stop flat inside it"""
     if n[:4] in('shin','ankl'): N,o,t=g.q[0]; k=N[:,1]>-.5; g.q[0]=(np.vstack([N[k],[[0,-1,0]]]).astype(F),np.r_[o[k],-.2].astype(F),np.r_[t[k],.3].astype(F))
@@ -30,5 +31,5 @@ part('skull','head',skull(),.013,24000); part('ears','head',ears(),.013,2000); p
 for s in(-1,1):
     for i,(n,b,B) in enumerate(limbs(s)): part(n,b,seat(gems(B,[34,30][:len(B)],60+7*i+s,sink=.02,jit=.16),n),.0125,9000)
     part('ankle'+SG[s],'boot'+SG[s],seat(gems([lambda p,s=s:cap(p,(s*.42,.28,-.055),(s*.415,.47,-.05),.262,.25)],[30],140+s,sink=.004,jit=.06),'ankle'),.0125,3000)   # fills the boot opening however the foot turns
-    part('fist'+SG[s],'fist'+SG[s],gems(fist(s),[24]+[13]*6,90+s,sink=.008,jit=.14),.0095,16000)
+    part('fist'+SG[s],'fist'+SG[s],hand(s),.0095,16000)
 if __name__=='__main__': build('ice',P)

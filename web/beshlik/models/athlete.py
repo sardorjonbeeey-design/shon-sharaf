@@ -45,38 +45,75 @@ def shorts(p):
 def stripes(p): d=pants(p); a=np.arctan2(p[:,2]-.02,np.abs(p[:,0])-.1); return smax(np.maximum(np.maximum(d-.014,-(d+.02)),np.maximum(hem(p)+.015,p[:,1]-2.25)),np.minimum(np.abs(a-.62)-.065,np.abs(a-.88)-.065)*.42,.008)
 # ---------- boots: Stone's boot, smaller
 hero.BK=.76; tosh.bl=lambda p,s:(np.stack([(p[:,0]-s*.42)*s,p[:,1],p[:,2]-.03],-1)/hero.BK).astype(F)
+def boot(s):
+    """clean low boot: padded collar, tall smooth tongue, two eyelet strips, three round laces"""
+    last=hero.last
+    def f(p):
+        q=tosh.bl(p,s); u0=smax(last(q),.14-q[:,1],.03); x,y,z=q.T; ax=np.abs(x); top=.58+.42*np.clip(z+.08,0,.4)+.1*np.clip(-z-.3,0,.3); al=lambda y0,z0:(z-z0)*.93-(y-y0)*.37
+        d=smax(u0,y-top,.04); d=smax(d,-cap(q,(0,.5,-.12),(0,1.2,-.12),.28,.33),.04); d=smin(d,smax(np.abs(u0-.008)-.055,np.abs(y-top+.045)-.065,.07),.05)
+        a=al(.7,.42); d=smin(d,smax(np.abs(u0-.004)-.022,smax(np.abs(ax-.235-.02*a)-.075,np.abs(a-.15)-.27,.04),.02),.02)                     # eyelet strips
+        d=d+.008*np.exp(-(al(.6,.62)+.9*ax**2-.16)**2/.00012)*(y>.27)
+        ty=(y-.83)*.985+(z-.37)*-.17; tz=(z-.37)*.985+(y-.83)*.17+.3*x*x; e=np.stack([ax-.13,np.abs(ty)-.11],1); t2=ln(np.maximum(e,0))+np.minimum(e.max(1),0)-.11; d=smin(d,smax(t2,np.abs(tz)-.062,.055),.03)
+        for k in(0,.165,.33):
+            w=np.sqrt((u0-.034-.03*np.clip(1-(ax/.26)**2,0,1))**2+(a-k+.35*x*x)**2+np.maximum(ax-.25,0)**2)-.04; d=smin(d,w,.012)
+        q2=q.copy(); q2[:,1]=.25; d=smin(d,smax(last(q2)-.03,np.abs(y-.175)-.065,.035),.018)
+        for i,j in((-.27,.72),(.27,.72),(0,.9),(-.35,.32),(.35,.32),(-.26,-.32),(.26,-.32)): d=np.minimum(d,smax(ln((q-V(i,0,j))[:,[0,2]])-.07-.3*np.clip(y,0,.12),np.abs(y-.07)-.07,.015))
+        return d
+    return f
+def flash(s):
+    """two slanted patches on the side"""
+    def f(p):
+        q=tosh.bl(p,s); k=q[:,2]+.6*(q[:,1]-.4); y=q[:,1]; a=np.maximum(np.abs(k-.02)-.07,np.abs(y-.37)-.075); b=np.maximum(np.abs(k-.19)-.05,np.abs(y-.41)-.1); return np.maximum(np.abs(hero.last(q))-.012,np.maximum(np.minimum(a,b),.1-np.abs(q[:,0])))
+    return f
 # ---------- face: smooth head everything sits on, eyes, brows, grin
 def face(p): return smax(smin(ell(p,(0,4.5,-.02),(.81,.73,.72)),ell(p,(0,4.1,.07),(.67,.42,.58)),.2),p[:,2]-.61+.16*p[:,0]**2,.22)     # flatter front, so the features sit on it
-EX,EY,EA,EB=.325,4.45,.215,.235; browl=lambda ax:4.565+.62*(ax-EX)-.3*(ax-EX)**2
-def eye2(p): ax=np.abs(p[:,0]); return np.maximum((np.sqrt(((ax-EX)/EA)**2+((p[:,1]-EY)/EB)**2)-1)*.2,(p[:,1]-browl(ax)-.03)*.9)
+EX,EY,EA,EB=.325,4.42,.232,.25; browl=lambda ax:4.505+.56*(ax-EX)            # straight brow line, low at the nose
+def eye2(p): ax=np.abs(p[:,0]); return np.maximum((np.sqrt(((ax-EX)/EA)**2+((p[:,1]-EY)/EB)**2)-1)*.22,(p[:,1]-browl(ax)-.03)*.87)
 def side(f,s): return lambda p:np.maximum(f(p),-s*p[:,0])
 def eye(p): d=face(p); return smax(np.maximum(np.abs(d+.03)-.042,.1-p[:,2]),eye2(p),.012)
-def eyecol(iris,pup=(.004,.012,.05),line=(.006,.014,.06),white=(.93,.96,1.)):
-    st=lambda d,e=.007:np.clip(.5-d/(2*e),0,1)[:,None]
+def eyecol(iris,pup=(.004,.016,.09),line=(.006,.022,.13),white=(.93,.96,1.)):
+    """iris close to the nose and cut by the brow; dark line only on the outer side"""
+    st=lambda d,e=.006:np.clip(.5-d/(2*e),0,1)[:,None]; sm=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1))
     def g(f,v,n):
-        x=(np.abs(v[:,0])-EX+.035); y=v[:,1]-EY+.0; m=eye2(v); c=np.tile(V(*white),(len(v),1))*(1-.28*np.clip((y-.0)/.16,0,1))[:,None]; E=lambda cx,cy,a,b:(np.sqrt(((x-cx)/a)**2+((y-cy)/b)**2)-1)*min(a,b)
-        I=V(*iris); q=st(E(0,-.005,.125,.17)); ir=I*(.35+.95*np.clip(.5-y/.3,0,1))[:,None]; c=c*(1-q)+ir*q; q=st(E(0,-.005,.125,.17))*(1-st(E(0,-.005,.105,.148))); c=c*(1-q)+I*.18*q; q=st(E(0,.01,.058,.092)); c=c*(1-q)+V(*pup)*q
-        sx=np.sign(v[:,0]); gx=x*sx; q=np.maximum(st((np.sqrt(((gx+.045)/.036)**2+((y-.065)/.044)**2)-1)*.036),st((np.sqrt(((gx-.045)/.018)**2+((y+.075)/.022)**2)-1)*.018)); c=c*(1-q)+V(1,1,1)*q; q=1-st(m+.009+.02*np.clip((y+.02)/.1,0,1)); return c*(1-q)+V(*line)*q
+        x=np.abs(v[:,0])-EX; y=v[:,1]-EY; m=eye2(v); mix=lambda c,q,k:c*(1-q)+np.asarray(k)*q; E=lambda cx,cy,a,b:(np.sqrt(((x-cx)/a)**2+((y-cy)/b)**2)-1)*min(a,b); top=browl(x+EX)-v[:,1]
+        c=np.tile(V(*white),(len(v),1)); c=mix(c,(.55*(1-sm(.0,.12,top)))[:,None],V(.28,.42,.8)); c=mix(c,(.3*sm(.08,.2,-y+.25*x))[:,None],V(.55,.68,.95))
+        I=V(*iris); k=sm(-.17,.1,y)[:,None]; q=st(E(-.045,-.015,.122,.175)); c=mix(c,q,I*(1.25*(1-k)+.28*k)); q=q*(1-st(E(-.045,-.022,.098,.148),.012)); c=mix(c,q*.55,I*.3)
+        q=st(E(-.045,.02,.066,.122)); c=mix(c,q,V(*pup)); q=np.exp(-((x+.045-.06*np.sign(v[:,0]))**2/.0006+(y-.045)**2/.0011))[:,None]*.75; c=mix(c,q,V(.8,.93,1.))
+        q=1-st(m+.005+.04*sm(.02,.19,x)*sm(-.24,.0,y)); return mix(c,q,V(*line))
     return g
 def brow(p):
-    ax=np.abs(p[:,0]); d=face(p); t=np.clip((ax-.09)/.5,0,1); y=p[:,1]-browl(ax)-.055; return smax(smax(np.abs(d+.01)-.052,np.abs(y-.012)-(.088-.062*t),.02),np.maximum(np.maximum(.085-ax,ax-.6),.1-p[:,2]),.02)
+    """wedge: thick blunt outer end, sharp point at the nose, resting on the eye"""
+    ax=np.abs(p[:,0]); d=face(p); t=np.clip((ax-.06)/.52,0,1); y=(p[:,1]-browl(ax))*.87; w=smax(smax(-y-.012,y-(.022+.105*t**.8),.012),smax(.062-ax,(ax-.605)+.35*(y-.05),.01),.014)
+    return smax(smax(w,d-(.022+.03*t),.022),np.maximum(-d-.05,.1-p[:,2]),.01)
 mt=lambda x:4.08+.28*x*x+.08*x; mb=lambda x:3.865+1.35*x*x+.08*x
 def mouth2(p): x=p[:,0]; y=p[:,1]; return np.maximum((y-mt(x))/np.sqrt(1+(.6*x)**2),(mb(x)-y)/np.sqrt(1+(3.1*x)**2))
 def mouth(p): d=face(p); return smax(np.maximum(np.abs(d+.03)-.042,.1-p[:,2]),mouth2(p),.01)
-def grin(line=(.006,.014,.06)):
+def grin(line=(.006,.022,.13)):
+    """two clean rows of teeth, dark corners"""
     def g(f,v,n):
-        m=mouth2(v); x=v[:,0]; c=np.tile(V(.95,.97,1.),(len(v),1))*(1-.22*np.clip((v[:,1]-mt(x)+.07)/.07,0,1))[:,None]; q=np.exp(-((v[:,1]-(mt(x)*.52+mb(x)*.48))/.0065)**2)[:,None]*.45; c=c*(1-q)+V(.3,.4,.65)*q; q=np.clip(.5+(m+.014)/.01,0,1)[:,None]; return c*(1-q)+V(*line)*q
+        x,y=v[:,0],v[:,1]; m=mouth2(v); T=smax(m+.02,np.abs(x+.0)-.375,.05); c=np.tile(V(.95,.97,1.),(len(v),1))*(1-.2*np.clip((y-mt(x)+.07)/.07,0,1))[:,None]; q=np.exp(-((y-(mt(x)*.5+mb(x)*.5))/.008)**2)[:,None]*.75; c=c*(1-q)+V(.16,.27,.62)*q; q=np.clip(.5+T/.01,0,1)[:,None]; return c*(1-q)+V(*line)*q
     return g
 # ---------- body volumes for the skin: (name, bone, distance, low, high)
 def limbs(s):
     c=lambda a,b,r1,r2:(lambda p:cap(p,(s*a[0],a[1],a[2]),(s*b[0],b[1],b[2]),r1,r2)); e=lambda q,r:(lambda p:ell(p,(s*q[0],q[1],q[2]),r)); k=SG[s]
     return [('upper'+k,'arm'+k,[c((.9,3.0,0),(1.1,2.68,0),.17,.235)]),('fore'+k,'fore'+k,[c((1.1,2.72,0),(1.31,2.22,.04),.25,.2),e((1.16,2.56,.02),(.27,.33,.27))]),
      ('thigh'+k,'leg'+k,[c((.35,1.95,0),(.39,1.24,.03),.24,.275)]),('shin'+k,'shin'+k,[c((.39,1.24,.03),(.42,.0,-.06),.262,.236),e((.4,.98,-.03),(.3,.38,.3))])]
+def block(a,b,w,t,c,g):
+    """chamfered block from a to b (half width w across, half thickness t) as cutting planes"""
+    a,b=np.array(a,float),np.array(b,float); L=np.linalg.norm(b-a); u=(b-a)/L; z=np.array([0,0,1.]) if abs(u[2])<.7 else np.array([0,1.,0]); k=np.cross(u,z); k/=np.linalg.norm(k); z=np.cross(k,u); m=(a+b)/2; A=[(u,L/2+t*.8),(k,t),(z,w)]; N,o=[],[]
+    for v,h in A:
+        for e in(-1,1): N.append(e*v); o.append(e*v@m+h)
+    for i,j in((0,1),(0,2),(1,2)):
+        for e in(-1,1):
+            for f in(-1,1): n=(e*A[i][0]+f*A[j][0])/2**.5; N.append(n); o.append(n@m+(A[i][1]+A[j][1]-c*g.uniform(.75,1.3))/2**.5)
+    return np.array(N),np.array(o),g.uniform(.15,.9,len(o))
 def fist(s):
-    """closed hand: palm, four fingers in one curled row, thumb across the front"""
-    e=lambda q,r:(lambda p:ell(p,(s*q[0],q[1],q[2]),r)); o=[e((1.41,1.98,.0),(.27,.31,.3))]
-    for i in range(4): o.append(e((1.47-.0*i,2.0-.045*abs(i-1.2),.21-.135*i+.0),(.17,.24,.085)) if False else e((1.32+.115*i-.06,1.9+.02*(1.5-abs(i-1.5)),.2),(.095,.2,.18)))
-    return o+[e((1.2,2.0,.2),(.11,.2,.13)),e((1.3,2.06,.31),(.2,.1,.1))]
+    """closed hand, thumb to the front: palm, three chunky fingers folded under it, thumb across them -> convex pieces"""
+    C=np.array([1.4,1.97,.03]); K=1.1; g=np.random.default_rng(11); palm=lambda q:smax(ell(q,(1.41,2.04,.02),(.25,.3,.33)),np.abs(q[:,0]-1.41)-.19,.09); o=[poly(palm,(1.1,1.7,-.4),(1.7,2.4,.4),38,55,sink=.012,jit=.08)]
+    for i in range(3):
+        z=.19-.19*i; e=.03*abs(i-.8); o+=[block((1.56,2.0,z),(1.52,1.79+e,z),.088,.075,.04,g),block((1.5,1.75+e,z),(1.27,1.765+e,z),.088,.088,.045,g),block((1.24,1.81+e,z),(1.235,1.95,z),.084,.07,.04,g)]
+    o+=[block((1.3,2.13,.24),(1.25,2.0,.335),.095,.085,.045,g),block((1.26,1.98,.345),(1.42,1.86,.35),.09,.078,.045,g)]
+    return [((N*[s,1,1]).astype(F),(K*d+(N@C)*(1-K)).astype(F),t.astype(F)) for N,d,t in o]
 def poly(body,lo,hi,n,seed,sink=.012,jit=.1):
     """cut-gem version of a rounded shape: flat facets around it"""
     g=np.random.default_rng(seed); p=g.uniform(lo,hi,(6000,3)).astype(F); E=np.eye(3,dtype=F)*.01; gr=lambda q:(lambda v:v/(ln(v)[:,None]+1e-9))(np.stack([body(q+e)-body(q-e) for e in E],-1))
@@ -103,12 +140,13 @@ class Gem:
         return (out,who) if ids else out
 class Facets(Gem):
     """the same shapes, but every facet is an exact flat polygon with a bright line along its edges"""
-    edge=.009; lift=.16; line=(.6,.92,1.)
+    edge=.009; lift=.16; line=(.6,.92,1.); groove=0
     def exact(s,tone):
         from scipy.spatial import HalfspaceIntersection
         from scipy.optimize import linprog
-        VV,TT,NN,CC=[],[],[],[]; k=0
+        VV,TT,NN,CC=[],[],[],[]; k=0; s.sizes=[]
         for N,o,t in s.q:
+            s.sizes.append(-k)
             r=linprog([0,0,0,-1],A_ub=np.c_[N,np.ones(len(N))],b_ub=o,bounds=[(None,None)]*3+[(0,None)]); X=HalfspaceIntersection(np.c_[N,-o].astype(float),r.x[:3]).intersections; X=X[np.isfinite(X).all(1)]
             for n,d,q in zip(N,o,t):
                 p=X[np.abs(X@n-d)<1e-5]
@@ -120,7 +158,11 @@ class Facets(Gem):
                 for x in range(m):                                  # low pyramid: triangular glints inside each facet
                     y=np.vstack([w[x],w[j[x]],top]); z=np.cross(y[1]-y[0],y[2]-y[0]); z/=np.linalg.norm(z)+1e-12; v.append(y); nn.append(np.tile(z,(3,1))); col.append(tone(np.full(1,q+g.uniform(-.22,.22)),y)); T.append([[kk,kk+1,kk+2]]); kk+=3
                 VV.append(np.vstack(v));TT.append(np.vstack(T)+k);NN.append(np.vstack(nn));CC.append(np.vstack(col));k+=kk
-        return np.vstack(VV).astype(F),np.vstack(TT),np.vstack(NN).astype(F),np.clip(np.vstack(CC),0,1).astype(F)
+            s.sizes[-1]+=k
+        v,c=np.vstack(VV).astype(F),np.vstack(CC)
+        if s.groove:                                                # darker where two pieces meet, so fingers read
+            who=np.concatenate([np.full(z,i) for i,z in enumerate(s.sizes)]); D=np.stack([(v@N.T-o).max(1) for N,o,_ in s.q],1); D[np.arange(len(v)),who]=9; c=c*np.clip(.25+.75*np.clip(D.min(1)/s.groove,0,1),0,1)[:,None]**V(1.25,.9,.55)
+        return v,np.vstack(TT),np.vstack(NN).astype(F),np.clip(c,0,1).astype(F)
 class Skin(Facets):
     """cut facets wrapped onto the smooth head, so eyes and mouth lie flush on it"""
     edge=.0055; lift=.1; line=(.3,.72,1.)
@@ -135,7 +177,7 @@ def kit(num):
     blue,wh=cloth((.007,.05,.5)),cloth((.72,.75,.9)); a=lambda s,lo,hi:((min(s*lo[0],s*hi[0]),lo[1],lo[2]),(max(s*lo[0],s*hi[0]),hi[1],hi[2]))
     P=[('shirt','shirt',shirt,(-1.55,1.95,-.75),(1.55,3.75,.75),.0145,24000,blue,'cloth'),('cuffs','shirt',cuff,(-1.6,2.4,-.6),(1.6,3.3,.6),.011,9000,wh,'cloth'),('collar','shirt',collar,(-.6,3.1,-.6),(.6,3.8,.75),.0095,8000,wh,'cloth'),('num','shirt',number(num),(-.45,2.5,-.75),(.45,3.25,.75),.0062,9000,wh,'cloth'),
      ('shorts','pants',shorts,(-1.,1.2,-.65),(1.,2.45,.65),.0135,18000,wh,'cloth'),('stripes','pants',stripes,(-1.,1.2,-.2),(1.,2.4,.65),.0095,7000,blue,'cloth')]
-    for s in(-1,1): k=SG[s]; P+=[('boot'+k,'boot'+k,hero.sc(hero.boot(s)),*a(s,(.0,-.02,-.6),(.86,.92,.92)),.0076,60000,hero.leather,'boot'),('flash'+k,'boot'+k,hero.sc(hero.flash(s)),*a(s,(.0,.05,-.6),(.86,.65,.9)),.0088,7000,flat((.36,.47,.8)),'boot')]
+    for s in(-1,1): k=SG[s]; P+=[('boot'+k,'boot'+k,hero.sc(boot(s)),*a(s,(.0,-.02,-.6),(.86,.92,.92)),.0076,60000,hero.leather,'boot'),('flash'+k,'boot'+k,hero.sc(flash(s)),*a(s,(.0,.05,-.6),(.86,.65,.9)),.0088,7000,flat((.36,.47,.8)),'boot')]
     return P
 def features(iris,browc):
     return [('eye'+SG[s],'head',side(eye,s),(min(0,s*.68),4.05,.2),(max(0,s*.68),4.8,.95),.006,26000,eyecol(iris),'eye') for s in(-1,1)]+[('brows','head',brow,(-.7,4.25,.2),(.7,4.95,.95),.0095,6000,flat(browc),'brow'),('mouth','head',mouth,(-.6,3.75,.2),(.6,4.45,.9),.0052,30000,grin(),'eye')]
