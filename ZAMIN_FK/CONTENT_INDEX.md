@@ -116,3 +116,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `56_Game_Design/OXIRGI_BESHLIK.md` — full 5v5 game design (working name «Oxirgi beshlik»), not built.
 - `../web/beshlik/mock.html` — «Oxirgi beshlik» 5 iPhone 16 screen mockups (`node shoot.js <outdir>`).
 - `../web/beshlik/play/` — playable 3D 5v5 prototype (WIP; `python3 build.py` makes data.js, then serve index.html).
+- `../web/beshlik/art/` — 3 art-direction targets for the 5v5 game (cartoon / comic / night; Poyo gpt-image-2.6-fixed, 5.1 cr). Images only, style not chosen.
