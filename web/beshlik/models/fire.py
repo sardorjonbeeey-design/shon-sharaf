@@ -34,7 +34,7 @@ def pick(x,y): x=np.clip(x,0,1084.); y=np.clip(y,0,1446.); i,j=x.astype(int),y.a
 def fromart(f,v,n):
     """head: straight back onto the pixel it was traced from; on the sides the picture slides with depth, so nothing smears"""
     ao,_=shade(f,v,n); X,Y=v[:,0],v[:,1]-4.3; a,b=X*.964+Y*.267,-X*.267+Y*.964; sd=1-np.abs(n[:,2]); k=pick(640+186*a+150*v[:,2]*sd**1.5,372-186*b); w=np.clip((.42-v[:,2])/.4,0,1)[:,None]; w=w*w*(3-2*w)
-    U,W=-(np.abs(X)*.5+(.35-v[:,2])*.72),Y*.82; q=pick(640+186*(U*.964+W*.267),372-186*(-U*.267+W*.964)); return (k*(1-w)+q*w)*warm(.35+.7*ao)      # hair: the painted flame, laid along its flow to the back
+    U,W=-(np.abs(X)*.5+(.35-v[:,2])*.72),Y*.82; q=pick(640+186*(U*.964+W*.267),372-186*(-U*.267+W*.964)); c=(k*(1-w)+q*w); t=np.clip((f(v,True)[1]-.18)/.55,0,1)[:,None]; t=t*t*(3-2*t)*.95; c=c*(1-t)+V(1.,.8,.13)*t; return c*warm(.35+.7*ao)      # hair: the painted flame, laid along its flow to the back
 def patch(cx,cy,w,h,mid):
     """limbs: a clean piece of the painted skin wrapped round, mirrored at its borders"""
     tri=lambda t:np.abs((t+1)%4-2)-1
@@ -53,17 +53,21 @@ PAIR=[([(.28,4.94,.4),(.37,5.36,.16),(.4,5.66,-.3),(.34,5.82,-.85),(.42,6.14,-1.
 def mass(p):
     y,z=p[:,1],p[:,2]; b=np.clip(-z,0,2); q=np.stack([p[:,0],y-.16*b,z],1)          # rises towards the back
     return smin(ell(q,(0,4.7,-.2),(.92,.78,.74)),ell(q,(0,4.72,-.6),(.7,.58,.6)),.2)
+def wave(P_,grow,amp,ph):
+    """longer lick with a flame's S-bend, stronger towards the tip"""
+    P_=np.array(P_,float); P_=P_[0]+(P_-P_[0])*grow; t=np.linspace(0,len(P_)-1,9); i=np.minimum(t.astype(int),len(P_)-2); u=(t-i)[:,None]; Q=P_[i]*(1-u)+P_[i+1]*u
+    d=Q[-1]-Q[0]; e=np.cross(d,[0,0,1.]) if abs(d[1])>abs(d[2]) else np.cross(d,[1.,0,0]); e/=np.linalg.norm(e); x=t/t[-1]; return Q+e*(amp*(.25+1.1*x)*np.minimum(1,x*3)*np.sin(x*7.+ph))[:,None]
 def strands():
-    g=np.random.default_rng(7); T=[Tongue([(0,5.0,.22),(-.06,5.55,.2),(.06,6.02,-.05),(-.1,6.74,-.24)],.3)]+[Tongue(P_,w,root=.3) for P_,w in MID]
+    g=np.random.default_rng(7); T=[Tongue(wave([(0,5.0,.22),(-.06,5.55,.2),(.06,6.02,-.05),(-.1,6.74,-.24)],1.2,.09,1.),.34)]+[Tongue(wave(P_,1.18,.06,i),w,root=.3) for i,(P_,w) in enumerate(MID)]
     for P_,w in PAIR:
-        for s in(-1,1): Q=np.array(P_)*V(s,1,1); k=np.linspace(0,1,len(Q))[:,None]; T.append(Tongue(Q+g.normal(size=3)*V(.08,.15,.1)*k,w*g.uniform(.9,1.08),root=.3 if len(P_)>4 else 1.))
+        for s in(-1,1): Q=np.array(P_)*V(s,1,1); k=np.linspace(0,1,len(Q))[:,None]; L=len(P_)==4; T.append(Tongue(wave(Q+g.normal(size=3)*V(.08,.15,.1)*k,1.32 if L else 1.2,(.1 if L else .07)*min(1,max(.15,(P_[0][1]-4.1)/.6)),g.uniform(0,6)),w*(1.14 if L else 1.05)*g.uniform(.9,1.08),root=.3 if len(P_)>4 else 1.))
     return T
 def head():
     def keep(p):                                             # leave the face free, fading into the hair above the brows
-        x=np.abs(p[:,0]); return np.maximum(np.maximum(x-.68,p[:,1]-4.7-.3*x),.0-p[:,2])
+        x=np.abs(p[:,0]); return np.maximum(np.maximum(x-.76,p[:,1]-4.7-.3*x),.0-p[:,2])
     return flames(lambda p:smin(face(p),smax(mass(p),-keep(p),.2),.06),strands(),.1,keep)
 DK=(.022,.006,.003); P=kit('7')+features((1.1,.21,.003),DK,dict(pup=(.03,.006,.002),line=DK,white=(.95,.92,.9),sh=((.62,.42,.34),(.85,.74,.66)),hi=(1.,.85,.6)),dict(line=DK,white=(.97,.94,.91),gap=(.5,.3,.22)))
-P.append(('skull','head',head(),(-1.65,3.3,-2.15),(1.65,6.95,1.),.0135,95000,fromart,'flame'))
+P.append(('skull','head',head(),(-2.15,3.3,-2.65),(2.15,7.65,1.),.0145,110000,fromart,'flame'))
 P.append(('neck','chest',flames(lambda p:cap(p,(0,3.35,-.02),(0,3.95,.0),.31,.29),[]),(-.4,3.,-.4),(.4,4.3,.4),.014,3000,SK['neck'],'flame'))
 # ---------- arms, fists, legs: rounded muscle with a hint of cut planes, licks trailing off them
 def soft(polys,k=42,j=.02):

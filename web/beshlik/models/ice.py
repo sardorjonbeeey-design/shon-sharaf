@@ -8,16 +8,16 @@ bb=lambda b:(lambda q:(q.min(0)-.12,q.max(0)+.12))((lambda g:g[b(g)<.05])(np.sta
 def gems(bodies,n,seed,**k): return Facets([poly(b,*bb(b),m,seed+i,**k) for i,(b,m) in enumerate(zip(bodies,n))])
 def hair():
     """broad crystals rooted on the forehead and swept straight back in layers, the same on both sides"""
-    g=np.random.default_rng(5); H=[((0,4.72,.6),(-.1,6.3,-.4),.4,(0,.6,1)),((0,4.8,.1),(-.04,5.85,-1.2),.45,(0,1,0)),((0,4.6,-.2),(.04,5.05,-1.75),.42,(0,1,-.6)),((0,4.3,-.3),(0,4.3,-1.55),.36,(0,.6,-1)),((0,4.05,-.35),(0,3.55,-.95),.28,(0,.3,-1))]     # root, tip, half width, facing
+    g=np.random.default_rng(5); H=[((0,4.72,.6),(-.16,6.72,-.55),.5,(0,.6,1)),((0,4.8,.1),(-.04,6.15,-1.45),.52,(0,1,0)),((0,4.6,-.2),(.04,5.15,-2.05),.48,(0,1,-.6)),((0,4.3,-.3),(0,4.3,-1.55),.36,(0,.6,-1)),((0,4.05,-.35),(0,3.55,-.95),.28,(0,.3,-1))]     # root, tip, half width, facing
     for a,b,w,f in [((.36,4.72,.54),(.62,6.12,-.36),.37,(.4,.6,1)),((.55,4.7,.4),(1.18,5.7,-.5),.32,(.8,.5,.7)),((.6,4.52,.25),(1.4,5.12,-.58),.28,(1,.4,.4)),((.6,4.32,.08),(1.3,4.54,-.66),.23,(1,.1,.3)),((.5,4.1,-.02),(1.04,3.98,-.66),.19,(1,-.1,.2)),
      ((.4,4.7,.0),(.55,5.42,-1.4),.4,(.5,1,0)),((.42,4.4,-.2),(.66,4.66,-1.5),.36,(1,.5,-.5)),((.35,4.15,-.3),(.45,3.85,-1.15),.28,(.7,0,-1)),((.2,4.85,.3),(.3,5.9,-.95),.36,(.3,1,.3))]:
-        for s in(-1,1): H.append((np.array(a)*V(s,1,1),np.array(b)*V(s,1,1)+g.normal(size=3)*V(.07,.13,.08),w*g.uniform(.93,1.06),np.array(f)*V(s,1,1)))
+        for s in(-1,1): H.append((np.array(a)*V(s,1,1),(np.array(a)+(np.array(b)-np.array(a))*1.2)*V(s,1,1)+g.normal(size=3)*V(.08,.15,.09),w*1.16*g.uniform(.93,1.08),np.array(f)*V(s,1,1)))
     g=Facets([leaf(a,b,w,300+i,f) for i,(a,b,w,f) in enumerate(H)]); g.edge=.007; g.lift=.05; g.line=(.5,.84,1.); return g
 def skull(): return Skin(gems([face0,lambda p:ell(p,*BUMPS[0]),lambda p:ell(p,*BUMPS[3])],[58,11,12],21,jit=.09,sink=.012).q)
 def ear(s):
     """smooth round ear with a hollow, standing a little forward of the hair"""
     def f(p):
-        q=p*V(s,1,1)-V(.765,4.27,.17); a=.6; x=q[:,0]*np.cos(a)+q[:,2]*np.sin(a); z=-q[:,0]*np.sin(a)+q[:,2]*np.cos(a); y=q[:,1]; r=np.sqrt((x/.19)**2+((y-.02)/.25)**2); d=(np.sqrt(r**2+(z/.12)**2)-1)*.12
+        q=p*V(s,1,1)-V(.9,4.32,.1); a=.6; x=q[:,0]*np.cos(a)+q[:,2]*np.sin(a); z=-q[:,0]*np.sin(a)+q[:,2]*np.cos(a); y=q[:,1]; r=np.sqrt((x/.19)**2+((y-.02)/.25)**2); d=(np.sqrt(r**2+(z/.12)**2)-1)*.12
         return smax(d,-(np.sqrt(((x-.02)/.125)**2+((y-.03)/.17)**2+((z-.13)/.1)**2)-1)*.1,.035)
     return f
 def earskin(f,v,n):
@@ -28,7 +28,7 @@ def seat(g,n):
     if n[:4] in('shin','ankl'): N,o,t=g.q[0]; k=N[:,1]>-.5; g.q[0]=(np.vstack([N[k],[[0,-1,0]]]).astype(F),np.r_[o[k],-.2].astype(F),np.r_[t[k],.3].astype(F))
     return g
 P=kit('10')+features((.02,.42,.95),(.006,.018,.085))
-bx2=lambda f:(lambda q:(q.min(0)-.12,q.max(0)+.12))((lambda g:g[f(g)<.06])(np.stack(np.meshgrid(np.arange(-1.9,1.9,.05),np.arange(-.1,6.6,.05),np.arange(-2.,1.2,.05),indexing='ij'),-1).reshape(-1,3).astype(F)))
+bx2=lambda f:(lambda q:(q.min(0)-.12,q.max(0)+.12))((lambda g:g[f(g)<.06])(np.stack(np.meshgrid(np.arange(-2.1,2.1,.06),np.arange(-.1,7.1,.06),np.arange(-2.4,1.2,.06),indexing='ij'),-1).reshape(-1,3).astype(F)))
 def part(n,b,f,h,k): P.append((n,b,f,*bx2(f),h,k,skin,'ice'))
 part('skull','head',skull(),.013,24000); P.extend(('ear'+SG[s],'head',ear(s),(min(s*.5,s*1.15),3.9,-.1),(max(s*.5,s*1.15),4.65,.6),.009,5000,earskin,'ice') for s in(-1,1)); part('hair','head',hair(),.014,46000); part('neck','chest',gems([lambda p:cap(p,(0,3.35,-.02),(0,3.95,.0),.31,.29)],[26],41),.016,3000)
 for s in(-1,1):

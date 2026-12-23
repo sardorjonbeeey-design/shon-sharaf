@@ -70,13 +70,13 @@ def flash(s):
         q=tosh.bl(p,s); k=q[:,2]+.6*(q[:,1]-.4); y=q[:,1]; a=np.maximum(np.abs(k-.02)-.07,np.abs(y-.37)-.075); b=np.maximum(np.abs(k-.19)-.05,np.abs(y-.41)-.1); return np.maximum(np.abs(hero.last(q))-.012,np.maximum(np.minimum(a,b),.1-np.abs(q[:,0])))
     return f
 # ---------- face: smooth head everything sits on, eyes, brows, grin
-def face0(p): return smax(smin(ell(p,(0,4.5,-.02),(.81,.73,.78)),ell(p,(0,4.1,.07),(.67,.42,.62)),.2),p[:,2]-.7+.32*p[:,0]**2+.12*(p[:,1]-4.3)**2,.2)
-BUMPS=[((0,4.225,.64),(.12,.095,.135)),((-.37,4.1,.4),(.25,.2,.25)),((.37,4.1,.4),(.25,.2,.25)),((0,3.785,.43),(.27,.15,.225))]        # nose, cheeks, chin: the profile
+def face0(p): return smax(smin(ell(p,(0,4.53,-.02),(.92,.7,.79)),ell(p,(0,4.06,.1),(.5,.42,.58)),.2),p[:,2]-.7+.32*p[:,0]**2+.12*(p[:,1]-4.3)**2,.2)
+BUMPS=[((0,4.225,.64),(.12,.095,.135)),((-.4,4.16,.37),(.22,.17,.24)),((.4,4.16,.37),(.22,.17,.24)),((0,3.785,.43),(.23,.15,.225))]        # nose, cheeks, chin: the profile
 def face(p):
     d=face0(p)
     for c,r in BUMPS: d=smin(d,ell(p,c,r),.12)
     return d
-EX,EY,EA,EB=.325,4.42,.232,.25; browl=lambda ax:4.505+.56*(ax-EX)            # straight brow line, low at the nose
+EX,EY,EA,EB=.35,4.43,.25,.255; browl=lambda ax:4.505+.56*(ax-EX)            # straight brow line, low at the nose
 def eye2(p): ax=np.abs(p[:,0]); return np.maximum((np.sqrt(((ax-EX)/EA)**2+((p[:,1]-EY)/EB)**2)-1)*.22,(p[:,1]-browl(ax)-.03)*.87)
 def side(f,s): return lambda p:np.maximum(f(p),-s*p[:,0])
 def eye(p): d=face(p); return smax(np.maximum(np.abs(d+.03)-.042,.1-p[:,2]),eye2(p),.012)

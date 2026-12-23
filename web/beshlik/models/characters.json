@@ -1,6 +1,7 @@
 {
 "ice": {
 "title": "Ice",
+"zoom": 0.94,
 "ru": "Лёд",
 "skin": "ice",
 "rough": 0.16,
@@ -48,7 +49,7 @@
 },
 "fire": {
 "title": "Fire",
-"zoom": 0.92,
+"zoom": 0.87,
 "ru": "Огонь",
 "skin": "fire",
 "rough": 0.6,
