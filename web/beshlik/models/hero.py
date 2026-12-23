@@ -102,6 +102,17 @@ def fist(s):
         x=1.62+.39*k; dy=(.0,.05,-.02)[k]; fg+=[((x,2.12+dy,.46),(.235,.3,.3)),((x+.01,1.6+dy,.42),(.225,.28,.31))]
     ex=mir(s,fg+[((1.38,2.1,.28),(.25,.4,.3)),((1.45,1.72,.5),(.21,.24,.24))])
     return mossy(bould(b,*bx(s,(1.1,1.1,-.9),(2.9,2.8,1.)),12,144+s,ex,[lambda p:b(p)+.05]),[],11)
+def openh(s):
+    """open goalkeeper hand: wide palm, three spread fingers of three stones each, thumb out to the inner side"""
+    g=np.random.default_rng(77+s); chain=[]
+    for x,a in((1.6,-.24),(2.06,.04),(2.5,.3)):
+        d=V(np.sin(a),-np.cos(a),0); b0=V(x,1.72+.06*(a==.04),.04)
+        for k,(t,w,l) in enumerate(((.0,.265,.27),(.36,.25,.25),(.69,.22,.23))): c=b0+d*t; chain.append(((c[0],c[1],c[2]+.05*k),(w,l,w*1.05),(0,0,1)))
+    chain+=[((1.44,2.12,.12),(.28,.28,.28),(-1,0,.6)),((1.17,1.92,.2),(.25,.26,.25),(-1,0,.6)),((.95,1.69,.27),(.21,.23,.21),(-1,0,.6))]
+    palm=[((1.78,2.08,.02),(.33,.34,.33)),((2.14,2.12,.04),(.34,.35,.34)),((2.44,2.05,.0),(.27,.33,.29)),((1.95,2.36,.0),(.4,.3,.38)),((1.98,1.9,-.08),(.42,.3,.27))]
+    R=Cut([],201+s,[lambda p:ell(p,(s*2.02,2.1,-.02),(.52,.4,.24))])
+    for c,q,o in chain+[(c,q,(0,0,1)) for c,q in palm]: boulder(R,(s*c[0],c[1],c[2]),q,g,(s*o[0],o[1],o[2]))
+    return mossy(R,[],11)
 def thigh(s):
     b=lambda p:cone(p,(s*.56,2.3,.02),(s*.68,1.62,.05),.33,.4); return mossy(bould(b,*bx(s,(.05,1.1,-.6),(1.3,2.8,.7)),14,161+s,(),[lambda p:b(p)+.05]),[],13)
 def shin(s):
@@ -182,7 +193,7 @@ P=[('shirt','shirt',shirt,(-2.35,2.2,-1.),(2.35,4.5,1.1),.022,22000,cloth((.007,
 for s,k in((-1,'R'),(1,'L')):
     a=lambda lo,hi:((min(s*lo[0],s*hi[0]),lo[1],lo[2]),(max(s*lo[0],s*hi[0]),hi[1],hi[2]))
     P+=[('pad'+k,'sho'+k,pad(s),*a((.45,3.45,-.85),(2.2,5.,.85)),.016,20000,rock,'rock'),('upper'+k,'arm'+k,upper(s),*a((.8,2.4,-.6),(2.3,4.1,.6)),.022,5000,rock,'rock'),('fore'+k,'fore'+k,fore(s),*a((1.0,1.7,-.8),(2.8,3.55,.9)),.016,20000,rock,'rock'),
-     ('fist'+k,'fist'+k,fist(s),*a((1.15,1.1,-.75),(2.9,2.8,1.2)),.015,28000,rock,'rock'),('thigh'+k,'leg'+k,thigh(s),*a((.05,1.1,-.6),(1.3,2.8,.7)),.022,6000,rock,'rock'),('shin'+k,'shin'+k,shin(s),*a((.1,.35,-.7),(1.35,1.85,.85)),.016,20000,rock,'rock'),
+     ('open'+k,'open'+k,openh(s),*a((.65,.5,-.55),(3.15,2.8,.8)),.014,26000,rock,'rock'),('fist'+k,'fist'+k,fist(s),*a((1.15,1.1,-.75),(2.9,2.8,1.2)),.015,28000,rock,'rock'),('thigh'+k,'leg'+k,thigh(s),*a((.05,1.1,-.6),(1.3,2.8,.7)),.022,6000,rock,'rock'),('shin'+k,'shin'+k,shin(s),*a((.1,.35,-.7),(1.35,1.85,.85)),.016,20000,rock,'rock'),
      ('boot'+k,'boot'+k,sc(boot(s)),*a((.1,-.02,-.8),(1.4,1.3,1.35)),.0115,60000,leather,'boot'),('flash'+k,'boot'+k,sc(flash(s)),*a((.1,.1,-.8),(1.4,.9,1.3)),.011,9000,flat((.36,.47,.8)),'boot'),
      ('eye'+k,'head',eye(s),(s*.21-.24,4.1,.45),(s*.21+.24,4.65,.9),.012,3000,glow2,'eye'),('pupil'+k,'head',pupil(s),(s*.21-.2,4.25,.55),(s*.21+.2,4.6,.85),.007,900,flat((.3,.085,.0)),'pupil')]
 tosh.P=P; tosh.LO=V(-3,-.1,-1.4); tosh.SHP=(121,109,62)
@@ -193,7 +204,7 @@ def run(i):
         w_=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]); nn=np.zeros_like(v)
         for q in range(3): np.add.at(nn,t[:,q],w_)
         nn/=np.maximum(ln(nn),1e-12)[:,None]
-    if m not in('eye','pupil'): c=c*(tosh.contact(v,nn)[:,None]**V(.85,.8,.7))
+    if m not in('eye','pupil') and not n.startswith('open'): c=c*(tosh.contact(v,nn)[:,None]**V(.85,.8,.7))
     return i,v,t,nn,np.c_[c,a]
 def pack_file(L,path):
     import gzip
@@ -210,6 +221,7 @@ def pack_file(L,path):
         assert z.min()>=0 and z.max()<2**24; data+=[(z>>s_&255).astype(np.uint8).tobytes() for s_ in(0,8,16)]
     j=json.dumps(head).encode(); raw=len(j).to_bytes(4,'little')+j+b''.join(data); open(path,'wb').write(gzip.compress(raw,9)); return len(raw)
 if __name__=='__main__':
-    with Pool(4) as pool: G0=np.min(pool.map(tosh.field,range(len(P)),chunksize=1),0)
+    with Pool(4) as pool: G0=np.min(pool.map(tosh.field,[i for i in range(len(P)) if not P[i][0].startswith('open')],chunksize=1)   # the spare open hands cast no contact shade
+                  ,0)
     with Pool(4,tosh.init,(G0,)) as pool: R_=sorted(pool.imap_unordered(run,range(len(P)),chunksize=1),key=lambda x:x[0])
     pack_file([((P[i][0],P[i][1],P[i][-1]),v,t,n,c) for i,v,t,n,c in R_],'stone_hero.bin'); json.dump({k:dict(parent=p,pos=list(w)) for k,(p,w) in J.items()},open('stone_bones.json','w')); print('faces',sum(len(x[2]) for x in R_))
