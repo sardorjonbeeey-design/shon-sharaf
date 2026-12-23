@@ -106,7 +106,7 @@ def grin(line=(.006,.022,.13),white=(.95,.97,1.),gap=(.16,.27,.62)):
 def limbs(s):
     c=lambda a,b,r1,r2:(lambda p:cap(p,(s*a[0],a[1],a[2]),(s*b[0],b[1],b[2]),r1,r2)); e=lambda q,r:(lambda p:ell(p,(s*q[0],q[1],q[2]),r)); k=SG[s]
     return [('upper'+k,'arm'+k,[c((.9,3.0,0),(1.1,2.68,0),.19,.255),e((1.03,2.78,.06),(.24,.27,.27))]),('fore'+k,'fore'+k,[c((1.1,2.72,0),(1.31,2.22,.04),.27,.23),e((1.18,2.52,.0),(.31,.36,.32))]),
-     ('thigh'+k,'leg'+k,[c((.35,1.95,0),(.39,1.24,.03),.25,.265),e((.375,1.6,.06),(.262,.46,.32))]),('shin'+k,'shin'+k,[c((.39,1.24,.03),(.42,.0,-.06),.262,.236),e((.41,.9,-.11),(.3,.37,.31)),e((.39,1.2,.13),(.21,.21,.2))])]
+     ('thigh'+k,'leg'+k,[c((.385,1.4,.02),(.39,1.24,.03),.265,.265),e((.38,1.38,.05),(.265,.3,.31))]),('shin'+k,'shin'+k,[c((.39,1.24,.03),(.42,.0,-.06),.262,.236),e((.41,.9,-.11),(.3,.37,.31)),e((.39,1.2,.13),(.21,.21,.2))])]
 def block(a,b,w,t,c,g):
     """chamfered block from a to b (half width w across, half thickness t) as cutting planes"""
     a,b=np.array(a,float),np.array(b,float); L=np.linalg.norm(b-a); u=(b-a)/L; z=np.array([0,0,1.]) if abs(u[2])<.7 else np.array([0,1.,0]); k=np.cross(u,z); k/=np.linalg.norm(k); z=np.cross(k,u); m=(a+b)/2; A=[(u,L/2+t*.8),(k,t),(z,w)]; N,o=[],[]
@@ -187,7 +187,7 @@ class Skin(Facets):
     edge=.0055; lift=.1; line=(.3,.72,1.)
     def exact(s,tone):
         v,t,n,c=Facets.exact(s,tone)
-        for _ in range(2):
+        for _ in range(3):
             a,b,d=t.T; e=np.vstack([np.c_[a,b],np.c_[b,d],np.c_[d,a]]); u,i=np.unique(np.sort(e,1),axis=0,return_inverse=True); i=i.reshape(-1); m=len(t); k=len(v); ab,bd,da=i[:m]+k,i[m:2*m]+k,i[2*m:]+k; h=lambda x:np.vstack([x,(x[u[:,0]]+x[u[:,1]])/2]); v,n,c=h(v),h(n),h(c); t=np.vstack([np.c_[a,ab,da],np.c_[ab,b,bd],np.c_[da,bd,d],np.c_[ab,bd,da]])
         E=np.eye(3,dtype=F)*.01; gr=lambda q:(lambda w:w/(ln(w)[:,None]+1e-9))(np.stack([face(q+e)-face(q-e) for e in E],-1)); v=v.astype(F); f0=face(v)
         for _ in range(4): v=(v-gr(v)*(face(v)-.06*f0)[:,None]).astype(F)

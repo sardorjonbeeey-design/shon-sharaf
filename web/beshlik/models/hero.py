@@ -12,7 +12,7 @@ m1=lambda p: np.stack([-np.abs(p[:,0]),p[:,1],p[:,2]],-1).astype(F)       # fold
 # ---------- shirt: one cloth, body and sleeves
 OP=V(-1.6,3.2,0); ON=V(-.52,-.854,0)
 def core(p):
-    d=smin(ell(p,(0,3.42,.04),(1.27,.88,.82)),ell(p,(0,2.72,.2),(1.13,.78,.92)),.35); d=smin(d,ell(p,(0,3.66,-.32),(.98,.62,.62)),.3); d=smin(d,ell(p,(0,2.6,-.2),(1.0,.62,.72)),.3); d=smin(d,ell(m1(p),(-.48,3.5,.42),(.56,.42,.52)),.22); return smin(d,cap(m1(p),(-.7,3.8,0),(-.95,3.8,0),.45),.3)
+    d=smin(ell(p,(0,3.42,.04),(1.27,.88,.82)),ell(p,(0,2.74,.3),(1.13,.78,1.02)),.35); d=smin(d,ell(p,(0,3.62,-.4),(1.0,.66,.68)),.3); d=smin(d,ell(p,(0,2.6,-.2),(1.0,.62,.72)),.3); d=smin(d,ell(m1(p),(-.48,3.5,.42),(.56,.42,.52)),.22); return smin(d,cap(m1(p),(-.7,3.8,0),(-.95,3.8,0),.45),.3)
 def slv(p): return cone(m1(p),(-1.05,3.82,0),(-1.68,3.06,0),.54,.68)
 def torso(p,cut=None):
     b=slv(p); d=smin(core(p),b if cut is None else smax(b,cut,.03),.14)
@@ -187,8 +187,8 @@ def flash(s):
 def leather(f,v,n): ao,e=shade(f,v,n); return np.outer((.42+.58*ao)*(1-.15*np.clip(-e*1.5,0,1)),(.68,.72,.9))
 sc=lambda f:(lambda p:f(p)*BK)
 ROCKC=lambda f,v,n: rock(f,v,n)
-P=[('shirt','shirt',shirt,(-2.35,2.2,-1.15),(2.35,4.5,1.25),.022,22000,cloth((.007,.05,.5)),'cloth'),('cuffs','shirt',cuff,(-2.5,2.6,-.85),(2.5,3.8,.85),.017,9000,cloth((.72,.75,.9)),'cloth'),('collar','shirt',collar,(-.9,3.6,-1.1),(.9,4.5,1.25),.014,7000,cloth((.72,.75,.9)),'cloth'),
- ('one','shirt',one,(-.4,2.7,-1.15),(.4,3.75,1.25),.011,5000,cloth((.72,.75,.9)),'cloth'),('shorts','shorts',shorts,(-1.45,1.35,-1.),(1.45,2.7,1.),.02,16000,cloth((.72,.75,.9)),'cloth'),('stripes','shorts',stripes,(-1.45,1.35,-.1),(1.45,2.7,.95),.013,5000,cloth((.007,.05,.5)),'cloth'),
+P=[('shirt','shirt',shirt,(-2.35,2.2,-1.25),(2.35,4.5,1.5),.022,22000,cloth((.007,.05,.5)),'cloth'),('cuffs','shirt',cuff,(-2.5,2.6,-.85),(2.5,3.8,.85),.017,9000,cloth((.72,.75,.9)),'cloth'),('collar','shirt',collar,(-.9,3.6,-1.25),(.9,4.5,1.4),.014,7000,cloth((.72,.75,.9)),'cloth'),
+ ('one','shirt',one,(-.4,2.7,-1.25),(.4,3.75,1.5),.011,5000,cloth((.72,.75,.9)),'cloth'),('shorts','shorts',shorts,(-1.45,1.35,-1.),(1.45,2.7,1.),.02,16000,cloth((.72,.75,.9)),'cloth'),('stripes','shorts',stripes,(-1.45,1.35,-.1),(1.45,2.7,.95),.013,5000,cloth((.007,.05,.5)),'cloth'),
  ('skull','head',head,(-.75,3.8,-.5),(.75,5.35,1.),.013,26000,rock,'rock')]
 for s,k in((-1,'R'),(1,'L')):
     a=lambda lo,hi:((min(s*lo[0],s*hi[0]),lo[1],lo[2]),(max(s*lo[0],s*hi[0]),hi[1],hi[2]))
