@@ -125,7 +125,17 @@ def shard(base,tip,w,seed,flat_=.8,belly=.36):
     """long crystal: widest near the base, sharp at the tip"""
     g=np.random.default_rng(seed); a,b=np.array(base,float),np.array(tip,float); L=np.linalg.norm(b-a); u=(b-a)/L; e=np.cross(u,[.13,.21,1.]); e/=np.linalg.norm(e); f=np.cross(u,e); n=6; A=np.arange(n)*2*np.pi/n+g.uniform(0,1)+g.uniform(-.2,.2,n)
     R=np.cos(A)[:,None]*e+np.sin(A)[:,None]*f*flat_; R/=np.linalg.norm(R,axis=1)[:,None]; W=w*g.uniform(.82,1.12,n)*np.where(np.abs(np.sin(A))>.6,flat_,1); m=a+u*L*belly
+    A2=A+np.pi/n; R2=np.cos(A2)[:,None]*e+np.sin(A2)[:,None]*f*flat_; R2/=np.linalg.norm(R2,axis=1)[:,None]; k=R2@np.stack([e,f],1); R=np.vstack([R,R2]); W=np.r_[W,np.sqrt((k[:,0]*w)**2+(k[:,1]*w*flat_)**2)*g.uniform(.98,1.1,n)]; n*=2      # slivers along the edges
     T=R*(L*(1-belly))+u*W[:,None]; T/=np.linalg.norm(T,axis=1)[:,None]; D=R*(L*belly)-u*W[:,None]*.55; D/=np.linalg.norm(D,axis=1)[:,None]; N=np.vstack([T,D]); o=np.r_[(T@b),((m+R*W[:,None])*D).sum(1)]; return N.astype(F),o.astype(F),g.uniform(0,1,2*n).astype(F)
+def leaf(base,tip,w,seed,out=(0,0,1),flat_=.55,belly=.42):
+    """broad crystal blade: pointed root, wide belly, sharp tip, ridge facing `out`"""
+    g=np.random.default_rng(seed); a,b=np.array(base,float),np.array(tip,float); L=np.linalg.norm(b-a); u=(b-a)/L; f=np.array(out,float); f-=f@u*u; f/=np.linalg.norm(f); e=np.cross(u,f); N,o=[],[]
+    def ring(A,cut):
+        for t in A:
+            t+=g.uniform(-.13,.13); r=np.sin(t)*e+np.cos(t)*f; h=np.hypot(w*np.sin(t),w*flat_*np.cos(t))*g.uniform(.92,1.06); k=belly+g.uniform(-.09,.09)
+            if cut: n=r+u*g.uniform(-.12,.2); n/=np.linalg.norm(n); N.append(n); o.append((a+u*L*k+r*h*.93)@n); continue
+            n=r*L*(1-k)+u*h; n/=np.linalg.norm(n); N.append(n); o.append(n@b); n=r*L*k-u*h; n/=np.linalg.norm(n); N.append(n); o.append(n@a)
+    ring([.55,-.55,1.35,-1.35,2.4,-2.4],False); ring([.05],True); N,o=np.array(N),np.array(o); return N.astype(F),o.astype(F),g.uniform(0,1,len(o)).astype(F)
 class Gem:
     """union of convex cut shapes; second result = random tone of the facet you touch"""
     def __init__(s,polys,clip=None): s.q=polys; s.clip=clip

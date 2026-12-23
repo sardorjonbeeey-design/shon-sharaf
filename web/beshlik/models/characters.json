@@ -1,2 +1,49 @@
-{"ice":{"title":"Ice","ru":"Лёд","skin":"ice","rough":0.16,"power":["Freeze","Заморозка"],"about":"The Ice footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and freeze moves.",
-"floor":"#12389a","ring":[0.3,1.7,5.0],"hull":[0.15,0.8,2.6],"rim":"0.16,0.45,1.0","haze":"30,100,255","bits":[0.1,0.42,0.95],"ball":[[0.4,0.66,0.95],[0.015,0.12,0.55],[0.08,0.32,0.8]]}}
+{
+"ice": {
+"title": "Ice",
+"ru": "Лёд",
+"skin": "ice",
+"rough": 0.16,
+"power": [
+"Freeze",
+"Заморозка"
+],
+"about": "The Ice footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and freeze moves.",
+"floor": "#12389a",
+"ring": [
+0.3,
+1.7,
+5.0
+],
+"hull": [
+0.15,
+0.8,
+2.6
+],
+"rim": "0.16,0.45,1.0",
+"haze": "30,100,255",
+"bits": [
+0.1,
+0.42,
+0.95
+],
+"ball": [
+[
+0.4,
+0.66,
+0.95
+],
+[
+0.015,
+0.12,
+0.55
+],
+[
+0.08,
+0.32,
+0.8
+]
+],
+"mist": "70,130,255"
+}
+}

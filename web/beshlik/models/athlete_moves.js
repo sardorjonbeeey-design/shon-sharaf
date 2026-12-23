@@ -7,7 +7,7 @@ const blend=(A,B,k)=>{const o={};for(const n of new Set([...Object.keys(A),...Ob
 const run=(a,p=1)=>{const o={y:.07*Math.abs(s(a))*p-.03*p,hips:[.12*p,.16*s(a)*p,0],chest:[.12*p,-.36*s(a)*p,0],head:[-.18*p,.2*s(a)*p,0]};
   for(const[S,q]of[['R',0],['L',PI]]){const w=s(a+q),v=c(a+q),lift=Math.max(0,v);o['leg'+S]=[(-.85*w-.12)*p,0,0];o['shin'+S]=[(.2+1.35*lift+.25*Math.max(0,-w))*p,0,0];o['boot'+S]=[(-.1+.4*Math.max(0,-w)*(1-lift))*p,0,0];const g=S==='R'?-1:1;o['arm'+S]=[.9*w*p,0,g*(.05+.1*p)];o['fore'+S]=[(-1.25-.25*w)*p,0,0]}return o};
 export const MOVES={
- picture:t=>{const b=.015*s(t*2),[a,k]=leg(2.15-.03-(BALL*2+.5-.0),.42),a0=.0; return {y:-.03+b*.4,hips:[-.03,-.2,.05],chest:[.06+b,.12,-.07],head:[.05+b,.12+.05*s(t*.7),-.2],
+ picture:t=>{const b=.015*s(t*2),[a,k]=leg(2.15-.03-(BALL*2+.5-.0),.42),a0=.0; return {y:-.03+b*.4,hips:[-.03,-.2,.05],chest:[.06+b,.12,-.07],head:[.03+b,.2+.05*s(t*.7),-.27],
   legR:[a+.03,-.25,-.24],shinR:[k,0,0],bootR:[-(a+k)-.04,0,-.1],legL:[.02,.42,.1],shinL:[.05,0,-.02],bootL:[-.04,0,-.12],armR:[-.16+b,0,-.2],foreR:[-.75,.5,.85],fistR:[-.2,0,.1],armL:[.1-b,0,.04],foreL:[-.42,0,-.28],fistL:[-.1,0,0],ball:[-.6,BALL,.62]}},
  run:t=>{const a=t*10;return {...run(a),ball:[-.05,BALL,1.45+.22*s(a*.5)]}},
  kick:t=>{const bx=-.42,z0=1.05; let o; if(t<.55){o={...blend(run(t*11+.6),{hips:[-.1,.35,0],chest:[-.14,.5,0],head:[.16,-.4,0],armL:[-.9,0,.9],foreL:[-.2,0,0],armR:[.8,0,-.5],foreR:[-.4,0,0],legR:[1.0,0,-.1],shinR:[1.6,0,0],bootR:[.5,0,0],legL:[-.35,0,.05],shinL:[.3,0,0],bootL:[.05,0,0],y:-.06},ss(.3,.52,t))};o.z=-1.1*(1-ss(0,.5,t))}
