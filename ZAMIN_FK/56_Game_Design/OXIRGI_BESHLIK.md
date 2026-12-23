@@ -45,3 +45,19 @@ Joining posts got far more response than watching results ("write your position"
 - Too few friends join: bots fill places, solo play works.
 - Cheating: results calculated on the server.
 - Too complex: launch with 3 cards only.
+
+## Language (decided 2026-12-23)
+Game UI: **English + Russian** only for now. Instagram content stays Uzbek. All UI text goes in language files, never inside images.
+
+| # | EN | RU |
+|---|---|---|
+| 1 | Ice | Лёд |
+| 2 | Fire | Огонь |
+| 3 | Stone | Камень |
+| 4 | Lightning | Молния |
+| 5 | Water | Вода |
+| 6 | Wind | Ветер |
+| 7 | Sand | Песок |
+| 8 | Shadow | Тень |
+| 9 | Tree | Дерево |
+| 10 | Iron | Железо |
