@@ -201,14 +201,14 @@ tosh.P=P; tosh.LO=V(-3,-.1,-1.4); tosh.SHP=(121,109,62)
 import os
 LITE=float(os.environ.get('LITE',1))                 # LITE=.055 hero.py 2.2 -> light match version, stone_lite.bin
 def run(i):
-    if hasattr(P[i][2],'exact'): v,t,nn,c=P[i][2].exact(P[i][7]); return i,v,t,nn,np.c_[c*(tosh.contact(v,nn)[:,None]**V(.6,.5,.4)),np.ones(len(v))]   # cut gems: exact flat facets
+    if hasattr(P[i][2],'exact'): v,t,nn,c=P[i][2].exact(P[i][7]); return i,v,t,nn,np.c_[c if P[i][8] in('glow','arc','veil') else c*(tosh.contact(v,nn)[:,None]**V(.6,.5,.4)),np.ones(len(v))]   # cut gems: exact flat facets
     n,g,f,lo,hi,h,k,col,m=P[i]; v,t,nn=mesh(f,lo,hi,h*tosh.S,max(200,int(k*LITE))); c=np.clip(col(f,v,nn),0,1); a=c[:,3] if c.shape[1]==4 else np.ones(len(c)); c=c[:,:3]
     if g=='shirt': u=np.clip((core(v.astype(F))-SLV[0])/SLV[1],0,1)*(np.abs(v[:,0])>SLV[2]); a=(u*u*(3-2*u))**2
     if n.startswith('boot'):                                        # smooth mesh normals: clean creases
         w_=np.cross(v[t[:,1]]-v[t[:,0]],v[t[:,2]]-v[t[:,0]]); nn=np.zeros_like(v)
         for q in range(3): np.add.at(nn,t[:,q],w_)
         nn/=np.maximum(ln(nn),1e-12)[:,None]
-    if m not in('eye','pupil') and not n.startswith(('open','thigh')): c=c*(tosh.contact(v,nn)[:,None]**V(.85,.8,.7))
+    if m not in('eye','pupil') and not n.startswith(('open','thigh','shin')): c=c*(tosh.contact(v,nn)[:,None]**V(.85,.8,.7))
     return i,v,t,nn,np.c_[c,a]
 def pack_file(L,path):
     import gzip

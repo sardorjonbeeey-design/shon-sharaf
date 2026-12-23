@@ -4,7 +4,7 @@ from flow import *
 import athlete as A; A.EX,A.EA,A.EB,A.BY,A.BS=.4,.27,.29,4.63,.12
 PX=pixels(527,302,.30); W0,W1,W2=V(.16,.62,.64),V(.52,.93,.90),V(.86,1.,.98)
 def mint(f,v,n):
-    ao,e=shade(f,v,n); t=np.clip(.5+.35*n[:,1]+.3*noise(v*V(1,.5,1),2.,6)+.45*np.clip(e,-1,1),0,1)[:,None]; c=np.where(t<.5,W0+(W1-W0)*2*t,W1+(W2-W1)*(2*t-1)); return c*np.clip(.4+.7*ao,0,1)[:,None]
+    ao,e=shade(f,v,n); t=np.clip(.5+.35*n[:,1]+.3*noise(v*V(1,.5,1),2.,6)+.45*np.clip(e,-1,1),0,1)[:,None]; c=np.where(t<.5,W0+(W1-W0)*2*t,W1+(W2-W1)*(2*t-1)); return c*np.clip(.62+.45*ao,0,1)[:,None]
 def pt(x,y,z): a,b=PX(x,y); return (a,b,z)
 def T_(P_,w,z0,z1,**k): n=len(P_)-1; return Tongue([pt(x,y,z0+(z1-z0)*i/n) for i,(x,y) in enumerate(P_)],w,n=26,**k)
 H=[T_([(590,200),(470,115),(350,90),(250,130),(195,150),(178,108),(205,74),(262,68)],.36,.1,.0),T_([(560,210),(430,175),(320,205),(250,252),(200,240),(190,206),(236,204)],.31,.3,.15),T_([(470,240),(380,262),(325,305),(280,312),(262,290),(285,276)],.22,.45,.2),
@@ -15,10 +15,11 @@ def back():
     L=[]
     for x,y,w,l,b in [(-.62,4.95,.42,1.,.35),(-.2,5.1,.46,1.15,.5),(.25,5.05,.46,1.1,.4),(.66,4.9,.4,.95,.3),(-.55,4.5,.4,.95,.1),(0,4.6,.46,1.1,.15),(.55,4.45,.4,.9,.05),(-.35,4.15,.32,.75,-.1),(.35,4.12,.32,.7,-.12)]: L.append(Tongue([(x*.7,y,-.3),(x*1.05-.05,y+b*.5,-.95*l),(x*1.15+.08,y+b*.35,-1.35*l),(x*1.2-.08,y+b+.2,-1.8*l)],w,n=20))
     return L
-TW=H+back()
+TW=H+back(); HS=hairs(H,np.random.default_rng(3),3,.27)
 def head(p):
     x=np.abs(p[:,0]); d=smax(ell(p,(0,4.74,-.18),(.98,.76,.8)),-np.maximum(np.maximum(x-.74,p[:,1]-4.88),.02-p[:,2]),.15)
-    for q in TW: d=smin(d,q(p)[0],.12)
+    for q in TW: d=smin(d,far(q,p),.12)
+    for q in HS: d=smin(d,far(q,p),.03)
     keep=np.maximum(np.maximum(x-.68,p[:,1]-4.78),.05-p[:,2]); return smin(face(p),smax(d+.006*np.sin(p[:,0]*13+9*p[:,1]+4*np.sin(p[:,1]*3)),-keep,.1),.05)
 LN=(.004,.03,.07); F_=features((.02,.55,.30),LN,dict(pup=(.0,.1,.07),line=LN,sh=((.35,.62,.7),(.6,.85,.9))),dict(line=(.01,.12,.2),gap=(.25,.5,.6)))
 P=kit('9')+[F_[0],F_[3]]
@@ -38,4 +39,8 @@ v,t,c=join([ribbon([(.47*np.sin(q),3.68+.05*np.cos(q),.05+.47*np.cos(q)) for q i
 P.append(('scarf','chest',Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w:None,'wind'))
 def ring(r,y,tl,a0,a1,w): return ribbon([(r*np.cos(q),y+tl*np.sin(q+.6),r*.75*np.sin(q)) for q in np.linspace(a0,a1,12)],[.01,w,w*1.1,.01],V(.25,.85,.7),(0,1,0),.01,50)
 v,t,c=join([ring(1.75,1.15,.22,2.2,5.6,.13),ring(1.95,.75,-.25,-1.2,2.3,.12),ring(1.6,.45,.2,3.4,6.4,.1)]); P.append(('gusts','hips',Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w:None,'veil'))
+# ---------- streams of air wound round arms and legs
+def coil(name,bone,s,A,B_,r0,r1,turns,ph,w):
+    n=40; q=np.linspace(0,1,n); a=ph+turns*2*np.pi*q; r=r0+(r1-r0)*q; A,B_=np.array(A,float),np.array(B_,float); P_=(A+(B_-A)*q[:,None]+np.stack([r*np.cos(a),0*a,r*1.1*np.sin(a)],1))*V(s,1,1); v,t,c=tube(P_,w*np.sin(np.pi*np.clip(q,.02,.98))**.6,V(.74,1.,.97),9); P.append((name,bone,Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w_:None,'wind'))
+for s in(-1,1): k=SG[s]; coil('coilS'+k,'shin'+k,s,(.40,1.2,.04),(.42,.48,-.07),.25,.27,1.5,.6,.085); coil('coilT'+k,'shin'+k,s,(.40,1.12,.04),(.42,.55,-.07),.24,.26,1.2,3.6,.06); coil('coilA'+k,'fore'+k,s,(1.14,2.68,0),(1.32,2.2,.04),.24,.21,1.2,1.,.07)
 if __name__=='__main__': build('wind',P)

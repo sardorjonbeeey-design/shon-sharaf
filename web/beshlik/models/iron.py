@@ -23,15 +23,17 @@ def ears(p): q=np.stack([np.abs(p[:,0]),p[:,1]-4.42,p[:,2]+.02],1); r=np.sqrt(q[
 P.append(('ears','head',ears,(-1.2,4.05,-.4),(1.2,4.8,.36),.0135,12000,LIGHT,'steel'))
 def brows(p):
     """two steel bars, angry"""
-    q=np.stack([np.abs(p[:,0])-.33,p[:,1]-4.67,p[:,2]-.66],1); c,s=np.cos(.36),np.sin(.36); q=np.stack([q[:,0]*c+q[:,1]*s,-q[:,0]*s+q[:,1]*c,q[:,2]],1).astype(F); return box(q,(0,0,0),(.27,.068,.1),.03)
+    q=np.stack([np.abs(p[:,0])-.33,p[:,1]-4.67,p[:,2]-.66],1); c,s=np.cos(.36),np.sin(.36); q=np.stack([q[:,0]*c+q[:,1]*s,-q[:,0]*s+q[:,1]*c,q[:,2]],1).astype(F); return box(q,(0,0,0),(.235,.068,.1),.03)
 P.append(('brows','head',brows,(-.8,4.4,.45),(.8,5.,.85),.0115,6000,steelc(S0*.6,S1*.72),'steel'))
 P.append(painted(lambda x:4.045-.55*x*x-.02*x,lambda x:4.015-.62*x*x-.02*x,lambda x,y,m:np.tile(V(.03,.04,.07),(len(x),1)),.36))
 def mag(p):
     """horseshoe standing on the head"""
-    x,y,z=p[:,0]-.04,p[:,1]-5.52,p[:,2]+.02; r=np.sqrt(x*x+y*y); arc=np.where(y<0,np.abs(r-.52),np.abs(np.abs(x)-.52)); q=np.stack([arc-.19,np.abs(z)-.19],1); d=ln(np.maximum(q+.05,0))+np.minimum(q.max(1)+.05,0)-.05; return smax(d,y-.72,.03)
+    x,y,z=p[:,0]-.04,p[:,1]-5.62,p[:,2]+.02; r=np.sqrt(x*x+y*y); arc=np.where(y<0,np.abs(r-.60),np.abs(np.abs(x)-.60)); q=np.stack([arc-.235,np.abs(z)-.235],1); d=ln(np.maximum(q+.05,0))+np.minimum(q.max(1)+.05,0)-.05; return smax(d,y-.78,.03)
 def magc(f,v,n):
-    ao,e=shade(f,v,n); y=v[:,1]-5.52; s=((y>.34)|((np.abs(v[:,0]-.04)<.12)&(y<0))); c=np.where(s[:,None],V(.55,.6,.72),V(.72,.025,.02)); c=np.where((np.abs(y-.34)<.012)[:,None],V(.12,.02,.03),c); return c*np.clip(.45+.65*ao,0,1)[:,None]*(1+.25*np.clip(e,-1,1))[:,None]
-P.append(('magnet','head',mag,(-.8,4.75,-.35),(.9,6.35,.35),.0135,20000,magc,'boot'))
+    ao,e=shade(f,v,n); y=v[:,1]-5.62; s=((y>.36)|((np.abs(v[:,0]-.04)<.12)&(y<0))); c=np.where(s[:,None],V(.55,.6,.72),V(.72,.025,.02)); c=np.where((np.abs(y-.36)<.014)[:,None],V(.12,.02,.03),c); return c*np.clip(.45+.65*ao,0,1)[:,None]*(1+.25*np.clip(e,-1,1))[:,None]
+def part_(k): return lambda p:smax(mag(p),dict(tip=.365-(p[:,1]-5.62),mid=np.maximum(np.abs(p[:,0]-.04)-.13,p[:,1]-5.3),red=np.maximum(p[:,1]-5.62-.36,np.minimum(.135-np.abs(p[:,0]-.04),5.3-p[:,1])))[k],.012)
+def paintc(c): return lambda f,v,n:(lambda ao,e:np.outer(np.clip(.45+.65*ao,0,1)*(1+.25*np.clip(e,-1,1)),c))(*shade(f,v,n))
+for k,c,m in(('tip',(.55,.6,.72),'steel'),('mid',(.45,.5,.62),'steel'),('red',(.72,.025,.02),'boot')): P.append(('mag'+k,'head',part_(k),(-.95,4.7,-.36),(1.05,6.5,.34),.0125,12000,paintc(V(*c)),m))
 put_(P,'neck','chest',lambda p:np.minimum(cap(p,(0,3.35,-.02),(0,3.95,0),.3,.3),smax(np.sqrt(p[:,0]**2+p[:,2]**2)-.36,np.abs(p[:,1]-3.68)-.05,.02)),.014,4000,DARK,'steel',0,((-.5,2.9,-.5),(.5,4.4,.5)))
 # ---------- limbs: dark joints inside bright riveted bands
 def cylb(p,a,b,r0,r1,w=0.):
@@ -60,7 +62,7 @@ for s in(-1,1):
     put_(P,'shin'+k,'shin'+k,M(plates([lambda p:cylb(p,*kb,.345,.33),lambda p:np.minimum(cylb(p,(.394,1.13,.02),(.396,1.06,.02),.365,.365),cylb(p,(.404,.84,.0),(.406,.77,.0),.35,.35)),studs(*kb,.335,9)])),.0115,12000,LIGHT,'steel',s)
     put_(P,'ankle'+k,'boot'+k,M(lambda p:cap(p,(.42,.3,-.055),(.415,.47,-.05),.25,.24)),.0125,2000,DARK,'steel',s)
 # ---------- the wide build: shoulders +45%, hips +22%, deeper chest; the head keeps its shape
-HEAD={i for i,q in enumerate(P) if q[1]=='head'}; LX=[0,.55,1.2,1.9,2.4,3.1,3.6,3.8]; WX=[1.12,1.15,1.2,1.2,1.24,1.36,1.32,1.2]; WZ=[1.08,1.1,1.16,1.2,1.24,1.34,1.25,1.1]
+HEAD={i for i,q in enumerate(P) if q[1]=='head'}; LX=[0,.55,1.2,1.9,2.4,3.1,3.6,3.8]; WX=[1.15,1.18,1.26,1.27,1.42,1.62,1.5,1.2]; WZ=[1.12,1.15,1.24,1.3,1.38,1.46,1.3,1.1]
 def wide(v): v=np.array(v,F); y=v[...,1].copy(); v[...,0]*=np.interp(y,LX,WX).astype(F); v[...,2]*=np.interp(y,LX,WZ).astype(F); return v
 def run3(i): r=hero.run(i); q=np.array(r[1],F); q=A.longer(q) if i in HEAD else A.longer(wide(q)); return (r[0],q,*r[2:])
 if __name__=='__main__':

@@ -33,6 +33,17 @@ def limb(B,seed):
         for x,g in zip(B,G): a=smin(a,x(p),.06); b=smin(b,g(p),.04)
         return a*.5+b*.5
     return f
+def far(q,p):
+    """strand distance that stays out of the way when it is not near (keeps the crevice shading honest)"""
+    t=q(p)[0]; return np.where(t>.195,9.,t).astype(F)
+def hairs(T,g,n=2,w=.3,out=.62):
+    """thin strands riding on top of thick ones"""
+    o=[]
+    for q in T:
+        c=q.c; d=np.gradient(c,axis=0); d/=np.linalg.norm(d,axis=1)[:,None]+1e-6; r=q.r.max(); x=np.linspace(0,1,len(c))[:,None]
+        for i in range(n):
+            a=g.uniform(-.9,.9) if n<3 else -.95+1.9*i/(n-1); e=np.cross(d,[0,0,1.]); e/=np.linalg.norm(e,axis=1)[:,None]+1e-6; f=np.cross(e,d); f*=np.where(f[:,2:]<0,-1,1); p=c+(e*np.sin(a)+f*np.cos(a))*(q.r*out)[:,None]+e*(.05*np.sin(x*7+g.uniform(0,6))*x); ext=(p[-1]-p[-3])*g.uniform(.4,1.6); p=np.vstack([p[::3],p[-1]+ext]); o.append(Tongue(p,r*w*g.uniform(.8,1.25),n=20))
+    return o
 # ---------- ready meshes: no field, exact triangles
 class Raw:
     """triangles made directly: v, t, colour; normals from the faces (flat) or averaged"""
@@ -71,12 +82,12 @@ def ribbon(P_,w,col,up=(0,1,0),th=.02,n=60):
     return v,np.array(t),col
 def leafmesh(base,tip,w,out,col,g,fold=.35,bend=.25):
     """pointed leaf: folded along the middle rib, faceted"""
-    a,b=np.array(base,float),np.array(tip,float); u=b-a; L=np.linalg.norm(u); u/=L; f=np.array(out,float); f-=f@u*u; f/=np.linalg.norm(f)+1e-9; e=np.cross(u,f); X=[0,.28,.62,1.]; W=[.12,.92,.82,0.]; v=[];c=[]
+    a,b=np.array(base,float),np.array(tip,float); u=b-a; L=np.linalg.norm(u); u/=L; f=np.array(out,float); f-=f@u*u; f/=np.linalg.norm(f)+1e-9; e=np.cross(u,f); X=[0,.16,.45,.78,1.]; W=[.25,.8,1.,.68,0.]; v=[];c=[]
     for x,q in zip(X,W):
         m=a+u*L*x+f*L*bend*(4*x*(1-x))*.5
-        for s in(-1,0,1): v.append(m+e*s*w*q-f*(fold*w*abs(s)*q)); c.append(np.array(col)*(1.12 if s else .8)*(.72+.5*x)*g.uniform(.92,1.08))
+        for s in(-1,0,1): v.append(m+e*s*w*q-f*(fold*w*abs(s)*q)); c.append(np.array(col)*(1.12 if s else .8)*(.36+.85*x)*g.uniform(.92,1.08))
     t=[]
-    for i in range(3):
+    for i in range(4):
         for j in(0,1): p=i*3+j; t+=[(p,p+1,p+3),(p+1,p+4,p+3)]
     v=np.array(v); k=len(v); v=np.vstack([v,v-f*.035]); c=np.array(c); c=np.vstack([c,c*.45]); t=np.array(t); return v,np.vstack([t,t[:,::-1]+k]),c
 # ---------- outlines drawn in picture pixels
@@ -94,6 +105,23 @@ def slab(V_,z,th,bev=.07,slope=0.):
     """outline cut out of a plate at depth z, edges bevelled; slope leans it back with height"""
     def f(p): q=z+slope*(p[:,1]-V_[0][1]) if slope else z; d=sdpoly(p[:,0],p[:,1],V_); h=np.abs(p[:,2]-q)-th; return np.maximum(np.maximum(d,h),(d+h+bev)*.707)
     return f
+def earclip(P_):
+    P_=[np.array(q,float) for q in P_]; ix=list(range(len(P_))); cr=lambda a,b,c:(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]); T_=[]
+    while len(ix)>3:
+        for k in range(len(ix)):
+            i,j,l=ix[k-1],ix[k],ix[(k+1)%len(ix)]; a,b,c=P_[i],P_[j],P_[l]
+            if cr(a,b,c)<=1e-9: continue
+            if any(cr(a,b,P_[m])>=0 and cr(b,c,P_[m])>=0 and cr(c,a,P_[m])>=0 for m in ix if m not in(i,j,l)): continue
+            T_.append((i,j,l)); ix.pop(k); break
+        else: break
+    return T_+[tuple(ix)]
+def prism(P_,z,th,inset,slope,col,edge):
+    """crisp plate from an outline: bright flat faces, bevelled rim"""
+    P_=np.array(P_,float); a=np.sum(P_[:,0]*np.roll(P_[:,1],-1)-np.roll(P_[:,0],-1)*P_[:,1]); P_=P_ if a>0 else P_[::-1]; n=len(P_); e=np.roll(P_,-1,0)-P_; e/=np.linalg.norm(e,axis=1)[:,None]; q=np.stack([-e[:,1],e[:,0]],1); b=q+np.roll(q,1,0); b/=np.maximum((b*np.roll(q,1,0)).sum(1),.45)[:,None]; I=P_+b*inset; T_=earclip(P_); y0=P_[:,1].min(); Z=lambda Q:z+slope*(Q[:,1]-y0)
+    L=[np.c_[I,Z(I)+th],np.c_[P_,Z(P_)+th*.2],np.c_[P_,Z(P_)-th*.2],np.c_[I,Z(I)-th]]; v=np.vstack(L); c=np.vstack([np.tile(k,(n,1)) for k in(col,edge,edge,col)]); t=[tuple(x) for x in T_]+[(i+3*n,l+3*n,j+3*n) for i,j,l in T_]
+    for k in range(3):
+        for i in range(n): j=(i+1)%n; t+=[(k*n+j,k*n+i,(k+1)*n+i),(k*n+j,(k+1)*n+i,(k+1)*n+j)]
+    return v,np.array(t),c
 # ---------- hands
 HC=np.array([1.4,1.97,.03])
 def openhand(s,curl=.25,spread=.3,tip=.8,r=.098,L=.36,claw=False,nf=4):

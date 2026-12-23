@@ -1,32 +1,33 @@
 #!/usr/bin/env python3
 """Tree (Daraxt / Дерево), number 4: carved wood, a crown of leaves with apples, vines round arms and legs -> tree_hero.bin"""
 from flow import *
-import athlete as A; A.EX,A.EA,A.EB,A.BY,A.BS=.37,.265,.28,4.6,.42
+import athlete as A; A.EX,A.EA,A.EB,A.BY,A.BS=.38,.285,.3,4.62,.42
 PX=pixels(505,312,.33); B0,B1,B2=V(.13,.045,.014),V(.42,.175,.058),V(.72,.36,.15); g=np.random.default_rng(12)
 def wood(f,v,n):
     ao,e=shade(f,v,n); t=np.clip(.5+.25*n[:,1]+.3*noise(v*V(2,.5,2),2.6,6)+.5*np.clip(e,-1,1),0,1)[:,None]; c=np.where(t<.5,B0+(B1-B0)*2*t,B1+(B2-B1)*(2*t-1)); return c*np.clip(.3+.8*ao,0,1)[:,None]
 def smooth_wood(f,v,n):
     """face: paler planed wood with grain lines running up the brow"""
-    ao,e=shade(f,v,n); gr=np.sin(v[:,0]*34+5*noise(v,2.2,3)+2.5*np.sin(v[:,1]*3)); t=np.clip(.72+.14*gr*np.clip((v[:,1]-4.35)*2+.25,.15,1)+.15*noise(v,2.,8),0,1)[:,None]; return (B0+(B2*1.12-B0)*t)*np.clip(.35+.75*ao,0,1)[:,None]
+    ao,e=shade(f,v,n); gr=np.sin(v[:,0]*34+5*noise(v,2.2,3)+2.5*np.sin(v[:,1]*3)); t=np.clip(.72+.14*gr*np.clip((v[:,1]-4.35)*2+.25,.15,1)+.15*noise(v,2.,8),0,1)[:,None]; return (B0+(B2*1.12-B0)*t)*np.clip(.62+.45*ao,0,1)[:,None]
 DK=(.022,.009,.005); P=kit('4')+features((.05,.5,.03),DK,dict(pup=(.0,.07,.01),line=DK,sh=((.45,.4,.4),(.72,.74,.72)),hi=(.85,1.,.8)))[:3]
 def smirk(x,y,m):
     st=lambda d,e=.006:np.clip(.5-d/(2*e),0,1)[:,None]; c=np.tile(V(.95,.93,.88),(len(x),1)); q=1-st(m+.018); return c*(1-q)+V(.05,.016,.007)*q
 P.append(painted(lambda x:3.985+.05*x+.38*x*x,lambda x:3.925+.05*x+.72*(x-.12)**2,smirk,.36))
-P.append(('skull','head',lambda p:smin(face(p),ell(p,(0,4.6,-.25),(.86,.68,.7)),.1),(-1.1,3.3,-1.1),(1.1,5.5,1.),.014,34000,smooth_wood,'bark2'))
+P.append(('skull','head',lambda p:smin(face(p),ell(p,(0,4.6,-.12),(.97,.70,.72)),.1),(-1.1,3.3,-1.1),(1.1,5.5,1.),.014,34000,smooth_wood,'bark2'))
 # ---------- crown: a dark bush with rows of broad leaves laid over it like tiles
 CC,CR=np.array([-.03,4.95,-.22]),np.array([1.78,1.24,1.36])
 def open_(q): return q[2]>.12 and abs(q[0])<.80 and q[1]<5.0-.10*abs(q[0])
-L=[]; N=230
+L=[]; N=170
 for i in range(N):
     y=1-2*(i+.5)/N; a=i*2.39996; h=np.sqrt(1-y*y); d=np.array([h*np.sin(a),y,h*np.cos(a)]); q=CC+CR*d*(.93+.1*g.uniform())
     if y<-.72: continue
     if open_(q): continue
-    o=d/CR; o/=np.linalg.norm(o); down=np.array([d[0]*.9,-.55 if y<.6 else -.25,d[2]*.9])+g.normal(size=3)*.25; down-=o*(down@o); down/=np.linalg.norm(down); l=.78*g.uniform(.85,1.2); s=q-down*l*.35; k=np.clip(.55+.5*y+.2*g.normal(),0,1); col=V(.03,.17,.012)*(1-k)+V(.17,.50,.03)*k
+    o=d/CR; o/=np.linalg.norm(o); down=np.array([d[0]*.9,-.55 if y<.6 else -.25,d[2]*.9])+g.normal(size=3)*.25; down-=o*(down@o); down/=np.linalg.norm(down); l=.92*g.uniform(.85,1.2); s=q-down*l*.35; k=np.clip(.55+.5*y+.2*g.normal(),0,1); col=V(.022,.13,.012)*(1-k)+V(.14,.42,.03)*k
     tip=s+down*l+o*.16
     if open_(tip): continue
-    L.append(leafmesh(s,tip,.37*g.uniform(.9,1.15),o,col,g,.3,.35))
+    L.append(leafmesh(s,tip,.40*g.uniform(.9,1.15),o,col,g,.3,.35))
 # fringe over the forehead and fan at the edges, traced from the art
-for x,y,z,x2,y2,w in [(-.5,5.35,.72,-.62,4.86,.24),(-.12,5.42,.86,-.18,4.93,.27),(.28,5.4,.84,.32,4.9,.27),(.62,5.25,.7,.78,4.72,.24),(-.8,5.05,.55,-.98,4.45,.24),(.9,4.95,.52,1.05,4.4,.23)]: L.append(leafmesh((x,y,z),(x2,y2,z+.02),w,(x*.3,.3,1),V(.13,.42,.018),g,.3,.35))
+for i,x in enumerate(np.linspace(-.92,.92,10)):
+    k=np.sqrt(max(.05,1-(x/CR[0])**2-((5.12-CC[1])/CR[1])**2)); z=CC[2]+CR[2]*k+.03; dy=.44+.10*(i%2)+.22*abs(x)**2; L.append(leafmesh((x,5.32,z-.1),(x*1.08,5.32-dy-.12,z+.03),.27,(x*.3,.25,1),(V(.10,.34,.018) if i%2 else V(.15,.45,.025)),g,.3,.25))
 for s in(-1,1):
     for y,z,r in((4.4,.15,1.55),(4.12,.05,1.4),(4.68,.1,1.68),(4.3,-.35,1.5),(4.0,-.3,1.25)): L.append(leafmesh((s*(r-.35),y+.12,z),(s*(r+.28),y-.24,z),.32,(0,.6,1),V(.10,.36,.015)*g.uniform(.8,1.3),g,.3,.2))
 v,t,c=join(L); P.append(('leaves','head',Raw(v,t,c,True),(0,0,0),(1,1,1),.01,0,lambda t_,w:None,'leafy'))
