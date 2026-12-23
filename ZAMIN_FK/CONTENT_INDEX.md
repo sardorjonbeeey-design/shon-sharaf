@@ -114,3 +114,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/echki/index.html` — «Echki qochdi», phone runner (one file, three.js r128 from cdnjs). Same course for everyone each day (Tashkent date); scores are local/screenshot only, no server leaderboard. Not announced; prize not decided.
 - `../web/kuch/mock.html` — «Tug‘ma kuch» 5v5 board-football concept, screen mockups only (`node shoot.js <outdir>`); no playable game yet.
 - `56_Game_Design/OXIRGI_BESHLIK.md` — full 5v5 game design (working name «Oxirgi beshlik»), not built.
+- `../web/beshlik/mock.html` — «Oxirgi beshlik» 5 iPhone 16 screen mockups (`node shoot.js <outdir>`).
