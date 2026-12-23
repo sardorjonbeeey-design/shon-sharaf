@@ -48,6 +48,7 @@
 },
 "fire": {
 "title": "Fire",
+"zoom": 0.92,
 "ru": "Огонь",
 "skin": "fire",
 "rough": 0.6,
