@@ -13,7 +13,7 @@ export function makeRig(leg=LEG){const B={},root=new T.Group();
 function weigh(g,b){const cl=g.attributes.color;const p=g.attributes.position,n=p.count,I=new Uint8Array(n*4),W=new Float32Array(n*4);
   for(let i=0;i<n;i++){const x=p.getX(i),y=p.getY(i),s=x<0?'R':'L',ax=Math.abs(x); let a,w=0,c;
     if(b==='shirt'){const q=Math.sqrt(cl.getW(i)); if(q<.004){c='chest';a='hips';w=ss(2.75+UPY,2.3+UPY,y)*.35}else if(q<.5){c='chest';a='sho'+s;w=q*2}else{c='sho'+s;a='arm'+s;w=q*2-1}}
-    else if(b==='pants'){c='hips';a='leg'+s;w=ss(2.27,1.8,y)*ss(.0,.16,ax)}
+    else if(b==='pants'){c='hips';a='leg'+s;w=ss(2.27,1.8,y)*ss(.0,.08,ax)}
     else if(b==='shorts'){c='hips';a='leg'+s;w=ss(2.3,1.8,y)*ss(.0,.22,ax)} else {c=b;a=b}
     I.set([id(c),id(a),0,0],i*4);W.set([1-w,w,0,0],i*4)}
   g.setAttribute('skinIndex',new T.BufferAttribute(I,4));g.setAttribute('skinWeight',new T.BufferAttribute(W,4));return g}
