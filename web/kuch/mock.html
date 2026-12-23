@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="uz"><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:390px;height:844px;overflow:hidden;font-family:Montserrat,Inter,system-ui,sans-serif;color:#fff;background:radial-gradient(circle at 50% 30%,#1F4FB8,#081638 75%);position:relative}
+@font-face{font-family:Montserrat;font-weight:900;src:url(../city/assets/fonts/Montserrat_900Black.ttf)}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 18px 8px;font-weight:900}
+.sc{font-size:40px}.tm{font-size:12px;opacity:.8;text-align:center}.tm b{display:block;font-size:17px;opacity:1}
+h2{text-align:center;font-size:21px;font-weight:900;padding:8px 14px;height:64px}h2 small{display:block;font-size:13px;font-weight:600;opacity:.8;margin-top:4px}
+svg{display:block;margin:0 auto}
+.card{margin:14px 16px 0;background:#fff;color:#10245c;border-radius:20px;padding:14px 16px;font-size:14px;line-height:1.4;box-shadow:0 10px 30px #0006}
+.card b{font-size:17px;font-weight:900}
+.btn{position:absolute;left:16px;right:16px;bottom:24px;background:#ffd23f;color:#10245c;border-radius:16px;padding:17px;text-align:center;font-weight:900;font-size:19px}
+</style><body><div id="a"></div><script>
+const n=+location.hash.slice(1)||1,W=50,U='#2f7bff',E='#ef4b4b';
+const P=(x,y)=>[x*W+25,y*W+25];
+function piece(x,y,team,ic,glow){const[a,b]=P(x,y);return `<g transform="translate(${a},${b})">${glow?`<circle r="27" fill="${glow}" opacity=".45"/><circle r="23" fill="none" stroke="${glow}" stroke-width="3"/>`:''}<ellipse cy="15" rx="17" ry="6" fill="#0005"/><path d="M-16 14 Q-14 -2 -6 -3 L6 -3 Q14 -2 16 14Z" fill="${team}" stroke="#fff" stroke-width="2"/><circle cy="-9" r="10" fill="${team}" stroke="#fff" stroke-width="2"/>${ic?`<text y="9" font-size="14" text-anchor="middle">${ic}</text>`:''}</g>`}
+const ball=(x,y,dx=14,dy=10)=>{const[a,b]=P(x,y);return `<text x="${a+dx}" y="${b+dy+6}" font-size="20" text-anchor="middle">⚽</text>`};
+function crack(x,y,hole){const[a,b]=P(x,y);return hole?`<ellipse cx="${a}" cy="${b}" rx="19" ry="17" fill="#06101f" stroke="#3b2a15" stroke-width="4"/>`:`<path d="M${a-18} ${b-12}l12 9-5 8 13 6 3 9M${a-6} ${b-3}l15-9 8 3" stroke="#0b3d1e" stroke-width="2.5" fill="none"/>`}
+const dot=(x,y)=>{const[a,b]=P(x,y);return `<rect x="${a-22}" y="${b-22}" width="44" height="44" rx="10" fill="#ffd23f55" stroke="#ffd23f" stroke-width="3"/>`};
+const arrow=(p,q,c,d)=>{const[a,b]=P(...p),[e,f]=P(...q);return `<path d="M${a} ${b}Q${(a+e)/2+(d||0)} ${(b+f)/2} ${e} ${f}" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 9" marker-end="url(#h)"/>`};
+function board(inner){let s='';for(let y=0;y<9;y++)for(let x=0;x<7;x++)s+=`<rect x="${x*W}" y="${y*W}" width="50" height="50" fill="${(x+y)%2?'#2e9e4f':'#36ad59'}"/>`;
+return `<svg width="362" height="476" viewBox="-6 -12 362 474"><defs><marker id="h" markerWidth="4" markerHeight="4" refX="2" refY="2" orient="auto"><path d="M0 0L4 2L0 4Z" fill="#ffd23f"/></marker></defs><rect x="-4" y="-4" width="358" height="458" rx="6" fill="#fff"/>${s}<g stroke="#ffffffaa" stroke-width="2" fill="none"><path d="M0 225H350"/><circle cx="175" cy="225" r="50"/></g><rect x="100" y="-12" width="150" height="9" fill="#ffd23f"/><rect x="100" y="453" width="150" height="9" fill="#ffd23f"/>${inner}</svg>`}
+const head=(s,t,sub)=>`<header><div class="tm"><b>SIZ</b>ko‘k</div><div class="sc">${s}</div><div class="tm"><b>RAQIB</b>qizil</div></header><h2>${t}<small>${sub}</small></h2>`;
+const foe=(l)=>l.map(p=>piece(p[0],p[1],E,p[2])).join('');
+let h;
+if(n==1)h=head('0 : 0','Hamma bir xil boshlaydi','Kuchni yurishingiz yaratadi')+board([1,3,5].map(x=>piece(x,6,U)).join('')+piece(2,7,U)+piece(4,7,U)+foe([[1,2],[3,2],[5,2],[2,1],[4,1]])+ball(3,6,20,-14)+dot(3,5)+dot(2,5)+dot(4,5))+`<div class="card"><b>Sizning navbatingiz</b><br>Donani tanlang va katakka bosing.</div><div class="btn">YURISH</div>`;
+if(n==2)h=head('0 : 0','🚀 RAKETA tayyor!','3 marta oldinga yugurdi')+board(crack(1,6)+crack(1,5)+crack(1,4)+piece(1,3,U,'🚀','#ffd23f')+piece(3,6,U)+piece(5,5,U)+piece(2,7,U,'🪨')+piece(4,7,U)+foe([[2,2],[3,4],[5,2],[2,1],[4,1]])+arrow([1,3],[1,0],'#ffd23f')+ball(1,3))+`<div class="card"><b>🚀 Raketa</b><br>Bir yurishda 3 katak uchadi.</div><div class="btn">UCHIRISH</div>`;
+if(n==3)h=head('1 : 0','Kuchni pas bilan bering','Maydon esa yorilib boryapti')+board(crack(1,5,1)+crack(2,4)+crack(4,5,1)+crack(5,4)+crack(3,3)+piece(1,6,U,'🧙','#c38bff')+piece(5,2,U,'','#c38bff')+piece(3,5,U,'👻')+piece(2,7,U,'🪨')+piece(4,7,U)+foe([[2,5],[3,4],[4,3,'🥷'],[2,1],[4,1]])+arrow([1,6],[5,2],'#ffd23f',-150)+ball(1,6))+`<div class="card"><b>🧙 → 🧍 Sehrli pas</b><br>Kuch sherigingizga o‘tadi, o‘zingiz oddiy donaga aylanasiz.</div><div class="btn">PAS BERISH</div>`;
+if(n==4)h=`<div style="text-align:center;padding-top:110px;font-weight:900"><div style="font-size:92px">⚽</div><div style="font-size:74px;color:#ffd23f">GOL!</div><div style="font-size:44px;margin-top:8px">2 : 1</div><div style="font-size:20px;margin-top:6px">SIZ G‘ALABA QOZONDINGIZ</div></div><div class="card" style="margin-top:36px"><b>Sizning jamoangiz</b><br><br>🚀 Raketa · 🪨 Qoya · 🧙 Sehrgar<br>👻 Arvoh · 🥷 O‘g‘ri<br><br>Har o‘yinda boshqacha jamoa chiqadi.</div><div class="btn" style="bottom:96px">NATIJANI ULASHISH</div><div class="btn" style="background:#fff">YANA O‘YNASH</div>`;
+a.innerHTML=h;
+</script></body></html>
