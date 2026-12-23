@@ -9,11 +9,11 @@ const run=(a,p=1)=>{const o={y:.07*Math.abs(s(a))*p-.03*p,hips:[.12*p,.16*s(a)*p
 export const MOVES={
  stand:t=>{const b=.015*s(t*1.8);return{hips:[0,0,0],chest:[.03+b,0,0],head:[-.03-b,0,0],armR:[.06,0,-.08],armL:[.06,0,.08],foreR:[-.5,.25,.1],foreL:[-.5,-.25,-.1],legR:[-.1,-.22,-.1],legL:[-.1,.22,.1],shinR:[.14,0,0],shinL:[.14,0,0],bootR:[-.07,0,.1],bootL:[-.07,0,-.1],y:-.015}},
  // one foot on the ball, hips and shoulders tipped, chest turned: legs solved so both feet stay put
- picture:t=>{const b=.015*s(t*2);return{y:0.001,hips:[-.05,.06,-.13],chest:[-.04+b,.3,-.1],head:[.08-b,-.08+.05*s(t*.7),-.02],
+ picture:t=>{const b=.015*s(t*2);return{y:0.001,hips:[-.05,.06,-.13],chest:[-.04+b,.3,.05],head:[.08-b,-.08+.05*s(t*.7),-.02],
   legR:[-1.348,-0.143,-0.558],shinR:[1.865,0,0],bootR:[-0.362,0.126,0.033],legL:[-0.077,0.296,0.313],shinL:[0.063,0,0],bootL:[0.039,0.122,-0.149],
   armR:[.2+b,0,-.5],foreR:[-.42,.25,.42],fistR:[-.15,0,.1],armL:[.22-b,0,.34],foreL:[-.6,0,-.2],fistL:[-.1,0,0],ball:[-.8,BALL,.6]}},
  // feet planted wide, leaning in
- wide:t=>{const b=.015*s(t*2);return{y:-0.231,hips:[-.02,.06,-.1],chest:[.02+b,.24,-.1],head:[.06-b,-.05+.05*s(t*.7),-.03],legR:[-0.381,-0.417,-0.203],shinR:[0.138,0,0],bootR:[0.306,0.069,0.137],legL:[-0.243,0.141,0.501],shinL:[0.628,0,0],bootL:[-0.276,0.217,-0.318]}},
+ wide:t=>{const b=.015*s(t*2);return{y:-0.231,hips:[-.02,.06,-.1],chest:[.02+b,.24,.03],head:[.06-b,-.05+.05*s(t*.7),-.03],legR:[-0.381,-0.417,-0.203],shinR:[0.138,0,0],bootR:[0.306,0.069,0.137],legL:[-0.243,0.141,0.501],shinL:[0.628,0,0],bootL:[-0.276,0.217,-0.318]}},
  run:t=>{const a=t*10;return {...run(a),ball:[-.05,BALL,1.95+.22*s(a*.5)]}},
  kick:t=>{const bx=-.42,z0=1.22; let o; if(t<.55){o={...blend(run(t*11+.6),{hips:[-.1,.35,0],chest:[-.14,.5,0],head:[.16,-.4,0],armL:[-.9,0,.9],foreL:[-.2,0,0],armR:[.8,0,-.5],foreR:[-.4,0,0],legR:[1.0,0,-.1],shinR:[1.6,0,0],bootR:[.5,0,0],legL:[-.35,0,.05],shinL:[.3,0,0],bootL:[.05,0,0],y:-.06},ss(.3,.52,t))};o.z=-1.1*(1-ss(0,.5,t))}
   else{const k=ss(.55,.72,t),e=ss(1.15,1.7,t);o=blend(blend({hips:[-.1,.35,0],chest:[-.14,.5,0],head:[.16,-.4,0],armL:[-.9,0,.9],armR:[.8,0,-.5],legR:[1.0,0,-.1],shinR:[1.6,0,0],bootR:[.5,0,0],legL:[-.35,0,.05],shinL:[.3,0,0],y:-.06},{hips:[-.16,-.3,0],chest:[.22,-.45,0],head:[-.05,.4,0],armL:[.9,0,.5],foreL:[-.3,0,0],armR:[-.9,0,-.7],foreR:[-.5,0,0],legR:[-1.5,0,.12],shinR:[.12,0,0],bootR:[.55,0,0],legL:[.12,0,.06],shinL:[.1,0,0],bootL:[.28,0,0],y:.07},k),{},e)}

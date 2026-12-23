@@ -31,7 +31,7 @@ def grains(L,n,sp):
     o=[]
     for _ in range(n): c=np.array(L[int(g.integers(len(L)))])+g.normal(size=3)*sp; r=.012+.03*g.uniform()**2; v=np.array([[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]])*r+c; o.append((v,[(0,2,4),(2,1,4),(1,3,4),(3,0,4),(2,0,5),(1,2,5),(3,1,5),(0,3,5)],W*g.uniform(.7,1.25)))
     return o
-sw=[swirl(1.55,1.35,.65,2.3,6.6,.085),swirl(1.35,.95,.35,4.9,8.6,.07)]; v,t,c=join(sw+grains(np.vstack([q[0] for q in sw]),220,.09)); P.append(('swirl','hips',Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w_:None,'sand'))
-v,t,c=join([swirl(1.0,2.35,2.9,-1.0,1.3,.07)]+grains([(.9,2.5,.1),(1.3,2.6,0),(1.2,2.9,-.2)],60,.12)); P.append(('trail','chest',Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w_:None,'sand'))
-v,t,c=join(grains([(-1.05,1.8,.0),(-.95,1.65,.1),(-.85,1.5,-.05),(-.7,1.4,.1)],110,.07)); P.append(('spill','fistR',Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w_:None,'sand'))
+sw=[swirl(1.6,1.75,1.25,2.2,6.9,.10)]; v,t,c=join(sw+grains(np.vstack([q[0] for q in sw]),220,.09)); P.append(('swirl','hips',Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w_:None,'sand'))
+
+v,t,c=join(grains([(-1.25,1.9,.35),(-1.5,1.75,.2),(-1.65,1.95,.1),(-1.2,1.6,.2)],46,.16)); P.append(('spill','fistR',Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w_:None,'sand'))
 if __name__=='__main__': build('sand',P)
