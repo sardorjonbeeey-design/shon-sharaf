@@ -3,3 +3,5 @@ tosh*.html
 __pycache__/
 stone_body.glb
 stone_body.html
+stone_hero.glb
+stone_hero.html
