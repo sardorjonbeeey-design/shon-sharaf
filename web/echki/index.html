@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Echki qochdi — ZAMIN FK</title>
+<meta name="claude:search" content="A 3D endless runner for phones in Uzbek: a goat runs off with the ball through a small town. Swipe to change lane, jump and slide, collect golden balls, and share your score. Everyone gets the same course each day.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#7cc4ff;font-family:system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;color:#fff}
+canvas{display:block}
+#hud{position:fixed;top:12px;left:14px;right:14px;display:flex;justify-content:space-between;font-weight:900;font-size:22px;text-shadow:0 2px 6px #0007}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:24px;text-align:center;background:linear-gradient(#0b1f5299,#1F4FB8ee)}
+.ov[hidden]{display:none}
+h1{font-size:44px;line-height:1;font-weight:900}
+p{font-size:16px;max-width:330px;line-height:1.4}
+input{font:700 18px system-ui;padding:12px;border-radius:12px;border:0;width:260px;text-align:center;user-select:text;-webkit-user-select:text}
+button{font:900 20px system-ui;padding:15px;border-radius:14px;border:0;width:260px;background:#ffd23f;color:#132a63}
+button.s{background:#fff}
+#big{font-size:72px;font-weight:900}
+</style></head><body>
+<div id="hud"><span id="sc">0 m</span><span id="co">⚽ 0</span></div>
+<div class="ov" id="start">
+<h1>ECHKI<br>QOCHDI!</h1>
+<p>Echki to‘pni olib qochdi. Suring: ⬅️ ➡️ yo‘l, ⬆️ sakrash, ⬇️ sirpanish.</p>
+<p>Bugun hamma uchun bir xil yo‘l. Eng uzoqqa kim boradi?</p>
+<input id="nm" maxlength="30" placeholder="@instagram nomingiz" autocomplete="off">
+<button id="go">O‘YNASH</button>
+</div>
+<div class="ov" id="over" hidden>
+<p id="who"></p><div id="big"></div><p id="det"></p>
+<button id="again">YANA</button>
+<button class="s" id="copy">NATIJANI NUSXALASH</button>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $=id=>document.getElementById(id), T=THREE, LANE=2.2;
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
+$('nm').value=store.get('echki_nm')||'';
+const day=new Date(Date.now()+5*3600e3).toISOString().slice(0,10); // Tashkent
+
+const R=new T.WebGLRenderer({antialias:true});R.setPixelRatio(Math.min(devicePixelRatio,2));document.body.prepend(R.domElement);
+const S=new T.Scene();S.background=new T.Color(0x7cc4ff);S.fog=new T.Fog(0x7cc4ff,35,85);
+const C=new T.PerspectiveCamera(65,1,.1,120);
+S.add(new T.HemisphereLight(0xffffff,0x557744,.85));const sun=new T.DirectionalLight(0xfff2cc,.7);sun.position.set(5,10,6);S.add(sun);
+function resize(){R.setSize(innerWidth,innerHeight);C.aspect=innerWidth/innerHeight;C.fov=C.aspect<.7?72:60;C.updateProjectionMatrix()}
+addEventListener('resize',resize);resize();
+
+const mats={},M=c=>mats[c]||(mats[c]=new T.MeshLambertMaterial({color:c}));
+const boxG=new T.BoxGeometry(1,1,1);
+function box(g,c,w,h,d,x,y,z){const m=new T.Mesh(boxG,M(c));m.scale.set(w,h,d);m.position.set(x,y,z);g.add(m);return m}
+function ball(c,r){return new T.Mesh(new T.IcosahedronGeometry(r,1),M(c))}
+
+// ground
+box(S,0x5aa845,60,.2,140,0,-.2,-50);box(S,0xc9a875,7.2,.2,140,0,-.1,-50);
+const stripes=[];for(let i=0;i<30;i++)for(const x of[-1.1,1.1])stripes.push(box(S,0xe9d3a3,.12,.02,1.6,x,.02,-i*4));
+// town scenery
+const houses=[];for(let i=0;i<24;i++){const g=new T.Group(),s=i%2?1:-1;
+ const h=1.8+(i*7%5)*.45;box(g,[0xf4ead2,0xe9b98a,0xd8e4ef,0xf2d06b][i%4],3,h,3,0,h/2,0);
+ box(g,[0x1F4FB8,0xb8432f][i%3?0:1],3.4,.35,3.4,0,h+.15,0);box(g,0x35507a,.05,.8,.7,-s*1.52,1.2,0);
+ box(g,0x6b4a2a,.3,1.4,.3,-s*2,.7,2.4);const t=ball(0x2f7d32,.9);t.position.set(-s*2,1.9,2.4);g.add(t);
+ g.position.set(s*7.2,0,-Math.floor(i/2)*7);S.add(g);houses.push(g)}
+
+// goat
+const goat=new T.Group(),body=new T.Group();goat.add(body);S.add(goat);
+box(body,0xf5f1e8,.8,.65,1.2,0,.85,0);box(body,0xf5f1e8,.5,.5,.55,0,1.4,-.72);box(body,0xe8c9b0,.34,.26,.25,0,1.3,-1.08);
+box(body,0x1F4FB8,.56,.16,.6,0,1.13,-.68);box(body,0x1F4FB8,.14,.4,.08,.22,.95,-.95);
+for(const x of[-.17,.17]){box(body,0x222222,.08,.08,.04,x,1.5,-1.01);const h=box(body,0x8a6b45,.09,.4,.09,x,1.82,-.62);h.rotation.x=.6;box(body,0xf5f1e8,.3,.08,.14,x*2.1,1.52,-.62)}
+box(body,0x8a6b45,.08,.22,.08,0,1.05,-1.1);box(body,0xf5f1e8,.14,.14,.3,0,1.15,.7);
+const legs=[[-.26,-.42],[.26,-.42],[-.26,.42],[.26,.42]].map(([x,z])=>{const p=new T.Group();p.position.set(x,.6,z);box(p,0xf5f1e8,.18,.5,.18,0,-.25,0);box(p,0x333333,.2,.12,.2,0,-.54,0);body.add(p);return p});
+const fb=ball(0xffffff,.26);fb.position.set(.72,.28,-1.25);goat.add(fb);
+for(let i=0;i<6;i++){const d=ball(0x1F4FB8,.09),a=i*Math.PI/3;d.position.set(Math.cos(a)*.21,Math.sin(a*2)*.12,Math.sin(a)*.21);fb.add(d)}
+
+// obstacles: 0 cart (change lane), 1 fence (jump), 2 banner (slide)
+function obstacle(t){const g=new T.Group();
+ if(t==0){box(g,0x8d5a2b,1.7,1.3,1.3,0,.95,0);box(g,0xf2a93b,1.4,.6,1,0,1.85,0);for(const x of[-.7,.7])box(g,0x222222,.25,.6,.6,x,.3,.3)}
+ if(t==1){for(const x of[-.8,.8])box(g,0x6b4a2a,.16,.9,.16,x,.45,0);box(g,0xd9483b,1.8,.22,.16,0,.75,0);box(g,0xffffff,1.8,.18,.14,0,.4,0)}
+ if(t==2){for(const x of[-.95,.95])box(g,0x666666,.12,2.6,.12,x,1.3,0);box(g,0x1F4FB8,1.9,1.1,.14,0,1.85,0);box(g,0xffffff,1.9,.14,.16,0,1.85,0)}
+ return g}
+const coinG=new T.SphereGeometry(.3,12,8);
+
+let rnd,items=[],next,dist,coins,speed,lane,y,vy,slide,state='menu',acc=0,last=0;
+function seed(str){let h=2166136261;for(const c of str)h=Math.imul(h^c.charCodeAt(0),16777619)>>>0;return()=>{h=h+0x6D2B79F5>>>0;let t=Math.imul(h^h>>>15,1|h);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
+function add(mesh,l,d,type,h){mesh.position.set((l-1)*LANE,h||0,-200);S.add(mesh);items.push({m:mesh,l,d,type})}
+// every row leaves at least one lane fully free, so the course is always passable
+function spawn(){while(next<dist+80){const free=Math.floor(rnd()*3);
+ for(let l=0;l<3;l++)if(l!=free&&rnd()<.72){const t=Math.floor(rnd()*3);add(obstacle(t),l,next,t)}
+ if(rnd()<.6)for(let i=1;i<4;i++)add(new T.Mesh(coinG,M(0xffcc00)),free,next+i*1.8,3,.9);
+ next+=11+rnd()*4}}
+function reset(){items.forEach(o=>S.remove(o.m));items=[];rnd=seed('zfk'+day);next=28;dist=0;coins=0;speed=11;lane=1;y=0;vy=0;slide=0;acc=0;goat.position.set(0,0,0);body.rotation.set(0,0,0);spawn()}
+
+let ac;function beep(f,d,t){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.type=t||'square';o.frequency.value=f;g.gain.setValueAtTime(.08,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+function act(a){if(state!='run')return;
+ if(a=='L'&&lane>0)lane--;if(a=='R'&&lane<2)lane++;
+ if(a=='U'&&y==0){vy=9.5;slide=0;beep(420,.15,'triangle')}
+ if(a=='D'){slide=.7;if(y>0)vy=-14}}
+function step(dt){
+ speed=Math.min(26,11+dist/55);dist+=speed*dt;
+ goat.position.x+=((lane-1)*LANE-goat.position.x)*Math.min(1,dt*14);
+ vy-=28*dt;y=Math.max(0,y+vy*dt);if(y==0&&vy<0)vy=0;
+ slide=Math.max(0,slide-dt);
+ spawn();
+ for(let i=items.length-1;i>=0;i--){const o=items[i],z=dist-o.d;o.m.position.z=z;
+  if(z>6){S.remove(o.m);items.splice(i,1);continue}
+  if(Math.abs(z)<.8&&Math.abs(goat.position.x-(o.l-1)*LANE)<1.1){
+   if(o.type==3){if(y<1.4){coins++;beep(988,.1,'sine');S.remove(o.m);items.splice(i,1)}}
+   else if(o.type==0||(o.type==1&&y<.75)||(o.type==2&&slide==0))return end()}}}
+function end(){state='over';beep(120,.5,'sawtooth');
+ const score=Math.floor(dist)+coins*10,key='echki_best_'+day,best=Math.max(score,+store.get(key)||0);store.set(key,best);
+ $('who').textContent=$('nm').value||'Natijangiz';$('big').textContent=score;
+ $('det').textContent=`${Math.floor(dist)} m + ${coins} to‘p · bugungi rekord: ${best}`;
+ $('copy').textContent='NATIJANI NUSXALASH';$('over').dataset.t=`Echki qochdi (${day}): ${score} ball ${$('nm').value}. Meni yut!`;
+ setTimeout(()=>$('over').hidden=false,500)}
+function start(){store.set('echki_nm',$('nm').value);$('nm').blur();$('start').hidden=$('over').hidden=true;reset();state='run';beep(660,.2)}
+$('go').onclick=$('again').onclick=start;
+$('copy').onclick=()=>{const t=$('over').dataset.t;Promise.resolve().then(()=>navigator.clipboard.writeText(t)).then(()=>$('copy').textContent='NUSXALANDI ✓').catch(()=>$('det').textContent=t)};
+
+let p=null;
+addEventListener('pointerdown',e=>p=[e.clientX,e.clientY]);
+addEventListener('pointermove',e=>{if(!p)return;const dx=e.clientX-p[0],dy=e.clientY-p[1];if(Math.max(Math.abs(dx),Math.abs(dy))<28)return;act(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'));p=null});
+addEventListener('pointerup',()=>p=null);
+addEventListener('keydown',e=>{const a={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D'}[e.key];if(a)act(a)});
+
+function frame(t){requestAnimationFrame(frame);acc+=Math.min(.1,(t-last)/1000||0);last=t;
+ while(acc>=1/60){acc-=1/60;if(state=='run')step(1/60)}
+ const run=state=='run',s=t/1000;
+ legs.forEach((l,i)=>l.rotation.x=run&&y==0?Math.sin(s*speed*1.3+(i==0||i==3?0:Math.PI))*.8:0);
+ goat.position.y=y;body.scale.y=slide>0?.55:1;fb.rotation.x-=run?.25:0;fb.visible=true;
+ stripes.forEach((m,i)=>m.position.z=((-Math.floor(i/2)*4+dist)%120+120)%120-114);
+ houses.forEach((g,i)=>g.position.z=((-Math.floor(i/2)*7+dist)%84+84)%84-74);
+ items.forEach(o=>{if(o.type==3)o.m.rotation.y=s*3});
+ if(state=='menu'){C.position.set(2.6,2.4,-4.2);C.lookAt(0,.6,0)}else{C.position.set(goat.position.x*.6,4.1,6);C.lookAt(goat.position.x*.6,1,-6)}
+ $('sc').textContent=Math.floor(dist||0)+' m';$('co').textContent='⚽ '+(coins||0);
+ R.render(S,C)}
+reset();requestAnimationFrame(frame);
+window.__g={act,get:()=>({state,dist,lane,y,items:items.map(o=>({l:o.l,z:dist-o.d,type:o.type}))})};
+</script></body></html>
