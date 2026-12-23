@@ -133,3 +133,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/models/fire.py` (Fire: flame hair traced from the locked art, colours sampled from it) + `athlete_build.sh <dir> fire` → **Fire 3D** (Pose/Run/Kick/Blaze, EN+RU), check sheets `fire_hero_sheet.jpg`, `fire_hair.jpg`.
 - `../web/beshlik/models/athlete_body.py` + `body_build.sh <dir> athlete` → raw body and skeleton shared by Ice and Fire (Stand/Picture/Run/Kick), sheet `athlete_body_sheet.jpg`.
 - `../web/beshlik/models/three_turnaround.jpg` — Stone, Ice, Fire standing neutral: front, back, left, right.
+- `../web/beshlik/models/pose_compare.jpg` — Fire and Ice: locked picture beside the 3D Pose.

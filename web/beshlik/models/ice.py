@@ -13,7 +13,7 @@ def hair():
      ((.4,4.7,.0),(.55,5.42,-1.4),.4,(.5,1,0)),((.42,4.4,-.2),(.66,4.66,-1.5),.36,(1,.5,-.5)),((.35,4.15,-.3),(.45,3.85,-1.15),.28,(.7,0,-1)),((.2,4.85,.3),(.3,5.9,-.95),.36,(.3,1,.3))]:
         for s in(-1,1): H.append((np.array(a)*V(s,1,1),np.array(b)*V(s,1,1)+g.normal(size=3)*V(.07,.13,.08),w*g.uniform(.93,1.06),np.array(f)*V(s,1,1)))
     g=Facets([leaf(a,b,w,300+i,f) for i,(a,b,w,f) in enumerate(H)]); g.edge=.007; g.lift=.05; g.line=(.5,.84,1.); return g
-def skull(): return Skin(gems([face0],[58],21,jit=.09,sink=.022).q)
+def skull(): return Skin(gems([face0,lambda p:ell(p,*BUMPS[0]),lambda p:ell(p,*BUMPS[3])],[58,11,12],21,jit=.09,sink=.012).q)
 def ear(s):
     """smooth round ear with a hollow, standing a little forward of the hair"""
     def f(p):
