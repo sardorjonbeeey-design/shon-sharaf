@@ -37,7 +37,7 @@ PX=.00341; X=lambda x:(x-350)*PX; Y=lambda y:4.11+(660-y)*PX
 def headfit():
     global h,front,EY,MO
     # ---- head: skull, ears, eyes, brows, teeth, mouth
-    h=box(RAW('bald'),(-.95,4.11,None),(.95,6.16,None)); zc=np.median(h.v[np.abs(h.v[:,1]-4.3)<.05][:,2]); h.v[:,2]-=zc+.02; h.smooth(2)
+    h=box(simp(RAW('bald').tidy(),320000),(-.95,4.11,None),(.95,6.16,None)); zc=np.median(h.v[np.abs(h.v[:,1]-4.3)<.05][:,2]); h.v[:,2]-=zc+.02; h.smooth(2)
     def front(x,y,r=.05,q=.97):
         """how far forward the face is at x,y"""
         t=front.t; out=[]; 
@@ -45,37 +45,45 @@ def headfit():
         return np.array(out)
     ff=h.v[:,2]>.15; front.t=cKDTree(h.v[ff][:,:2]); front.z=h.v[ff][:,2]
     EY=(X(462),Y(384)); MO=(0,Y(505))
+def fit(m,sel,a,b,c):
+    """smooth surface through the selected points: returns c as a quadratic function of a,b (robust against bumps)"""
+    P=m.v[sel]; F=lambda x,y:np.stack([np.ones_like(x),x,y,x*x,x*y,y*y],-1); A=F(P[:,a],P[:,b]); t=np.abs(P[:,c]) if a!=0 else P[:,c]; w=np.ones(len(P))
+    for _ in range(12): k=np.linalg.lstsq(A*w[:,None],t*w,rcond=None)[0]; e=np.abs(A@k-t); w=1/np.sqrt(np.maximum(e,.004))
+    return lambda x,y:F(np.asarray(x,'f8'),np.asarray(y,'f8'))@k
 def head():
     global h
-    headfit()
-    zs=lambda x,y:np.nan_to_num(front(x,y,.16,.9),nan=.5)
-    # ears come off as their own pieces along a clean line
-    ex=np.abs(h.v[:,0])-(.735+.0*h.v[:,1]); reg=np.maximum(np.maximum(Y(480)-h.v[:,1],h.v[:,1]-Y(318)),.72-np.abs(h.v[:,0])); 
-    hd,_e=cut(h,np.where(reg<.0,ex,-np.maximum(np.abs(reg),.002)))
+    headfit(); zs=lambda x,y:np.nan_to_num(front(x,y,.16,.9),nan=.5)
+    v=h.v; ax=np.abs(v[:,0]); fr=(v[:,2]>.1)
+    # back of the skull: polish away small bumps, face and ears stay
+    er=np.hypot((v[:,1]-4.985)/.34,(v[:,2]+.495)/.30); h.smooth(60,.5,-.51,keep=(v[:,2]>.12)|((er<1.25)&(ax>.6))); v=h.v
+    nd_=np.linalg.norm(v-[0,4.80,front(0,4.80)[0]-.03],axis=1); h.smooth(140,.5,-.40,keep=nd_>.105); v=h.v
+    # ears: everything that stands out of the side of the skull
+    fx=fit(h,(er>1.08)&(er<1.6)&(ax>.6),1,2,0) if 0 else None
+    sel=(er>1.05)&(er<1.6)&(ax>.55); P=v[sel]; A=lambda y,z:np.stack([np.ones_like(y),y,z,y*y,y*z,z*z],-1); k=np.linalg.lstsq(A(P[:,1],P[:,2]),np.abs(P[:,0]),rcond=None)[0]; sk=A(v[:,1],v[:,2])@k
+    ear,hd=cut(h,np.maximum((er-1.03)*.3,sk+.014-ax))
     for sg,s in((-1,'R'),(1,'L')):
-        q=M(_e.v,_e.f[(_e.v[_e.f][:,:,0].mean(1)*sg)>0]).tidy(); u,t=skin(q,60,512,7,jit=.004); add('Ear_'+s,u,G.material('Skin_Ear_'+s,tex=t,rough=.3,glow=.12),one(u,'head'),u.uv)
+        q=M(ear.v,ear.f[(ear.v[ear.f][:,:,0].mean(1)*sg)>0]).tidy(); u,t=soft_skin(q,70,512,7,'Skin_Ear_'+s,.5,.02,12000,.05); add('Ear_'+s,u,t,one(u,'head'),u.uv)
     u,t=soft_skin(hd,SKIN['head'],2048,9,'Skin_Face',tris=90000); add('Head',u,t,one(u,'head'),u.uv)
-    # eyes: a real ball in each socket, iris and pupil are lenses on top
-    from numpy.linalg import norm
-    ball=trimesh.creation.icosphere(6); r=.43; wm=G.material('Eye_White',(.95,.97,1.),.18,glow=.18); pm=G.material('Pupil',(.004,.02,.10),.12); gm=G.material('Glint',(1,1,1),.1,glow=.9)
-    Q=64; im=np.zeros((256,256,3)); yy,xx=np.mgrid[-1:1:256j,-1:1:256j]; rr=np.hypot(xx,yy); a,b=[np.array(c,'f8') for c in SKIN['iris']]; im=a+(b-a)*np.clip((yy*.6+.55)+.15*np.cos(np.arctan2(yy,xx)*22)*np.clip(rr,0,1),0,1)[...,None]; im*=np.where(rr>.86,.35+.65*np.clip((1.0-rr)/.14,0,1),1)[...,None]; im=np.where((rr>1)[...,None],im*.5,im); itx=G.image(Image.fromarray(im.clip(0,255).astype('u1'))); imt=G.material('Iris',tex=itx,rough=.15,glow=.35)
+    wm=G.material('Eye_White',(.90,.94,1.),.12,glow=.05); pm=G.material('Pupil',(.004,.02,.10),.08); gm=G.material('Glint',(1,1,1),.1,glow=.9)
+    im=np.zeros((256,256,3)); yy,xx=np.mgrid[-1:1:256j,-1:1:256j]; rr=np.hypot(xx,yy); a,b=[np.array(c,'f8') for c in SKIN['iris']]; an=np.arctan2(yy,xx)
+    im=a+(b-a)*np.clip(yy*.65+.55+.22*np.cos(an*26+3*np.sin(an*5))*np.clip(rr-.35,0,1),0,1)[...,None]; im*=np.where(rr>.84,.25+.75*np.clip((1.-rr)/.16,0,1),1)[...,None]; im+=(np.array([200,250,255])-im)*(.55*np.exp(-((rr-.60)/.10)**2)*(yy>.1)*np.clip(yy*2,0,1))[...,None]; imt=G.material('Iris',tex=G.image(Image.fromarray(im.clip(0,255).astype('u1'))),rough=.1,glow=.35)
+    ell=lambda cx,cy,rx,ry,n=72:np.stack([cx+rx*np.cos(np.linspace(0,2*np.pi,n,endpoint=False)),cy+ry*np.sin(np.linspace(0,2*np.pi,n,endpoint=False))],1)
     for sg,s in((-1,'R'),(1,'L')):
-        cx=sg*EY[0]; zf=np.nanmax(front(cx+sg*np.array([-.2,0,.2]),EY[1]+np.array([.0,-.2,.0]),.05,.99)); c=np.array([cx+sg*-.0,EY[1],zf-r+.005]); d=np.array([-sg*.13,-.02,1.]); d/=norm(d)
-        v=ball.vertices*r; e=M(v,ball.faces); ang=np.degrees(np.arccos(np.clip(ball.vertices@d,-1,1)))
-        w=e.copy(); w.v+=c; add('Eye_'+s,w,wm,one(w,'head'))
-        t1=np.cross([0,1,0],d); t1/=norm(t1); t2=np.cross(d,t1); R3=np.stack([t1,t2,d]); 
-        for nm,A,k,mt,off in(('Iris',22.,1.012,imt,(0,0)),('Pupil',11.5,1.022,pm,(0,0)),('Glint',4.2,1.034,gm,(.10,.12))):
-            dd=d+off[0]*t1+off[1]*t2; dd/=norm(dd); p=ball.vertices; el=p@R3.T-dd@R3.T; el[:,1]*=.82 if nm!='Glint' else 1; q=cut(M(p*r*k,ball.faces),np.where(p@d>0,np.degrees(np.hypot(el[:,0],el[:,1])),90)-A)[0]; k0=q.v.copy(); loc=(q.v/(r*k))@R3.T; uv=np.stack([.5+.5*np.degrees(loc[:,0])/A,.5-.5*np.degrees(loc[:,1])*.82/A],1); q.v+=c; add(f'{nm}_{s}',q,mt,one(q,'head'),uv if nm=='Iris' else None)
-    # brows, drawn like the close-up picture
-    BP=[(262,340),(268,327),(240,306),(205,284),(166,264),(153,272),(149,293),(158,300),(182,303),(215,322),(250,341)]; f=lambda p,sg:(sg*(277-p[0])*.00526*1.0,5.05+(335-p[1])*.00526)
-    for sg,s in((-1,'R'),(1,'L')): q=plate(curve([f(p,sg) for p in BP],10),zs,.075,.05); q.f=q.f if q.tm().volume>0 else q.f[:,::-1]; add('Brow_'+s,q,G.material('Brow',SKIN['brow'],.35),one(q,'head'))
-    # teeth: single rounded teeth in two curved rows, a dark mouth behind them
-    zm=np.nanmax(front(np.linspace(-.1,.1,5),np.full(5,Y(560)),.04,.99)); cur=lambda x:Y(512)+.30*x*x; zt=lambda x:zm-.07-.42*x*x; tm=G.material('Teeth',(.93,.95,1.),.2,glow=.1)
-    for nm,sg,H,n in(('Teeth_Upper',1,.20,8),('Teeth_Lower',-1,.17,8)):
-        L=[]; wd=np.array([.105,.105,.115,.125,.125,.115,.105,.105]) if sg>0 else np.full(8,.108); x=np.cumsum(wd)-wd/2-wd.sum()/2
-        for xi,wi in zip(x,wd): q=tooth(wi*.985,H,.10); a=np.arctan(2*.42*xi); c,s_=np.cos(a),np.sin(a); q.v=q.v@np.array([[c,0,-s_],[0,1,0],[s_,0,c]]); q.v+=[xi,cur(xi)+sg*(H/2+.004),zt(xi)]; L.append(q)
+        # the eyeball front follows the face, a little behind the rim: the socket itself draws the outline of the eye
+        cx,cy=.37,5.05; r=np.hypot((v[:,0]*sg-cx)/.27,(v[:,1]-cy)/.27); f=fit(h,fr&(r>1.12)&(r<1.7)&(v[:,1]<5.2)&(v[:,2]>.2),0,1,2); ez=lambda x,y,f=f,sg=sg:f(x,y)-.055+.035*np.clip(1-((np.asarray(x)*sg-cx)/.36)**2-((np.asarray(y)-cy)/.36)**2,0,1)
+        def put(nm,P,z0,h_,e,mt,uvf=None): q=plate(P,lambda x,y:ez(x,y)+z0,h_,e,.012 if len(P)>30 else .02); q.f=q.f if q.tm().volume>0 else q.f[:,::-1]; add(nm+'_'+s,q,mt,one(q,'head'),uvf(q.v) if uvf else None)
+        put('Eye',ell(sg*cx,cy,.32,.31),0,.02,.05,wm); ix,iy=sg*.315,5.035
+        put('Iris',ell(ix,iy,.142,.162),.016,.012,.03,imt,lambda p:np.stack([.5+.5*(p[:,0]-ix)/.142,.5-.5*(p[:,1]-iy)/.162],1)); put('Pupil',ell(ix,iy,.070,.082),.027,.010,.02,pm); put('Glint',ell(ix+.050,iy+.062,.032,.034),.036,.008,.015,gm); put('Glint2',ell(ix-.045,iy-.07,.014,.014,24),.036,.006,.01,gm)
+    BP=[(262,340),(268,327),(240,306),(205,284),(166,264),(153,272),(149,293),(158,300),(182,303),(215,322),(250,341)]; g=lambda p,sg:(sg*(277-p[0])*.00526,5.05+(335-p[1])*.00526)
+    for sg,s in((-1,'R'),(1,'L')): bp=curve([g(p,sg) for p in BP],10); bs=fr&(v[:,1]>5)&(v[:,1]<5.7)&(v[:,0]*sg>0); bi=np.where(bs)[0]; bi=bi[(poly(v[bi][:,:2],bp)<.0)&(h.n[bi][:,2]>.15)]; bf=fit(h,bi,0,1,2); q=plate(bp,lambda x,y:np.where(np.isnan(front(x,y,.075,.92)),zs(x,y)-.05,front(x,y,.075,.92))+.0,.042,.05); q.f=q.f if q.tm().volume>0 else q.f[:,::-1]; q.smooth(14); add('Brow_'+s,q,G.material('Brow',SKIN['brow'],.35),one(q,'head'))
+    # teeth: single rounded teeth in two curved rows that follow the lips from behind, a dark mouth behind them
+    r=np.hypot(v[:,0]/.50,(v[:,1]-4.60)/.24); f=fit(h,fr&(r>1.08)&(r<1.7)&(v[:,1]<4.95)&(ax<.75)&(v[:,2]>.05)&(np.hypot(v[:,0],v[:,1]-4.79)>.12),0,1,2); cur=lambda x:4.555+.72*x*x; tm=G.material('Teeth',(.90,.93,1.),.18,glow=.06)
+    for nm,sg,H,wd in(('Teeth_Upper',1,.20,[.105,.115,.125,.135,.135,.125,.115,.105]),('Teeth_Lower',-1,.17,[.11]*8)):
+        wd=np.array(wd); L=[]; x=np.cumsum(wd)-wd/2-wd.sum()/2
+        for xi,wi in zip(x,wd):
+            q=tooth(wi*.985,H,.09); sl=(f(xi+.03,cur(xi))-f(xi-.03,cur(xi)))/.06; a=-np.arctan(sl); c,s_=np.cos(a),np.sin(a); b=.72*xi; q.v[:,1]+=b*q.v[:,0]*1.4; q.v=q.v@np.array([[c,0,s_],[0,1,0],[-s_,0,c]]).T; yc=cur(xi)+sg*(H/2+.003); q.v+=[xi,yc,f(xi,yc)-.095]; L.append(simp(q,900))
         q=join(L); add(nm,q,tm,one(q,'head'))
-    q=M(ball.vertices*[.50,.30,.12],ball.faces); q.v+=[0,Y(508)+.02,0]; q.v[:,2]+=zt(q.v[:,0])-.13; add('Mouth',q,G.material('Mouth',(.01,.035,.2),.6),one(q,'head'))
+    q=plate(ell(0,4.58,.47,.21),lambda x,y:f(x,y)-.125,.02,.03); q.f=q.f if q.tm().volume>0 else q.f[:,::-1]; add('Mouth',q,G.material('Mouth',(.004,.012,.09),.6),one(q,'head'))
 def soft_skin(m,nt,TX,seed,name,line=.55,deep=.08,tris=60000,r=.07):
     """for faces and fingers: the shape stays as sculpted, the crystal faces are only painted on; creases get darker"""
     _,L=crystal(m,nt,k=2,seed=seed,jit=.0); V,F,ang=L; T=cKDTree(V[F].mean(1)); m=simp(m,tris); ao=hollow(m,r); u=unwrap(m); u.ao=ao[u.src]; mt=G.image(paint(u,TX,lambda p,n,z:SKIN['fn'](p,np.concatenate([near(p[i:i+200000],V,F,T) for i in range(0,len(p),200000)]),(V,F,ang*line),seed,deep)))
@@ -98,4 +106,6 @@ def limbs():
 def dump(): json.dump({k:{'parent':p,'pos':[round(float(x),4) for x in q]} for k,(p,q) in B.items()}|{'_':{'top':6.84,'end':{},'sole':0}},open(f'{K}_parts.json','w')); G.save(f'{K}.glb'); print(len(objs),'objects',sum(o[2] for o in objs),'triangles',round(os.path.getsize(f'{K}.glb')/1e6,1),'MB'); [print('  ',*o) for o in objs]
 if __name__=='__main__':
     on=lambda k:os.path.exists(f'{S}/tsg/out/{k}.npz')
-    limbs(); dump()
+    limbs()
+    if on('bald'): head()
+    dump()
