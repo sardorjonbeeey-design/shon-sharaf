@@ -15,5 +15,14 @@ for g in('arm','leg','boot'):
 V,N,T=d['parts']['head']; Np=paintn(N,T,.5,16); ff=None
 if L.get('ff'):
     ps,hw,lo_=L['ff']; p_=GR-V[:,2]; h_=np.interp(p_,ps,hw,left=0,right=0); s_=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1)); ff=s_((h_*1.02-np.abs(V[:,0]))/7)*(N[:,1]<.45)*s_((ps[-1]+4-p_)/6); ff=ff*(V[:,1]<np.interp(p_,ps,lo_)+62); ff=lap(ff,T,6)
-part('Head',MA['head'],V,N,T,Np,ff)
+lb=np.zeros(len(T),int); NMS=['Head']
+if L.get('ff'): # eyes, brows and mouth are their own objects
+    from skimage import color; Lb=color.rgb2lab(np.clip(nd.gaussian_filter(d['v'][0],(.6,.6,0)),0,255)/255); P0,X0=np.mgrid[0:H,0:W]; reg=(P0>ps[0]+2)&(P0<ps[-1]-2)&(np.abs(X0-CX)<np.interp(P0,ps,hw,left=0,right=0)*.98); sk=np.median(Lb[reg&(P0>np.mean(ps)-6)],0); dist=np.linalg.norm((Lb-sk)*[.8,1,1],axis=-1); m=nd.binary_opening(reg&(dist>30),iterations=1); drk=Lb[...,0]<34; mr=dict(stone=378,wind=350,water=355,sand=352,shadow=362,tree=355,lightning=346)[A.k]; top_=dict(stone=350,wind=276,water=282,sand=280,shadow=296,tree=284,lightning=268)[A.k]
+    if A.k=='shadow': drk=drk&False; m=reg&(Lb[...,0]>38)&(np.linalg.norm(Lb[...,1:],axis=-1)>-1)&(P0>top_+14)
+    c=V[T].mean(1); ip=np.clip(np.round(GR-c[:,2]),0,H-1).astype(int); ix=np.clip(np.round(CX+c[:,0]),0,W-1).astype(int); on=m[ip,ix]&(ff[T].min(1)>.5)&(ip>top_); r_=c[:,0]<0; mo=ip>mr; bw=drk[ip,ix]&(np.abs(c[:,0])>6)
+    eyes=nd.binary_dilation(m&~drk,iterations=2); iris_top=np.array([np.flatnonzero(eyes[:,x][:mr])[0] if eyes[:mr,x].any() else mr for x in range(W)]); bw&=ip<iris_top[ix]+7
+    NMS+=['Eye_R','Eye_L','Brow_R','Brow_L','Mouth']; lb=np.where(on&mo,5,np.where(on&bw,np.where(r_,3,4),np.where(on,np.where(r_,1,2),0)))
+for q_,nm in enumerate(NMS): part(nm,MA['head'],V,N,T[lb==q_],Np,ff)
+if 'bolt' in d['parts']:
+    V,N,T=d['parts']['bolt']; Np=paintn(N,T,.3,8); r_=V[T].mean(1)[:,0]<0; part('Bolt_R',MA['bolt'],V,N,T[r_],Np); part('Bolt_L',MA['bolt'],V,N,T[~r_],Np)
 if 'scarf' in d['parts']: V,N,T=d['parts']['scarf']; part('Scarf',MA['scarf'],V,N,T,paintn(N,T,.4))
