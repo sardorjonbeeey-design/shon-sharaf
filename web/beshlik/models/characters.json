@@ -86,10 +86,10 @@
   "skin": "fire",
   "rough": 0.6,
   "power": [
-   "Blaze",
-   "Пламя"
+   "Comet Shot",
+   "Комета"
   ],
-  "about": "The Fire footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and blaze moves.",
+  "about": "The Fire footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and Comet Shot.",
   "floor": "#12225e",
   "ring": [
    1.5,

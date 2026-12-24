@@ -34,3 +34,8 @@
 25. Glowing characters carry their colour in the emissive part; plain blue light turns orange into pink.
 26. Hair outline is drawn on purpose: a few bold locks (`hero`) for crown, sides and back; the other locks lie flat on the volume. Random locks alone look like leaves.
 27. Mouth is measured on each hero's own front view (Fire = `BEAM`), not borrowed from Ice. Rebuild `skin` and `face` together, the skin has the mouth hole.
+
+## Powers
+28. Shared tools are in `fx.js` (key-pose timeline, flame cards, burning ball, synthesizer). Each power is its own file `power_<id>.js` exporting DUR, HIT, FREEZE, PROBE, pose, make, sound and, if needed, ballAt and flare.
+29. Aim shots towards the viewer: a phone screen is narrow, so sideways shots leave the picture at once.
+30. Fire and other warm effects use normal blending. Added light turns orange into pink on the blue pitch.

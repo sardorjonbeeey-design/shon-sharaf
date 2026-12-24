@@ -4,7 +4,7 @@ Every power has 4 beats: **wind-up 0.4 s** (rival can read it) → **hit** (0.07
 | Id | Power (EN / RU) | Body animation | What happens | In the match | Counter |
 |---|---|---|---|---|---|
 | ice | Glass Pitch / Стеклянное поле | Spins on one heel, slams a fist down | Pitch turns to a mirror; crystals grow along the crack | Rivals slide and cannot turn, he skates | Jump before the crack arrives |
-| fire | Comet Shot / Комета | Drags foot back, hair flares, heel-to-volley | Ball becomes a comet, leaves a burning line | Fastest shot; nobody crosses the line for 2 s | Stand in line early; keeper with two hands |
+| fire | Comet Shot / Комета (built 2026-12-24) | Drags foot back, hair flares, heel-to-volley | Ball becomes a comet, leaves a burning line | Fastest shot; nobody crosses the line for 2 s | Stand in line early; keeper with two hands |
 | stone | Mountain / Гора | Beats chest twice, drops to one knee, arms wide | His own rocks fly off and stack into a gate-wide wall, then return to him | Blocks one shot completely | Chip over the wall |
 | lightning | Three Places / Три места | Crouch, vanishes in a zigzag, skids in sideways | He strikes three spots; an afterimage stays at each | Rivals see 3 of him, only one has the ball | The real one has a shadow |
 | water | Tidal Ride / Прилив | Dives, melts into a wave, rises surfing the ball | A wave carries him and the ball forward | Passes through legs, pushes rivals aside | Hit the crest from the side |
