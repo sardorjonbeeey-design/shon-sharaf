@@ -8,6 +8,7 @@ import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {make} from './full_powers.js';
+import * as ICE from './power_ice.js';
 import {MOVES as M0} from './athlete_moves.js';
 const CH=window.CH,s=Math.sin,PI=Math.PI,J=window.BONES,END=J._.end,TOP=J._.top; delete J._; const names=Object.keys(J), V3=a=>new T.Vector3(...a), ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}, col=c=>new T.Color(...c);
 const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:!!window.SHOT}); document.body.prepend(R.domElement); R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap; R.toneMapping=T.NeutralToneMapping; R.toneMappingExposure=1;
@@ -46,18 +47,22 @@ MOVES.picture=t=>{const b=.015*s(t*2);return{hips:[-.04,.1,-.08],chest:[-.02+b,.
 const E=new T.Euler(),q1=new T.Quaternion(),v=new T.Vector3(),SOLE=['R','L'].map(k=>{const a=V3(J['boot'+k].pos);return[k,[[0,-a.y,.62],[0,-a.y,-.3],[.2,-a.y,.3],[-.2,-a.y,.3]].map(V3)]});
 // lift the foot until its sole rests exactly on the ball
 {const o=MOVES.picture(0);let a=-1.12;for(let i=0;i<40;i++){for(const k of names)B[k].quaternion.setFromEuler(E.set(...(o[k]||[0,0,0])));B.legR.rotation.set(a,-.12,-.1);B.shinR.rotation.set(-a*1.05,0,0);root.position.set(0,0,0);root.updateMatrixWorld(true);const lo=Math.min(...SOLE[1][1].map(p=>v.copy(p).applyMatrix4(B.bootL.matrixWorld).y)),y=v.set(0,-J.bootR.pos[1],.22).applyMatrix4(B.bootR.matrixWorld).y-lo;if(y>=2*BR-.06||a<-1.9)break;a-=.025}const f=MOVES.picture;MOVES.picture=t=>({...f(t),legR:[a,-.12,-.1],shinR:[-a*1.05,0,0],bootR:[.12,0,0]})}
-let pose='picture',cur={y:0,x:0,z:0},shake=0; const LONG={kick:2.6,power:3.1},ZOOM={kick:.72,power:.7,run:.95};
+const OWN={ice:ICE}[CH.id];let HITP=null; // powers with their own full animation
+let pose='picture',cur={y:0,x:0,z:0},shake=0; const LONG={kick:2.6,power:OWN?OWN.DUR+.2:3.1},ZOOM={kick:.72,power:.7,run:.95};
 const HEAVY=CH.id==='stone'||CH.id==='iron';
-function apply(t,snap){const o=MOVES[pose](t),f=snap?1:.28;for(const k of names){let e=o[k]||[0,0,0];if(HEAVY&&/^(arm)/.test(k)&&pose!=='neutral'){const g=k.endsWith('R')?-1:1;e=[e[0],e[1],e[2]+.12*g]}if(k.startsWith('fist')&&!o[k])e=[0,0,0];q1.setFromEuler(E.set(...e));B[k].quaternion.slerp(q1,f)}
-  root.position.set((o.x||0)*LEG,0,(o.z||0)*LEG);root.updateMatrixWorld(true);let lo=9;for(const[k,p]of SOLE)for(const a of p)lo=Math.min(lo,v.copy(a).applyMatrix4(B['boot'+k].matrixWorld).y);const hop=pose==='run'?.09*Math.abs(s(t*10)):pose==='power'?Math.max(0,(o.y||0))*LEG:0;cur.y+=(hop-lo-cur.y)*(snap?1:.5);root.position.y=cur.y+.02;root.updateMatrixWorld(true);
-  let b=o.ball;ball.visible=!!b;if(b==='R'){v.set(0,-J.bootR.pos[1],.22).applyMatrix4(B.bootR.matrixWorld);ball.position.set(v.x,BR,v.z+.02);ball.rotation.set(.5,.4,0)}else if(b){ball.position.set(b[0]*LEG,Math.max(BR,b[1]*LEG+BR-.6*LEG),b[2]*LEG+(pose==='run'?.15:.1));ball.rotation.set(b[2]*LEG/BR,.4,-b[0]*LEG/BR)}power(pose==='power'?t:9);shake=pose==='power'&&t>.62&&t<.95?(.95-t)*.25:0;
+function apply(t,snap){const own=OWN&&pose==='power',o=own?OWN.pose(t):MOVES[pose](t),f=snap?1:own?.75:.28;root.rotation.set(0,o.yaw||0,o.lean||0,'YXZ');for(const k of names){let e=o[k]||[0,0,0];if(HEAVY&&/^(arm)/.test(k)&&pose!=='neutral'){const g=k.endsWith('R')?-1:1;e=[e[0],e[1],e[2]+.12*g]}if(k.startsWith('fist')&&!o[k])e=[0,0,0];q1.setFromEuler(E.set(...e));B[k].quaternion.slerp(q1,f)}
+  root.position.set((o.x||0)*(own?1:LEG),0,(o.z||0)*(own?1:LEG));root.updateMatrixWorld(true);let lo=9;for(const[k,p]of SOLE)for(const a of p)lo=Math.min(lo,v.copy(a).applyMatrix4(B['boot'+k].matrixWorld).y);const hop=own?o.hop:pose==='run'?.09*Math.abs(s(t*10)):pose==='power'?Math.max(0,(o.y||0))*LEG:0;cur.y+=(hop-lo-cur.y)*(snap||own?1:.5);root.position.y=cur.y+.02;root.updateMatrixWorld(true);
+  let b=o.ball;ball.visible=!!b;if(b==='R'){v.set(0,-J.bootR.pos[1],.22).applyMatrix4(B.bootR.matrixWorld);ball.position.set(v.x,BR,v.z+.02);ball.rotation.set(.5,.4,0)}else if(b){ball.position.set(b[0]*LEG,Math.max(BR,b[1]*LEG+BR-.6*LEG),b[2]*LEG+(pose==='run'?.15:.1));ball.rotation.set(b[2]*LEG/BR,.4,-b[0]*LEG/BR)}power(pose==='power'?t:99,HITP);shake=pose!=='power'?0:OWN?(t>OWN.HIT&&t<OWN.HIT+.5?.22*Math.pow(1-(t-OWN.HIT)/.5,2):0):t>.62&&t<.95?(.95-t)*.25:0;
   if(bones.visible)for(const[m,k,p]of links){B[k].getWorldPosition(m.position);if(p){const a=B[p].getWorldPosition(new T.Vector3()),d=m.position.clone().sub(a),n=d.length()||.001;m.position.copy(a);m.scale.set(1,n,1);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.divideScalar(n))}}}
-const power=make(CH.id,S);
+const power=OWN?OWN.make(S):make(CH.id,S);
+// where the fist lands, measured once from the pose itself
+if(OWN){pose='power';apply(OWN.HIT+OWN.FREEZE*.5,true);HITP=new T.Vector3(0,-.42,0).applyMatrix4(B.fistR.matrixWorld);window.HITY=HITP.y;HITP.y=0;pose='picture'}
 const comp=new EffectComposer(R,new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4}));comp.addPass(new RenderPass(S,C));comp.addPass(new UnrealBloomPass(new T.Vector2(4,4),.07,.5,1.15));comp.addPass(new OutputPass());
 const ck=new T.Clock();let t=0,t0=0;C.position.set(0,MID+.5,17);function mark(){document.querySelectorAll('[data-p]').forEach(b=>b.classList.toggle('on',b.dataset.p===pose))}
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pose=b.dataset.p;t0=t;mark()});const bb=document.getElementById('bones');if(bb)bb.onclick=()=>{bones.visible=!bones.visible;bb.classList.toggle('on',bones.visible);fade(bones.visible?.45:1)};pose='neutral';mark();
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pose=b.dataset.p;t0=t;mark();if(pose==='power'&&OWN)try{OWN.sound()}catch(e){}});const bb=document.getElementById('bones');if(bb)bb.onclick=()=>{bones.visible=!bones.visible;bb.classList.toggle('on',bones.visible);fade(bones.visible?.45:1)};pose='neutral';mark();
 const pb=document.getElementById('parts');if(pb)pb.onclick=()=>{ex.to=ex.to?0:1;pb.classList.toggle('on',!!ex.to);if(ex.to){pose='neutral';t0=t;mark()}};window.explodeNow=v=>{ex.v=ex.to=v;explode()};
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const a=+b.dataset.v,d=C.position.distanceTo(O.target);if(a>8)C.position.set(0,MID+d*.98,.2*d);else C.position.set(s(a)*d,MID+.03*d,Math.cos(a)*d)});
 function size(){const w=innerWidth,h=innerHeight,p=Math.min(devicePixelRatio,2);R.setPixelRatio(p);R.setSize(w,h);comp.setPixelRatio(p);comp.setSize(w,h);C.aspect=w/h;C.fov=2*Math.atan(.26*Math.max(1,.62/C.aspect))*180/PI;C.updateProjectionMatrix()}addEventListener('resize',size);size();
 window.view=(p,a,tt=0,y=MID+.4,d=16,ty=MID)=>{pose=p;apply(tt,true);C.position.set(s(a)*d,y,Math.cos(a)*d);C.lookAt(0,ty,0);time.value=tt;comp.render()};window.bonesOn=()=>bb.onclick();
+if(window.SHOT)Object.assign(window,{BONE:B,THREE3:T});
 if(!window.SHOT)R.setAnimationLoop(()=>{t+=Math.min(ck.getDelta(),.05);if(LONG[pose]&&t-t0>LONG[pose]){pose='neutral';t0=t;mark()}C.zoom+=((ex.to?.62:ZOOM[pose]||1)-C.zoom)*.08;C.updateProjectionMatrix();apply(t-t0);time.value=t;explode();O.update();if(shake)C.position.x+=shake*s(t*70);comp.render()});
