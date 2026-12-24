@@ -87,6 +87,7 @@ def side_masks(s,i):
     z=M&rowsm(s.sb+4,s.bt-2)&~nd.binary_dilation(a,iterations=2); u=ext(z,s.sb+12); d=ext(z,s.bt-4); z[s.sb-26:s.sb+12]=(np.arange(W)>=u[0]+1)&(np.arange(W)<=u[1]-1); z[s.bt-4:s.bt+34]=(np.arange(W)>=d[0]+1)&(np.arange(W)<=d[1]-1); h['leg']=z; bo=boots(s,M,bl,wh)[0]; v['leg']=M&rowsm(s.sb-14,s.bt+26)&~nd.binary_dilation(bo,iterations=2)&~nd.binary_dilation(kit&rowsm(0,s.sb+6),iterations=2)&~ad; h['boot'],v['boot']=boots(s,M,bl,wh)
     # head
     lo=s.col+4; z=M&rowsm(0,lo)&~(rowsm(s.col-24,H)&nd.binary_dilation(kit,iterations=1)&nd.binary_dilation(big(kit&rowsm(s.col-26,hm)),iterations=2))
+    if k=='sand': z|=M&(XX>98)&rowsm(0,s.col+20)
     if k=='stone': z&=(XX<np.where(PP<345,62,62-(PP-345)*.7)+s.off)&rowsm(0,396)
     if k=='wind':
         hd=z&rowsm(0,356); fsh=M&~kit&~nd.binary_dilation(a,iterations=2); h['scarf']=big(fill(fsh&rowsm(354,396)&(XX>-36)&(XX<52),3)); v['scarf']=fsh&rowsm(352,466)&((PP<397)|(XX>44)); h['tail']=big(nd.binary_opening(fsh&rowsm(368,466)&(XX>44),iterations=1)); u=ext(hd,350); hd[350:372]=(np.arange(W)>=u[0]+14)&(np.arange(W)<=u[1]-14); z=hd
@@ -99,13 +100,14 @@ def side_masks(s,i):
 def front_masks(s,i):
     M=s.m[i]; bl,wh=s.cl[i]; kit=nd.binary_closing(bl|wh,iterations=2)&M; hm,k=s.hem,s.k; h,v={},{}; tw=s.tw[:,None]; ax=np.abs(XX)
     z=big(kit&rowsm(s.col-26,hm+2)&((PP>=s.col)|(ax<58))); r=np.flatnonzero((z&(ax<30 if k!='stone' else ax<60)).sum(1)>2); ps=list(range(int(r[0]),hm+10)); e=table(z,ps); lim=G1(s.tw,3)[ps]; pa_=np.array(ps); e=np.stack([np.where(pa_>s.arm+2,CX-s.tw[ps],np.maximum(e[:,0],CX-lim-1)),np.where(pa_>s.arm+2,CX+s.tw[ps],np.minimum(e[:,1],CX+lim+1))],1); e=sm2(e,1.5); b=band(ps,e[:,0],e[:,1]); h['torso']=b; v['torso']=b&M&~(rowsm(0,s.arm)&~kit&(ax>34))
-    shd=s.shorts if i==0 else None; arm0=M&(ax>tw+2)&~nd.binary_dilation(big(kit&rowsm(hm+4,s.sb+3)&(ax<s.tw[hm]+24)),iterations=2); q=nd.binary_closing(nd.binary_opening(kit&rowsm(hm+1,s.sb+3)&(ax<s.tw[hm]+24),iterations=1),iterations=3)|(M&rowsm(hm+1,s.sb-26)&(ax<s.tw[hm]+24)&~arm0); q=nd.binary_opening(big(q&M),iterations=1); v['shorts']=q&rowsm(hm+5,H); q=(nd.gaussian_filter(q.astype('f4'),(1.6,1.2))>.5)&(q|(PP>s.sb-34)); e=ext(q,hm+6); q=q.copy(); q[hm-9:hm+3]=(np.arange(W)>=e[0]+6)&(np.arange(W)<=e[1]-6); h['shorts']=q
+    shd=s.shorts if i==0 else None; arm0=M&(ax>tw+2)&~nd.binary_dilation(big(kit&rowsm(hm+4,s.sb+3)&(ax<s.tw[hm]+24)),iterations=2); q=nd.binary_closing(nd.binary_opening(kit&rowsm(hm+1,s.sb+3)&(ax<s.tw[hm]+24),iterations=1),iterations=3)|(M&rowsm(hm+1,s.sb-26)&(ax<s.tw[hm]+24)&~arm0); q=nd.binary_opening(big(q&M),iterations=1); v['shorts']=fill(q,7)&M&~arm0&rowsm(hm+5,H); q=big(fill(q,7)&M&~arm0); q=(nd.gaussian_filter(q.astype('f4'),(1.6,1.2))>.5)&(q|(PP>s.sb-34)); e=ext(q,hm+6); q=q.copy(); q[hm-9:hm+3]=(np.arange(W)>=e[0]+6)&(np.arange(W)<=e[1]-6); h['shorts']=q
     sd=nd.binary_dilation(q&rowsm(hm+1,H),iterations=2)
     a=M&(ax>tw+np.where(PP>s.arm+1,5,-22))&~sd&rowsm(s.sh,s.a1+3)
     if k=='stone': a=(a&(~rowsm(0,405)))|fill(M&~nd.binary_closing(bl,iterations=2)&(ax>37)&rowsm(s.sh,430)&(ax>37+np.clip((PP-372)*.75,0,45)),2)
     h['arm']=a; v['arm']=a
     l=M&rowsm(s.sb-14,s.bt+3)&~nd.binary_dilation(kit&rowsm(0,s.sb+6),iterations=2)&~nd.binary_dilation(a,iterations=2); v['leg']=M&rowsm(s.sb-14,s.bt+22)&~nd.binary_dilation(kit&rowsm(0,s.sb+6),iterations=2)&~nd.binary_dilation(a,iterations=2)&~nd.binary_dilation(boots(s,M,bl,wh)[0],iterations=2); h['leg']=l; h['boot'],v['boot']=boots(s,M,bl,wh)
     sk=nd.binary_dilation(big(kit&rowsm(s.col-26,hm)),iterations=2); z=M&rowsm(0,s.col+4)&~((rowsm(s.col-24,H)&sk)|(rowsm(s.col-(8),H)&(ax>(40 if k!='iron' else 30))))
+    if k=='sand': z|=M&((XX<-94) if i==0 else (XX>94))&rowsm(0,s.col+20)&~kit
     if k=='stone': z=M&rowsm(0,400)&(ax<39)&~(sk&rowsm(352,H))
     if k=='wind':
         fsh=M&~kit; hd=M&rowsm(0,356); hd[350:372]=np.abs(np.arange(W)-CX)<22; tl=fsh&rowsm(382,458)&(ax<48) if i==2 else np.zeros_like(M); h['scarf']=big(fill(fsh&rowsm(354,396)&(ax<50),3)); v['scarf']=(h['scarf']|tl); h['tail']=big(fsh&rowsm(372,458)&(ax<48)) if i==2 else None; z=hd
@@ -121,14 +123,15 @@ def build(k):
     SH.MS=4.; out['arm']=solid(big(h0['arm']&R_),h1['arm'],2.05,34 if k not in('stone','iron') else 60)
     f=big(h0['leg']&R_); u=ext(f,s.sb+12); d=ext(f,s.bt-3); X0=np.arange(W); f[s.sb-26:s.sb+12]=(X0>=u[0]+1)&(X0<=u[1]-1); f[s.bt-3:s.bt+34]=(X0>=d[0]+1)&(X0<=d[1]-1); out['leg']=solid(f,h1['leg'],2.05,40)
     out['boot']=solid(big(h0['boot']&R_),big(h1['boot']),2.7,26,it=6,blur=.6); also=[]; f,z=neck(h0['head'],s),neck(h1['head'],s,1)
-    if k=='sand': tf,ts=f&(XX<-92-np.clip(306-PP,0,40)*.5)&(PP>284),z&(XX>96+np.clip(296-PP,0,60)*.35)&(PP>258); tf,ts=big(nd.binary_opening(tf,iterations=2)),big(nd.binary_opening(ts,iterations=2)); s.tail=(tf,ts); f=f&~((XX<-100-np.clip(316-PP,0,40)*1.2)&(PP>290)); z=z&~((XX>104+np.clip(300-PP,0,40)*1.2)&(PP>272)); f,z=big(nd.binary_opening(f,iterations=2)),big(nd.binary_opening(z,iterations=2))
+    if k=='sand': tf,ts=f&(XX<-92-np.clip(306-PP,0,40)*.5)&(PP>284),z&(XX>96+np.clip(296-PP,0,60)*.35)&(PP>258); tf,ts=big(nd.binary_opening(tf,iterations=2)),big(nd.binary_opening(ts,iterations=2)); s.tail=(tf,ts); f=f&~((XX<-100-np.clip(316-PP,0,40)*.5)&(PP>278)); z=z&~((XX>104+np.clip(300-PP,0,40)*.5)&(PP>256)); f,z=big(nd.binary_opening(f,iterations=2)),big(nd.binary_opening(z,iterations=2))
     if s.p['face']:
         a,b,m,w0,w1,w2=s.p['face']; ps=np.arange(a-14,b+1); hw=np.interp(ps,[a-14,a,m,(m+b)/2,b-8,b],[3,w0,w1,w1*.9,w2*1.35,w2*.7]); hw=G1(hw,4); also=[(band(ps,CX-hw,CX+hw)&f,z,1.5,60)]; s.ff=(ps,hw)
     out['head']=solid(f,z,s.p['hair'],70,it=26,blur=.8,also=also)
     if s.ff: # the face is one clean surface that follows his own profile
         V,N,T=out['head']; lo=table(z,ps)[:,0]-CX; lo=G1(nd.median_filter(lo,3),1.6); s.ff=(ps,hw,lo); s.erase=70 if k=='shadow' else 50; p_=GR-V[:,2]; h_=np.interp(p_,ps,hw,left=0,right=0); l_=np.interp(p_,ps,lo); u=np.clip(np.abs(V[:,0])/np.maximum(h_,1),0,1); fy=l_+.72*hw.max()*(1-(1-u**1.55)**(1/1.55)); sst=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1)); w=sst((h_*1.0-np.abs(V[:,0]))/12)*sst((p_-ps[0]-10)/16)*sst((ps[-1]-p_)/8)*(N[:,1]<.5)*(V[:,1]-fy<26)*(V[:,1]-fy>-70); rw=sst((p_-ps[0]-4)/24)*sst((ps[-1]-p_)/14); D_=.72*hw.max(); lim=l_+D_*.62; beyond=(h_>0)&(np.abs(V[:,0])>h_*.86)&(N[:,1]<.6)&(V[:,1]<lim); V=V.copy(); V[beyond,1]+=((lim-V[:,1])*rw*sst((np.abs(V[:,0])-h_*.86)/(h_*.14+1e-3)))[beyond]; V[:,1]=V[:,1]*(1-w)+fy*w; V=SH.smooth(V,T,6); out['head']=(V,SH.normals(V,T),T)
     if k=='sand':
-        tf,ts=s.tail; a_,b_=np.flatnonzero(tf.any(1))[[0,-1]]; c_,d_=np.flatnonzero(ts.any(1))[[0,-1]]; out['tail']=solid(tf,ts,2.1,24,it=8,blur=.6); TL=[(XX<-94)&(PP>290),(XX>100)&(PP>266),(XX>92)&(PP>290),(XX<-100)&(PP>266)]; s.keep=[dict(q,tail=q['head']&TL[j],head=q['head']&~TL[j]) for j,q in enumerate(s.keep)]
+        tf,ts=s.tail; a_,b_=np.flatnonzero(tf.any(1))[[0,-1]]; c_,d_=np.flatnonzero(ts.any(1))[[0,-1]]; out['tail']=solid(tf,ts,2.1,24,it=8,blur=.6); V,N,T=out['tail']; top=V[V[:,2]>V[:,2].max()-26]; a_=top.mean(0); hv=out['head'][0]; q=hv[np.abs(hv[:,2]-a_[2]-6)<4]; dr=a_[:2]/np.linalg.norm(a_[:2]); b_=q[np.argmax(q[:,:2]@dr-.6*np.abs(q[:,0]*dr[1]-q[:,1]*dr[0]))]*[.86,.86,1]; print('KNOT',a_.round(),b_.round())
+        lo_=np.minimum(a_,b_)-24; g=np.stack(np.meshgrid(*[np.arange(lo_[i],max(a_[i],b_[i])+24) for i in range(3)],indexing='ij'),-1); u=np.clip(((g-a_)@(b_-a_))/((b_-a_)@(b_-a_)),0,1); f_=(12+7*u+1.6*np.sin(u*9))-np.linalg.norm(g-(a_+u[...,None]*(b_-a_)),axis=-1); V,T=SH.mesh(np.clip(f_,-6,6),0.); V=V+lo_; n=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]); T=T[:,::-1] if ((V[T].mean(1)-V.mean(0))*n).sum()<0 else T; V=SH.smooth(V,T,4); out['knot']=(V,SH.normals(V,T),T); TL=[(XX<-94)&(PP>290),(XX>100)&(PP>266),(XX>92)&(PP>290),(XX<-100)&(PP>266)]; s.keep=[dict(q,tail=q['head']&TL[j],knot=q['head'],head=q['head']&~TL[j]) for j,q in enumerate(s.keep)]
     if k=='lightning':
         B=[solid(big(h0['bolt']&r),h1['bolt'],4.,40,it=8,blur=.6) for r in(XX<0,XX>=0)]; out['bolt']=(np.r_[B[0][0],B[1][0]],np.r_[B[0][1],B[1][1]],np.r_[B[0][2],B[1][2]+len(B[0][0])])
     if k=='wind':

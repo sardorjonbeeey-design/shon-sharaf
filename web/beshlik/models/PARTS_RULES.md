@@ -70,3 +70,11 @@ Work part by part, but ALWAYS show the FULL character for review, beside the tur
 2. The face surface uses the hero's own side profile, never another hero's head.
 3. `view_material()` in `fire_hair.py`: the surface carries all four drawings and shows the one facing the camera. Always check in-between angles too.
 4. Open point: when rigged, the view choice must follow the bone (head, arm), not only the object.
+
+## Skeleton and face for every hero (user, 2026-12-24: "all should have skeletons, even for face control")
+- Rebuild a hero: `hull_parts.py <scratch> <id>` then `hero_full.py <scratch> <id> --rig --blend rig_<id>.blend` (needs `pip install bpy`, about 1 minute). The .blend is about 120 MB, too big for git, so it is always rebuilt from code.
+- Pose: `key(A,frame,pose)`; face: `face(A,frame,Blink=1,Jaw_Open=.6,...)`; call `follow(A)` after every frame change. Names are in `hero_rig.FACE`.
+- Eyes are real: white and iris lie behind the skin, lids roll down over them. Lids and lips use the hero's own skin with the features painted out (`SKN`).
+- Trace eyes, brows and mouth by hand on a grid; colour detection fails on half of the heroes.
+- Control bones: 0.3 units of travel = full movement. Wind winks by default, `Open_L=1` opens the eye.
+- Still joined: the fingers in each fist; Thunder's teeth and tongue are one piece with his mouth.

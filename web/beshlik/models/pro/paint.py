@@ -3,7 +3,7 @@ import numpy as np; from scipy import ndimage as nd; from PIL import Image; impo
 def keeps(d): return {g:[d['keep'][i][g] for i in range(4)] for g in d['parts']}
 def shapes(d,g):
     """outline of the finished solid in the four views"""
-    V,N,T=d['parts'][g]; Q=[V] if g in('head','torso','shorts','scarf','bolt','tail') else [V,V*[-1,1,1]]; O=[]
+    V,N,T=d['parts'][g]; Q=[V] if g in('head','torso','shorts','scarf','bolt','tail','knot') else [V,V*[-1,1,1]]; O=[]
     for a,s in((0,1),(1,1),(0,-1),(1,-1)):
         m=np.zeros((H,W),bool)
         for q in Q: m[np.clip(np.round(GR-q[:,2]).astype(int),0,H-1),np.clip(np.round(CX+s*q[:,a]).astype(int),0,W-1)]=1
@@ -27,7 +27,7 @@ def atlas(d,g,ks,k=3,raw=False):
             ps,hw,lo=d['lm']['ff']; E=np.zeros((H,W),bool); X=np.arange(W)-CX
             for p,l_ in zip(ps,lo): E[p]=(X<l_+d['lm']['erase']) if i==1 else (-X<l_+d['lm']['erase'])
             kp=kp&~E
-        a,q=fit(v_,kp,Z[i],g in('arm','leg','boot') and i in(0,2),dict(head=9.,tail=9.).get(g,2.),not(i==1 or (i==0 and g in('head','torso','shorts','scarf','bolt','tail')))); q=nd.binary_erosion(q,iterations=2); idx=nd.distance_transform_edt(~q,sampling=(1,5) if g=='shorts' and i in(1,3) else (1,1),return_distances=False,return_indices=True); 
+        a,q=fit(v_,kp,Z[i],g in('arm','leg','boot') and i in(0,2),dict(head=9.,tail=9.).get(g,2.),g!='knot' and not(g=='head' and d['k']=='sand') and not(i==1 or (i==0 and g in('head','torso','shorts','scarf','bolt','tail','knot')))); q=nd.binary_erosion(q,iterations=2); idx=nd.distance_transform_edt(~q,sampling=(1,5) if g=='shorts' and i in(1,3) else (1,1),return_distances=False,return_indices=True); 
         if g=='shorts' and i in(1,3): # what the hand hides is continued upwards from below it
             L=d['lm']; low=q&(np.arange(H)[:,None]>L['a1']+7); j2=nd.distance_transform_edt(~low,sampling=(1,9),return_distances=False,return_indices=True); hid=(np.arange(H)[:,None]<=L['a1']+7); idx=np.where((hid&~q)[None],j2,idx)
         a=a[idx[0],idx[1]]; a=np.where(q[...,None],a,nd.gaussian_filter(a,(1.,1.,0))); im=Image.fromarray(np.clip(a,0,255).astype('u1')).resize((W*k,H*k),Image.LANCZOS); b=np.asarray(im).astype('f4'); b=b+.75*(b-nd.gaussian_filter(b,(3.,3.,0)))+.5*(b-nd.gaussian_filter(b,(1.3,1.3,0))); A.append(np.clip(b,0,255).astype('u1'))

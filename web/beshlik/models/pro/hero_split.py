@@ -36,3 +36,4 @@ if 'bolt' in d['parts']:
 if 'scarf' in d['parts']: V,N,T=d['parts']['scarf']; part('Scarf',MA['scarf'],V,N,T,paintn(N,T,.4))
 
 if 'tail' in d['parts']: V,N,T=d['parts']['tail']; part('Turban_Tail',MA['tail'],V,N,T,paintn(N,T,.4))
+if 'knot' in d['parts']: V,N,T=d['parts']['knot']; part('Turban_Knot',MA['knot'],V,N,T,paintn(N,T,.4))
