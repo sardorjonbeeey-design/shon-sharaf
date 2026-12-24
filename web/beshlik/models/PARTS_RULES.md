@@ -32,3 +32,5 @@
 23. Hair is one full volume first (`shell`), then wide locks that lie on it and let go at the tip (`swept`). Loose thin strands look like noodles.
 24. Skin and hair volume use the same painter in the same space, so there is no line on the forehead.
 25. Glowing characters carry their colour in the emissive part; plain blue light turns orange into pink.
+26. Hair outline is drawn on purpose: a few bold locks (`hero`) for crown, sides and back; the other locks lie flat on the volume. Random locks alone look like leaves.
+27. Mouth is measured on each hero's own front view (Fire = `BEAM`), not borrowed from Ice. Rebuild `skin` and `face` together, the skin has the mouth hole.

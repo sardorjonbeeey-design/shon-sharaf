@@ -23,7 +23,14 @@ OPEN=np.r_[arc([(-.50,4.80),(-.40,4.745),(-.20,4.700),(0,4.690),(.20,4.700),(.40
 GRIN=np.r_[arc([(-.34,4.66),(-.18,4.585),(0,4.560),(.18,4.585),(.34,4.66)],50)[:-1],arc([(.34,4.66),(.20,4.500),(0,4.455),(-.20,4.500),(-.34,4.66)],50)[:-1]]
 LINE=np.r_[arc([(-.34,4.615),(-.20,4.560),(0,4.535),(.20,4.550),(.38,4.650)],50),arc([(.38,4.625),(.20,4.518),(0,4.503),(-.20,4.532),(-.33,4.600)],50)]
 SLIT=np.r_[arc([(.13,4.86),(.30,4.96),(.48,5.08),(.62,5.20)],40)[:-1],arc([(.62,5.20),(.60,5.04),(.50,4.90),(.36,4.82),(.22,4.81),(.13,4.86)],50)[:-1]]
-MOUTH0=MOUTH
+# wide even grin, measured on Fire's front view
+sym=lambda P:P+[(-x,y) for x,y in P[::-1] if x!=0]
+BEAM=np.r_[arc(sym([(-.505,4.676),(-.400,4.636),(-.200,4.608),(0,4.600)]),80)[:-1],arc([(-x,y) for x,y in sym([(-.505,4.676),(-.462,4.580),(-.375,4.488),(-.240,4.418),(0,4.383)])],110)[:-1]]
+BTEETH=np.r_[arc(sym([(-.440,4.668),(-.400,4.650),(-.200,4.622),(0,4.614)]),80)[:-1],arc([(-x,y) for x,y in [(-.440,4.668),(-.432,4.600),(-.398,4.548)]],20)[:-1],arc([(-x,y) for x,y in sym([(-.398,4.548),(-.372,4.496),(-.240,4.414),(0,4.376)])],100)[:-1],arc([(-.398,4.548),(-.432,4.600),(-.440,4.668)],20)[:-1]]
+BGAP=sym([(-.60,4.640),(-.398,4.548),(-.200,4.500),(0,4.486)])
+up_=lambda P:np.array(P,'f8')*[1,.90]+[0,4.655-.90*4.600]
+BEAM,BTEETH,BGAP=up_(BEAM),up_(BTEETH),[tuple(q) for q in up_(BGAP)]
+MOUTH0,TEETH0,GAP0=MOUTH,TEETH,GAP
 def skull(h):
     v=h.v; ax=np.abs(v[:,0]); y,z=v[:,1],v[:,2]; bad=(np.hypot((ax-.37)/.42,(y-5.10)/.36)<1)&(z>0); bad|=(np.hypot(v[:,0]/.58,(y-4.60)/.32)<1)&(z>0); bad|=(np.hypot(v[:,0],y-4.80)<.17)&(z>0)
     bad|=np.hypot((y-4.985)/.42,(z+.495)/.38)<1.; bad|=(y<4.52)&(z<.12); C=np.array([0,5.12,-.16]); d=v[~bad]-C; r=np.linalg.norm(d,axis=1); d/=r[:,None]
@@ -42,13 +49,14 @@ def ribbon(P,z,w,lift=.004,h=.012):
     for a in range(k): b=(a+1)%k; F+=[np.stack([a*n+i,a*n+j,b*n+j],1),np.stack([a*n+i,b*n+j,b*n+i],1)]
     m=M(V,np.concatenate(F)); m.f=m.f if m.tm().volume>0 else m.f[:,::-1]; return m
 def build(G,add,SK,part):
-    global MOUTH
-    kind=SK.get('mouth','smile'); MOUTH=dict(smile=MOUTH0,open=OPEN,grin=GRIN,line=LINE)[kind]
+    global MOUTH,TEETH,GAP
+    kind=SK.get('mouth','smile'); MOUTH=dict(smile=MOUTH0,open=OPEN,grin=GRIN,line=LINE,beam=BEAM)[kind]; TEETH,GAP=(BTEETH,BGAP) if kind=='beam' else (TEETH0,GAP0)
     c_=H.S+'/skull_'+H.K+'.npz'
     old=None
     if (part=='skin' and SK.get('ears')) or not os.path.exists(c_): H.headfit(); old=H.h
     if os.path.exists(c_): D=np.load(c_); m,err=M(D['v'],D['f']),0.
     else: m,err=skull(old); np.savez(c_,v=m.v,f=m.f)
+    if kind=='beam': m.v=m.v-np.stack([0*m.v[:,0],.10*st(4.72,4.34,m.v[:,1])*st(-.5,.2,m.v[:,2]),0*m.v[:,0]],1)      # room for the wide grin
     v=m.v; print('skull fit',round(err,4)); x,y=v[:,0],v[:,1]; fr=st(.0,.25,v[:,2]); ax=np.abs(x); base=field(v,2)
     eyes=np.minimum(poly(np.c_[ax,y],EYE),1); mo=poly(v[:,:2],MOUTH)
     d=.030*E2(ax,y,.56,4.70,.16,.12)                                                      # cheeks
@@ -84,7 +92,7 @@ def build(G,add,SK,part):
     mp=MOUTH; sm=field(v,5); fm=lambda x,y:sm(x,y)-.026; c=mp.mean(0); mid=lambda x:np.interp(x,arc(GAP,80)[:,0],arc(GAP,80)[:,1])
     if kind=='open':
         q=flip(plate(c+(mp-c)*1.02,fm,.030,.02,.007)); q=cut(q,(4.610+.42*q.v[:,0]**2)-q.v[:,1])[0]; add('Teeth_Upper',q,G.material('Teeth',(.86,.88,.95),.16,glow=.20),one(q,'head')); a=np.linspace(0,2*np.pi,50,endpoint=False); q=flip(plate(np.c_[.25*np.cos(a),4.43+.085*np.sin(a)],lambda x,y:fm(x,y)-.006,.05,.06,.01)); add('Tongue',q,G.material('Tongue',(.62,.09,.20),.4,glow=.08),one(q,'head'))
-    for nm,sg in(('Teeth_Upper',1),('Teeth_Lower',-1)) if kind=='smile' else ():
+    for nm,sg in(('Teeth_Upper',1),('Teeth_Lower',-1)) if kind in('smile','beam') else ():
         q=flip(plate(TEETH,fm,.026,.014,.006)); q=cut(q,sg*(mid(q.v[:,0])-q.v[:,1])+.0022)[0]; w=unwrap(q)
         def tth(p,n,z): e=np.abs(p[:,1]-mid(p[:,0])); t=np.clip(-poly(p[:,:2],TEETH)/.05,0,1); lo_=np.array([176,204,246.]) if SK.get('ears') else np.array(SK['shade'],'f8')*.92; c=lo_+(np.array([240,245,255.] if SK.get('ears') else [250,246,240.])-lo_)*(t**.6)[:,None]; return c+((np.array([120,160,225.]) if SK.get('ears') else lo_*.68)-c)*(.75*np.exp(-e/.006))[:,None]
         add(nm,w,G.material(nm,tex=G.image(paint(w,1024,tth)),rough=.16,glow=.30),one(w,'head'),w.uv)
