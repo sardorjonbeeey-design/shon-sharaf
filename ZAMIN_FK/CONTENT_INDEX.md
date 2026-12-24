@@ -113,15 +113,15 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 ## Game
 - `../web/echki/index.html` — «Echki qochdi», phone runner (one file, three.js r128 from cdnjs). Same course for everyone each day (Tashkent date); scores are local/screenshot only, no server leaderboard. Not announced; prize not decided.
 - `../web/kuch/mock.html` — «Tug‘ma kuch» 5v5 board-football concept, screen mockups only (`node shoot.js <outdir>`); no playable game yet.
-- `56_Game_Design/GAME_LOGIC.md` — **current game logic (v1 draft, from zero)**: match, controls, stats, energy, 10 powers with counters, moves each character needs. Replaces older match rules.
-- `56_Game_Design/INFRASTRUCTURE.md` — **game infrastructure plan**: parts, match flow, database, API, model size limits, safety, cost, build order. Nothing deployed.
-- `56_Game_Design/pictures/` — 5 pictures explaining the game plan (system, match, fair score, light heroes, build order); rebuild `node shoot.js` from `plan.html`.
+- `56_Game_Design/GAME_LOGIC.md` — **current game logic (v2)**: 4 v 4, one user = one hero, bots fill empty places, controls, stats, 10 powers with counters, moves each character needs. No cup for now. Replaces older match rules.
+- `56_Game_Design/INFRASTRUCTURE.md` — **game infrastructure plan**: solo on the phone, online match rooms, bots, database, API, model size limits, safety, cost, build order. Nothing deployed.
+- `56_Game_Design/pictures/` — 5 pictures explaining the game plan (system, match, ways to play, light heroes, build order); rebuild `node shoot.js` from `plan.html`.
 - `56_Game_Design/OXIRGI_BESHLIK.md` — full 5v5 game design (working name «Oxirgi beshlik»), not built.
 - `../web/beshlik/mock.html` — «Oxirgi beshlik» 5 iPhone 16 screen mockups (`node shoot.js <outdir>`).
 - `../web/beshlik/play/` — playable 3D 5v5 prototype (WIP; `python3 build.py` makes data.js, then serve index.html).
 - `../web/beshlik/art/` — 3 art-direction targets for the 5v5 game (cartoon / comic / night; Poyo gpt-image-2.6-fixed, 5.1 cr). Images only, style not chosen.
 - `../web/beshlik/art/liga_*.jpg` — «Echki Liga» 3v3 look (working name): full board, match, card, home (Poyo gpt-image-2.6-fixed, 10.2 cr). Teams: Echki/Toshbaqa/Qo‘shoyoq vs Bo‘ri/Ayiq/Tulki. Images only.
-| Story | `57_Story_Game_Vote` | 4 stories where followers choose the game (characters, 3v3/5v5, first power, name). `exports/vote_1..4.jpg`; stickers by hand, see README. Not posted. |
+| Story | `57_Story_Game_Vote` | 4 stories where followers choose the game (characters, 3v3/5v5 — story 2 is outdated, do not post; first power, name). `exports/vote_1..4.jpg`; stickers by hand, see README. Not posted. |
 - `../web/beshlik/art/human_*.jpg` — same human footballer in 4 styles (toy 3D / anime / low-poly / realistic; Poyo, 6.8 cr); style not chosen yet.
 - `../web/beshlik/art/animal_*.jpg`, `other_*.jpg` — goat in the same 4 styles + 4 other concepts (5 robot, 6 batyr, 7 human in goat hood, 8 ice; Poyo, 13.6 cr); not chosen yet.
 - `../web/beshlik/art/element_*.jpg` — **LOCKED by user (2026-12-23), use exactly as is**: 10 elemental footballers (Muz, Olov, Tosh GK, Chaqmoq, Suv, Shamol, Qum, Soya, Daraxt, Temir); overview `element_all.jpg` (Poyo edits of the ice character, 15.3 cr).

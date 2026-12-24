@@ -1,3 +1,5 @@
+> **Old version.** Current rules: `GAME_LOGIC.md` (4 v 4, bots, no cup for now).
+
 # Oxirgi beshlik (Last Five Standing) — game design v1
 
 Working name (no name check yet). Not built, not announced.

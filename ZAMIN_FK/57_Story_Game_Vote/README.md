@@ -1,3 +1,5 @@
+> **Do not post story 2 (3v3 / 5v5):** 4 v 4 was decided on 2026-12-24.
+
 # Game vote stories
 Followers choose the game. Rebuild: `node shoot.js` → `exports/vote_1..4.jpg`. Stickers are added by hand in Instagram, in the empty area under the pictures.
 
