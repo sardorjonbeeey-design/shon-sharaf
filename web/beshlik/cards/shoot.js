@@ -1,0 +1,3 @@
+// node shoot.js : every card in English and Russian -> <id>_<lang>.webp-ready png
+const{chromium}=require('playwright'),D=__dirname+'/';global.window={};require('./cards.js');
+(async()=>{const b=await chromium.launch();await Promise.all(['en','ru'].map(async l=>{for(const k of Object.keys(window.CARDS)){const p=await b.newPage({viewport:{width:600,height:860},deviceScaleFactor:2});await p.goto('file://'+D+`card.html#${k}/${l}`);await p.waitForSelector('body[data-ok]');await p.waitForTimeout(80);await p.screenshot({path:D+`${k}_${l}.png`,omitBackground:true});await p.close()}}));await b.close()})()

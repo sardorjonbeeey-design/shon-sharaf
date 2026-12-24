@@ -1,14 +1,18 @@
 <!DOCTYPE html><html><meta charset="utf-8"><style>
 @font-face{font-family:M;src:url(../../../ZAMIN_FK/web/city/assets/fonts/Montserrat_900Black.ttf)}
 *{box-sizing:border-box;margin:0}body{width:600px;height:860px;background:transparent;font-family:M,sans-serif;color:#fff}
-.c{position:absolute;inset:14px;border-radius:44px;padding:9px;background:linear-gradient(160deg,#f4fcff,#7fd0ff 22%,#1d62e8 55%,#9fe2ff 80%,#fff);box-shadow:0 10px 26px #0009}
+.c{position:absolute;inset:14px;border-radius:44px;padding:9px;background:linear-gradient(160deg,#fff,var(--a) 22%,var(--b) 55%,var(--a) 80%,#fff);box-shadow:0 10px 26px #0009}
 .i{position:relative;height:100%;border-radius:36px;overflow:hidden;background:#04103a}
-.p{position:absolute;inset:0;background:url(../art/element_01_muz.jpg) 52% 0/auto 800px no-repeat}
-.s{position:absolute;inset:0;background:linear-gradient(#0000 58%,#041250d9 80%,#030c38 100%);box-shadow:inset 0 0 0 3px #bdeaff88,inset 0 0 50px #2f8dff88}
-.n{position:absolute;left:22px;top:20px;width:86px;height:98px;display:grid;place-items:center;font-size:44px;background:linear-gradient(#eafaff,#58b4ff);color:#0a2f9c;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.p{position:absolute;inset:0;background:var(--p) 52% 0/auto 800px no-repeat}
+.s{position:absolute;inset:0;background:linear-gradient(#0000 58%,#041250d9 80%,#030c38 100%);box-shadow:inset 0 0 0 3px #ffffff55,inset 0 0 50px var(--b)}
+.n{position:absolute;left:22px;top:20px;width:86px;height:98px;display:grid;place-items:center;font-size:44px;background:linear-gradient(#fff,var(--a));color:var(--d);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
 .t{position:absolute;left:0;right:0;bottom:28px;text-align:center;padding:0 34px}
-h1{font-size:92px;line-height:1;letter-spacing:3px;text-shadow:0 5px 0 #0b3fb8,0 10px 24px #000a}
+h1{height:92px;display:block;line-height:92px!important;white-space:nowrap;font-size:92px;line-height:1;letter-spacing:3px;text-shadow:0 5px 0 var(--b),0 10px 24px #000a}
 .w{display:inline-block;margin:12px 0 10px;padding:9px 26px;border-radius:99px;font-size:27px;background:linear-gradient(#ffe07a,#f7a91b);color:#3a2100}
-.d{font:700 22px/1.3 M;color:#d7efff}
-</style><div class="c"><div class="i"><div class="p"></div><div class="s"></div><div class="n">10</div><div class="t"><h1 id="a"></h1><div class="w" id="b"></div><div class="d" id="d"></div></div></div></div>
-<script>const L={en:['ICE','Glass Pitch','The pitch turns to ice: rivals slide,<br>he skates'],ru:['ЛЁД','Зеркало','Поле превращается в лёд: соперники<br>скользят, а он катится']}[location.hash.slice(1)||'en'];[a,b,d].forEach((e,i)=>e.innerHTML=L[i])</script></html>
+.d{min-height:58px;display:grid;place-items:center;font:700 22px/1.3 M;color:#d7efff}
+</style><script src="cards.js"></script><div class="c"><div class="i"><div class="p"></div><div class="s"></div><div class="n" id="n"></div><div class="t"><h1 id="a"></h1><div class="w" id="b"></div><div class="d" id="d"></div></div></div></div>
+<script>
+// card.html#<id>/<en|ru>   data: cards.js
+const [k,l]=location.hash.slice(1).split('/'),c=CARDS[k],r=document.documentElement.style;r.setProperty('--p',`url(../art/element_${c.art}.jpg)`);['a','b','d'].forEach((v,i)=>r.setProperty('--'+v,c.c[i]));n.textContent=c.num;[a,b,d].forEach((e,i)=>e.innerHTML='<span>'+c[l][i]+'</span>');
+document.fonts.load('92px M',c[l][0]).then(()=>{for(let f=92;a.scrollWidth>a.clientWidth&&f>40;)a.style.fontSize=(f-=2)+'px';document.body.dataset.ok=1})
+</script></html>
