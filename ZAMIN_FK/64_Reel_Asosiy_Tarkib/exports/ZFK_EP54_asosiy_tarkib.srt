@@ -1,0 +1,32 @@
+1
+00:00:00,100 --> 00:00:04,008
+Asosiy tarkib: o‘n bir o‘rindan ikkitasi band bo‘ldi!
+
+2
+00:00:04,200 --> 00:00:09,305
+Oxirgi o‘n kunda eng faol bo‘lgan ikki muxlis tanlandi — ular ekranda.
+
+3
+00:00:09,500 --> 00:00:11,492
+Qolgan to‘qqiz o‘rin hali bo‘sh.
+
+4
+00:00:11,512 --> 00:00:15,712
+Izoh yozing, layk bosing — faol bo‘ling, o‘rin sizniki.
+
+5
+00:00:16,000 --> 00:00:17,737
+Va yana bir narsa...
+
+6
+00:00:17,757 --> 00:00:19,777
+Biz yangi o‘yin ustida ishlayapmiz.
+
+7
+00:00:19,797 --> 00:00:21,437
+Hozircha — sir.
+
+8
+00:00:21,700 --> 00:00:26,697
+Izohga pozitsiyangizni yozing va obuna bo‘ling — birinchi bo‘lib bilib oling!
+

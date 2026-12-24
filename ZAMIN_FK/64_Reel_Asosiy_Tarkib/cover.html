@@ -1,0 +1,18 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;font-family:MZ;color:#fff;background:#050d22;overflow:hidden}
+.pl{position:absolute;inset:0;width:1080px;height:1920px;object-fit:cover;filter:brightness(.55) saturate(1.1)}
+#sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,34,.85) 0%,rgba(5,13,34,.25) 40%,rgba(5,13,34,.9) 100%)}
+.brand{position:absolute;left:90px;top:290px;display:flex;align-items:center;gap:20px}.brand img{width:80px}.brand b{font-weight:900;font-size:32px;letter-spacing:.22em}.brand i{font-style:normal;display:block;color:#FFD23F;font-size:25px;letter-spacing:.18em;margin-top:4px}
+.h{position:absolute;left:90px;right:90px;top:440px;font-weight:900;font-size:104px;line-height:1.05;text-shadow:0 6px 40px rgba(0,0,0,.6)}.h span{color:#FFD23F}
+.g{position:absolute;left:90px;right:90px;top:760px;height:520px}
+.s{position:absolute;width:96px;height:96px;margin-left:-48px;border-radius:50%;border:3px dashed rgba(255,255,255,.45);background:rgba(12,28,70,.6);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:36px;color:rgba(255,255,255,.55)}
+.s.on{border:3px solid #fff3b8;background:linear-gradient(140deg,#FFD23F,#f0b400);color:#0D2557;box-shadow:0 0 44px rgba(255,210,63,.6)}
+</style></head><body><img class="pl" src="assets/K5_wide.png"><div id="sh"></div>
+<div class="brand"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div><b>ZAMIN FK</b><i>RASMIY XABAR</i></div></div>
+<div class="h">11 O‘RINDAN<br><span>2 TASI BAND</span></div>
+<div class="g" id="g"></div>
+<script>
+const g=document.getElementById("g");
+[["LW",150,0],["ST",450,0,1],["RW",750,0],["CM",150,135],["CM",450,135,1],["CM",750,135],["LB",105,270],["CB",335,270],["CB",565,270],["RB",795,270],["GK",450,405]].forEach(p=>{const d=document.createElement("div");d.className="s"+(p[3]?" on":"");d.style.left=p[1]+"px";d.style.top=p[2]+"px";d.textContent=p[0];g.appendChild(d);});
+</script></body></html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_900Black.ttf);font-weight:900}
+@font-face{font-family:MZ;src:url(../web/city/assets/fonts/Montserrat_700Bold.ttf);font-weight:700}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;background:#050d22;font-family:MZ;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;overflow:hidden}
+.pl{position:absolute;left:50%;top:50%;width:1080px;height:1920px;object-fit:cover;transform-origin:50% 50%;opacity:0}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,13,34,.78) 0%,rgba(5,13,34,.15) 26%,rgba(5,13,34,.1) 50%,rgba(5,13,34,.82) 80%,rgba(5,13,34,.95) 100%)}
+#vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 46%,transparent 52%,rgba(0,0,0,.55) 100%)}
+#grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.sc{position:absolute;inset:0;opacity:0}
+.brand{position:absolute;left:90px;top:236px;display:flex;align-items:center;gap:20px}
+.brand img{width:76px;height:76px}
+.brand b{font-weight:900;font-size:30px;letter-spacing:.22em}
+.brand i{font-style:normal;color:#FFD23F;font-weight:700;font-size:24px;letter-spacing:.18em;display:block;margin-top:4px}
+.kick{position:absolute;left:90px;right:90px;font-weight:900;font-size:30px;letter-spacing:.24em;color:#FFD23F;opacity:0}
+.hl{position:absolute;left:90px;right:90px;font-weight:900;line-height:1.04;letter-spacing:-.01em;text-shadow:0 6px 40px rgba(0,0,0,.55)}
+.ln{overflow:hidden;padding:4px 0 10px}.ln span{display:block;transform:translateY(112%)}
+.gold{color:#FFD23F}
+.glass{position:absolute;left:90px;right:90px;border-radius:34px;background:rgba(12,28,70,.58);border:2px solid rgba(255,255,255,.2);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 24px 70px rgba(0,0,0,.45);opacity:0}
+.glass.gl{background:linear-gradient(120deg,#FFD23F,#f0b400);border-color:#fff3b8;color:#0D2557}
+.lab{font-weight:900;font-size:28px;letter-spacing:.2em;color:#9fb8f0}
+#money{top:690px;height:250px;padding:34px 40px}
+#money .n{font-weight:900;font-size:132px;line-height:1;color:#FFD23F;margin-top:12px;white-space:nowrap}
+#money .n small{font-size:48px;color:#fff;margin-left:14px;letter-spacing:.06em}
+#gw{position:absolute;left:0;top:990px;width:360px;height:360px;opacity:0}
+#gw img{position:absolute;left:0;top:0;width:360px;transform:scaleX(-1)}
+#gw .sk{position:absolute;left:96px;top:-70px;font-size:150px;line-height:1}
+#gsh{position:absolute;left:0;top:1315px;width:300px;height:30px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.6),transparent 70%);opacity:0}
+.row{display:flex;align-items:center;gap:30px;padding:0 40px;height:100%}
+.ico{flex:0 0 96px;height:96px;border-radius:50%;background:#FFD23F;color:#0D2557;font-weight:900;font-size:52px;display:flex;align-items:center;justify-content:center}
+.big{font-weight:900;font-size:84px;line-height:1;color:#fff}.sub{font-weight:900;font-size:30px;letter-spacing:.14em;color:#9fb8f0}
+.chip{height:116px}.chip .row{gap:26px}.chip .t{font-weight:900;font-size:44px;letter-spacing:.04em}
+#qn{left:0;right:0;text-align:center;font-weight:900;line-height:1;color:#FFD23F;position:absolute;top:590px;font-size:290px;text-shadow:0 8px 50px rgba(0,0,0,.6);opacity:0}
+#qm{left:0;right:0;text-align:center;position:absolute;top:890px;font-weight:900;font-size:60px;letter-spacing:.16em;opacity:0}
+#qb{top:1040px;height:150px;padding:34px 40px}
+.trk{height:34px;border-radius:999px;background:rgba(255,255,255,.18);overflow:hidden}.fil{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#1F4FB8,#79b1ff)}
+.bl{display:flex;justify-content:space-between;font-weight:900;font-size:34px;margin-top:14px}
+#hn{left:0;right:0;position:absolute;top:560px;text-align:center;font-weight:900;line-height:1;opacity:0}
+#hn .hh{font-size:210px;filter:drop-shadow(0 10px 40px rgba(255,60,90,.4))}
+#hv{position:absolute;left:0;right:0;top:830px;text-align:center;font-weight:900;font-size:150px;line-height:1;color:#FFD23F;text-shadow:0 8px 50px rgba(0,0,0,.6);opacity:0}
+#hs{position:absolute;left:0;right:0;top:1020px;text-align:center;font-weight:900;font-size:50px;letter-spacing:.16em;opacity:0}
+.cta{height:190px}.cta .row{gap:34px}.cta .num{flex:0 0 112px;height:112px;border-radius:50%;background:#FFD23F;color:#0D2557;font-weight:900;font-size:64px;display:flex;align-items:center;justify-content:center}
+.cta .t{font-weight:900;font-size:54px;line-height:1.05}.cta .s{font-weight:900;font-size:28px;letter-spacing:.14em;color:#9fb8f0;margin-top:10px}
+#tail{position:absolute;left:90px;right:90px;top:1120px;text-align:center;font-weight:900;font-size:46px;letter-spacing:.1em;color:#FFD23F;opacity:0}
+#sub{position:absolute;left:100px;right:150px;bottom:500px;text-align:center;font-weight:900;font-size:44px;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+#sub i{opacity:.42;font-style:normal}
+#wipe{display:none}#wl{position:absolute;top:0;bottom:0;width:6px;background:linear-gradient(180deg,rgba(255,255,255,0),#fff 20%,#fff 80%,rgba(255,255,255,0));box-shadow:0 0 40px 10px rgba(255,210,63,.6);opacity:0;left:0}
+#path{position:absolute;left:90px;right:90px;top:760px;display:flex;justify-content:space-between;align-items:center}
+#path:before{content:"";position:absolute;left:40px;right:40px;top:50%;height:6px;margin-top:-3px;background:rgba(255,255,255,.22);border-radius:3px}
+.pd{position:relative;width:104px;height:104px;border-radius:50%;background:rgba(12,28,70,.7);border:3px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:56px;opacity:0;z-index:1}
+.pd.on{background:#FFD23F;border-color:#fff3b8;box-shadow:0 0 36px rgba(255,210,63,.55)}
+
+.slot{position:absolute;width:110px;height:110px;margin-left:-55px;border-radius:50%;border:3px dashed rgba(255,255,255,.42);background:rgba(12,28,70,.6);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:46px;color:rgba(255,255,255,.55);opacity:0}
+.slot.on{border:3px solid #fff3b8;border-style:solid;background:linear-gradient(140deg,#FFD23F,#f0b400);color:#0D2557;box-shadow:0 0 44px rgba(255,210,63,.6);font-size:34px}
+.slot .nm{position:absolute;top:118px;left:50%;transform:translateX(-50%);white-space:nowrap;font-weight:900;font-size:27px;letter-spacing:.02em;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+#bd{top:640px;height:650px;padding:0}
+.pcard{height:250px}.pcard .row{gap:34px}.pcard .av{flex:0 0 132px;height:132px;border-radius:50%;background:linear-gradient(140deg,#FFD23F,#f0b400);color:#0D2557;font-weight:900;font-size:50px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 40px rgba(255,210,63,.45)}
+.pcard .nm{font-weight:900;font-size:40px;line-height:1.1;overflow-wrap:anywhere}.pcard .s{font-weight:900;font-size:27px;letter-spacing:.14em;color:#9fb8f0;margin-top:12px}
+.nine{display:flex;justify-content:space-between;padding:0 40px;align-items:center;height:100%}
+.nine i{display:block;width:62px;height:62px;border-radius:50%;border:3px dashed rgba(255,255,255,.5);background:rgba(12,28,70,.5);font-style:normal;color:rgba(255,255,255,.6);font-weight:900;font-size:30px;text-align:center;line-height:56px}
+.chip{height:116px}.chip .row{gap:26px}.chip .t{font-weight:900;font-size:44px;letter-spacing:.04em}
+#lock{top:740px;height:430px;padding:0}
+#lock .lk{position:absolute;left:0;right:0;top:36px;text-align:center;font-size:120px;line-height:1}
+.bar{position:absolute;left:70px;height:34px;border-radius:17px;background:rgba(255,255,255,.16);overflow:hidden}.bar:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);transform:translateX(var(--sx,-100%))}
+#lock .sir{position:absolute;left:0;right:0;bottom:26px;text-align:center;font-weight:900;font-size:60px;letter-spacing:.22em;color:#FFD23F}
+.cta{height:190px}.cta .row{gap:34px}.cta .num{flex:0 0 112px;height:112px;border-radius:50%;background:#FFD23F;color:#0D2557;font-weight:900;font-size:64px;display:flex;align-items:center;justify-content:center}
+.cta .t{font-weight:900;font-size:50px;line-height:1.05}.cta .s{font-weight:900;font-size:28px;letter-spacing:.14em;color:#9fb8f0;margin-top:10px}
+#tail{position:absolute;left:90px;right:90px;top:1120px;text-align:center;font-weight:900;font-size:46px;letter-spacing:.1em;color:#FFD23F;opacity:0}
+#sub{position:absolute;left:100px;right:150px;bottom:500px;text-align:center;font-weight:900;font-size:44px;line-height:1.2;text-shadow:0 2px 14px rgba(0,0,0,.9),0 0 3px rgba(0,0,0,.9)}
+#sub i{opacity:.42;font-style:normal}
+#cnt{position:absolute;left:0;right:0;top:1420px;text-align:center;font-weight:900;font-size:0;opacity:0}
+</style></head><body><div id="stage">
+<img class="pl" id="pA"><img class="pl" id="pB"><div id="shade"></div><div id="vig"></div>
+<div class="brand" id="brand"><img src="../03_Approved_Assets/ZFK_CREST_MASTER_V01_P_2048.png"><div><b>ZAMIN FK</b><i>RASMIY XABAR</i></div></div>
+
+<div class="sc" id="s1">
+ <div class="kick" id="k1" style="top:330px">ASOSIY TARKIB · 3-LIGA</div>
+ <div class="hl" id="h1" style="top:380px;font-size:104px"><div class="ln"><span>11 O‘RINDAN</span></div><div class="ln"><span class="gold">2 TASI BAND</span></div></div>
+ <div class="glass" id="bd"></div>
+</div>
+
+<div class="sc" id="s2">
+ <div class="kick" id="k2" style="top:330px">ENG FAOL · OXIRGI 10 KUN</div>
+ <div class="hl" id="h2" style="top:380px;font-size:92px"><div class="ln"><span>TANLANDI!</span></div></div>
+ <div class="glass pcard" id="p1" style="top:600px"><div class="row"><div class="av">CM</div><div><div class="nm">@giyosbek_1nomjonov</div><div class="s">ASOSIY TARKIB</div></div></div></div>
+ <div class="glass pcard" id="p2" style="top:890px"><div class="row"><div class="av">ST</div><div><div class="nm">@muhammad_sobir_x7</div><div class="s">ASOSIY TARKIB</div></div></div></div>
+</div>
+
+<div class="sc" id="s3">
+ <div class="kick" id="k3" style="top:330px">QOLGAN O‘RINLAR</div>
+ <div class="hl" id="h3" style="top:380px;font-size:104px"><div class="ln"><span class="gold">9 O‘RIN</span></div><div class="ln"><span>HALI BO‘SH</span></div></div>
+ <div class="glass" id="nn" style="top:680px;height:150px"><div class="nine" id="nine"></div></div>
+ <div class="glass chip" id="c1" style="top:880px"><div class="row"><div class="ico">💬</div><div class="t">IZOH YOZING</div></div></div>
+ <div class="glass chip" id="c2" style="top:1020px"><div class="row"><div class="ico">❤️</div><div class="t">LAYK BOSING</div></div></div>
+ <div class="glass chip" id="c3" style="top:1160px"><div class="row"><div class="ico">⚡</div><div class="t">FAOL BO‘LING</div></div></div>
+</div>
+
+<div class="sc" id="s4">
+ <div class="kick" id="k4" style="top:330px">YANGI LOYIHA</div>
+ <div class="hl" id="h4" style="top:380px;font-size:104px"><div class="ln"><span>YANGI</span></div><div class="ln"><span class="gold">O‘YIN</span></div></div>
+ <div class="glass" id="lock"><div class="lk">🔒</div>
+  <div class="bar" id="b1" style="top:170px;width:760px"></div><div class="bar" id="b2" style="top:225px;width:520px"></div><div class="bar" id="b3" style="top:280px;width:640px"></div>
+  <div class="sir" id="sir">SIR</div></div>
+</div>
+
+<div class="sc" id="s5">
+ <div class="kick" id="k5" style="top:330px">ENDI SIZNING NAVBATINGIZ</div>
+ <div class="glass cta" id="a1" style="top:420px"><div class="row"><div class="num">1</div><div><div class="t">IZOHGA POZITSIYA<br>YOZING</div><div class="s">GK · CB · CM · ST</div></div></div></div>
+ <div class="glass cta" id="a2" style="top:650px"><div class="row"><div class="num">2</div><div><div class="t">OBUNA BO‘LING</div><div class="s">BIRINCHI BO‘LIB BILIB OLING</div></div></div></div>
+ <div id="tail">ASOSIY TARKIB KUTMOQDA</div>
+</div>
+<div id="sub"></div><div id="grain"></div></div>
+<script>
+window.END=28.8;
+const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ex=x=>{x=cl(x,0,1);return x>=1?1:1-Math.pow(2,-10*x)},io=x=>{x=cl(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const G=id=>document.getElementById(id);
+const wt=(b,i,d)=>{try{return window.W[b].words[i].a}catch(e){return d}};
+const sa=(b,i,d)=>{try{return window.W[b].sents[i].a}catch(e){return d}};
+const rv=(el,t,d,dur,dy)=>{const q=ex((t-d)/(dur||0.7));el.style.opacity=String(cl((t-d)/0.35,0,1));el.style.transform=`translateY(${(1-q)*(dy||36)}px)`;return q;};
+const mask=(id,t,d)=>{G(id).querySelectorAll(".ln span").forEach((s,i)=>{const q=ex((t-d-i*0.1)/0.8);s.style.transform=`translateY(${(1-q)*112}%)`;});};
+const TF=[wt(0,5,2.29),wt(0,5,2.29)+0.55], TP=[wt(1,3,5.35),wt(1,6,6.39)], T3=[wt(2,5,11.5),wt(2,7,12.47),wt(2,10,13.43)], T4s=[sa(3,0,16.0),sa(3,1,17.76),sa(3,2,19.8)], T5=[sa(4,0,21.7),wt(4,4,23.9)];
+const SC=[["s1",0,4.2],["s2",4.2,9.5],["s3",9.5,16.0],["s4",16.0,21.7],["s5",21.7,28.8]];
+// board: 4-3-3 slots, bottom GK
+const POS=[["GK",450,525],["LB",110,372],["CB",335,372],["CB",565,372],["RB",790,372],["CM",190,198],["CM",450,198],["CM",710,198],["LW",190,24],["ST",450,24],["RW",710,24]];
+const bd=G("bd");const slots=POS.map((p,i)=>{const d=document.createElement("div");d.className="slot";d.style.left=p[1]+"px";d.style.top=(p[2])+"px";d.textContent="?";bd.appendChild(d);return d;});
+slots[9].dataset.nm="@muhammad_sobir_x7";slots[9].dataset.p="ST";slots[6].dataset.nm="@giyosbek_1nomjonov";slots[6].dataset.p="CM";
+const nine=G("nine");for(let i=0;i<9;i++){const d=document.createElement("i");d.textContent="?";nine.appendChild(d);}
+const PL=[{t:0,src:"assets/K5_wide.png",fl:"brightness(.62) saturate(1.1)"},{t:4.2,src:"assets/K1_empty.png",fl:"blur(3px) brightness(.5) saturate(1.1)"},{t:9.5,src:"assets/K3_stand_empty.png",fl:"blur(4px) brightness(.5) saturate(1.1)"},{t:16.0,src:"assets/K1_empty.png",fl:"blur(18px) brightness(.2) saturate(.7)"},{t:21.7,src:"assets/K5_wide.png",fl:"blur(7px) brightness(.45) saturate(1.1)"}];
+function plates(t){const A=G("pA"),B=G("pB");let i=0;PL.forEach((p,k)=>{if(t>=p.t)i=k;});
+ const set=(el,p,op,k)=>{if(!el.src.endsWith(p.src))el.src=p.src;el.style.filter=p.fl;el.style.opacity=String(op);const sc=1.08+0.05*cl((t-p.t)/6,0,1);el.style.transform=`translate(-50%,-50%) scale(${sc}) translateX(${-10*cl((t-p.t)/6,0,1)}px)`;};
+ const f=i===0?1:io((t-PL[i].t)/0.8);set(B,PL[i],f);if(i>0)set(A,PL[i-1],1);else A.style.opacity="0";}
+function subs(t){let h="";for(const b of(window.W||[]))if(t>=b.start-0.05&&t<=b.end+0.4)for(const s of b.sents)if(t>=s.a-0.05&&t<=s.b+0.4)h=s.words.map(w=>t>=w.a-0.02?w.w:`<i>${w.w}</i>`).join(" ");G("sub").innerHTML=h;}
+window.renderAt=function(t){
+ plates(t);
+ SC.forEach(([id,t0,t1])=>{const e=G(id);const a=Math.min(ex((t-t0+0.05)/0.4),ex((t1+0.05-t)/0.35));e.style.opacity=String(id==="s1"&&t<0.4?1:a);});
+ G("brand").style.opacity=String(Math.min(ex(t/0.6),ex((28.8-t)/0.4)));
+ // s1
+ mask("h1",t,-0.75);rv(G("k1"),t,-0.1,0.6,20);rv(bd,t,0.1,0.8,40);
+ slots.forEach((s,i)=>{const d=0.3+i*0.06;const q=ex((t-d)/0.5);const fi=i===9?TF[0]:i===6?TF[1]:99;const on=t>=fi;s.classList.toggle("on",on);
+  s.style.opacity=String(cl((t-d)/0.3,0,1));let sc=0.7+0.3*q;if(on){sc*=1+0.18*Math.max(0,1-(t-fi)/0.5);}
+  s.style.transform=`scale(${sc})`;
+  if(on){s.innerHTML=s.dataset.p+'<span class="nm">'+s.dataset.nm+'</span>';}else{s.textContent=POS[i][0];}
+  if(!on){s.style.opacity=String(cl((t-d)/0.3,0,1)*(0.75+0.25*Math.sin(t*3+i)));}});
+ // s2
+ mask("h2",t,4.2-0.05);rv(G("k2"),t,4.1,0.6,20);rv(G("p1"),t,TP[0]-0.1,0.7);rv(G("p2"),t,TP[1]-0.1,0.7);
+ // s3
+ mask("h3",t,9.5-0.05);rv(G("k3"),t,9.4,0.6,20);rv(G("nn"),t,wt(2,1,9.9),0.7);
+ [...nine.children].forEach((d,i)=>{d.style.opacity=String(0.6+0.4*Math.sin(t*3+i*0.7)*cl((t-9.9)/0.3,0,1));});
+ rv(G("c1"),t,T3[0]-0.1,0.7);rv(G("c2"),t,T3[1]-0.1,0.7);rv(G("c3"),t,T3[2]-0.1,0.7);
+ // s4
+ mask("h4",t,16.0-0.05);rv(G("k4"),t,15.9,0.6,20);rv(G("lock"),t,16.2,0.8,40);
+ ["b1","b2","b3"].forEach((id,i)=>{const e=G(id);e.style.opacity=String(ex((t-(T4s[1]-0.4+i*0.25))/0.5));e.style.setProperty("--sx",(-100+((t*60+i*70)%260))+"%");});
+ G("sir").style.opacity=String(ex((t-T4s[2]+0.2)/0.6));
+ // s5
+ rv(G("k5"),t,T5[0]-0.1,0.6,20);rv(G("a1"),t,T5[0],0.7);rv(G("a2"),t,T5[1]-0.1,0.7);rv(G("tail"),t,26.4,0.7,20);
+ subs(t);};
+window.ready=async function(){await document.fonts.load("900 40px MZ");await new Promise(r=>setTimeout(r,600));};
+</script></body></html>
