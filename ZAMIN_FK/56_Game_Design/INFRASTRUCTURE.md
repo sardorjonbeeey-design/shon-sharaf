@@ -89,7 +89,7 @@ Few players at the start is no problem: every match is full from day one.
 | Materials | 36 | 1–2 |
 | Skeleton | 15 bones | same 15 bones |
 
-**Stone is done first** (`web/beshlik/models/stone_match.glb`, 11,992 triangles, 0.98 MB, 19 joints: he needs 4 helpers); see `MATCH_MODELS.md` there.
+**Stone is done first** (`web/beshlik/models/stone_match.glb`, 11,992 triangles, 0.98 MB, 19 joints: he needs 4 helpers); see `MATCH_MODELS.md` there. **Eight heroes are now baked from the Blender versions** in `web/beshlik/models/match/` (under 12,000 triangles and 0.9 MB each, 17 joints); Ice and Fire remain.
 
 First download up to 15 MB; 30+ FPS on a cheap Android with eight heroes. Shared moves are made once for all.
 

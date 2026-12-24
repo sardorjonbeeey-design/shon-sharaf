@@ -29,3 +29,25 @@ Eight on screen: about 96,000 triangles (twice that with shadows), 33 draw calls
 - The blue edge light is not in the file: the game adds it if wanted.
 - Still to make: pass, chip, tackle, catch, throw, celebrate, sad, power.
 - Speed on a real phone is not measured.
+
+# Blender heroes baked for the game: `match/`
+Rebuild: `match/build.sh <pro dir> <dir with npm three+esbuild> <python> stone water ...` (about 25 s per hero). `pro/` is only read: **the detailed originals are never changed**.
+
+| Hero | Triangles | File |
+|---|---|---|
+| Stone | 11,073 | 0.82 MB |
+| Water | 11,630 | 0.89 MB |
+| Thunder (`lightning`) | 11,810 | 0.81 MB |
+| Wind | 11,950 | 0.81 MB |
+| Sand | 11,602 | 0.83 MB |
+| Tree | 11,565 | 0.89 MB |
+| Shadow | 11,634 | 0.88 MB |
+| Iron | 11,223 | 0.84 MB |
+
+- One skeleton for all: the shared 15 joints + `shoR/L`. Joint places are measured from each body. Colour 1024, bumps and team mask 512.
+- The Blender look follows the camera (four drawings); a game file cannot, so each point keeps the drawing its own surface faces.
+- Moves: Stand, Run, Kick, Block; Stone and Tree also Dive_L, Dive_R. All heroes still share the same moves. No open goalkeeper hands (the Blender hands are fists).
+- Back number only where the drawing has one (Stone, Shadow).
+- Fixed in the baked copy only: a tear in one leg of Sand's detailed shorts (a faint grey mark is left there).
+- Bars on the boots and stripes on the shorts are kept as in the Blender heroes: check them against PARTS_RULES (no brand look-alikes) before release.
+- Not baked yet: Ice and Fire (built by another Blender script).
