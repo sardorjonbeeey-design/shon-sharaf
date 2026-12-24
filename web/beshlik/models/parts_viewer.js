@@ -7,6 +7,7 @@ import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {make} from './full_powers.js';
 import * as ICE from './power_ice.js';
 import {iceEnv,dress} from './crystal_look.js';
@@ -26,10 +27,11 @@ const L1=B.shinR.position.length(),L2=B.bootR.position.length(),LEG=(L1+L2)/2.13
 // what still moves on its own: flame, smoke, wind and water hair, driven by distance from the skull
 const SW={fire:.085,shadow:.07,wind:.05,water:.03}[CH.id]||0, SK=V3(J.head.pos); SK.y+=1;
 let IENV=null;const PARTS=[],ex={v:0,to:0}; window.PARTS=PARTS;
-async function load(){const u=new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(window.GLB),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());window.GLB=null;const G=await new GLTFLoader().parseAsync(u.buffer,'');
+async function load(){const u=new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(window.GLB),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());window.GLB=null;const G=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(u.buffer,'');
   G.scene.updateMatrixWorld(true);const L=[];G.scene.traverse(o=>o.isSkinnedMesh&&L.push(o));for(const o of L){const g=o.geometry,m=o.material.clone(),k=new T.SkinnedMesh(g,m);k.name=o.name;k.frustumCulled=false;k.castShadow=k.receiveShadow=true;
     // same bones, by name, in this page's skeleton
-    const map=o.skeleton.bones.map(b=>names.indexOf(b.name)),a=g.attributes.skinIndex,q=new Uint8Array(a.count*4);for(let i=0;i<a.count;i++)for(let c=0;c<4;c++)q[i*4+c]=map[a.getComponent(i,c)];g.setAttribute('skinIndex',new T.BufferAttribute(q,4));g.computeBoundingBox();const c=g.boundingBox.getCenter(new T.Vector3());
+    const map=o.skeleton.bones.map(b=>names.indexOf(b.name)),a=g.attributes.skinIndex,q=new Uint8Array(a.count*4);for(let i=0;i<a.count;i++)for(let c=0;c<4;c++)q[i*4+c]=map[a.getComponent(i,c)];{const M4=new T.Matrix4().makeTranslation(...J[o.skeleton.bones[0].name].pos).multiply(o.skeleton.boneInverses[0]),P=g.attributes.position,F=new Float32Array(P.count*3),w=new T.Vector3();for(let i=0;i<P.count;i++)w.fromBufferAttribute(P,i).applyMatrix4(M4).toArray(F,i*3);g.setAttribute('position',new T.BufferAttribute(F,3))} // compressed files store squeezed positions
+    g.setAttribute('skinIndex',new T.BufferAttribute(q,4));g.computeBoundingBox();const c=g.boundingBox.getCenter(new T.Vector3());
     const x=m.userData||{};if(m.map){m.map.anisotropy=8} if(SW&&/^Hair/.test(k.name))x.wave=1;
     const off={value:new T.Vector3()};k.userData={c,off};const uni=q=>{q.uniforms.uT=time;q.uniforms.uX=off},vert=a=>{a=a.replace('#include <common>','#include <common>\nuniform float uT;uniform vec3 uX;').replace('#include <project_vertex>','transformed+=uX;\n#include <project_vertex>');return x.wave?a.replace('#include <begin_vertex>','#include <begin_vertex>\n'+wave):a};
     if(CH.id==='ice'&&/^(Arm|Leg|Hand|Head|Ear|Hair)/.test(k.name)){const f=/^(Head|Ear)/.test(k.name),h=/^Hand/.test(k.name);m.envMap=IENV||(IENV=iceEnv(R));m.envMapIntensity=.42;m.roughness=.16;dress(m,{s:h?4.2:f?2.6:2.7,k:f?.38:h?.55:.85,uniforms:uni,vertex:vert,key:x.wave||0})}
@@ -38,7 +40,7 @@ async function load(){const u=new Uint8Array(await new Response(new Blob([Uint8A
   document.getElementById('load').remove();window.READY=true}
 const wave=`{float r=length(position-vec3(${SK.x.toFixed(2)},${SK.y.toFixed(2)},${SK.z.toFixed(2)})),k=smoothstep(1.,1.9,r);vec3 q=position*2.4;transformed+=k*${SW.toFixed(3)}*vec3(sin(q.y*1.7-uT*5.+q.x*2.),.7*sin(uT*6.+q.x*3.+q.z*2.),sin(q.y*1.9-uT*4.+2.));}`;
 // exploded view: every part slides away from the middle on its own
-const EX=[[/^Hair/,0,2.3,-.3],[/^Brow/,.55,1.,1.6],[/^(Eye|Iris|Pupil|Glint)/,.55,.35,2.4],[/^Teeth_Up/,0,-.1,2.6],[/^Teeth_Low/,0,-.5,2.6],[/^(Mouth|Tongue)/,0,-.3,1.7],[/^Ear/,.8,.5,0],[/^Head/,0,.85,0],[/^Collar/,0,.45,.5],[/^Number/,0,0,1.6],[/^Shirt/,0,0,0],[/^Cuff/,.75,-.1,0],[/^Hem/,0,-.25,.2],[/^Arm/,1.35,-.15,0],[/^Hand/,1.75,-.75,.3],[/^Shorts/,0,-.55,0],[/^Stripe/,.6,-.6,.1],[/^Waist/,0,-.4,.4],[/^Leg/,.55,-1.1,0],[/^Boot/,.95,-1.55,.4]];
+const EX=[[/^Hair/,0,2.3,-.3],[/^Brow/,.55,1.,1.6],[/^Eye/,.35,.55,1.3],[/^Iris/,.35,.55,1.6],[/^Pupil/,.35,.55,1.9],[/^Glint/,.35,.55,2.2],[/^Teeth_Up/,0,-.1,2.6],[/^Teeth_Low/,0,-.5,2.6],[/^(Mouth|Tongue)/,0,-.3,1.7],[/^Ear/,.8,.5,0],[/^Head/,0,.85,0],[/^Collar/,0,.45,.5],[/^Number_F/,0,0,1.6],[/^Number_B/,0,0,-1.6],[/^Shirt/,0,0,0],[/^Cuff/,.75,-.1,0],[/^Hem/,0,-.25,.2],[/^Arm/,1.35,-.15,0],[/^Hand/,1.75,-.75,.3],[/^Shorts/,0,-.55,0],[/^Stripe/,.6,-.6,.1],[/^Waist/,0,-.4,.4],[/^Leg/,.55,-1.1,0],[/^Boot_St/,1.25,-1.7,.4],[/^Boot_Stu/,.95,-2.,.4],[/^Boot_La/,.95,-1.25,.6],[/^Boot_So/,.95,-1.8,.4],[/^Boot/,.95,-1.55,.4]];
 function explode(){ex.v+=(ex.to-ex.v)*.12;for(const k of PARTS){const e=EX.find(e=>e[0].test(k.name));if(!e)continue;const s=k.name.endsWith('_L')?1:k.name.endsWith('_R')?-1:0;k.userData.off.value.set(e[1]*s,e[2]+(ex.v>.01?1.2*ex.v/ex.v:0),e[3]).multiplyScalar(ex.v)}}
 load().catch(e=>{console.error(e);document.getElementById('load').textContent='Could not load. Please update your browser.'});
 // ball: white with painted panels
@@ -67,5 +69,5 @@ const pb=document.getElementById('parts');if(pb)pb.onclick=()=>{ex.to=ex.to?0:1;
 document.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{const a=+b.dataset.v,d=C.position.distanceTo(O.target);if(a>8)C.position.set(0,MID+d*.98,.2*d);else C.position.set(s(a)*d,MID+.03*d,Math.cos(a)*d)});
 function size(){const w=innerWidth,h=innerHeight,p=Math.min(devicePixelRatio,2);R.setPixelRatio(p);R.setSize(w,h);comp.setPixelRatio(p);comp.setSize(w,h);C.aspect=w/h;C.fov=2*Math.atan(.26*Math.max(1,.62/C.aspect))*180/PI;C.updateProjectionMatrix()}addEventListener('resize',size);size();
 window.view=(p,a,tt=0,y=MID+.4,d=16,ty=MID)=>{pose=p;apply(tt,true);C.position.set(s(a)*d,y,Math.cos(a)*d);C.lookAt(0,ty,0);time.value=tt;comp.render()};window.bonesOn=()=>bb.onclick();
-if(window.SHOT)Object.assign(window,{BONE:B,THREE3:T});
+if(window.SHOT)Object.assign(window,{BONE:B,THREE3:T,poseOnly:(p,t)=>{pose=p;apply(t,true)}});
 if(!window.SHOT)R.setAnimationLoop(()=>{t+=Math.min(ck.getDelta(),.05);if(LONG[pose]&&t-t0>LONG[pose]){pose='neutral';t0=t;mark()}C.zoom+=((ex.to?.62:ZOOM[pose]||1)-C.zoom)*.08;C.updateProjectionMatrix();apply(t-t0);time.value=t;explode();O.update();if(shake)C.position.x+=shake*s(t*70);comp.render()});

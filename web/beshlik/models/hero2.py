@@ -1,12 +1,20 @@
 #!/usr/bin/env python3
 """Slim footballer from separate parts -> <id>.glb (named objects, skeleton, moves) + <id>_parts.json
-usage: hero2.py <scratch> <id>      raw shapes come from <scratch>/tsg/out/*.npz (TripoSG, one clean picture per part)"""
+usage: hero2.py <scratch> <id> [section]      raw shapes come from <scratch>/tsg/out/*.npz (TripoSG, one clean picture per part)"""
 import sys,json,os,subprocess
 from body2 import *; from glb import Glb
 S,K=sys.argv[1:3]; RAW=lambda k:load(f'{S}/tsg/out/{k}.npz'); FONT='/workspace/shon-sharaf/ZAMIN_FK/web/city/assets/fonts/Montserrat_900Black.ttf'
 if not os.path.exists(FONT): FONT=subprocess.run("find /workspace/shon-sharaf -name 'Montserrat_900Black.ttf' | head -1",shell=True,capture_output=True,text=True).stdout.strip()
 SKIN=dict(ice=dict(num='10',fn=ice,iris=[(0,168,232),(96,226,255)],brow=(.012,.05,.27),head=170,base=(.13,.42,1.)))[K]
-BLUE,WHITE=(.012,.075,.62),(.86,.88,.95); G=Glb(); G.bones(B); objs=[]
+BLUE,WHITE=(.012,.075,.62),(.86,.88,.95); objs=[]
+class Rec:
+    """remembers what a section made, so every section can be built alone and the character is only put together at the end"""
+    def __init__(s): s.ops=[]; s.n=0
+    def _(s,*a): s.ops.append(a); s.n+=1; return s.n-1
+    def image(s,im): return ('ref',s._('image',im))
+    def material(s,*a,**k): return ('ref',s._('material',a,k))
+    def add(s,*a): s._('add',a,{})
+G=Rec()
 def box(m,lo,hi,sym=True):
     """put a raw part into the box lo..hi (None = keep the proportion of the width)"""
     a,b=m.v.min(0),m.v.max(0); c=(a+b)/2; s=[(hi[i]-lo[i])/(b[i]-a[i]) if lo[i] is not None else None for i in range(3)]; k=[x for x in s if x is not None]; s=np.array([np.mean(k) if x is None else x for x in s]); m.v=(m.v-c)*s+[(lo[i]+hi[i])/2 if lo[i] is not None else 0 for i in range(3)]; return m
@@ -132,11 +140,20 @@ def limbs():
     u,t=soft_skin(q,170,1024,2,'Skin_Hand',.6,.02,40000,.05); pair('Hand',u,t,lambda m,s:one(m,'fist'+s),u.uv)
     u,t=skin(arm(),150,1024,4,hide=lambda v:(v-R['sho'])@((R['elb']-R['sho'])/np.linalg.norm(R['elb']-R['sho']))<.50); pair('Arm',u,G.material('Skin_Arm',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k:W(m,**{'arm'+s:1-k,'fore'+s:k}))(chain(m,'arm'+s,'fore'+s,'fist'+s)),u.uv)
     u,t=skin(leg(),150,1024,6,hide=lambda v:v[:,1]>2.10); pair('Leg',u,G.material('Skin_Leg',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k,b:W(m,**{'leg'+s:1-k,'shin'+s:k*(1-b),'boot'+s:k*b}))(chain(m,'leg'+s,'shin'+s,'boot'+s),st(R['ank'][1]+.05,R['ank'][1]-.12,m.v[:,1])),u.uv)
-def dump(): json.dump({k:{'parent':p,'pos':[round(float(x),4) for x in q]} for k,(p,q) in B.items()}|{'_':{'top':6.84,'end':{},'sole':0}},open(f'{K}_parts.json','w')); G.save(f'{K}.glb'); print(len(objs),'objects',sum(o[2] for o in objs),'triangles',round(os.path.getsize(f'{K}.glb')/1e6,1),'MB'); [print('  ',*o) for o in objs]
+def replay(G,ops):
+    got=[]; f=lambda x:got[x[1]] if isinstance(x,tuple) and len(x)==2 and isinstance(x[0],str) and x[0]=='ref' else x
+    for o in ops:
+        if o[0]=='image': got.append(G.image(o[1]))
+        else: got.append(getattr(G,o[0])(*[f(x) for x in o[1]],**{k:f(x) for k,x in o[2].items()}))
+SEC=dict(limbs=limbs,kit=lambda:__import__('kit').build(G,add,SKIN['num'],FONT),head=head,hair=hair,boot=lambda:__import__('boot').build(RAW('boot'),G,add))
+def put_together():
+    import pickle
+    E=Glb(); E.bones(B); n=t=0
+    for s in SEC: ops=pickle.load(open(f'{S}/sec/{K}_{s}.pkl','rb')); replay(E,ops); L=[o[1] for o in ops if o[0]=='add']; n+=len(L); t+=sum(len(a[1].f) for a in L); print(f'  {s}: '+', '.join(a[0] for a in L))
+    if os.path.exists(f'{K}_clips.json'): [E.clip(a,c['t'],c['rot'],c['pos'],c['ry']) for a,c in json.load(open(f'{K}_clips.json')).items()]
+    json.dump({k:{'parent':p,'pos':[round(float(x),4) for x in q]} for k,(p,q) in B.items()}|{'_':{'top':6.84,'end':{},'sole':0}},open(f'{K}_parts.json','w')); E.save(f'{K}.glb'); print(n,'objects',t,'triangles',round(os.path.getsize(f'{K}.glb')/1e6,1),'MB')
 if __name__=='__main__':
-    on=lambda k:os.path.exists(f'{S}/tsg/out/{k}.npz')
-    if not os.environ.get("NOLIMB"): limbs()
-    import kit; os.environ.get('NOKIT') or kit.build(G,add,SKIN['num'],FONT)
-    if on('bald') and not os.environ.get('NOHEAD'): head()
-    hair()
-    dump()
+    # hero2.py <scratch> <id> <section>  builds one section;  without a section: puts all saved sections together
+    import pickle; os.makedirs(S+'/sec',exist_ok=True)
+    if len(sys.argv)>3: SEC[sys.argv[3]](); pickle.dump(G.ops,open(f'{S}/sec/{K}_{sys.argv[3]}.pkl','wb')); print(sys.argv[3],'done')
+    else: put_together()

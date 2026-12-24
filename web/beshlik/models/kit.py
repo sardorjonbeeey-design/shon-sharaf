@@ -33,7 +33,7 @@ def shirt_f(p):
 def shorts_f(p):
     x,y,z=p.T; ax=np.abs(x); w=Pc([1.7,2.3,2.6,2.75,2.9,3.1],[.74,.72,.66,.64,.62,.60])(y); d0=Pc([1.7,2.3,2.6,2.9,3.1],[.46,.46,.45,.43,.42])(y); n=2.6; hip=((ax/w)**n+(np.abs(z)/d0)**n)**(1/n)*.46-.46; hip=smax(hip,2.27-y-.10*ax,.10)
     q=np.stack([-ax,y,z],1); A,Bq=np.array([-.33,2.62,.0]),np.array([-.475,1.84,.03]); l,t=capsule(q,A,Bq,.35,.455); e=(Bq-A)/np.linalg.norm(Bq-A); u=(q-A)@e; L=np.linalg.norm(Bq-A); l=smax(l,u-L,.025); l=np.maximum(l,.022-ax)
-    d=smin(hip,l,.24); d=smax(d,y-3.0,.02)
+    d=smin(hip,l,.24); d=smax(d,y-2.80,.02)
     d=d+.014*np.sin((y-2.3)*15+ax*9+z*4)*np.exp(-((y-2.25)/.2)**2-((ax-.15)/.17)**2)+.010*np.sin(np.arctan2(z,ax-.45)*7)*np.exp(-((y-1.98)/.16)**2)
     s2,_=capsule(q,A,Bq+e*.3,.29,.47); d=np.maximum(d,-np.maximum(s2,L-.26-u)); return d
 def patch(m,sel,off): """a raised copy of a cut-out piece"""; return shell(m,off,.012)
@@ -51,7 +51,7 @@ def simp(m,n):
     if len(m.f)<=n: return m
     v,f=fs.simplify(m.v.astype('f4'),m.f.astype('u4'),target_count=n); return M(v,f)
 def wshirt(m):
-    ax=np.abs(m.v[:,0]); q=m.v.copy(); q[:,0]=-ax; u=(q-R['sho'])@SD; a=st(-.12,.24,u-.55*np.maximum(0,3.62-q[:,1])*(ax<.86)); a*=st(.50,.86,ax); h=st(3.15,2.65,m.v[:,1])*(1-a); R_=m.v[:,0]<0; return W(m,armR=a*R_,armL=a*~R_,hips=h,chest=1-a-h)
+    ax=np.abs(m.v[:,0]); q=m.v.copy(); q[:,0]=-ax; u=(q-R['sho'])@SD; low=st(3.65,3.28,m.v[:,1]); lo=.54+.21*low; a=st(-.12,.24,u)*st(0,1,(ax-lo)/(.34-.19*low)); h=st(3.36,2.86,m.v[:,1])*(1-a); R_=m.v[:,0]<0; return W(m,armR=a*R_,armL=a*~R_,hips=h,chest=1-a-h)
 def wshorts(m):
     y=m.v[:,1]; k=st(2.72,2.18,y); r=st(.07,-.07,m.v[:,0]); return W(m,hips=1-k,legR=k*r,legL=k*(1-r))
 def split(m): L=[]; [L.append((s,M(m.v,m.f[(m.v[m.f][:,:,0].mean(1)*g)>0]).tidy())) for g,s in((-1,'R'),(1,'L'))]; return L

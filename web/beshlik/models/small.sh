@@ -1,0 +1,2 @@
+# small.sh <gltf-transform dir> <three dir> <id>: squeezes <id>.glb for the web page (same triangles, 16-bit positions, meshopt, webp textures)
+cd "$1" && npx gltf-transform optimize "$OLDPWD/$3.glb" "$2/$3_small.glb" --compress meshopt --texture-compress webp --texture-size 2048 --flatten false --join false --instance false --palette false --simplify false --weld false --prune-attributes false >/dev/null 2>"$2/small.log" || { tail -3 "$2/small.log"; exit 1; }; ls -l "$2/$3_small.glb" | awk '{print "small",$5/1e6,"MB"}'

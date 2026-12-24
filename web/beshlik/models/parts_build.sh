@@ -17,6 +17,6 @@ for n in ids:
     vw=''.join(f'<button data-v="{a}">{e}</button>' for a,e in((0,'Front'),(1.5708,'Left'),(3.1416,'Back'),(-1.5708,'Right'),(9,'Top')))+'<button id="bones">Skeleton</button><button id="parts">Parts</button>'
     h=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{c['title']} 3D</title><meta name="claude:search" content="{c['about']}">{css}</head><body>
 <div id="load">Loading…</div><div id="n"><b>{c['title']}</b><span>{c['ru']}</span></div><div class="r" id="w">{vw}</div><div class="r" id="c">{row}</div>
-<script>window.CH={json.dumps(ch)};window.BONES={json.dumps(B)};window.GLB="{base64.b64encode(gzip.compress(open(n+'.glb','rb').read(),9)).decode()}"</script><script>{js}</script></body></html>'''
+<script>window.CH={json.dumps(ch)};window.BONES={json.dumps(B)};window.GLB="{base64.b64encode(gzip.compress(open(d+'/'+n+'_small.glb','rb').read(),9)).decode()}"</script><script>{js}</script></body></html>'''
     open(n+'_hero.html','w').write(h); print(n,round(len(h)/1e6,2),'MB')
 P

@@ -41,15 +41,16 @@ class Glb:
         ix,w=W; at=dict(POSITION=s.acc(m.v.astype('f4'),'VEC3',34962,True),NORMAL=s.acc(m.n.astype('f4'),'VEC3',34962),JOINTS_0=s.acc(ix.astype('u1'),'VEC4',34962),WEIGHTS_0=s.acc(w.astype('f4'),'VEC4',34962))
         if uv is not None: at['TEXCOORD_0']=s.acc(uv.astype('f4'),'VEC2',34962)
         s.j['meshes'].append(dict(name=name,primitives=[dict(attributes=at,indices=s.acc(m.f.astype('u4').ravel(),'SCALAR',34963),material=mat)])); s.j['nodes'].append(dict(name=name,mesh=len(s.j['meshes'])-1,skin=0)); s.j['scenes'][0]['nodes'].append(len(s.j['nodes'])-1)
-    def clip(s,name,t,rot,pos=None):
+    def clip(s,name,t,rot,pos=None,turn=None):
         """rot: bone -> (T,3) eulers; pos: (T,3) offset of the hips"""
         ti=s.acc(np.asarray(t,'f4'),'SCALAR',mm=True); a=dict(name=name,channels=[],samplers=[])
         def ch(node,path,x,ty): a['samplers'].append(dict(input=ti,output=s.acc(np.asarray(x,'f4'),ty),interpolation='LINEAR')); a['channels'].append(dict(sampler=len(a['samplers'])-1,target=dict(node=node,path=path)))
         for k,e in rot.items():
-            q=np.array([quat(x) for x in e]); 
+            q=np.array([x if len(x)==4 else quat(x) for x in e],'f8'); 
             for i in range(1,len(q)):
                 if q[i]@q[i-1]<0: q[i]*=-1
             ch(s.bi[k],'rotation',q,'VEC4')
+        if turn is not None: ch(s.root,'rotation',np.array(turn,'f8'),'VEC4')
         if pos is not None: ch(s.root,'translation',pos,'VEC3')
         s.j['animations'].append(a)
     def save(s,path):
