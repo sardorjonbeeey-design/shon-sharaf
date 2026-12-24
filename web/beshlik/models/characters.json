@@ -170,7 +170,8 @@
 1.241,
 0.08
 ]
-}
+},
+"backR": 1.0
 },
 "lightning": {
 "title": "Lightning",
@@ -261,7 +262,8 @@
 0.107
 ]
 },
-"headK": 1.04
+"headK": 1.04,
+"backR": 1.05
 },
 "water": {
 "title": "Water",
@@ -343,7 +345,16 @@
 1.679,
 0.108
 ]
-}
+},
+"backR": 0.95,
+"backOff": [
+"eye",
+"brow",
+"veil",
+"arc",
+"glow",
+"foam"
+]
 },
 "wind": {
 "title": "Wind",
@@ -425,7 +436,8 @@
 0.047
 ]
 },
-"headK": 1.08
+"headK": 1.08,
+"backR": 0.95
 },
 "sand": {
 "title": "Sand",
@@ -516,7 +528,8 @@
 0.066
 ]
 },
-"floorC": 1712464
+"floorC": 1712464,
+"backR": 1.0
 },
 "shadow": {
 "title": "Shadow",
@@ -597,7 +610,8 @@
 1.16,
 0.103
 ]
-}
+},
+"backR": 0.95
 },
 "tree": {
 "title": "Tree",
@@ -777,6 +791,11 @@
 "eye",
 "boot"
 ],
-"backZ": -0.12
+"backZ": -0.34,
+"headAt": [
+0,
+-0.02,
+0.24
+]
 }
 }

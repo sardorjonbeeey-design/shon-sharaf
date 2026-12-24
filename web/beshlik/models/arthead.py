@@ -17,7 +17,7 @@ water=dict(a='05_suv',thr=88,ch=(0, 1, 0),cut=[(0,480),(450,490),(480,500),(530,
 wind=dict(a='06_shamol',thr=118,cut=[(0,200),(110,215),(190,300),(240,345),(300,385),(370,430),(470,445),(540,460),(640,482),(1086,482)],neck=(560,500),sk=(560,335,175,155),hl=240,sw=0.32,yaw=.27,roll=-.17),
 sand=dict(a='07_qum',thr=118,ch=(0.6, 0.4, 0),cut=[(0,460),(420,490),(470,500),(520,512),(640,522),(1086,520)],neck=(560,540),sk=(580,320,235,205),hl=225,sw=0.27,yaw=.27,roll=-.17),
 shadow=dict(a='08_soya',thr=88,ch=(0.5, 0, 0.5),cut=[(0,250),(150,262),(240,400),(330,480),(440,462),(480,478),(520,496),(620,520),(720,506),(800,470),(1086,470)],neck=(560,540),sk=(585,370,215,190),hl=240,sw=0.32,yaw=.3,roll=-.2,fill=[(385,440),(390,340),(470,280),(610,270),(720,330),(760,400),(730,470),(690,503),(590,506),(490,466)]),
-tree=dict(a='09_daraxt',thr=48,ch=(0.4, 0.6, 0),cut=[(0,470),(300,482),(440,492),(500,502),(600,522),(660,525),(700,552),(760,580),(1086,580)],neck=(545,540),sk=(545,300,330,235),hl=265,sw=0.11,yaw=.25,roll=-.1,fill=[(300,300),(400,200),(600,180),(760,260),(780,440),(700,500),(600,515),(480,480),(380,440)]),
+tree=dict(dome=.3,a='09_daraxt',thr=48,ch=(0.4, 0.6, 0),cut=[(0,470),(300,482),(440,492),(500,502),(600,522),(660,525),(700,552),(760,580),(1086,580)],neck=(545,540),sk=(545,300,330,235),hl=265,sw=0.11,yaw=.25,roll=-.1,fill=[(300,300),(400,200),(600,180),(760,260),(780,440),(700,500),(600,515),(480,480),(380,440)]),
 iron=dict(a='10_temir',thr=88,cut=[(0,424),(425,428),(440,446),(560,474),(700,499),(735,440),(1086,436)],neck=(600,520),sk=(585,370,180,130),hl=300,sw=0,yaw=.3,roll=-.12,patch=(600,415,690,470),layers=0,fill=[(440,280),(560,240),(730,290),(700,490),(440,440)]))
 def smax(a,b,k): h=np.clip(.5+.5*(a-b)/k,0,1); return b*(1-h)+a*h+k*h*(1-h)
 def rot(yaw,roll,pitch=0):
@@ -44,7 +44,7 @@ def make(k,s=3.):
     rel=np.clip(gf(L,2.5)-gf(L,16),-40,40)/40; face=np.clip((1.0-e)*6,0,1)*np.clip((Y-q['hl'])/30,0,1); rel=gf(rel,1.2)*(1-.8*face)*np.clip(D/14,0,1)
     if k=='iron': box=rnd(26); front=box*34+rel*3; back=box*20; magnet=np.clip((255-Y)/12+.5,0,1); front=front*(1-magnet)+rnd(24)*48*magnet; back=back*(1-magnet)+rnd(24)*48*magnet; ear=np.clip((np.abs(X-590-(Y-370)*.0)-150)/10,0,1)*(1-magnet); front=front*(1-ear)+rnd(30)*20*ear; back=back*(1-ear)+rnd(30)*30*ear; mid=np.zeros_like(front)
     else:
-        hair=rnd(75 if k!='tree' else 110); T_=95 if k!='tree' else 190; front=smax(hair*T_*.8,skull*rx*.62*np.clip(D/26,0,1)**.5,22)+rel*(16 if k!='tree' else 26); back=smax(hair*T_*.5,skull*rx*.3,22); mid=-q['sw']*np.maximum(e-.95,0)*rx*.75
+        hair=rnd(75 if k!='tree' else 110); T_=95 if k!='tree' else 190; front=smax(hair*T_*.62,skull*rx*.30*np.clip(D/26,0,1)**.5,22)+rel*(16 if k!='tree' else 26); back=smax(hair*T_*.5,skull*rx*.1,22); mid=rx*.36-rx*q.get('dome',.5)*np.minimum(e,1.9)**1.7
     parts=[(1.,0.,0.,front,back,46000)]; O=[]
     for i,(sc,dz,dy) in enumerate([(.93,-.30,-.04),(.84,-.62,.03),(.70,-.92,.12)][:q.get('layers',0)]): parts.append((sc,dz,dy,None,None,14000))
     for sc,dz,dy,f,b,nf in parts:
@@ -53,7 +53,8 @@ def make(k,s=3.):
         px=np.stack([x,y],1); an={1.:0,.93:.09,.84:-.12,.70:.16}[sc]; x2=sx+((x-sx)*np.cos(an)-(y-sy)*np.sin(an))*sc; y2=sy+((x-sx)*np.sin(an)+(y-sy)*np.cos(an))*sc+dy*ry; z2=z*(.9 if sc<1 else 1)+dz*rx-(np.maximum(np.hypot((x-sx)/rx,(y-sy)/ry)-.6,0)*rx*.35 if sc<1 else 0)
         # paint: behind the middle the picture folds inwards, so nothing stretches on the sides
         fold=np.maximum(nd.map_coordinates(mid,[y,x],order=1)-z,0)*.55+np.maximum(0,.35-n[:,2])*18; gx=nd.map_coordinates(gf(D,8),[y,np.clip(x+3,0,W-1)],order=1)-nd.map_coordinates(gf(D,8),[y,np.clip(x-3,0,W-1)],order=1); gy=nd.map_coordinates(gf(D,8),[np.clip(y+3,0,H-1),x],order=1)-nd.map_coordinates(gf(D,8),[np.clip(y-3,0,H-1),x],order=1); gl=np.hypot(gx,gy)+1e-3; fold=np.minimum(fold,60)*np.clip(gl/3,0,1)
-        uv2=px+np.stack([gx/gl,gy/gl],1)*fold[:,None]; fr=np.clip((n[:,2]+.02)/.16,0,1)*(1 if sc==1 else 0); shade=1 if sc==1 else [.0,.86,.74,.62][[1,.93,.84,.70].index(sc)]
+        off=.9*z+.5*(x-sx); lim=rx*1.15; off=np.abs((off+lim)%(4*lim)-2*lim)-lim; uv2=np.stack([sx+off,y],1); fr=np.clip((n[:,2]-.06)/.22,0,1)*(1 if sc==1 else 0); shade=1 if sc==1 else [.0,.86,.74,.62][[1,.93,.84,.70].index(sc)]
+        pk=1+np.maximum(-z2,0)/PXU/7.7*(k!='iron'); cx0,cy0=sx,sy; x2=cx0+(x2-cx0)*pk; y2=cy0+(y2-cy0)*pk
         v=np.stack([(x2-q['neck'][0])/PXU,(q['neck'][1]-y2)/PXU,z2/PXU],1); R=rot(q['yaw'],q['roll']); O.append((v@R,n@R,t,px/[W,H],uv2/[W,H],fr,tip,np.full(len(v),shade)))
     # textures: colours of the edge glow pulled out of the outline, then the face painted over with hair for the back
     core=nd.binary_erosion(m,iterations=4); ix=edt(~core,return_indices=True)[1]; T1=A[ix[0],ix[1]]; w=np.clip(((1.06-e)*7),0,1)*np.clip((Y-q['hl']+10)/40,0,1)
