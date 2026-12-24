@@ -61,3 +61,6 @@ Kit must follow the pictures: plain blue (8,52,178), shallow V collar, block num
 - One detail at a time, made in Blender (`models/pro/<part>.py`), every piece its own named object with its own controls. No fused shapes.
 - A detail is done only when it holds up in a close-up photo AND in motion. Then the next detail. Do not hurry to assemble a hero.
 - Sculpted heads from the shape tool are references or cut into parts, never used as one piece.
+
+## Review rule (user, 2026-12-24)
+Work part by part, but ALWAYS show the FULL character for review, beside the turnaround sheet (`art/turn/<id>.jpg`), colours included. Build from measured sheet pixels (`pro/ice_full.py`: 1 px = 0.01 unit), not by patching the old model. Target 99/100.

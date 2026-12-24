@@ -1,0 +1,3 @@
+"""ice_glow.py <raw.png> <out.png> : soft glow and backdrop light for the marketing shot"""
+import sys, numpy as np; from PIL import Image; from scipy import ndimage as nd
+a=np.asarray(Image.open(sys.argv[1]).convert('RGB')).astype('f4')/255; H,W=a.shape[:2]; lum=a.max(-1); b=np.where((lum>.85)[...,None],a,0); g=sum(nd.gaussian_filter(b,(s,s,0))*k for s,k in((H/180,.05),(H/50,.06),(H/16,.09))); y,x=np.mgrid[0:H,0:W]; h=np.exp(-(((x/W-.5)/.40)**2+((y/H-.42)/.40)**2)); m=np.clip(1-lum*3,0,1); o=a+g*np.array([.35,.7,1.1])+(h*m)[...,None]*np.array([.01,.07,.22]); Image.fromarray((np.clip(o,0,1)*255).astype('u1')).save(sys.argv[2])
