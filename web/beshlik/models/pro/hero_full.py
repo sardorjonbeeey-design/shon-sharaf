@@ -22,21 +22,23 @@ def material(g):
         t=None
         for j in(0,1,2): q=n.new('ShaderNodeVectorMath'); q.operation='DOT_PRODUCT'; l.new(geo.outputs['Incoming'],q.inputs[0]); l.new(at(f'{k}{j}','Vector','OBJECT'),q.inputs[1]); w_=M('MULTIPLY',q.outputs['Value'],at(f'bw{j}')); t=w_ if t is None else M('ADD',t,w_)
         return t
-    sv=[ax('ax'),ax('ay')]; sn=n.new('ShaderNodeSeparateXYZ'); l.new(at('wn','Vector'),sn.inputs[0]); r=n.new('ShaderNodeSeparateXYZ'); l.new(at('rest','Vector'),r.inputs[0]); v=M('ADD',M('MULTIPLY',r.outputs[2],100/H),1-GR/H-.5/H); acc=tot=None
+    sv=[ax('ax'),ax('ay')]; sn=n.new('ShaderNodeSeparateXYZ'); l.new(at('wn','Vector'),sn.inputs[0]); r=n.new('ShaderNodeSeparateXYZ'); l.new(at('rest','Vector'),r.inputs[0]); v=M('ADD',M('MULTIPLY',r.outputs[2],100/H),1-GR/H-.5/H); acc=tot=None; mr=n.new('ShaderNodeMapRange'); mr.interpolation_type='SMOOTHSTEP'; [setattr(mr.inputs[i_],'default_value',x_) for i_,x_ in((1,.94),(2,.985),(3,1.),(4,0.))]; l.new(M('ABSOLUTE',sv[0]),mr.inputs[0]); side_=mr.outputs[0]
+    if g=='head': I2=bpy.data.images.new('Atlas_head_side',w,h); I2.pixels.foreach_set(np.concatenate([PT.atlas(d,g,KS,raw=True)[::-1].astype('f4')/255,np.ones((h,w,1),'f4')],-1).ravel()); I2.pack()
     for k,(a_,sg,c_,cs) in enumerate(((1,-1,0,1),(0,1,1,1),(1,1,0,-1),(0,-1,1,-1))):
-        u=M('ADD',M('MULTIPLY',r.outputs[c_],cs*100/(4*W)),(k*W+CX+.5)/(4*W)); uv=n.new('ShaderNodeCombineXYZ'); l.new(u,uv.inputs[0]); l.new(v,uv.inputs[1]); t=n.new('ShaderNodeTexImage'); t.image=I; t.interpolation='Cubic'; l.new(uv.outputs[0],t.inputs[0])
-        a=M('ADD',M('MAXIMUM',M('MULTIPLY',sv[a_],sg),0.),.04); b=M('ADD',M('MAXIMUM',M('MULTIPLY',sn.outputs[a_],sg),0.),.10); w_=M('MULTIPLY',M('POWER',a,4.),M('POWER',b,3.)); q=n.new('ShaderNodeVectorMath'); q.operation='SCALE'; l.new(t.outputs[0],q.inputs[0]); l.new(w_,q.inputs['Scale'])
+        u=M('ADD',M('MULTIPLY',r.outputs[c_],cs*100/(4*W)),(k*W+CX+.5)/(4*W)); uv=n.new('ShaderNodeCombineXYZ'); l.new(u,uv.inputs[0]); l.new(v,uv.inputs[1]); t=n.new('ShaderNodeTexImage'); t.image=I; t.interpolation='Cubic'; l.new(uv.outputs[0],t.inputs[0]); col3=t.outputs[0]
+        if g=='head' and k in(1,3): t2=n.new('ShaderNodeTexImage'); t2.image=I2; t2.interpolation='Cubic'; l.new(uv.outputs[0],t2.inputs[0]); mx=n.new('ShaderNodeMix'); mx.data_type='RGBA'; l.new(side_,mx.inputs[0]); l.new(t2.outputs[0],mx.inputs[6]); l.new(t.outputs[0],mx.inputs[7]); col3=mx.outputs[2]
+        a=M('ADD',M('MAXIMUM',M('MULTIPLY',sv[a_],sg),0.),.04); b=M('ADD',M('MAXIMUM',M('MULTIPLY',sn.outputs[a_],sg),0.),.10); w_=M('MULTIPLY',M('POWER',a,4.),M('POWER',b,3.)); w_=w_ if k==0 else M('MULTIPLY',w_,M('SUBTRACT',1.,M('MULTIPLY',at('ff'),side_))); q=n.new('ShaderNodeVectorMath'); q.operation='SCALE'; l.new(col3,q.inputs[0]); l.new(w_,q.inputs['Scale'])
         if acc is None: acc,tot=q.outputs[0],w_
         else: z=n.new('ShaderNodeVectorMath'); z.operation='ADD'; l.new(acc,z.inputs[0]); l.new(q.outputs[0],z.inputs[1]); acc=z.outputs[0]; tot=M('ADD',tot,w_)
     q=n.new('ShaderNodeVectorMath'); q.operation='SCALE'; l.new(acc,q.inputs[0]); l.new(M('DIVIDE',1.,tot),q.inputs['Scale']); gm=n.new('ShaderNodeGamma'); gm.inputs[1].default_value=1.05; l.new(q.outputs[0],gm.inputs[0]); q=n.new('ShaderNodeVectorMath'); q.operation='SCALE'; q.inputs['Scale'].default_value=.88; l.new(gm.outputs[0],q.inputs[0])
     l.new(q.outputs[0],B['Base Color']); l.new(q.outputs[0],B['Emission Color']); B['Emission Strength'].default_value=.40; rf,sp=dict(torso=(.8,.12),shorts=(.8,.12),boot=(.5,.25)).get(g,(.55,.25)); B['Roughness'].default_value=rf; B['Specular IOR Level'].default_value=sp
     if A.k=='iron' and g in('head','arm','leg'): B['Roughness'].default_value=.36; B['Specular IOR Level'].default_value=.6
     return m
-def part(name,m,V,N,T,Np):
+def part(name,m,V,N,T,Np,ff=None):
     if len(T)<8: return
     u,Q=np.unique(T,return_inverse=True); Q=Q.reshape(-1,3).astype('i4'); me=bpy.data.meshes.new(name); me.vertices.add(len(u)); me.vertices.foreach_set('co',(V[u]*U).astype('f4').ravel()); me.loops.add(Q.size); me.loops.foreach_set('vertex_index',Q.ravel()); me.polygons.add(len(Q)); me.polygons.foreach_set('loop_start',np.arange(0,Q.size,3,'i4')); me.update(calc_edges=True); me.materials.append(m); me.shade_smooth()
     at=lambda n,t,z:me.attributes.new(n,t,'POINT').data.foreach_set('vector' if t=='FLOAT_VECTOR' else 'value',np.asarray(z,'f4').ravel())
-    at('rest','FLOAT_VECTOR',V[u]*U); at('wn','FLOAT_VECTOR',Np[u]); at('custom_normal','FLOAT_VECTOR',N[u]); [at(f'bw{j}','FLOAT',np.full(len(u),float(j==0))) for j in(0,1,2)]; o=bpy.data.objects.new(name,me); col.objects.link(o)
+    at('rest','FLOAT_VECTOR',V[u]*U); at('wn','FLOAT_VECTOR',Np[u]); at('custom_normal','FLOAT_VECTOR',N[u]); at('ff','FLOAT',np.zeros(len(u)) if ff is None else ff[u]); [at(f'bw{j}','FLOAT',np.full(len(u),float(j==0))) for j in(0,1,2)]; o=bpy.data.objects.new(name,me); col.objects.link(o)
     for j in(0,1,2): o[f'ax{j}']=[1.,0.,0.]; o[f'ay{j}']=[0.,1.,0.]
 def seen(V,Np,T): # colour class of every triangle in the drawing that shows it best
     c=V[T].mean(1); q=Np[T].mean(1); w=np.stack([-q[:,1],q[:,0],q[:,1],-q[:,0]],1); b=w.argmax(1); p=np.clip(np.round(GR-c[:,2]),0,H-1).astype(int); X=np.stack([CX+c[:,0],CX+c[:,1],CX-c[:,0],CX-c[:,1]],1); x=np.clip(np.round(X[np.arange(len(b)),b]),0,W-1).astype(int); bl=np.zeros(len(b),bool); wh=bl.copy()

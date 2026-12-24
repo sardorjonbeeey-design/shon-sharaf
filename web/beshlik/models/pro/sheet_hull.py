@@ -1,7 +1,8 @@
 """Solid that has the sheet's front outline AND its side outline at the same time (used for hair, arms, fists, legs)."""
 import numpy as np; from scipy import ndimage as nd; from skimage import measure
+MS=2.5
 def norm_sd(mask,cap,s=.8):
-    d=nd.gaussian_filter(nd.distance_transform_edt(mask)-nd.distance_transform_edt(~mask),s); m=np.maximum(np.minimum(d.max(1),cap),2.); m=nd.gaussian_filter1d(m,2.5); return d/m[:,None],m
+    d=nd.gaussian_filter(nd.distance_transform_edt(mask)-nd.distance_transform_edt(~mask),s); m=np.maximum(np.minimum(d.max(1),cap),2.); m=nd.gaussian_filter1d(m,MS,mode='nearest'); return d/m[:,None],m
 def field(F,Sd,cap,e,shift=None):
     """F[p,x], Sd[p,y] masks -> f[p,x,y], >0 inside; e: 2 = round section, near 1 = slim tips"""
     a,ma=norm_sd(F,cap); b,mb=norm_sd(Sd,cap); A=np.repeat(a[:,:,None],Sd.shape[1],2)

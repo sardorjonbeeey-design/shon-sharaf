@@ -12,4 +12,8 @@ for g in('arm','leg','boot'):
             bl,wh,b,p,x,c=seen(V,Np,T); cu=wh&(p>L['a0']-24)&(p<L['a0']+14); sl=(p<L['a0']-2)&~cu&(bl|(p<L['a0']-14)); hd=~cu&~sl&(p>L['a1']-(46 if A.k not in('stone','iron') else 58))
             for nm,m in(('Sleeve',sl),('Cuff',cu),('Palm',hd),('Arm',~sl&~cu&~hd)): part(f'{nm}_{Nm}',MA[g],V,N,T[m],Np)
         else: part(f'{g.title()}_{Nm}',MA[g],V,N,T,Np)
-V,N,T=d['parts']['head']; Np=paintn(N,T,.5,16); part('Head',MA['head'],V,N,T,Np)
+V,N,T=d['parts']['head']; Np=paintn(N,T,.5,16); ff=None
+if L.get('ff'):
+    ps,hw,lo_=L['ff']; p_=GR-V[:,2]; h_=np.interp(p_,ps,hw,left=0,right=0); s_=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1)); ff=s_((h_*1.02-np.abs(V[:,0]))/7)*(N[:,1]<.45)*s_((ps[-1]+4-p_)/6); ff=ff*(V[:,1]<np.interp(p_,ps,lo_)+62); ff=lap(ff,T,6)
+part('Head',MA['head'],V,N,T,Np,ff)
+if 'scarf' in d['parts']: V,N,T=d['parts']['scarf']; part('Scarf',MA['scarf'],V,N,T,paintn(N,T,.4))
