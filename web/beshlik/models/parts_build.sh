@@ -2,10 +2,10 @@
 # parts_build.sh <dir with node_modules/three+esbuild> <id>... : <id>.glb + <id>_parts.json + parts_viewer.js -> <id>_hero.html (one file)
 set -e
 D=$1; shift
-NODE_PATH=$D/node_modules $D/node_modules/.bin/esbuild parts_viewer.js --bundle --minify --format=iife --outfile=$D/fv.js --log-level=error
+NODE_PATH=$D/node_modules $D/node_modules/.bin/esbuild parts_viewer.js --bundle --minify --format=iife --outfile=$D/fv_$1.js --log-level=error
 python3 - "$D" "$@" <<'P'
 import sys,json,base64,os,gzip
-d,*ids=sys.argv[1:]; CJ=json.load(open('characters.json')); js=open(d+'/fv.js').read().replace('</script','<\\/script'); b6=lambda p:base64.b64encode(open(p,'rb').read()).decode()
+d,*ids=sys.argv[1:]; CJ=json.load(open('characters.json')); js=open(d+"/fv_"+ids[0]+".js").read().replace('</script','<\\/script'); b6=lambda p:base64.b64encode(open(p,'rb').read()).decode()
 STONE=dict(title='Stone',ru='Камень',power=['Block','Блок'],about='The Stone goalkeeper as one full rigged 3D character: turn him, see every side, and try his moves.',ring=[1.2,.62,.1],bits=[.3,.32,.38])
 css='''<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;overflow:hidden;background:#0a1a52;color:#fff;font:600 15px system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;touch-action:none}canvas{display:block}
 #load{position:fixed;inset:0;display:grid;place-items:center}#n{position:fixed;left:0;right:0;top:calc(env(safe-area-inset-top) + 12px);text-align:center;pointer-events:none}#n b{font-size:26px;letter-spacing:.02em;margin-right:10px}#n span{opacity:.7;font-size:17px}

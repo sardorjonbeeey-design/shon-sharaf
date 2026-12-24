@@ -1,802 +1,802 @@
 {
-"ice": {
-"title": "Ice",
-"zoom": 0.94,
-"ru": "Лёд",
-"skin": "ice",
-"rough": 0.16,
-"power": [
-"Glass Pitch",
-"Зеркало"
-],
-"about": "The Ice footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and freeze moves.",
-"floor": "#12389a",
-"ring": [
-0.367,
-2.081,
-6.12
-],
-"hull": [
-0.45,
-1.75,
-5.2
-],
-"rim": "0.16,0.45,1.0",
-"haze": "30,100,255",
-"bits": [
-0.1,
-0.42,
-0.95
-],
-"ball": [
-[
-0.4,
-0.66,
-0.95
-],
-[
-0.015,
-0.12,
-0.55
-],
-[
-0.08,
-0.32,
-0.8
-]
-],
-"mist": "70,130,255",
-"arms": {
-"armR": [
-0.257,
--0.07,
--0.17
-],
-"foreR": [
--0.673,
--0.095,
-0.062
-],
-"fistR": [
-0.073,
--0.391,
-0.006
-],
-"armL": [
--1.51,
-0.818,
-0.501
-],
-"foreL": [
--0.027,
-0.611,
-0.713
-],
-"fistL": [
--0.068,
-1.033,
-0.073
-]
-}
-},
-"fire": {
-"title": "Fire",
-"zoom": 0.87,
-"ru": "Огонь",
-"skin": "fire",
-"rough": 0.6,
-"power": [
-"Blaze",
-"Пламя"
-],
-"about": "The Fire footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and blaze moves.",
-"floor": "#12225e",
-"ring": [
-4.406,
-1.163,
-0.0
-],
-"hull": [
-2.7,
-1.0,
-0.05
-],
-"rim": ".42,.15,.03",
-"haze": "255,90,10",
-"mist": "190,60,15",
-"back": 16770768,
-"bits": [
-0.95,
-0.13,
-0.0
-],
-"ball": [
-[
-1.0,
-0.5,
-0.05
-],
-[
-0.4,
-0.022,
-0.001
-],
-[
-1.05,
-0.85,
-0.3
-]
-],
-"hullKit": [
-1.3,
-0.42,
-0.03
-],
-"hazeA": 0.02,
-"floorC": 1582170,
-"mistA": 0.5,
-"flames": 1,
-"ballSkin": "lava",
-"bloom": 0.24,
-"warm": "1.24,1.12,.97",
-"arms": {
-"armR": [
-0.203,
--0.168,
--0.169
-],
-"foreR": [
--0.68,
--0.145,
-0.051
-],
-"fistR": [
-0.045,
--0.44,
-0.031
-],
-"armL": [
--1.304,
-0.737,
-0.285
-],
-"foreL": [
--0.043,
-0.544,
-0.67
-],
-"fistL": [
--0.063,
-1.241,
-0.08
-]
-},
-"backR": 1.0
-},
-"lightning": {
-"title": "Lightning",
-"ru": "Молния",
-"skin": "cloud",
-"rough": 0.6,
-"power": [
-"Storm",
-"Гроза"
-],
-"about": "The Lightning footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and storm moves.",
-"zoom": 0.8,
-"pose": "wide",
-"floor": "#142a72",
-"ring": [
-5.141,
-3.672,
-0.061
-],
-"hull": [
-1.5,
-1.0,
-0.04
-],
-"hullKit": [
-1.0,
-0.68,
-0.05
-],
-"rim": ".36,.26,.03",
-"haze": "120,70,255",
-"mist": "90,60,190",
-"hazeA": 0.22,
-"back": 10127103,
-"bits": [
-1.0,
-0.72,
-0.02
-],
-"ball": [
-[
-1.0,
-0.72,
-0.03
-],
-[
-0.05,
-0.015,
-0.16
-],
-[
-1.0,
-0.95,
-0.5
-]
-],
-"ballSkin": "glow",
-"bloom": 0.3,
-"arms": {
-"armR": [
--0.464,
--0.052,
--0.256
-],
-"foreR": [
--0.621,
-0.108,
--0.217
-],
-"fistR": [
--0.061,
-0.426,
--0.212
-],
-"armL": [
-0.895,
--0.748,
-0.871
-],
-"foreL": [
--0.042,
--0.578,
-0.563
-],
-"fistL": [
-0.232,
--0.888,
-0.107
-]
-},
-"headK": 1.04,
-"backR": 1.05
-},
-"water": {
-"title": "Water",
-"ru": "Вода",
-"skin": "aqua",
-"rough": 0.6,
-"power": [
-"Wave",
-"Волна"
-],
-"about": "The Water footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and wave moves.",
-"zoom": 0.88,
-"pose": "wide",
-"floor": "#0f3f9a",
-"ring": [
-0.306,
-1.958,
-6.12
-],
-"hull": [
-0.25,
-1.5,
-3.6
-],
-"rim": ".12,.45,1.",
-"haze": "20,140,255",
-"mist": "60,150,255",
-"bits": [
-0.1,
-0.6,
-1.0
-],
-"ball": [
-[
-0.3,
-0.75,
-1.0
-],
-[
-0.01,
-0.2,
-0.6
-],
-[
-0.7,
-0.95,
-1.0
-]
-],
-"bit": "drop",
-"arms": {
-"armR": [
--0.756,
--0.687,
-0.021
-],
-"foreR": [
--0.843,
--0.206,
--0.401
-],
-"fistR": [
--0.114,
--0.171,
--0.226
-],
-"armL": [
-0.023,
-0.249,
-0.2
-],
-"foreL": [
--0.032,
-0.252,
--0.787
-],
-"fistL": [
-0.126,
-1.679,
-0.108
-]
-},
-"backR": 0.95,
-"backOff": [
-"eye",
-"brow",
-"veil",
-"arc",
-"glow",
-"foam"
-]
-},
-"wind": {
-"title": "Wind",
-"ru": "Ветер",
-"skin": "wind",
-"rough": 0.6,
-"power": [
-"Gale",
-"Шторм"
-],
-"about": "The Wind footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and gale moves.",
-"zoom": 0.86,
-"floor": "#142a72",
-"ring": [
-0.49,
-3.917,
-2.693
-],
-"hull": [
-0.35,
-2.1,
-1.6
-],
-"rim": ".15,.6,.45",
-"haze": "30,190,150",
-"mist": "60,170,150",
-"bits": [
-0.12,
-0.62,
-0.2
-],
-"ball": [
-[
-0.25,
-0.85,
-0.6
-],
-[
-0.01,
-0.28,
-0.16
-],
-[
-0.65,
-1.0,
-0.85
-]
-],
-"bit": "leaf",
-"arms": {
-"armR": [
--1.593,
--0.658,
--0.644
-],
-"foreR": [
--0.651,
-0.028,
--0.432
-],
-"fistR": [
--0.039,
-0.201,
--0.275
-],
-"armL": [
-1.249,
--0.51,
-0.481
-],
-"foreL": [
--0.9,
--0.56,
-0.123
-],
-"fistL": [
--0.219,
--2.135,
-0.047
-]
-},
-"headK": 1.08,
-"backR": 0.95
-},
-"sand": {
-"title": "Sand",
-"ru": "Песок",
-"skin": "sand",
-"rough": 0.6,
-"power": [
-"Dune",
-"Бархан"
-],
-"about": "The Sand footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and dune moves.",
-"zoom": 0.88,
-"floor": "#142a72",
-"ring": [
-4.896,
-2.815,
-0.673
-],
-"hull": [
-2.4,
-1.25,
-0.2
-],
-"hullKit": [
-1.3,
-0.7,
-0.12
-],
-"rim": ".4,.24,.05",
-"haze": "255,170,50",
-"mist": "170,110,40",
-"hazeA": 0.08,
-"mistA": 0.6,
-"back": 13226751,
-"bits": [
-0.85,
-0.45,
-0.08
-],
-"ball": [
-[
-0.62,
-0.72,
-1.0
-],
-[
-0.01,
-0.09,
-0.72
-],
-[
-0.35,
-0.5,
-0.95
-]
-],
-"ballSkin": "boot",
-"bit": "grain",
-"arms": {
-"armR": [
--0.626,
--0.415,
-0.029
-],
-"foreR": [
--0.85,
--0.262,
--0.111
-],
-"fistR": [
-0.119,
--0.972,
--0.127
-],
-"armL": [
--1.172,
-0.801,
-0.237
-],
-"foreL": [
--0.052,
-0.523,
-0.528
-],
-"fistL": [
--0.08,
-1.264,
-0.066
-]
-},
-"floorC": 1712464,
-"backR": 1.0
-},
-"shadow": {
-"title": "Shadow",
-"ru": "Тень",
-"skin": "shade",
-"rough": 0.6,
-"power": [
-"Vanish",
-"Исчезновение"
-],
-"about": "The Shadow footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and vanish moves.",
-"zoom": 0.86,
-"floor": "#142a72",
-"ring": [
-1.285,
-0.196,
-3.182
-],
-"hull": [
-0.75,
-0.16,
-2.3
-],
-"rim": ".25,.1,.9",
-"haze": "110,40,255",
-"mist": "90,40,200",
-"bits": [
-0.3,
-0.06,
-0.9
-],
-"ball": [
-[
-0.62,
-0.72,
-1.0
-],
-[
-0.01,
-0.09,
-0.72
-],
-[
-0.35,
-0.5,
-0.95
-]
-],
-"ballSkin": "boot",
-"arms": {
-"armR": [
-0.373,
-0.16,
--0.451
-],
-"foreR": [
--0.618,
-0.156,
--0.08
-],
-"fistR": [
-0.054,
-0.216,
--0.095
-],
-"armL": [
--1.288,
-0.858,
-0.332
-],
-"foreL": [
--0.09,
-0.51,
-0.578
-],
-"fistL": [
--0.103,
-1.16,
-0.103
-]
-},
-"backR": 0.95
-},
-"tree": {
-"title": "Tree",
-"ru": "Дерево",
-"skin": "leafy",
-"rough": 0.6,
-"power": [
-"Roots",
-"Корни"
-],
-"about": "The Tree footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and roots moves.",
-"zoom": 0.88,
-"floor": "#142a72",
-"ring": [
-0.857,
-3.917,
-0.306
-],
-"hull": [
-0.28,
-0.85,
-0.08
-],
-"hullKit": [
-0.35,
-1.0,
-0.2
-],
-"rim": ".2,.5,.08",
-"haze": "90,220,40",
-"mist": "60,140,50",
-"hazeA": 0.16,
-"bits": [
-0.18,
-0.55,
-0.03
-],
-"ball": [
-[
-0.62,
-0.72,
-1.0
-],
-[
-0.01,
-0.09,
-0.72
-],
-[
-0.35,
-0.5,
-0.95
-]
-],
-"ballSkin": "boot",
-"bit": "leaf",
-"arms": {
-"armR": [
-0.247,
--0.08,
--0.169
-],
-"foreR": [
--0.666,
--0.091,
-0.066
-],
-"fistR": [
-0.076,
--0.384,
-0.007
-],
-"armL": [
--1.814,
-0.835,
-0.734
-],
-"foreL": [
--0.024,
-0.607,
-0.785
-],
-"fistL": [
--0.073,
-0.86,
-0.08
-]
-},
-"headK": 1.04,
-"back": 12115104
-},
-"iron": {
-"title": "Iron",
-"ru": "Железо",
-"skin": "steel",
-"rough": 0.6,
-"power": [
-"Magnet",
-"Магнит"
-],
-"about": "The Iron footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and magnet moves.",
-"zoom": 0.92,
-"pose": "wide",
-"floor": "#14307a",
-"ring": [
-5.508,
-0.428,
-0.306
-],
-"hull": [
-0.3,
-0.9,
-3.0
-],
-"rim": ".14,.35,1.",
-"haze": "60,120,255",
-"mist": "70,110,220",
-"bits": [
-0.16,
-0.2,
-0.32
-],
-"ball": [
-[
-0.62,
-0.72,
-1.0
-],
-[
-0.01,
-0.09,
-0.72
-],
-[
-0.35,
-0.5,
-0.95
-]
-],
-"ballSkin": "boot",
-"bit": "nut",
-"headK": 1.06,
-"arms": {
-"armR": [
--0.2,
-0,
--0.12
-],
-"foreR": [
--0.55,
-0.2,
-0.3
-],
-"fistR": [
--0.1,
-0,
-0.1
-],
-"armL": [
-0.1,
-0,
-0.12
-],
-"foreL": [
--0.6,
--0.1,
--0.1
-],
-"fistL": [
--0.1,
-0,
-0
-]
-},
-"backTop": 5.42,
-"backOff": [
-"eye",
-"boot"
-],
-"backZ": -0.06,
-"headAt": [
-0,
--0.02,
-0.24
-],
-"shinK": 0.6
-}
+ "ice": {
+  "title": "Ice",
+  "zoom": 0.94,
+  "ru": "Лёд",
+  "skin": "ice",
+  "rough": 0.16,
+  "power": [
+   "Glass Pitch",
+   "Зеркало"
+  ],
+  "about": "The Ice footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and freeze moves.",
+  "floor": "#12389a",
+  "ring": [
+   0.367,
+   2.081,
+   6.12
+  ],
+  "hull": [
+   0.45,
+   1.75,
+   5.2
+  ],
+  "rim": "0.16,0.45,1.0",
+  "haze": "30,100,255",
+  "bits": [
+   0.1,
+   0.42,
+   0.95
+  ],
+  "ball": [
+   [
+    0.4,
+    0.66,
+    0.95
+   ],
+   [
+    0.015,
+    0.12,
+    0.55
+   ],
+   [
+    0.08,
+    0.32,
+    0.8
+   ]
+  ],
+  "mist": "70,130,255",
+  "arms": {
+   "armR": [
+    0.257,
+    -0.07,
+    -0.17
+   ],
+   "foreR": [
+    -0.673,
+    -0.095,
+    0.062
+   ],
+   "fistR": [
+    0.073,
+    -0.391,
+    0.006
+   ],
+   "armL": [
+    -1.51,
+    0.818,
+    0.501
+   ],
+   "foreL": [
+    -0.027,
+    0.611,
+    0.713
+   ],
+   "fistL": [
+    -0.068,
+    1.033,
+    0.073
+   ]
+  }
+ },
+ "fire": {
+  "title": "Fire",
+  "zoom": 0.87,
+  "ru": "Огонь",
+  "skin": "fire",
+  "rough": 0.6,
+  "power": [
+   "Blaze",
+   "Пламя"
+  ],
+  "about": "The Fire footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and blaze moves.",
+  "floor": "#12225e",
+  "ring": [
+   1.5,
+   0.5,
+   0.02
+  ],
+  "hull": [
+   2.7,
+   1.0,
+   0.05
+  ],
+  "rim": ".42,.15,.03",
+  "haze": "255,90,10",
+  "mist": "190,60,15",
+  "back": 16770768,
+  "bits": [
+   0.95,
+   0.13,
+   0.0
+  ],
+  "ball": [
+   [
+    1.0,
+    0.5,
+    0.05
+   ],
+   [
+    0.4,
+    0.022,
+    0.001
+   ],
+   [
+    1.05,
+    0.85,
+    0.3
+   ]
+  ],
+  "hullKit": [
+   1.3,
+   0.42,
+   0.03
+  ],
+  "hazeA": 0.02,
+  "floorC": 1582170,
+  "mistA": 0.5,
+  "flames": 1,
+  "ballSkin": "lava",
+  "bloom": 0.24,
+  "warm": "1.24,1.12,.97",
+  "arms": {
+   "armR": [
+    0.203,
+    -0.168,
+    -0.169
+   ],
+   "foreR": [
+    -0.68,
+    -0.145,
+    0.051
+   ],
+   "fistR": [
+    0.045,
+    -0.44,
+    0.031
+   ],
+   "armL": [
+    -1.304,
+    0.737,
+    0.285
+   ],
+   "foreL": [
+    -0.043,
+    0.544,
+    0.67
+   ],
+   "fistL": [
+    -0.063,
+    1.241,
+    0.08
+   ]
+  },
+  "backR": 1.0
+ },
+ "lightning": {
+  "title": "Lightning",
+  "ru": "Молния",
+  "skin": "cloud",
+  "rough": 0.6,
+  "power": [
+   "Storm",
+   "Гроза"
+  ],
+  "about": "The Lightning footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and storm moves.",
+  "zoom": 0.8,
+  "pose": "wide",
+  "floor": "#142a72",
+  "ring": [
+   5.141,
+   3.672,
+   0.061
+  ],
+  "hull": [
+   1.5,
+   1.0,
+   0.04
+  ],
+  "hullKit": [
+   1.0,
+   0.68,
+   0.05
+  ],
+  "rim": ".36,.26,.03",
+  "haze": "120,70,255",
+  "mist": "90,60,190",
+  "hazeA": 0.22,
+  "back": 10127103,
+  "bits": [
+   1.0,
+   0.72,
+   0.02
+  ],
+  "ball": [
+   [
+    1.0,
+    0.72,
+    0.03
+   ],
+   [
+    0.05,
+    0.015,
+    0.16
+   ],
+   [
+    1.0,
+    0.95,
+    0.5
+   ]
+  ],
+  "ballSkin": "glow",
+  "bloom": 0.3,
+  "arms": {
+   "armR": [
+    -0.464,
+    -0.052,
+    -0.256
+   ],
+   "foreR": [
+    -0.621,
+    0.108,
+    -0.217
+   ],
+   "fistR": [
+    -0.061,
+    0.426,
+    -0.212
+   ],
+   "armL": [
+    0.895,
+    -0.748,
+    0.871
+   ],
+   "foreL": [
+    -0.042,
+    -0.578,
+    0.563
+   ],
+   "fistL": [
+    0.232,
+    -0.888,
+    0.107
+   ]
+  },
+  "headK": 1.04,
+  "backR": 1.05
+ },
+ "water": {
+  "title": "Water",
+  "ru": "Вода",
+  "skin": "aqua",
+  "rough": 0.6,
+  "power": [
+   "Wave",
+   "Волна"
+  ],
+  "about": "The Water footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and wave moves.",
+  "zoom": 0.88,
+  "pose": "wide",
+  "floor": "#0f3f9a",
+  "ring": [
+   0.306,
+   1.958,
+   6.12
+  ],
+  "hull": [
+   0.25,
+   1.5,
+   3.6
+  ],
+  "rim": ".12,.45,1.",
+  "haze": "20,140,255",
+  "mist": "60,150,255",
+  "bits": [
+   0.1,
+   0.6,
+   1.0
+  ],
+  "ball": [
+   [
+    0.3,
+    0.75,
+    1.0
+   ],
+   [
+    0.01,
+    0.2,
+    0.6
+   ],
+   [
+    0.7,
+    0.95,
+    1.0
+   ]
+  ],
+  "bit": "drop",
+  "arms": {
+   "armR": [
+    -0.756,
+    -0.687,
+    0.021
+   ],
+   "foreR": [
+    -0.843,
+    -0.206,
+    -0.401
+   ],
+   "fistR": [
+    -0.114,
+    -0.171,
+    -0.226
+   ],
+   "armL": [
+    0.023,
+    0.249,
+    0.2
+   ],
+   "foreL": [
+    -0.032,
+    0.252,
+    -0.787
+   ],
+   "fistL": [
+    0.126,
+    1.679,
+    0.108
+   ]
+  },
+  "backR": 0.95,
+  "backOff": [
+   "eye",
+   "brow",
+   "veil",
+   "arc",
+   "glow",
+   "foam"
+  ]
+ },
+ "wind": {
+  "title": "Wind",
+  "ru": "Ветер",
+  "skin": "wind",
+  "rough": 0.6,
+  "power": [
+   "Gale",
+   "Шторм"
+  ],
+  "about": "The Wind footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and gale moves.",
+  "zoom": 0.86,
+  "floor": "#142a72",
+  "ring": [
+   0.49,
+   3.917,
+   2.693
+  ],
+  "hull": [
+   0.35,
+   2.1,
+   1.6
+  ],
+  "rim": ".15,.6,.45",
+  "haze": "30,190,150",
+  "mist": "60,170,150",
+  "bits": [
+   0.12,
+   0.62,
+   0.2
+  ],
+  "ball": [
+   [
+    0.25,
+    0.85,
+    0.6
+   ],
+   [
+    0.01,
+    0.28,
+    0.16
+   ],
+   [
+    0.65,
+    1.0,
+    0.85
+   ]
+  ],
+  "bit": "leaf",
+  "arms": {
+   "armR": [
+    -1.593,
+    -0.658,
+    -0.644
+   ],
+   "foreR": [
+    -0.651,
+    0.028,
+    -0.432
+   ],
+   "fistR": [
+    -0.039,
+    0.201,
+    -0.275
+   ],
+   "armL": [
+    1.249,
+    -0.51,
+    0.481
+   ],
+   "foreL": [
+    -0.9,
+    -0.56,
+    0.123
+   ],
+   "fistL": [
+    -0.219,
+    -2.135,
+    0.047
+   ]
+  },
+  "headK": 1.08,
+  "backR": 0.95
+ },
+ "sand": {
+  "title": "Sand",
+  "ru": "Песок",
+  "skin": "sand",
+  "rough": 0.6,
+  "power": [
+   "Dune",
+   "Бархан"
+  ],
+  "about": "The Sand footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and dune moves.",
+  "zoom": 0.88,
+  "floor": "#142a72",
+  "ring": [
+   4.896,
+   2.815,
+   0.673
+  ],
+  "hull": [
+   2.4,
+   1.25,
+   0.2
+  ],
+  "hullKit": [
+   1.3,
+   0.7,
+   0.12
+  ],
+  "rim": ".4,.24,.05",
+  "haze": "255,170,50",
+  "mist": "170,110,40",
+  "hazeA": 0.08,
+  "mistA": 0.6,
+  "back": 13226751,
+  "bits": [
+   0.85,
+   0.45,
+   0.08
+  ],
+  "ball": [
+   [
+    0.62,
+    0.72,
+    1.0
+   ],
+   [
+    0.01,
+    0.09,
+    0.72
+   ],
+   [
+    0.35,
+    0.5,
+    0.95
+   ]
+  ],
+  "ballSkin": "boot",
+  "bit": "grain",
+  "arms": {
+   "armR": [
+    -0.626,
+    -0.415,
+    0.029
+   ],
+   "foreR": [
+    -0.85,
+    -0.262,
+    -0.111
+   ],
+   "fistR": [
+    0.119,
+    -0.972,
+    -0.127
+   ],
+   "armL": [
+    -1.172,
+    0.801,
+    0.237
+   ],
+   "foreL": [
+    -0.052,
+    0.523,
+    0.528
+   ],
+   "fistL": [
+    -0.08,
+    1.264,
+    0.066
+   ]
+  },
+  "floorC": 1712464,
+  "backR": 1.0
+ },
+ "shadow": {
+  "title": "Shadow",
+  "ru": "Тень",
+  "skin": "shade",
+  "rough": 0.6,
+  "power": [
+   "Vanish",
+   "Исчезновение"
+  ],
+  "about": "The Shadow footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and vanish moves.",
+  "zoom": 0.86,
+  "floor": "#142a72",
+  "ring": [
+   1.285,
+   0.196,
+   3.182
+  ],
+  "hull": [
+   0.75,
+   0.16,
+   2.3
+  ],
+  "rim": ".25,.1,.9",
+  "haze": "110,40,255",
+  "mist": "90,40,200",
+  "bits": [
+   0.3,
+   0.06,
+   0.9
+  ],
+  "ball": [
+   [
+    0.62,
+    0.72,
+    1.0
+   ],
+   [
+    0.01,
+    0.09,
+    0.72
+   ],
+   [
+    0.35,
+    0.5,
+    0.95
+   ]
+  ],
+  "ballSkin": "boot",
+  "arms": {
+   "armR": [
+    0.373,
+    0.16,
+    -0.451
+   ],
+   "foreR": [
+    -0.618,
+    0.156,
+    -0.08
+   ],
+   "fistR": [
+    0.054,
+    0.216,
+    -0.095
+   ],
+   "armL": [
+    -1.288,
+    0.858,
+    0.332
+   ],
+   "foreL": [
+    -0.09,
+    0.51,
+    0.578
+   ],
+   "fistL": [
+    -0.103,
+    1.16,
+    0.103
+   ]
+  },
+  "backR": 0.95
+ },
+ "tree": {
+  "title": "Tree",
+  "ru": "Дерево",
+  "skin": "leafy",
+  "rough": 0.6,
+  "power": [
+   "Roots",
+   "Корни"
+  ],
+  "about": "The Tree footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and roots moves.",
+  "zoom": 0.88,
+  "floor": "#142a72",
+  "ring": [
+   0.857,
+   3.917,
+   0.306
+  ],
+  "hull": [
+   0.28,
+   0.85,
+   0.08
+  ],
+  "hullKit": [
+   0.35,
+   1.0,
+   0.2
+  ],
+  "rim": ".2,.5,.08",
+  "haze": "90,220,40",
+  "mist": "60,140,50",
+  "hazeA": 0.16,
+  "bits": [
+   0.18,
+   0.55,
+   0.03
+  ],
+  "ball": [
+   [
+    0.62,
+    0.72,
+    1.0
+   ],
+   [
+    0.01,
+    0.09,
+    0.72
+   ],
+   [
+    0.35,
+    0.5,
+    0.95
+   ]
+  ],
+  "ballSkin": "boot",
+  "bit": "leaf",
+  "arms": {
+   "armR": [
+    0.247,
+    -0.08,
+    -0.169
+   ],
+   "foreR": [
+    -0.666,
+    -0.091,
+    0.066
+   ],
+   "fistR": [
+    0.076,
+    -0.384,
+    0.007
+   ],
+   "armL": [
+    -1.814,
+    0.835,
+    0.734
+   ],
+   "foreL": [
+    -0.024,
+    0.607,
+    0.785
+   ],
+   "fistL": [
+    -0.073,
+    0.86,
+    0.08
+   ]
+  },
+  "headK": 1.04,
+  "back": 12115104
+ },
+ "iron": {
+  "title": "Iron",
+  "ru": "Железо",
+  "skin": "steel",
+  "rough": 0.6,
+  "power": [
+   "Magnet",
+   "Магнит"
+  ],
+  "about": "The Iron footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and magnet moves.",
+  "zoom": 0.92,
+  "pose": "wide",
+  "floor": "#14307a",
+  "ring": [
+   5.508,
+   0.428,
+   0.306
+  ],
+  "hull": [
+   0.3,
+   0.9,
+   3.0
+  ],
+  "rim": ".14,.35,1.",
+  "haze": "60,120,255",
+  "mist": "70,110,220",
+  "bits": [
+   0.16,
+   0.2,
+   0.32
+  ],
+  "ball": [
+   [
+    0.62,
+    0.72,
+    1.0
+   ],
+   [
+    0.01,
+    0.09,
+    0.72
+   ],
+   [
+    0.35,
+    0.5,
+    0.95
+   ]
+  ],
+  "ballSkin": "boot",
+  "bit": "nut",
+  "headK": 1.06,
+  "arms": {
+   "armR": [
+    -0.2,
+    0,
+    -0.12
+   ],
+   "foreR": [
+    -0.55,
+    0.2,
+    0.3
+   ],
+   "fistR": [
+    -0.1,
+    0,
+    0.1
+   ],
+   "armL": [
+    0.1,
+    0,
+    0.12
+   ],
+   "foreL": [
+    -0.6,
+    -0.1,
+    -0.1
+   ],
+   "fistL": [
+    -0.1,
+    0,
+    0
+   ]
+  },
+  "backTop": 5.42,
+  "backOff": [
+   "eye",
+   "boot"
+  ],
+  "backZ": -0.06,
+  "headAt": [
+   0,
+   -0.02,
+   0.24
+  ],
+  "shinK": 0.6
+ }
 }

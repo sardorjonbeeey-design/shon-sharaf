@@ -5,7 +5,8 @@ import sys,json,os,subprocess
 from body2 import *; from glb import Glb
 S,K=sys.argv[1:3]; RAW=lambda k:load(f'{S}/tsg/out/{k}.npz'); FONT='/workspace/shon-sharaf/ZAMIN_FK/web/city/assets/fonts/Montserrat_900Black.ttf'
 if not os.path.exists(FONT): FONT=subprocess.run("find /workspace/shon-sharaf -name 'Montserrat_900Black.ttf' | head -1",shell=True,capture_output=True,text=True).stdout.strip()
-SKIN=dict(ice=dict(num='10',fn=ice,iris=[(0,168,232),(96,226,255)],brow=(.006,.026,.17),line=(.006,.060,.42),face=130,head=170,base=(.13,.42,1.)))[K]
+import elements
+SKIN={**elements.SKINS,'ice':dict(num='10',fn=ice,iris=[(0,168,232),(96,226,255)],brow=(.006,.026,.17),line=(.006,.060,.42),face=130,head=170,base=(.13,.42,1.),ears=1,pupil=(.006,.030,.19),glint=(.45,.80,1.),rim=(.42,.78,1.),shade=(150,196,248))}[K]
 BLUE,WHITE=(.012,.075,.62),(.86,.88,.95); objs=[]
 class Rec:
     """remembers what a section made, so every section can be built alone and the character is only put together at the end"""
@@ -98,7 +99,7 @@ def head():
 def soft_skin(m,nt,TX,seed,name,line=.55,deep=.08,tris=60000,r=.07):
     """for faces and fingers: the shape stays as sculpted, the crystal faces are only painted on; creases get darker"""
     _,L=crystal(m,nt,k=2,seed=seed,jit=.0); V,F,ang=L; T=cKDTree(V[F].mean(1)); m=simp(m,tris); ao=hollow(m,r); u=unwrap(m); u.ao=ao[u.src]; mt=G.image(paint(u,TX,lambda p,n,z:SKIN['fn'](p,np.concatenate([near(p[i:i+200000],V,F,T) for i in range(0,len(p),200000)]),(V,F,ang*line),seed,deep)))
-    return u,G.material(name,tex=mt,rough=.32,glow=.12)
+    return u,G.material(name,tex=mt,rough=SKIN.get('rough',.32),glow=SKIN.get('glow',.12))
 def near(p,V,F,T,k=6):
     """closest triangle, among the k with the nearest centres"""
     _,j=T.query(p,k=k,workers=2); A,Bq,C=V[F[j,0]],V[F[j,1]],V[F[j,2]]; q=p[:,None]; e0,e1,w=Bq-A,C-A,q-A; d00,d01,d11=(e0*e0).sum(-1),(e0*e1).sum(-1),(e1*e1).sum(-1); d20,d21=(w*e0).sum(-1),(w*e1).sum(-1); D=d00*d11-d01*d01+1e-15; b=(d11*d20-d01*d21)/D; c=(d00*d21-d01*d20)/D; a=1-b-c; B3=np.clip(np.stack([a,b,c],-1),0,1); B3/=B3.sum(-1,keepdims=True); Q=B3[...,:1]*A+B3[...,1:2]*Bq+B3[...,2:]*C; return j[np.arange(len(p)),np.linalg.norm(Q-q,axis=-1).argmin(1)]
@@ -127,6 +128,7 @@ def spike(a,b,w,g,c=np.array([0,5.2,-.3])):
     if m.tm().volume<0: m.f=m.f[:,::-1]
     return m
 def hair():
+    if K!='ice': return elements.HAIR[K](S,G,add)
     g=np.random.default_rng(11); P={}
     for a,b,w in HAIR_C: P.setdefault('Hair_Middle',[]).append(spike(a,b,w,g))
     for k,a,b,w in HAIR_P:
@@ -138,6 +140,12 @@ def limbs():
     a=np.radians(-58); c,s=np.cos(a),np.sin(a); q.v=q.v@np.array([[c,0,-s],[0,1,0],[s,0,c]]).T; q.v*=.66; q.v[:,1]+=.40; q=mirror(q); q.smooth(3); q=cut(q,q.v[:,1]-.16)[0]; t=st(-.05,.15,q.v[:,1])[:,None]; w=q.v[:,1]>.0; ctr=q.v[w].mean(0)*[1,0,1]; rad=np.linalg.norm((q.v-ctr)[:,[0,2]],axis=1)[:,None]; q.v[:,[0,2]]=(ctr+(q.v-ctr)*(1-t+t*.172/np.maximum(rad,.05)))[:,[0,2]]                       # his right hand; back of the hand outwards, thumb to the front
     d=R['wri']-R['elb']; d=d/np.linalg.norm(d); d=d*.6+np.array([0,-1,0])*.4; d/=np.linalg.norm(d); y=-d; x=np.cross(y,[0,0,1]); x/=np.linalg.norm(x); z=np.cross(x,y); q.v=q.v@np.stack([x,y,z])+R['wri']
     u,t=soft_skin(q,170,1024,2,'Skin_Hand',.6,.02,40000,.05); pair('Hand',u,t,lambda m,s:one(m,'fist'+s),u.uv)
+    if K!='ice':
+        ax=(R['elb']-R['sho'])/np.linalg.norm(R['elb']-R['sho']); a=arm(); a=cut(a,.48-(a.v-R['sho'])@ax)[0]; l=leg(); l=cut(l,l.v[:,1]-2.14)[0]
+        for m in(a,l):
+            if K in('tree','lightning'): m.v=m.v+m.n*((.05*(fbm(m.v*[1,.25,1],3.4)-.5) if K=='tree' else .10*(fbm(m.v,2.6)-.5))*(1-st(.35,0,0*m.v[:,0]+1)))[:,None]
+        u,t=soft_skin(a,150,1024,4,'Skin_Arm',.6,.0,26000,.05); pair('Arm',u,t,lambda m,s:(lambda k:W(m,**{'arm'+s:1-k,'fore'+s:k}))(chain(m,'arm'+s,'fore'+s,'fist'+s)),u.uv)
+        u,t=soft_skin(l,150,1024,6,'Skin_Leg',.6,.0,26000,.05); pair('Leg',u,t,lambda m,s:(lambda k,b:W(m,**{'leg'+s:1-k,'shin'+s:k*(1-b),'boot'+s:k*b}))(chain(m,'leg'+s,'shin'+s,'boot'+s),st(R['ank'][1]+.05,R['ank'][1]-.12,m.v[:,1])),u.uv); return
     u,t=skin(arm(),150,1024,4,hide=lambda v:(v-R['sho'])@((R['elb']-R['sho'])/np.linalg.norm(R['elb']-R['sho']))<.50); pair('Arm',u,G.material('Skin_Arm',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k:W(m,**{'arm'+s:1-k,'fore'+s:k}))(chain(m,'arm'+s,'fore'+s,'fist'+s)),u.uv)
     u,t=skin(leg(),150,1024,6,hide=lambda v:v[:,1]>2.10); pair('Leg',u,G.material('Skin_Leg',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k,b:W(m,**{'leg'+s:1-k,'shin'+s:k*(1-b),'boot'+s:k*b}))(chain(m,'leg'+s,'shin'+s,'boot'+s),st(R['ank'][1]+.05,R['ank'][1]-.12,m.v[:,1])),u.uv)
 def replay(G,ops):

@@ -25,3 +25,10 @@
 ## Card and match (user, 2026-12-24: "on game you'll not see face of character. But on card you'll see")
 19. The card carries the face: it uses the locked picture itself (`../cards/card.html`).
 20. In the match the hero is small: silhouette, colour, moves and power matter. No face animation; do not spend more time on face detail there.
+
+## Building the next slim heroes (`elements.py`)
+21. ONE CHARACTER AT A TIME (user, 2026-12-24): finish, show and get approval before the next one.
+22. Shared: head shape, traced face, hands, kit, boots. Own: skin painter, hair, extras, colours (`SKINS`, `HAIR`), living surface (`element_look.js`).
+23. Hair is one full volume first (`shell`), then wide locks that lie on it and let go at the tip (`swept`). Loose thin strands look like noodles.
+24. Skin and hair volume use the same painter in the same space, so there is no line on the forehead.
+25. Glowing characters carry their colour in the emissive part; plain blue light turns orange into pink.
