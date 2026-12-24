@@ -1,7 +1,7 @@
 """stone_original.blend (copy) -> stone_game.blend + stone_game.glb. assemble.py <copy.blend> <work dir> <models dir> <out dir>"""
 import bpy,sys,pickle,json,math,struct,io,numpy as np; from mathutils import Matrix,Vector,Euler; from PIL import Image; from scipy.spatial import cKDTree; from scipy.spatial.transform import Rotation as Ro, Slerp
-COPY,S,MD,OUT=sys.argv[1:5]; sys.path[:0]=[MD,S]; import moves as MV; from match_bake import unit
-bpy.ops.wm.open_mainfile(filepath=COPY); sc=bpy.context.scene; A=next(o for o in sc.objects if o.type=='ARMATURE'); P=pickle.load(open(S+'orig.pkl','rb'))['P']; R=pickle.load(open(S+'regions.pkl','rb')); K=pickle.load(open(S+'baked.pkl','rb')); low=K['low']
+COPY,S,MD,OUT=sys.argv[1:5]; sys.path[:0]=[MD,S]; import moves as MV, hemline; from match_bake import unit
+bpy.ops.wm.open_mainfile(filepath=COPY); sc=bpy.context.scene; A=next(o for o in sc.objects if o.type=='ARMATURE'); P=pickle.load(open(S+'orig.pkl','rb'))['P']; R=pickle.load(open(S+'regions.pkl','rb')); K=pickle.load(open(S+'baked.pkl','rb')); low=K['low']; REL=hemline.make(P)
 for o in [o for o in bpy.data.objects if o.type=='MESH']: bpy.data.objects.remove(o)
 for q in(bpy.data.meshes,bpy.data.shape_keys if hasattr(bpy.data,'shape_keys') else [],bpy.data.materials,bpy.data.images):
     for x in list(q):
@@ -25,8 +25,9 @@ def weights(k,v):
         for j,b in enumerate(q['bones']): HW[o:o+m,bi[b]]=q['W'][:,j]
         o+=m
     if k[:3]=='arm':
-        s=k[-1]; ax,z=np.abs(HV[:,0]),HV[:,2]; g=lambda x,a,b:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1)); up=HW[:,bi['upper_'+s]].copy(); t=g(z,3.72,4.02)*(ax>0); HW[:,bi['shoulder_'+s]]+=up*t; HW[:,bi['upper_'+s]]=up*(1-t)
-        c=(1-g(ax,.62,1.0))*g(z,3.25,3.40)*(1-.65*g(z,3.95,4.2)); HW*=(1-c)[:,None]; HW[:,bi['chest']]+=c      # the inner side of the sleeve stays with the shirt
+        # the stone arm and the sleeve edge turn as one piece; only the cloth above the edge gives way towards the shoulder stones and the shirt
+        s=k[-1]; ax,z,rel=np.abs(HV[:,0]),HV[:,2],REL(HV); g=lambda x,a,b:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1)); body=HW[:,bi['chest']]+HW[:,bi['spine']]; HW[:,bi['upper_'+s]]+=body; HW[:,bi['chest']]=HW[:,bi['spine']]=0
+        up=HW[:,bi['upper_'+s]].copy(); c=body*g(rel,.16,.60); t=(1-c)*g(z,3.66,4.06); HW[:,bi['upper_'+s]]=up*(1-c-t); HW[:,bi['chest']]=up*c; HW[:,bi['shoulder_'+s]]=up*t
     d,i=cKDTree(HV).query(v,k=12,workers=-1); w=1/(d+.004); w/=w.sum(1)[:,None]; W=(HW[i]*w[...,None]).sum(1); t=np.argsort(-W,1)[:,4:]; np.put_along_axis(W,t,0,1); W[W<.012]=0; return W/W.sum(1)[:,None]
 def image(name,path,data=False): I=bpy.data.images.load(path); I.name=name; I.colorspace_settings.name='Non-Color' if data else 'sRGB'; I.pack(); return I
 IC=image('stone_colour',S+'stone_colour.png'); IN=image('stone_normal',S+'stone_normal.png',True); IT=image('stone_team_mask',S+'stone_team_mask.png',True); IT.use_fake_user=True
@@ -97,10 +98,11 @@ for name,(act,n) in clips.items(): # nothing below the grass: a dive lies exactl
         sc.frame_set(f); v=verts(O1); w=verts(O2); Z.append(min(v[:,2].min(),w[:,2].min())); bm.append([v[sl['boot'+s]] for s in'RL']); IKe.append(max(float((A.pose.bones['fore_'+s].tail-A.pose.bones['ik_'+s].head).length) for s in'RL')+0*1); 
         for s in'RL': IKe[-1]=max(IKe[-1],float((A.pose.bones['shin_'+s].tail-A.pose.bones['foot_'+s].head).length))
     Z=np.array(Z); lift=np.zeros(n)
-    if name[:4]=='Dive' or Z.min()<-.004:
+    if name[:4]=='Dive' or name[:5]=='GetUp' or Z.min()<-.004:
         from scipy import ndimage as nd
         lift=np.maximum(0,-Z)
         if name[:4]=='Dive': lift=np.where(np.arange(n)>=26,-Z,lift)     # after landing he rests on the ground
+        if name[:5]=='GetUp': lift=-Z                  # some part of him always rests on the ground
         lift=np.where(np.arange(n)<3,lift,nd.gaussian_filter1d(lift,1.)); lift=np.maximum(lift,-Z)
         for f in range(n): q=A.pose.bones['root']; q.location=(0,0,lift[f]); q.keyframe_insert('location',frame=f)
         for c in fcurves(act):
@@ -108,9 +110,10 @@ for name,(act,n) in clips.items(): # nothing below the grass: a dive lies exactl
     # sliding: how far the sole points that touch the ground move from one picture to the next (Run: against the moving ground)
     sp=2*MV.STEP/(MV.DUTY*(n-1)) if name=='Run' else 0; slide=0
     if name[:4]!='Dive':
-        for f in range(1,n):
+        for f in range(1 if name[:5]!='GetUp' else MV.GETUP_PLANTED+1,n):
             for a,b in zip(bm[f-1],bm[f]): t=(a[:,2]+lift[f-1]<.02)&(b[:,2]+lift[f]<.02); slide=max(slide,float(np.linalg.norm((b-a)[t][:,:2]-[0,sp],axis=1).max()) if t.any() else 0)
     rep[name]=dict(frames=n,seconds=round((n-1)/30,2),lowest=round(float((Z+lift).min()),4),raised=round(float(lift.max()),3),slide_per_frame=round(slide,4),limb_gap=round(max(IKe),3))
+    if name[:5]=='GetUp': rep[name]['ends_beside_start']=MV.GETUP_X*(1 if name[-1]=='L' else -1)
     if name=='Run': rep[name]['ground_speed_units_per_s']=round(sp*30,2)
 A.animation_data.action=clips['Stand'][0]; sc.frame_start,sc.frame_end=0,60; sc.frame_set(0)
 print(json.dumps(rep)); json.dump(rep,open(S+'moves.json','w'))
@@ -123,5 +126,5 @@ b=open(OUT+'/stone_game.glb','rb').read(); n=struct.unpack('<I',b[12:16])[0]; j=
 while len(d)%4: d.append(0)
 pn=open(S+'stone_team_mask.png','rb').read(); j['bufferViews'].append(dict(buffer=0,byteOffset=len(d),byteLength=len(pn))); d+=pn
 while len(d)%4: d.append(0)
-j['buffers'][0]['byteLength']=len(d); j['images'].append(dict(name='stone_team_mask',mimeType='image/png',bufferView=len(j['bufferViews'])-1)); j['textures'].append(dict(source=len(j['images'])-1,sampler=0)); m=next(m for m in j['materials'] if m['name']=='Stone'); m['extras']=dict(teamMaskTexture=dict(index=len(j['textures'])-1),teamMask='white = area that takes the team colour'); [n.__setitem__('scale',[.001]*3) for n in j['nodes'] if n.get('name','')[:5]=='open_']; q=json.dumps(j,separators=(',',':')).encode(); q+=b' '*(-len(q)%4); open(OUT+'/stone_game.glb','wb').write(struct.pack('<III',0x46546C67,2,28+len(q)+len(d))+struct.pack('<II',len(q),0x4E4F534A)+q+struct.pack('<II',len(d),0x004E4942)+d)
+j['buffers'][0]['byteLength']=len(d); j['images'].append(dict(name='stone_team_mask',mimeType='image/png',bufferView=len(j['bufferViews'])-1)); j['textures'].append(dict(source=len(j['images'])-1,sampler=0)); [a.__setitem__('extras',dict(moveHeroAtEnd=[rep[a['name']]['ends_beside_start'],0,0])) for a in j['animations'] if a['name'][:5]=='GetUp']; m=next(m for m in j['materials'] if m['name']=='Stone'); m['extras']=dict(teamMaskTexture=dict(index=len(j['textures'])-1),teamMask='white = area that takes the team colour'); [n.__setitem__('scale',[.001]*3) for n in j['nodes'] if n.get('name','')[:5]=='open_']; q=json.dumps(j,separators=(',',':')).encode(); q+=b' '*(-len(q)%4); open(OUT+'/stone_game.glb','wb').write(struct.pack('<III',0x46546C67,2,28+len(q)+len(d))+struct.pack('<II',len(q),0x4E4F534A)+q+struct.pack('<II',len(d),0x004E4942)+d)
 print('joints',[j['nodes'][i]['name'] for i in j['skins'][0]['joints']]); print('clips',[a['name'] for a in j['animations']],'materials',[m['name'] for m in j['materials']],'images',[i['name'] for i in j['images']])

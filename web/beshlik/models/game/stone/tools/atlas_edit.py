@@ -14,7 +14,7 @@ def edit(I):
     # shirt
     t=A['torso']
     for k in(0,2):
-        a=t[pan(k)]; m=(a.min(-1)>120)&(np.ptp(a,-1)<90)&(np.abs(X)<30)&(P>418)&(P<500); l,n=nd.label(m); z=nd.sum(m,l,range(1,n+1)); m=l==1+np.argmax(z); y,x=np.nonzero(m); b=(x.min()-9,x.max()+10,y.min()-9,y.max()+10); num[k]=(b,np.clip((a[b[2]:b[3],b[0]:b[1],0]-70)/120,0,1)); a=inpaint(a,nd.binary_dilation(m,iterations=13),9); bl=blue(a)&(np.abs(X)<78)&(P>395)&(P<545); t[pan(k)]=flatten(a,bl,28,.65)
+        a=t[pan(k)]; m=(a.min(-1)>120)&(np.ptp(a,-1)<90)&(np.abs(X)<30)&(P>418)&(P<500); l,n=nd.label(m); z=nd.sum(m,l,range(1,n+1)); m=l==1+np.argmax(z); y,x=np.nonzero(m); b=(x.min()-9,x.max()+10,y.min()-9,y.max()+10); num[k]=(b,np.clip((a[b[2]:b[3],b[0]:b[1],0]-70)/120,0,1)); a=inpaint(a,nd.binary_dilation(m,iterations=13),9); bl=blue(a)&(np.abs(X)<78)&(P>395)&(P<545); t[pan(k)]=flatten(a,bl,28,.15)
     a0=t[pan(0)]; row=np.stack([np.median(a0[:,CX*K-120:CX*K+120,j],1) for j in range(3)],-1); row=nd.gaussian_filter1d(row,2.5,axis=0); lo=420*K; row[:lo]=row[lo:lo+60].mean(0)
     for k in(1,3): # under the arms the drawing shows the sleeve, not the shirt: plain cloth of the same blue; the collar keeps its drawing
         a=t[pan(k)]; c=np.repeat(row[:,None],W*K,1)*(1+grain((H*K,W*K),.012,k)); w=np.clip((P-408)/14,0,1)[...,None]; t[pan(k)]=a*(1-w)+c*w

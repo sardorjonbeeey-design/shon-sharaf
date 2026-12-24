@@ -1,8 +1,8 @@
 """bakes the original Stone onto the light body: colour, normal map, team mask. bake.py <work dir> <repo models dir> [size]"""
 import sys,pickle,time,numpy as np; from scipy import ndimage as nd; from scipy.spatial import cKDTree; from PIL import Image
-S,MD=sys.argv[1:3]; SIZE=int(sys.argv[3]) if len(sys.argv)>3 else 2048; SS=2; sys.path[:0]=[MD,S]; import match_bake as mb, atlas_edit as AE; from match_bake import unit,ln
+S,MD=sys.argv[1:3]; SIZE=int(sys.argv[3]) if len(sys.argv)>3 else 2048; SS=2; sys.path[:0]=[MD,S]; import match_bake as mb, atlas_edit as AE, hemline; from match_bake import unit,ln
 import trimesh; from trimesh.ray.ray_pyembree import RayMeshIntersector as RM; from skimage.measure import marching_cubes
-t0=time.time(); D=pickle.load(open(S+'orig.pkl','rb')); P,M,I=D['P'],D['M'],D['I']; R=pickle.load(open(S+'regions.pkl','rb')); B={}
+t0=time.time(); D=pickle.load(open(S+'orig.pkl','rb')); P,M,I=D['P'],D['M'],D['I']; REL=hemline.make(P); R=pickle.load(open(S+'regions.pkl','rb')); B={}
 [B.update(pickle.load(open(S+f'body_{a}.pkl','rb'))) for a in('shirt','armR')]
 sst=lambda a,b,x:(lambda t:t*t*(3-2*t))(np.clip((x-a)/(b-a),0,1)); lin=lambda c:np.where(c<=.04045,c/12.92,((np.maximum(c,0)+.055)/1.055)**2.4); mir=np.array([-1.,1,1])
 try: A,NUM=pickle.load(open(S+'atlas.pkl','rb'))
@@ -12,7 +12,7 @@ for g in('arm','leg','boot'): q=B[g+'R']; low[g+'R']=dict(v=q['v'],t=q['t']); lo
 q=low['shorts']['v']; w=sst(2.58,2.72,q[:,2])[:,None]; q[:,:2]+=(np.array([0,.0])-q[:,:2])*w*.05      # the waist stays under the shirt
 solid={k:trimesh.Trimesh(B[k]['hv'],B[k]['ht'],process=False) for k in('shirt','shorts','head','armR','legR','bootR')}
 for g in('arm','leg','boot'): solid[g+'L']=trimesh.Trimesh(solid[g+'R'].vertices*mir,solid[g+'R'].faces[:,::-1],process=False)
-near=dict(shirt=[('shorts',.10)],shorts=[('shirt',.10)],arm=[('shirt',.17)],leg=[('shorts',.20),('boot',.10)],boot=[('leg',.12)],head=[('shirt',.10)]); GN=lambda k:k if k in near else k[:-1]
+near=dict(shirt=[('shorts',.10)],shorts=[('shirt',.10)],arm=[],leg=[('shorts',.20),('boot',.10)],boot=[('leg',.12)],head=[('shirt',.10)]); GN=lambda k:k if k in near else k[:-1]
 TR={k:cKDTree(q.vertices) for k,q in solid.items()}; IN={k:RM(q) for k,q in solid.items()}
 for k,p in low.items(): # triangles deep inside a neighbour are never seen, whatever he does
     for o,dp in near[GN(k)]:
@@ -34,7 +34,7 @@ def openhand():
     p=np.array([-1.36,-.36,2.12]); d=unit(np.array([.35,-.85,-.45]))
     for L,w in((.27,.16),(.24,.14)): c=p+d*L*.5; stone(c,(w,w,L*.66),d); p=p+d*L*.95; d=unit(d+[.05,.1,-.35])
     k=.018; F=-k*np.log(np.exp(-np.clip(D1/k,-40,40))+np.exp(-np.clip(D2/k,-40,40))); v,t,_,_=marching_cubes(F,0.); q=v[t]; t=t if (np.cross(q[:,0],q[:,1])*q[:,2]).sum()>0 else t[:,::-1]; crack=nd.map_coordinates(D2-D1,v.T,order=1); v=v*h+lo; m=trimesh.Trimesh(v,t,process=False); return v,t,crack,np.asarray(m.vertex_normals)
-hv,ht,crack,hn=openhand(); import fast_simplification as fs; lv,lt=fs.simplify(hv.astype('f4'),np.ascontiguousarray(ht,np.int32),target_count=1250); lv=lv.astype(float); lt=lt.astype(int)
+hv,ht,crack,hn=openhand(); import fast_simplification as fs; lv,lt=fs.simplify(hv.astype('f4'),np.ascontiguousarray(ht,np.int32),target_count=1150); lv=lv.astype(float); lt=lt.astype(int)
 low['openR']=dict(v=lv,t=lt); low['openL']=dict(v=lv*mir,t=lt[:,::-1]); print({k:len(p['t']) for k,p in low.items()},'total',sum(len(p['t']) for p in low.values()),f'{time.time()-t0:.0f}s',flush=True)
 for p in low.values(): p['n']=mb.smooth_normals(p['v'],p['t'])
 SC=dict(shirt=.8,shorts=.72,head=2.1,arm=1.,leg=.95,boot=1.,open=.72); util=mb.unwrap(low,SIZE,10,{k:SC[k if k in SC else k[:-1]] for k in low}); print('picture used',round(util,3),f'{time.time()-t0:.0f}s',flush=True)
@@ -56,7 +56,7 @@ def painted(g,p,wn,ff):
     return acc/np.maximum(tot,1e-30)[:,None]
 from scipy.interpolate import CubicSpline
 half=np.array([(0,-.60,4.12),(.28,-.40,4.20),(.375,-.25,4.27),(.50,.02,4.34),(.545,.30,4.38),(.46,.54,4.40),(.25,.67,4.41)]); ring=np.r_[half,[(0,.70,4.41)],half[:0:-1]*[-1,1,1],half[:1]]; CP=CubicSpline(np.arange(len(ring)),ring,bc_type='periodic')(np.linspace(0,len(ring)-1,1200)); CP=solid['shirt'].vertices[TR['shirt'].query(CP)[1]]; CP=nd.uniform_filter1d(np.asarray(CP),15,axis=0,mode='wrap'); CT=cKDTree(CP)
-BLUE=lin(np.array([26,72,190.])/255)
+BLUE=lin(np.array([28,80,204.])/255)
 def colour(k,g,pid,p,wn,ff,uv,names):
     c=painted(g,p,wn,ff); out=tone(c)
     if g=='head':
@@ -67,12 +67,12 @@ def colour(k,g,pid,p,wn,ff,uv,names):
             else: out[z]=np.array(M[m]['col'])*.75
     s=mb.srgb(c)*255; blue=np.clip((s[:,2]-s[:,0]-50)/40,0,1)*np.clip((s[:,2]-s[:,1]-38)/30,0,1)*np.clip((170-s[:,1])/20,0,1); z=p[:,2]
     if g=='arm': # the inner side of the sleeve rests on the shirt and is not in any drawing: plain cloth
-        ax=np.abs(p[:,0]); inner=(1-sst(.80,.92,ax))*sst(3.36,3.42,z)*(1-sst(4.02,4.14,z)); out=out*(1-inner[:,None])+tone(BLUE)*inner[:,None]; blue=np.where(z>3.42,np.maximum(blue,inner),0)*(z<4.35)
-        dirt=(z<3.42)&(s[:,2]-s[:,0]>48); lum=s.mean(1); gc=lin(np.stack([lum*.95,lum*.99,lum*1.08],1)/255); dw=np.clip((s[:,2]-s[:,0]-34)/20,0,1)*(z<3.26); out=out*(1-dw[:,None])+tone(gc)*dw[:,None]
+        ax=np.abs(p[:,0]); rel=REL(p); side=1-sst(.80,.92,ax); inner=side*sst(-.004,.004,rel)*(1-sst(4.02,4.14,z)); cu=(1-sst(.145,.153,rel))[:,None]; cloth=tone(BLUE)*(1-cu)+tone(lin(np.array([214,219,236.])/255))*(.86+.14*sst(0,.03,rel))[:,None]*cu; out=out*(1-inner[:,None])+cloth*inner[:,None]; blue=np.where(rel>0,np.maximum(blue*(1-inner),inner*(1-cu[:,0])),0)*(z<4.35)
+        lum=s.mean(1); gc=lin(np.stack([lum*.95,lum*.99,lum*1.08],1)/255); dw=np.clip((s[:,2]-s[:,0]-34)/20,0,1)*(rel<0); out=out*(1-dw[:,None])+tone(gc)*dw[:,None]; un=sst(.70,.90,-wn[:,2])*(z<2.5); un=np.maximum(un,(1-sst(.74,.86,ax))*sst(-.20,-.10,rel)*(rel<0)); rc,_=rock(p,wn,np.ones(len(p))); out=out*(1-un[:,None])+rc*un[:,None]      # places no drawing shows: plain stone
     elif g=='shorts': # one plain band on each side
         ax=np.abs(p[:,0]); w=.17; yc=.0; band=(1-sst(w-.006,w+.006,np.abs(p[:,1]-yc)))*sst(.62,.66,ax)*sst(1.915,1.925,z); wr=tone(BLUE)*(.93+.07*np.clip(s.mean(1)/200,0,1.2))[:,None]; out=out*(1-band[:,None])+wr*band[:,None]; blue=band
     elif g=='shirt': # the collar round the sides of the neck, which no drawing shows: one even band that joins the front and the back
-        d,i=CT.query(p); q=CP[i]; sw=sst(.27,.36,np.abs(p[:,0]))*sst(4.02,4.08,z); ins=((p-q)[:,:2]*(np.array([0,.06])-q[:,:2])).sum(1)>0; wt=(1-sst(.056,.064,d)); ins&=(d<.3)&(z>q[:,2]-.10); wt=np.where(ins,1.,wt); edge=.80+.20*sst(0.,.012,np.abs(d-.052)); wc=tone(lin(np.array([222,225,238.])/255))*(edge*np.where(ins&(d>.06),.78,1.))[:,None]; sc_=wc*wt[:,None]+tone(BLUE)*(1-wt)[:,None]; out=out*(1-sw[:,None])+sc_*sw[:,None]; blue=blue*(1-sw)+(1-wt)*sw
+        d,i=CT.query(p); q=CP[i]; sw=sst(.27,.36,np.abs(p[:,0]))*sst(4.02,4.08,z); ins=((p-q)[:,:2]*(np.array([0,.06])-q[:,:2])).sum(1)>0; wt=(1-sst(.056,.064,d)); ins&=(d<.3)&(z>q[:,2]-.10); wt=np.where(ins,1.,wt); edge=.80+.20*sst(0.,.012,np.abs(d-.052)); wc=tone(lin(np.array([232,234,244.])/255))*(1+.05*np.sin(p[:,0]*331+p[:,2]*173)*np.sin(p[:,1]*287-p[:,2]*211))[:,None]*(edge*np.where(ins&(d>.06),.78,1.))[:,None]; sc_=wc*wt[:,None]+tone(BLUE)*(1-wt)[:,None]; out=out*(1-sw[:,None])+sc_*sw[:,None]; blue=blue*(1-sw)+(1-wt)*sw; nk=np.where((d>.075)&(((p-q)[:,:2]*(np.array([0,.06])-q[:,:2])).sum(1)>0)&(d<.6),1.,0.)*sst(4.16,4.24,z)*sst(-.34,-.26,p[:,1]); rc,_=rock(p,wn,np.ones(len(p))); out=out*(1-nk[:,None])+rc*.7*nk[:,None]; blue=blue*(1-nk)      # inside the collar: his stone neck
     else: blue=np.zeros(len(p))
     return out,np.clip(blue*1.3,0,1)
 pt=A['arm'][int(560*3):int(640*3),int((W+CX-28)*3):int((W+CX+28)*3)]; rk=np.median(pt.reshape(-1,3),0); hp=(pt-nd.gaussian_filter(pt,(10,10,0))).mean(-1); nh=len(hv)

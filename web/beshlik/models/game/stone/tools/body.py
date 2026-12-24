@@ -5,7 +5,7 @@ SIDE=lambda *k:{s:[f'{q}_{s}' for q in k] for s in'RL'}
 R=dict(shirt=['Shirt','Collar','Number','Number_Back'],shorts=['Shorts','Stripe_R','Stripe_L'],head=[k for k in P if k.split('_')[0] in('Head','Crown','Brow','BrowSkin','Eye','Iris','Lash','Lid','LidLine','LidLow','Lip','Mouth','Tongue')])
 for g,q in(('arm',('Arm','Sleeve','Cuff','Palm')),('leg',('Leg',)),('boot',('Boot',))):
     for s in'RL': R[g+s]=SIDE(*q)[s]
-NQ=dict(shirt=1650,shorts=1150,arm=2000,leg=700,boot=1500,head=2500)
+NQ=dict(shirt=1650,shorts=1150,arm=2000,leg=700,boot=1390,head=2500)
 J=dict(sh=(-.76,.29,3.78),el=(-1.39,.31,3.05),wr=(-1.48,.12,2.36),hip=(-.62,-.05,2.44),kn=(-.64,-.01,1.37),an=(-.72,.03,.71)); J={k:np.array(v) for k,v in J.items()}
 import trimesh; from trimesh.ray.ray_pyembree import RayMeshIntersector as RM
 bpy.ops.wm.read_factory_settings(use_empty=True)

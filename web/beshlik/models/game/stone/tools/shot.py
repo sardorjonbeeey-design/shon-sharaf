@@ -21,7 +21,7 @@ if views=='moves': # <clip>:<picture number>, three quarter camera
     for it in sys.argv[5].split(','):
         n,f=it.split(':'); a=next(a for k,a in acts.items() if k==n); A.animation_data_create(); [t.__setattr__('mute',True) for t in A.animation_data.nla_tracks]; A.animation_data.action=a; 
         if hasattr(a,'slots') and a.slots: A.animation_data.action_slot=a.slots[0]
-        fps=sc.render.fps; sc.frame_set(int(round(float(f)*fps/30))); x=-1.9 if n=='Dive_R' else 1.9 if n=='Dive_L' else 0; az=0 if n[:4]=='Dive' else (-70 if n in('Run','Pass','Shot','Tackle') else -38); q=math.radians(az); key.rotation_euler=(0,0,q); co.rotation_euler=(math.pi/2-.12,0,q); co.location=Vector((x,0,2.75))+Vector((math.sin(q)*20,-math.cos(q)*20,2.4)); r.filepath=f'{out}_{n}_{f}.png'; bpy.ops.render.render(write_still=True)
+        fps=sc.render.fps; sc.frame_set(int(round(float(f)*fps/30))); x=-1.9 if n in('Dive_R','GetUp_R') else 1.9 if n in('Dive_L','GetUp_L') else 0; az=float(sys.argv[6]) if len(sys.argv)>6 else 0 if n[:4]=='Dive' else (-70 if n in('Run','Pass','Shot','Tackle') else -38); q=math.radians(az); key.rotation_euler=(0,0,q); co.rotation_euler=(math.pi/2-.12,0,q); co.location=Vector((x,0,2.75))+Vector((math.sin(q)*20,-math.cos(q)*20,2.4)); r.filepath=f'{out}_{n}_{f}.png'; bpy.ops.render.render(write_still=True)
     sys.exit()
 for n in views.split(','):
     az,x,z,s,asp=V[n]; q=math.radians(az); p=Vector((math.cos(q)*x,math.sin(q)*x,z)); co.location=p+Vector((math.sin(q)*20,-math.cos(q)*20,0)); co.rotation_euler=(math.pi/2,0,q); c.ortho_scale=s if asp>=1 else s; r.resolution_x,r.resolution_y=int(h*asp),h; key.rotation_euler=(0,0,q); r.filepath=f'{out}_{n}.png'

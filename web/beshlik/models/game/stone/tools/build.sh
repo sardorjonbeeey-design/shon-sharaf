@@ -6,7 +6,7 @@ set -e; T=$(cd "$(dirname "$0")" && pwd); D=$(dirname "$T"); M=$(cd "$D/../.." &
 (cd "$D" && sha256sum -c stone_original.sha256)
 "$PY" "$T/extract.py" "$D/stone_original.blend" "$W" & "$PY" "$PRO/hull_parts.py" "$W" stone; wait
 "$PY" "$T/body.py" "$W" "$W/hull_stone.pkl" shirt,shorts,head & "$PY" "$T/body.py" "$W" "$W/hull_stone.pkl" armR,legR,bootR; wait
-cp "$T/atlas_edit.py" "$T/moves.py" "$W"; "$PY" "$T/bake.py" "$W" "$M"
+cp "$T/atlas_edit.py" "$T/hemline.py" "$T/moves.py" "$W"; "$PY" "$T/bake.py" "$W" "$M"
 cp "$D/stone_original.blend" "$W/copy.blend"; chmod 644 "$W/copy.blend"; "$PY" "$T/assemble.py" "$W/copy.blend" "$W" "$M" "$D"
 cp "$W/stone_colour.png" "$W/stone_normal.png" "$W/stone_team_mask.png" "$W/stone_number.png" "$D/"
 (cd "$D" && sha256sum -c stone_original.sha256)
