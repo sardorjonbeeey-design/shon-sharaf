@@ -49,7 +49,7 @@ export function make(S,Rr,B,C,BR){const G=new T.Group();G.visible=false;S.add(G)
   return(t0,hit)=>{const on=t0<DUR+.15&&!!hit;G.visible=on;if(!on){if(was){mood(0);was=false}return}was=true;const t=warp(t0),w=t-HIT,L=[],fw=fly(t);
     mood(ss(.12,.6,t)*(1-.45*ss(HIT,HIT+.1,t))*(1-ss(3.6,4.5,t)));
     // the ball: small flames while it waits, a comet once it is struck
-    const b=ballAt(t0,hit,BR,B.bootR.matrixWorld);if(b){const k=b.scale*(t<UNDER?.75+.5*ss(.3,UNDER,t):1.35);L.push(...burningBall(b.p,BR,w>0?2.3:k,w>0?v.copy(DIR).multiplyScalar(-3).clone():new T.Vector3(),C));if(w>0)for(let i=0;i<16;i++){const a=i*2.4,r=BR*.62*Math.sqrt(rnd(i,1)),len=(1.6+3.2*(1-r/BR)*(.6+.4*rnd(i,2)))*ss(0,.10,fw+.02);L.push([b.p.x+SIDE.x*c(a)*r-DIR.x*.1,b.p.y+s(a)*r,b.p.z+SIDE.z*c(a)*r-DIR.z*.1,BR*(.62+.35*rnd(i,3)),-DIR.x*len,.12*len*(rnd(i,4)-.3),-DIR.z*len,rnd(i,5),1])}lamp.position.copy(b.p);lamp.intensity=(w>0?46:9+16*ss(.2,HIT,t))*b.scale}else lamp.intensity=0;
+    const b=ballAt(t0,hit,BR,B.bootR.matrixWorld);if(b){const k=b.scale*(t<UNDER?.75+.5*ss(.3,UNDER,t):1.35);L.push(...burningBall(b.p,BR,w>0?2.3:k,w>0?v.copy(DIR).multiplyScalar(-3).clone():new T.Vector3(),C));if(w>0)for(let i=0;i<16;i++){const a=i*2.4,r=BR*.62*Math.sqrt(rnd(i,1)),len=(1.6+3.2*(1-r/BR)*(.6+.4*rnd(i,2)))*ss(0,.10,fw+.02);L.push([b.p.x+SIDE.x*c(a)*r-DIR.x*.1,b.p.y+s(a)*r,b.p.z+SIDE.z*c(a)*r-DIR.z*.1,BR*(.62+.35*rnd(i,3)),-DIR.x*len,.12*len*(rnd(i,4)-.3),-DIR.z*len,rnd(i,5),1])}lamp.position.copy(b.p);lamp.intensity=(w>0?26:5+9*ss(.2,HIT,t))*b.scale}else lamp.intensity=0;
     // his striking foot burns from the drag to the landing
     const fk=ss(.18,.5,t)*(1-ss(1.7,2.05,t));if(fk>.01){const m=B.bootR.matrixWorld;for(let i=0;i<13;i++){v.set((rnd(i,1)-.5)*.62,-.30+.42*rnd(i,2),-.25+1.05*rnd(i,3)).applyMatrix4(m);const h=(.45+.6*rnd(i,4))*fk;L.push([v.x,v.y,v.z,.15+.09*rnd(i,5),DIR.x*-.30*h,h,DIR.z*-.30*h,rnd(i,6),1])}}
     // the burning line
@@ -58,7 +58,7 @@ export function make(S,Rr,B,C,BR){const G=new T.Group();G.visible=false;S.add(G)
     const hk=ss(2.6,2.85,t)*(1-ss(4.05,4.25,t));if(hk>.01){v.set(0,-.30,.05).applyMatrix4(B.fistR.matrixWorld);for(let i=0;i<5;i++)L.push([v.x+(i-2)*.10,v.y+.12,v.z+.05*(i%2),.20,(i-2)*.05,(.62+.5*rnd(i,1)-.12*Math.abs(i-2))*hk,0,rnd(i,2),1])}
     F.draw(L,t0);
     U.uT.value=t0;U.uHead.value=w>0?head:0;U.uHeat.value=1-.92*ss(DIE-.1,DIE+.8,t);U.uA.value=1-ss(4.15,DUR,t);const m0=LX((LINE+.6)/2,hit);strip.position.x=m0.x;strip.position.z=m0.z;strip.visible=w>0;
-    const mid=LX(3.2,hit);glow.position.set(mid.x,1.1,mid.z);glow.intensity=w>0?ss(.05,.3,w)*(1-die)*(30+7*s(t*19)+4*s(t*31)):0;
+    const mid=LX(3.2,hit);glow.position.set(mid.x,1.1,mid.z);glow.intensity=w>0?ss(.05,.3,w)*(1-die)*(13+5*s(t*19)+4*s(t*31)):0;
     rings.forEach((m,i)=>{const d=[.15,1.7,3.4,5.2][i],a=w-d/SPEED;m.visible=a>0&&a<.55;if(!m.visible)return;const q=out(0,.55,a);m.position.copy(hit).addScaledVector(DIR,d);m.scale.set(.35+(1.75-.22*i)*q,.35+(1.75-.22*i)*q,1.4*(1-q)+.2);m.material.opacity=(1-q)*.95});
     const u=t0-HIT;flash.visible=u>-.02&&u<.26;if(flash.visible){flash.position.copy(hit);flash.scale.setScalar(1.2+2.6*out(-.02,.09,u));flash.material.opacity=1-ss(.08,.26,u)}
     for(let i=0;i<NS;i++){let x=0,y=-9,z=0,k=0,vx=0,vy=1,vz=0;if(i<130){const a=i*2.4,q=2+7*rnd(i,1),fwd=2+9*rnd(i,2),g=w-.01*rnd(i,3);if(g>0&&g<.9){const e=(1-Math.exp(-3*g))/3;vx=SIDE.x*c(a)*q+DIR.x*fwd;vy=s(a)*q+1.5;vz=SIDE.z*c(a)*q+DIR.z*fwd;x=hit.x+vx*e;y=hit.y+vy*e-3.2*g*g;z=hit.z+vz*e;vy-=6.4*g*3;k=(.020+.035*rnd(i,4))*(1-ss(.35,.9,g))}}

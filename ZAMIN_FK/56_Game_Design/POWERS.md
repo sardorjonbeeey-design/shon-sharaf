@@ -1,4 +1,4 @@
-# Powers v1 (idea, 2026-12-24 — not approved yet)
+# Powers v1 (idea, 2026-12-24 — all ten built on the web pages, waiting for the user's review)
 Every power has 4 beats: **wind-up 0.4 s** (rival can read it) → **hit** (0.07 s freeze, camera punch, own sound) → **effect 2–3 s** → **recovery 0.5 s** (he is open). One counter each. Own body move, own shape language, never a recolour.
 
 | Id | Power (EN / RU) | Body animation | What happens | In the match | Counter |

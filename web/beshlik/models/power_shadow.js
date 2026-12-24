@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {TIP} from './touch.js';
 import {PI,cl,ss,out,inn,rnd,timeline,synth,flames} from './fx.js';
-import {ghost,lighten,light} from './bolts.js';
+import {rival,lighten,light} from './bolts.js';
 const s=Math.sin,c=Math.cos,V=(x,y,z)=>new T.Vector3(x,y,z);
 export const DUR=4.9,HIT=2.3,FREEZE=0;
 const A=[-2.05,0],Z=[2.05,.1],BACK=-1.5,DIVE=1.16,GO=1.22,IN=1.92,UP=2.22,LAND=2.80,RUP=2.42,GONE=3.78,SINK=3.96,HOME=4.26;
@@ -31,7 +31,7 @@ export function ballAt(t,hit,r,m){const tip=V(...TIP).applyMatrix4(m),sole=V(0,-
 export function prepare(){return V(Z[0],0,Z[1])}
 const VIOLET=['.10,.02,.30','.26,.06,.78','.42,.14,1.','.62,.34,1.','.86,.68,1.'];
 export function make(S,Rr,B,C,BR,X){const G=new T.Group();G.visible=false;S.add(G);const F=flames(G,190,C,VIOLET);let g=null;const v=V(0,0,0),o=new T.Object3D();
-  X.onload(async()=>{await lighten(X.PARTS);g=ghost(S,X);const M={},std=(n,col,r=.75)=>M[n]||(M[n]=new T.MeshStandardMaterial({color:col,roughness:r}));let i=0;for(const m of g.root.children){if(!m.isMesh)continue;const n=X.PARTS[i++].name;m.castShadow=true;if(/^(Hood|Hair|Flame|Void|Iris|Pupil|Glint|Brow|Num|Mouth|Teeth|Tongue|Lip)/.test(n))m.visible=false;else m.material=/^(Shirt|Sleeve|Body)/.test(n)?std('r',0xd0202c):/^(Eye)/.test(n)?std('e',0x1a2238,.4):/^(Head|Neck|Ear|Arm|Leg|Hand)/.test(n)?std('c',0xaeb9cf):std('w',0xf0f2f8)}});
+  X.onload(async()=>{await lighten(X.PARTS);g=rival(S,X)});
   // a pool of shadow: black, slowly turning smoke inside, a thin violet rim; it can have eyes
   const mk=()=>{const m=new T.Mesh(new T.PlaneGeometry(6,6).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uR:{value:0},uT:{value:0},uE:{value:0},uD:{value:new T.Vector2()}},vertexShader:'varying vec2 vP;void main(){vP=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
    fragmentShader:`uniform float uR,uT,uE;uniform vec2 uD;varying vec2 vP;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}

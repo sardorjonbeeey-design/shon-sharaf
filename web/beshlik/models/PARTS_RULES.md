@@ -77,4 +77,6 @@ Work part by part, but ALWAYS show the FULL character for review, beside the tur
 - Eyes are real: white and iris lie behind the skin, lids roll down over them. Lids and lips use the hero's own skin with the features painted out (`SKN`).
 - Trace eyes, brows and mouth by hand on a grid; colour detection fails on half of the heroes.
 - Control bones: 0.3 units of travel = full movement. Wind winks by default, `Open_L=1` opens the eye.
-- Still joined: the fingers in each fist; Thunder's teeth and tongue are one piece with his mouth.
+- Fingers are separate since 2026-12-24: `Palm`, `Finger_1..4`, `Thumb` per side, one bone each.
+- Top view has no drawing on the sheet, so it looks streaky.
+- Still joined: Thunder's teeth and tongue are one piece with his mouth.

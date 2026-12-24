@@ -24,6 +24,12 @@ for o in sorted((o for o in bpy.data.objects if o.type=='MESH' and len(o.data.po
     for i,vv in enumerate(me.vertices):
         for g in vv.groups:
             for b,q in MAP[gn[g.group]].items(): w[i,names.index(b)]+=g.weight*q
+    if o.name.startswith('Shorts'): # soft crotch and hem: average the weights over the neighbours
+        ed=np.empty(len(me.edges)*2,'i4'); me.edges.foreach_get('vertices',ed); ed=ed.reshape(-1,2); dg=np.bincount(ed.ravel(),minlength=n)[:,None]+1.
+        from scipy.sparse import coo_matrix,identity
+        Q=coo_matrix((np.ones(len(ed)*2),(np.r_[ed[:,0],ed[:,1]],np.r_[ed[:,1],ed[:,0]])),(n,n)).tocsr()+identity(n)
+        for _ in range(260): w=(Q@w)/dg
+        w=w.astype('f4')
     ix=np.argsort(-w,1)[:,:4]; ww=np.take_along_axis(w,ix,1); ww/=ww.sum(1,keepdims=True)+1e-9
     m=me.materials[0]; e=dict(name=o.name,n=n,t=len(t)//3,mat=m.name,pos=put(sw(v).astype('f4')),rest=put(sw(g3('rest')).astype('f4')),nor=put(sw(N).astype('f4')),wn=put(sw(g3('wn')).astype('f4')),ff=put(ff),ji=put(ix.astype('u4')),jw=put(ww.astype('f4')),idx=put(t.astype('u4')),morph={})
     if 'UV' in me.attributes:
