@@ -19,9 +19,9 @@ BROW=np.r_[arc([(.128,4.942),(.240,4.978),(.380,5.062),(.500,5.134),(.655,5.232)
 MOUTH=np.r_[arc([(-.545,4.738),(-.440,4.692),(-.300,4.652),(-.130,4.624),(.030,4.612),(.180,4.612),(.312,4.642)],70)[:-1],arc([(.312,4.642),(.262,4.562),(.195,4.496),(.110,4.458),(-.080,4.447),(-.230,4.455),(-.330,4.480),(-.430,4.535),(-.505,4.612),(-.545,4.738)],90)[:-1]]
 TEETH=np.r_[arc([(-.510,4.678),(-.480,4.688),(-.370,4.660),(-.200,4.622),(-.020,4.602),(.120,4.598),(.222,4.600)],70)[:-1],arc([(.222,4.600),(.216,4.565),(.165,4.525),(.158,4.480),(.060,4.452),(-.090,4.446),(-.230,4.452),(-.330,4.482),(-.430,4.550),(-.490,4.625),(-.510,4.678)],90)[:-1]]
 GAP=[(-.70,4.660),(-.500,4.605),(-.430,4.560),(-.320,4.526),(-.200,4.510),(-.050,4.505),(.080,4.510),(.160,4.518),(.40,4.545)]
-OPEN=np.r_[arc([(-.462,4.715),(-.40,4.700),(-.20,4.668),(0,4.660),(.20,4.668),(.40,4.700),(.462,4.715)],70)[:-1],arc([(.462,4.715),(.425,4.585),(.335,4.455),(.19,4.362),(0,4.332),(-.19,4.362),(-.335,4.455),(-.425,4.585),(-.462,4.715)],100)[:-1]]
-OTEETH=np.r_[arc([(-.36,4.690),(-.20,4.660),(0,4.652),(.20,4.660),(.36,4.690)],60)[:-1],arc([(.36,4.690),(.335,4.628),(.18,4.602),(0,4.596),(-.18,4.602),(-.335,4.628),(-.36,4.690)],70)[:-1]]
-TONGUE=arc([(-.285,4.44),(-.262,4.485),(-.17,4.548),(-.06,4.556),(0,4.538),(.06,4.556),(.17,4.548),(.262,4.485),(.285,4.44),(.19,4.392),(0,4.366),(-.19,4.392),(-.285,4.44)],110)[:-1]
+OPEN=np.r_[arc([(-.462,4.715),(-.40,4.700),(-.20,4.668),(0,4.660),(.20,4.668),(.40,4.700),(.462,4.715)],70)[:-1],arc([(.462,4.715),(.425,4.585),(.335,4.440),(.19,4.335),(0,4.300),(-.19,4.335),(-.335,4.440),(-.425,4.585),(-.462,4.715)],100)[:-1]]
+OTEETH=np.r_[arc([(-.345,4.694),(-.20,4.668),(0,4.660),(.20,4.668),(.345,4.694)],60)[:-1],arc([(.345,4.694),(.315,4.650),(.18,4.628),(0,4.622),(-.18,4.628),(-.315,4.650),(-.345,4.694)],70)[:-1]]
+TONGUE=arc([(-.262,4.45),(-.240,4.500),(-.16,4.545),(-.06,4.553),(0,4.546),(.06,4.553),(.16,4.545),(.240,4.500),(.262,4.45),(.20,4.350),(.10,4.312),(0,4.302),(-.10,4.312),(-.20,4.350),(-.262,4.45)],110)[:-1]
 GRIN=np.r_[arc([(-.34,4.66),(-.18,4.585),(0,4.560),(.18,4.585),(.34,4.66)],50)[:-1],arc([(.34,4.66),(.20,4.500),(0,4.455),(-.20,4.500),(-.34,4.66)],50)[:-1]]
 LINE=np.r_[arc([(-.34,4.615),(-.20,4.560),(0,4.535),(.20,4.550),(.38,4.650)],50),arc([(.38,4.625),(.20,4.518),(0,4.503),(-.20,4.532),(-.33,4.600)],50)]
 SLIT=np.r_[arc([(.13,4.86),(.30,4.96),(.48,5.08),(.62,5.20)],40)[:-1],arc([(.62,5.20),(.60,5.04),(.50,4.90),(.36,4.82),(.22,4.81),(.13,4.86)],50)[:-1]]
@@ -58,7 +58,7 @@ def build(G,add,SK,part):
     if (part=='skin' and SK.get('ears')) or not os.path.exists(c_): H.headfit(); old=H.h
     if os.path.exists(c_): D=np.load(c_); m,err=M(D['v'],D['f']),0.
     else: m,err=skull(old); np.savez(c_,v=m.v,f=m.f)
-    if kind in('beam','open'): m.v=m.v-np.stack([0*m.v[:,0],(.10 if kind=='beam' else .13)*st(4.72,4.34,m.v[:,1])*st(-.5,.2,m.v[:,2]),0*m.v[:,0]],1)      # room for the wide grin
+    if kind in('beam','open'): m.v=m.v-np.stack([0*m.v[:,0],(.10 if kind=='beam' else .19)*st(4.72,4.34,m.v[:,1])*st(-.5,.2,m.v[:,2]),0*m.v[:,0]],1)+(np.stack([.05*m.v[:,0]*st(4.95,4.6,m.v[:,1]),0*m.v[:,0],.13*st(4.72,4.36,m.v[:,1])*st(.62,.15,np.abs(m.v[:,0]))*st(-.1,.3,m.v[:,2])],1) if kind=='open' else 0)      # room for the wide grin
     v=m.v; print('skull fit',round(err,4)); x,y=v[:,0],v[:,1]; fr=st(.0,.25,v[:,2]); ax=np.abs(x); base=field(v,2)
     eyes=np.minimum(poly(np.c_[ax,y],EYE),1); mo=poly(v[:,:2],MOUTH)
     d=.030*E2(ax,y,.56,4.70,.16,.12)                                                      # cheeks
@@ -78,28 +78,28 @@ def build(G,add,SK,part):
     for sg,s in((-1,'R'),(1,'L')):
         if SK.get('wink') and s=='L': wink(add,SK,ln_,surf,flip,G); continue
         P=EYE*[sg,1]; f=lambda x,y,sg=sg:base(x,y)-.040+.026*np.clip(1-((np.asarray(x)*sg-.40)/.32)**2-((np.asarray(y)-4.95)/.32)**2,0,1)
-        c=P.mean(0); add('Eyeshade_'+s,*(lambda q:(q,ln_,one(q,'head')))(flip(plate(c+(P-c)*1.09,lambda x,y:f(x,y)-.012,.02,.04,.01))))   # the dark crescent on the outer side
+        c=P.mean(0); add('Eyeshade_'+s,*(lambda q:(q,ln_,one(q,'head')))(flip(plate(c+(P-c)*(1.05 if SK.get('eye') else 1.09),lambda x,y:f(x,y)-.012,.02,.04,.01))))   # the dark crescent on the outer side
         W2=WHITE*[sg,1]; q=flip(plate(np.where((np.abs(W2[:,0])<.40)[:,None],c+(W2-c)*1.09,W2),f,.02,.012,.008)); w=unwrap(q)
         def white(p,n,z,sg=sg): cut=np.interp(p[:,0]*sg,[a for a,_ in CUT],[b for _,b in CUT])-p[:,1]; k=np.clip(1-cut/.13,0,1)**1.4; e=np.clip(1+poly(p[:,:2]*[sg,1],WHITE)/.05,0,1)**2; c=np.array([240,250,255.]); c=c+(np.array(SK['shade'],'f8')-c)*(.85*k)[:,None]; return c+(np.array(SK['shade'],'f8')-c)*(.5*e)[:,None]
         add('Eye_'+s,w,G.material('Eye_White_'+s,tex=G.image(paint(w,512,white)),rough=.14,glow=.25),one(w,'head'),w.uv)
-        ix,iy=sg*.365,4.945; ell=lambda cx,cy,rx,ry,n=72:np.stack([cx+rx*np.cos(np.linspace(0,2*np.pi,n,endpoint=False)),cy+ry*np.sin(np.linspace(0,2*np.pi,n,endpoint=False))],1)
-        def under(P,sg=sg): P=P.copy(); t=np.interp(P[:,0]*sg,[a for a,_ in CUT],[b for _,b in CUT])+.02; P[:,1]=np.minimum(P[:,1],t); return P
-        def put(nm,P,z0,h_,e,mt,uvf=None,step=.007): q=flip(plate(P,lambda x,y:f(x,y)+z0,h_,e,step)); add(nm+'_'+s,q,mt,one(q,'head'),uvf(q.v) if uvf else None)
-        put('Iris',under(ell(ix,iy,.114,.172)),.021,.006,.01,imt,lambda p:np.stack([.5+.5*(p[:,0]-ix)/.114,.5-.5*(p[:,1]-iy)/.172],1)); put('Pupil',under(ell(ix,iy+.012,.058,.120)),.028,.005,.01,pm)
-        put('Glint',under(ell(ix+.068,iy+.058,.020,.030,30)),.0335,.004,.008,gm)
+        irx,iry=SK['eye'][1:] if SK.get('eye') else(.114,.172); ix,iy=sg*(SK['eye'][0] if SK.get('eye') else .365),4.945-(.012 if SK.get('eye') else 0); ell=lambda cx,cy,rx,ry,n=72:np.stack([cx+rx*np.cos(np.linspace(0,2*np.pi,n,endpoint=False)),cy+ry*np.sin(np.linspace(0,2*np.pi,n,endpoint=False))],1)
+        def under(P,sg=sg): P=P.copy(); t=np.interp(P[:,0]*sg,[a for a,_ in CUT],[b for _,b in CUT])+(-.012 if SK.get('eye') else .02); P[:,1]=np.minimum(P[:,1],t); return P
+        def put(nm,P,z0,h_,e,mt,uvf=None,step=.007): q=flip(plate(P,lambda x,y:f(x,y)+z0+(.016 if SK.get('eye') else 0),h_,e,step)); add(nm+'_'+s,q,mt,one(q,'head'),uvf(q.v) if uvf else None)
+        put('Iris',under(ell(ix,iy,irx,iry)),.021,.006,.01,imt,lambda p:np.stack([.5+.5*(p[:,0]-ix)/irx,.5-.5*(p[:,1]-iy)/iry],1)); put('Pupil',under(ell(ix,iy+.012,.058,.120)),.028,.005,.01,pm)
+        put('Glint',under(ell(ix+(sg*.088 if SK.get('eye') else .068),iy+.052,.024,.030,30)),.0335,.004,.008,gm)
         low=EYE[42:]*[sg,1]; q=ribbon(EYE*[sg,1],surf,.0035+.0035*(EYE[:,1]<np.interp(EYE[:,0],[a for a,_ in CUT],[b for _,b in CUT])-.03),.003,.007); add('Eyerim_'+s,q,rim,one(q,'head'))
-        b=BROW*[sg,1]; q=flip(plate(b,lambda x,y:surf(x,y)+.008,.026,.010,.009)); add('Brow_'+s,q,G.material('Brow',SK['brow'],.42),one(q,'head'))
+        b=BROW*[sg,1]; q=flip(plate(b,lambda x,y:surf(x,y)+(.026 if SK.get('eye') else .008),.026,.010,.009)); add('Brow_'+s,q,G.material('Brow',SK['brow'],.42),one(q,'head'))
     # ---- mouth: two smooth tooth rows with only fine lines between the teeth
     if kind=='line': q=flip(plate(MOUTH,lambda x,y:surf(x,y)+.002,.010,.008,.006)); add('Mouth',q,ln_,one(q,'head')); return
     mp=MOUTH; sm=field(v,5); fm=lambda x,y:sm(x,y)-.026; c=mp.mean(0); mid=lambda x:np.interp(x,arc(GAP,80)[:,0],arc(GAP,80)[:,1])
     if kind=='open':
-        q=flip(plate(OTEETH,lambda x,y:fm(x,y)-.004,.030,.022,.006)); add('Teeth_Upper',q,G.material('Teeth',(.90,.90,.97),.16,glow=.22),one(q,'head'))
-        q=flip(plate(TONGUE,lambda x,y:fm(x,y)-.040+.030*np.clip(1-(np.asarray(x)/.28)**2,0,1)-.018*np.exp(-(np.asarray(x)/.022)**2)*st(4.36,4.46,np.asarray(y)),.030,.07,.008)); q.v[:,2]=np.maximum(q.v[:,2],-9); add('Tongue',q,G.material('Tongue',(.62,.14,.33),.35,glow=.06),one(q,'head'))
+        q=flip(plate(OTEETH,lambda x,y:fm(x,y)-.018,.026,.018,.006)); add('Teeth_Upper',q,G.material('Teeth',(.90,.90,.97),.16,glow=.22),one(q,'head'))
+        q=flip(plate(TONGUE,lambda x,y:fm(x,np.maximum(y,4.40))-.066+.034*np.clip(1-(np.asarray(x)/.27)**2,0,1)-.006*np.exp(-(np.asarray(x)/.030)**2),.026,.09,.008)); q.v[:,2]=np.maximum(q.v[:,2],-9); add('Tongue',q,G.material('Tongue',(.62,.14,.33),.35,glow=.06),one(q,'head'))
     for nm,sg in(('Teeth_Upper',1),('Teeth_Lower',-1)) if kind in('smile','beam') else ():
         q=flip(plate(TEETH,fm,.026,.014,.006)); q=cut(q,sg*(mid(q.v[:,0])-q.v[:,1])+.0022)[0]; w=unwrap(q)
         def tth(p,n,z): e=np.abs(p[:,1]-mid(p[:,0])); t=np.clip(-poly(p[:,:2],TEETH)/.05,0,1); lo_=np.array([176,204,246.]) if SK.get('ears') else np.array(SK['shade'],'f8')*.92; c=lo_+(np.array([240,245,255.] if SK.get('ears') else [250,246,240.])-lo_)*(t**.6)[:,None]; return c+((np.array([120,160,225.]) if SK.get('ears') else lo_*.68)-c)*(.75*np.exp(-e/.006))[:,None]
         add(nm,w,G.material(nm,tex=G.image(paint(w,1024,tth)),rough=.16,glow=.30),one(w,'head'),w.uv)
-    q=flip(plate(c+(mp-c)*1.06,lambda x,y:fm(x,y)-.030,.02,.03,.012)); add('Mouth',q,ln_,one(q,'head'))
+    op=kind=='open'; q=flip(plate(c+(mp-c)*([1.16,1.42] if op else 1.06),lambda x,y:fm(x,np.maximum(y,4.42) if op else y)-(.115 if op else .030),.02,.03,.012)); add('Mouth',q,G.material('Mouth_In',(.050,.006,.040),.95) if op else ln_,one(q,'head'))
     q=ribbon(mp,surf,.0045,.003,.007); add('Lipline',q,rim,one(q,'head'))
 def tube_neck():
     a=np.linspace(0,2*np.pi,64,endpoint=False); L=np.linspace(0,1,26); V=[np.stack([(.375-.05*t)*np.cos(a),np.full(64,4.05+.75*t),-.20+.02*t+(.24+.02*t)*np.sin(a)],1) for t in L]; n=64; F=[]

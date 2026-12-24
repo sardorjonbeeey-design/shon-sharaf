@@ -2,7 +2,7 @@
 import * as T from 'three';
 import {TIP} from './touch.js';
 import {PI,cl,ss,out,rnd,timeline,synth} from './fx.js';
-import {bolts,jag,aura,ghost,lighten} from './bolts.js';
+import {bolts,jag,aura,ghost,lighten,light} from './bolts.js';
 const s=Math.sin,c=Math.cos,V=(x,y,z)=>new T.Vector3(x,y,z);
 export const DUR=4.75,HIT=1.45,FREEZE=0;
 const SPOT=[[-2.1,-.8],[2.1,-.8],[0,.8],[0,0]],GO=.09,JUMP=[[.56,0],[.98,1],[1.36,2],[2.15,0],[2.64,1],[3.82,3]],BURST=3.14,START=3;
@@ -42,7 +42,7 @@ export function make(S,Rr,B,C,BR,X){const G=new T.Group();G.visible=false;S.add(
   const NS=300,sm=new T.InstancedMesh(new T.OctahedronGeometry(1,0),new T.MeshBasicMaterial({color:0xffffff}),NS);sm.frustumCulled=false;for(let i=0;i<NS;i++)sm.setColorAt(i,[new T.Color(1.1,.80,.04),new T.Color(1.2,1.1,.5),new T.Color(1.,.60,.0)][i%3]);G.add(sm);
   const lamp=new T.PointLight(0xffd64a,0,14,1.3);G.add(lamp);const Ls=S.children.filter(l=>l.isLight).map(l=>[l,l.intensity]),bg=S.background.clone(),dark=new T.Color(0x070823),lit=new T.Color(0x3a35a0);let was=false;
   const mood=(k,f)=>{S.background.copy(bg).lerp(dark,k).lerp(lit,f);S.fog.color.copy(S.background);for(const[l,i]of Ls)l.intensity=i*(1-.50*k+.5*f)};
-  return t=>{const on=t<DUR+.15;G.visible=on;if(!on){if(was){mood(0,0);was=false;if(g)g.forEach(q=>q.root.visible=false)}return}was=true;
+  return t=>{const on=t<DUR+.15;G.visible=on;light(X.PARTS,on);if(!on){if(was){mood(0,0);was=false;if(g)g.forEach(q=>q.root.visible=false)}return}was=true;
     const L=[],hits=[],f0=JUMP.map(([u])=>t-u-GO).filter(a=>a>=0).map(a=>Math.exp(-a*11)).reduce((a,b)=>Math.max(a,b),0);mood(ss(.08,.5,t)*(1-ss(3.9,4.6,t)),.55*f0*(.6+.4*s(t*90)));
     // who stands where
     const gp=[0,1];if(t>=JUMP[3][0]+GO*.5){gp[0]=NEXT[3][0];gp[1]=NEXT[3][1]}if(t>=JUMP[4][0]+GO*.5){gp[0]=NEXT[4][0];gp[1]=NEXT[4][1]}

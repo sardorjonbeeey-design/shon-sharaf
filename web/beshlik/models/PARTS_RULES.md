@@ -44,3 +44,6 @@
 33. **Thunder / Гром** is the name shown to people; files and ids stay `lightning`.
 34. Electricity (`bolts.js`): break a line again and again in the middle (`jag`), never an even zigzag. Afterimages (`ghost`) share the hero's parts with about 12% of the triangles; only the real one has a shadow and the ball.
 35. A cloud needs lobes of very different sizes; equal balls look like grapes.
+36. Before polishing a face, compare **head size to shoulder width** with the sheet (`headk` scales the finished head, `fist` the hands). A head that is too small hides the chin in the collar and squashes the smile.
+37. An open mouth needs its own dark cavity further back, held level at the bottom, or the collar shows through from the side.
+38. When several copies are on screen, the hero himself also switches to the light version (`light` in `bolts.js`).

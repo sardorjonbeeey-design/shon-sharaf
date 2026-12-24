@@ -12,7 +12,7 @@ css='''<style>*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}bo
 .r{position:fixed;left:0;right:0;display:flex;gap:7px;justify-content:center;padding:0 10px}#c{bottom:calc(env(safe-area-inset-bottom) + 14px)}#w{bottom:calc(env(safe-area-inset-bottom) + 94px);gap:4px}#w button{padding-left:0;padding-right:0;font-size:12px}
 button{flex:0 1 92px;min-width:0;border:1px solid #ffffff38;border-radius:13px;background:#0b1d5ccc;color:#fff;font:inherit;padding:8px 2px;cursor:pointer}button small{display:block;font-weight:500;font-size:12px;opacity:.75}button.on{background:#fff;color:#12308f}button:focus-visible{outline:3px solid #ffd23f}#w button{padding:7px 2px;font-size:13px}</style>'''
 for n in ids:
-    c=dict(STONE if n=='stone' else CJ[n]); B=json.load(open(n+'_parts.json')); ch={k:c[k] for k in('ring','bits') if k in c}; ch['id']=n
+    c=dict(STONE if n=='stone' else CJ[n]); B=json.load(open(n+'_parts.json')); ch={k:c[k] for k in('ring','bits')+(('back',) if n=='lightning' else ()) if k in c}; ch['id']=n
     row=''.join(f'<button data-p="{p}">{e}<small>{r}</small></button>' for p,e,r in(('neutral','Neutral','Нейтр.'),('picture','Pose','Поза'),('run','Run','Бег'),('kick','Kick','Удар'),('power',*c['power'])))
     vw=''.join(f'<button data-v="{a}">{e}</button>' for a,e in((0,'Front'),(1.5708,'Left'),(3.1416,'Back'),(-1.5708,'Right'),(9,'Top')))+'<button id="bones">Bones</button><button id="parts">Parts</button>'
     h=f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>{c['title']} 3D</title><meta name="claude:search" content="{c['about']}">{css}</head><body>

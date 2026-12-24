@@ -138,6 +138,7 @@ def hair():
 def limbs():
     q=RAW('hand'); q.v-=[(q.v[:,0].min()+q.v[:,0].max())/2,q.v[:,1].max(),(q.v[:,2].min()+q.v[:,2].max())/2]; w=q.v[:,1]>-.35; q.v-=[q.v[w][:,0].mean(),0,q.v[w][:,2].mean()]      # the wrist is the origin
     a=np.radians(-58); c,s=np.cos(a),np.sin(a); q.v=q.v@np.array([[c,0,-s],[0,1,0],[s,0,c]]).T; q.v*=.66; q.v[:,1]+=.40; q=mirror(q); q.smooth(3); q=cut(q,q.v[:,1]-.16)[0]; t=st(-.05,.15,q.v[:,1])[:,None]; w=q.v[:,1]>.0; ctr=q.v[w].mean(0)*[1,0,1]; rad=np.linalg.norm((q.v-ctr)[:,[0,2]],axis=1)[:,None]; q.v[:,[0,2]]=(ctr+(q.v-ctr)*(1-t+t*.172/np.maximum(rad,.05)))[:,[0,2]]                       # his right hand; back of the hand outwards, thumb to the front
+    if SKIN.get('fist'): k=1+(SKIN['fist']-1)*st(.06,-.30,q.v[:,1])[:,None]; q.v=(q.v-ctr)*k+ctr      # bigger fist, same wrist
     d=R['wri']-R['elb']; d=d/np.linalg.norm(d); d=d*.6+np.array([0,-1,0])*.4; d/=np.linalg.norm(d); y=-d; x=np.cross(y,[0,0,1]); x/=np.linalg.norm(x); z=np.cross(x,y); q.v=q.v@np.stack([x,y,z])+R['wri']
     u,t=soft_skin(q,170,1024,2,'Skin_Hand',.6,.02,40000,.05); pair('Hand',u,t,lambda m,s:one(m,'fist'+s),u.uv)
     if K!='ice':
@@ -157,7 +158,7 @@ SEC=dict(limbs=limbs,kit=lambda:__import__('kit').build(G,add,SKIN['num'],FONT),
 def put_together():
     import pickle
     E=Glb(); E.bones(B); n=t=0
-    for s in SEC: ops=pickle.load(open(f'{S}/sec/{K}_{s}.pkl','rb')); replay(E,ops); L=[o[1] for o in ops if o[0]=='add']; n+=len(L); t+=sum(len(a[1].f) for a in L); print(f'  {s}: '+', '.join(a[0] for a in L))
+    for s in SEC: ops=pickle.load(open(f'{S}/sec/{K}_{s}.pkl','rb')); [setattr(o[1][1],'v',(o[1][1].v-[0,4.30,-.10])*SKIN['headk'][0]+[0,4.30+SKIN['headk'][1],-.10]) for o in ops if SKIN.get('headk') and o[0]=='add' and s in('skin','face','hair') and o[1][0]!='Neck']; replay(E,ops); L=[o[1] for o in ops if o[0]=='add']; n+=len(L); t+=sum(len(a[1].f) for a in L); print(f'  {s}: '+', '.join(a[0] for a in L))
     if os.path.exists(f'{K}_clips.json'): [E.clip(a,c['t'],c['rot'],c['pos'],c['ry']) for a,c in json.load(open(f'{K}_clips.json')).items()]
     json.dump({k:{'parent':p,'pos':[round(float(x),4) for x in q]} for k,(p,q) in B.items()}|{'_':{'top':6.84,'end':{},'sole':0}},open(f'{K}_parts.json','w')); E.save(f'{K}.glb'); print(n,'objects',t,'triangles',round(os.path.getsize(f'{K}.glb')/1e6,1),'MB')
 if __name__=='__main__':
