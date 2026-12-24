@@ -28,13 +28,13 @@ const L1=B.shinR.position.length(),L2=B.bootR.position.length(),LEG=(L1+L2)/2.13
 const SW={fire:.085,shadow:.07,wind:.05,water:.03}[CH.id]||0, SK=V3(J.head.pos); SK.y+=1;
 let IENV=null;const PARTS=[],ex={v:0,to:0}; window.PARTS=PARTS;
 async function load(){const u=new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(window.GLB),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());window.GLB=null;const G=await new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).parseAsync(u.buffer,'');
-  G.scene.updateMatrixWorld(true);const L=[];G.scene.traverse(o=>o.isSkinnedMesh&&L.push(o));for(const o of L){const g=o.geometry,m=o.material.clone(),k=new T.SkinnedMesh(g,m);k.name=o.name;k.frustumCulled=false;k.castShadow=k.receiveShadow=true;
+  G.scene.updateMatrixWorld(true);const L=[];G.scene.traverse(o=>o.isSkinnedMesh&&L.push(o));for(const o of L){const g=o.geometry,m=o.material.clone(),k=new T.SkinnedMesh(g,m);k.name=o.name;k.frustumCulled=false;k.castShadow=true;k.receiveShadow=!/^(Eye|Iris|Pupil|Glint|Teeth|Lipline)/.test(o.name);
     // same bones, by name, in this page's skeleton
     const map=o.skeleton.bones.map(b=>names.indexOf(b.name)),a=g.attributes.skinIndex,q=new Uint8Array(a.count*4);for(let i=0;i<a.count;i++)for(let c=0;c<4;c++)q[i*4+c]=map[a.getComponent(i,c)];{const M4=new T.Matrix4().makeTranslation(...J[o.skeleton.bones[0].name].pos).multiply(o.skeleton.boneInverses[0]),P=g.attributes.position,F=new Float32Array(P.count*3),w=new T.Vector3();for(let i=0;i<P.count;i++)w.fromBufferAttribute(P,i).applyMatrix4(M4).toArray(F,i*3);g.setAttribute('position',new T.BufferAttribute(F,3))} // compressed files store squeezed positions
     g.setAttribute('skinIndex',new T.BufferAttribute(q,4));g.computeBoundingBox();const c=g.boundingBox.getCenter(new T.Vector3());
     const x=m.userData||{};if(m.map){m.map.anisotropy=8} if(SW&&/^Hair/.test(k.name))x.wave=1;
     const off={value:new T.Vector3()};k.userData={c,off};const uni=q=>{q.uniforms.uT=time;q.uniforms.uX=off},vert=a=>{a=a.replace('#include <common>','#include <common>\nuniform float uT;uniform vec3 uX;').replace('#include <project_vertex>','transformed+=uX;\n#include <project_vertex>');return x.wave?a.replace('#include <begin_vertex>','#include <begin_vertex>\n'+wave):a};
-    if(CH.id==='ice'&&/^(Arm|Leg|Hand|Head|Ear|Hair)/.test(k.name)){const f=/^(Head|Ear)/.test(k.name),h=/^Hand/.test(k.name);m.envMap=IENV||(IENV=iceEnv(R));m.envMapIntensity=.42;m.roughness=.16;dress(m,{s:h?4.2:f?2.6:2.7,k:f?.38:h?.55:.85,uniforms:uni,vertex:vert,key:x.wave||0})}
+    if(CH.id==='ice'&&/^(Arm|Leg|Hand|Head|Neck|Ear_|Hair)/.test(k.name)){const f=/^(Head|Neck|Ear_)/.test(k.name),h=/^Hand/.test(k.name);m.envMap=IENV||(IENV=iceEnv(R));m.envMapIntensity=.42;m.roughness=.16;dress(m,{s:h?4.2:f?2.6:2.7,k:f?.26:h?.55:.85,glow:f?1:h?.35:.25,uniforms:uni,vertex:vert,key:x.wave||0})}
     else{m.onBeforeCompile=q=>{uni(q);q.vertexShader=vert(q.vertexShader)};m.customProgramCacheKey=()=>'p'+(x.wave||0)}
     root.add(k);k.bind(skel,new T.Matrix4());PARTS.push(k)}
   document.getElementById('load').remove();window.READY=true}

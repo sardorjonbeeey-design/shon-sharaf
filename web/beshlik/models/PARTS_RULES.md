@@ -15,3 +15,8 @@
 12. The arm moves only the sleeve; the body side of the shirt stays with the chest. The shorts stop just above the shirt hem.
 13. Build one section at a time (`hero2.py <scratch> <id> limbs|kit|head|hair|boot`), then put it together (`hero2.py <scratch> <id>`).
 14. The GLB holds the skeleton and all moves (Neutral, Pose, Run, Kick, Power). `small.sh` squeezes it for the page without dropping triangles.
+
+## Face (user, on Ice: "feels like lego and angry")
+15. Faces come from `face.py`: smooth sculpted head, eyes and mouth cut in as clean outlines. Never tube eyebrows, never separate block teeth, never flat white eyes.
+16. Look = confident and cheeky, not angry: open eyes with lids and a thin dark outline, thin tapered brows with a gentle slope (one slightly higher), one corner of the smile higher, small soft nose.
+17. Skin glows from inside (`glow` in `crystal_look.js`): soft core, bright edge.

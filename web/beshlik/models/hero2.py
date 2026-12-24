@@ -5,7 +5,7 @@ import sys,json,os,subprocess
 from body2 import *; from glb import Glb
 S,K=sys.argv[1:3]; RAW=lambda k:load(f'{S}/tsg/out/{k}.npz'); FONT='/workspace/shon-sharaf/ZAMIN_FK/web/city/assets/fonts/Montserrat_900Black.ttf'
 if not os.path.exists(FONT): FONT=subprocess.run("find /workspace/shon-sharaf -name 'Montserrat_900Black.ttf' | head -1",shell=True,capture_output=True,text=True).stdout.strip()
-SKIN=dict(ice=dict(num='10',fn=ice,iris=[(0,168,232),(96,226,255)],brow=(.012,.05,.27),head=170,base=(.13,.42,1.)))[K]
+SKIN=dict(ice=dict(num='10',fn=ice,iris=[(0,168,232),(96,226,255)],brow=(.010,.035,.20),line=(.010,.050,.30),face=230,head=170,base=(.13,.42,1.)))[K]
 BLUE,WHITE=(.012,.075,.62),(.86,.88,.95); objs=[]
 class Rec:
     """remembers what a section made, so every section can be built alone and the character is only put together at the end"""
@@ -107,14 +107,14 @@ def simp(m,n):
     if len(m.f)<=n: return m
     v,f=fs.simplify(m.v.astype('f4'),m.f.astype('u4'),target_count=n); return M(v,f)
 # ---- crystal hair: every spike is a cut crystal of its own, placed after the turnaround sheet (root, tip, width)
-HAIR_C=[((0,5.44,.56),(0,6.86,-.30),.56),((0,5.92,.10),(0,6.82,-.95),.62),((0,5.82,-.62),(0,6.62,-1.45),.68),((0,5.34,-.98),(0,6.22,-1.72),.76),((0,4.90,-.93),(0,5.70,-1.80),.74),((0,4.56,-.70),(0,5.10,-1.60),.62),((0,4.62,-.58),(0,4.42,-1.20),.38)]
-HAIR_P=[('Front',(.27,5.50,.50),(.58,6.52,-.10),.40),('Front',(.47,5.54,.34),(.98,6.28,-.16),.40),('Front',(.13,5.62,.47),(.27,6.32,.06),.28),('Side',(.60,5.46,.10),(1.24,5.92,-.28),.44),('Side',(.68,5.30,-.14),(1.40,5.50,-.52),.45),('Side',(.67,5.32,.13),(1.06,5.35,-.04),.22),
+HAIR_C=[((0,5.60,.50),(0,6.90,-.30),.56),((0,5.92,.10),(0,6.82,-.95),.62),((0,5.82,-.62),(0,6.62,-1.45),.68),((0,5.34,-.98),(0,6.22,-1.72),.76),((0,4.90,-.93),(0,5.70,-1.80),.74),((0,4.56,-.70),(0,5.10,-1.60),.62),((0,4.62,-.58),(0,4.42,-1.20),.38)]
+HAIR_P=[('Front',(.27,5.64,.44),(.58,6.55,-.12),.40),('Front',(.49,5.62,.28),(.98,6.30,-.18),.40),('Front',(.13,5.72,.44),(.27,6.36,.04),.28),('Side',(.60,5.46,.10),(1.24,5.92,-.28),.44),('Side',(.68,5.30,-.14),(1.40,5.50,-.52),.45),('Side',(.67,5.32,.13),(1.06,5.35,-.04),.22),
  ('Side',(.62,5.42,-.40),(1.44,5.72,-1.00),.56),('Side',(.60,5.20,-.60),(1.42,5.28,-1.14),.50),('Side',(.55,5.00,-.72),(1.30,4.98,-1.20),.42),('Side',(.48,4.80,-.66),(1.00,4.54,-1.08),.33),
  ('Top',(.32,5.94,.02),(.68,6.70,-.72),.52),('Top',(.52,5.68,-.14),(1.16,6.26,-.80),.56),('Top',(.18,5.92,-.25),(.36,6.70,-1.14),.46),('Top',(.44,5.70,-.48),(.96,6.42,-1.20),.58),
  ('Back',(.28,5.62,-.78),(.55,6.42,-1.50),.62),('Back',(.46,5.32,-.80),(.98,5.98,-1.54),.62),('Back',(.30,5.12,-.94),(.50,5.98,-1.76),.56),('Back',(.44,4.96,-.80),(1.02,5.42,-1.58),.58),('Back',(.28,4.72,-.78),(.54,5.26,-1.64),.54),('Back',(.38,4.72,-.60),(.92,4.88,-1.42),.48),('Back',(.22,4.62,-.58),(.50,4.46,-1.22),.38)]
 def spike(a,b,w,g,c=np.array([0,5.2,-.3])):
     a,b=np.array(a,'f8'),np.array(b,'f8'); ax=b-a; L=np.linalg.norm(ax); ax/=L; up=a*.5+b*.5-c; up-=(up@ax)*ax; up/=np.linalg.norm(up); sd=np.cross(up,ax); V=[]; F=[]; rn=lambda k:g.uniform(-k,k)
-    lv=[(-.10,.50),(.16+rn(.03),.86),(.42+rn(.04),1.),(.72+rn(.04),.60)]; sec=[(0,.40),(.30,.30),(.5,.02),(.26,-.20),(-.26,-.20),(-.5,.02),(-.30,.30)]; off=rn(.06)
+    lv=[(-.10,.34),(.16+rn(.03),.86),(.42+rn(.04),1.),(.72+rn(.04),.60)]; sec=[(0,.40),(.30,.30),(.5,.02),(.26,-.20),(-.26,-.20),(-.5,.02),(-.30,.30)]; off=rn(.06)
     for t,f in lv:
         o=a+ax*L*t+up*(.10*L*np.sin(np.pi*np.clip(t,0,1)))
         for i,(x,y) in enumerate(sec): V.append(o+sd*w*f*(x+(off if i==0 else rn(.035)))+up*w*f*(y+rn(.03))+ax*L*rn(.025))
@@ -145,7 +145,7 @@ def replay(G,ops):
     for o in ops:
         if o[0]=='image': got.append(G.image(o[1]))
         else: got.append(getattr(G,o[0])(*[f(x) for x in o[1]],**{k:f(x) for k,x in o[2].items()}))
-SEC=dict(limbs=limbs,kit=lambda:__import__('kit').build(G,add,SKIN['num'],FONT),head=head,hair=hair,boot=lambda:__import__('boot').build(RAW('boot'),G,add))
+SEC=dict(limbs=limbs,kit=lambda:__import__('kit').build(G,add,SKIN['num'],FONT),head=lambda:__import__('face').build(G,add,SKIN),hair=hair,boot=lambda:__import__('boot').build(RAW('boot'),G,add))
 def put_together():
     import pickle
     E=Glb(); E.bones(B); n=t=0
@@ -155,5 +155,5 @@ def put_together():
 if __name__=='__main__':
     # hero2.py <scratch> <id> <section>  builds one section;  without a section: puts all saved sections together
     import pickle; os.makedirs(S+'/sec',exist_ok=True)
-    if len(sys.argv)>3: SEC[sys.argv[3]](); pickle.dump(G.ops,open(f'{S}/sec/{K}_{sys.argv[3]}.pkl','wb')); print(sys.argv[3],'done')
+    if len(sys.argv)>3: sys.modules['hero2']=sys.modules['__main__']; SEC[sys.argv[3]](); pickle.dump(G.ops,open(f'{S}/sec/{K}_{sys.argv[3]}.pkl','wb')); print(sys.argv[3],'done')
     else: put_together()

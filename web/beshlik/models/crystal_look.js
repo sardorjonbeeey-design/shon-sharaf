@@ -28,8 +28,9 @@ export function dress(m,o={}){const s=(o.s||2.2).toFixed(2),k=(o.k??1).toFixed(2
    float base=1.-smoothstep(-.05,.42,vH+.16*cN(vO*7.));float st=.5+.5*sin(vH*90.+6.*cN(vO*4.));c*=.93+.07*st;c=mix(c,vec3(.70,.88,1.),base*.62);c=mix(c,vec3(.86,.97,1.),bev*.22);c=mix(c,vec3(.80,.96,1.),ln*.8);totalEmissiveRadiance+=ln*vec3(.06,.16,.24);`:''}
    diffuseColor.rgb=c;vec3 rb=.6+.4*cos(6.283*(a.w+vec3(0.,.33,.67)+2.*fr));
    totalEmissiveRadiance+=K*(g1*vec3(.22,.46,.70)*.55+g2*mix(vec3(.8,.95,1.),rb,.45)*.55+fr*vec3(.10,.30,.60)*.8);
+   ${o.glow?`{vec3 nn=normalize(vNormal);float rim=pow(1.-clamp(dot(nn,V),0.,1.),2.4),core=clamp(dot(nn,V),0.,1.);totalEmissiveRadiance+=${o.glow.toFixed(2)}*(rim*vec3(.26,.62,1.)*.95+diffuseColor.rgb*(.10+.16*core));}`:''} // light carried inside the ice: soft core, bright edge
    roughnessFactor=mix(roughnessFactor,.55,${o.edge?'max(base*.8,veil*.3)':'veil*.35'});}`);if(o.fragment)q.fragmentShader=o.fragment(q.fragmentShader)};
-  m.customProgramCacheKey=()=>'ice'+s+k+(o.edge?1:0)+(o.key||'');return m}
+  m.customProgramCacheKey=()=>'ice'+s+k+(o.edge?1:0)+'g'+(o.glow||0)+(o.key||'');return m}
 // a natural six-sided crystal: uneven faces, uneven shoulders, an off-centre point; ed = distance to the left, right and shoulder edge
 export function crystalGeo(seed){const rn=n=>{const x=Math.sin(seed*91.7+n*47.3)*43758.5;return x-Math.floor(x)},P=[],E=[],N=6,ring=[...Array(N)].map((_,i)=>{const a=(i+.55*(rn(i)-.5))/N*Math.PI*2,r=.86+.26*rn(i+9);return{x:Math.cos(a)*r,z:Math.sin(a)*r,y:.60+.20*rn(i+20)}}),ap=[.26*(rn(40)-.5),1,.26*(rn(41)-.5)];
   const tri=(a,b,c,ea,eb,ec)=>{P.push(...a,...b,...c);E.push(...ea,...eb,...ec)};
