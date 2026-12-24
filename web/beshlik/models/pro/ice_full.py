@@ -6,11 +6,11 @@ from mathutils import Vector
 from scipy.interpolate import CubicSpline,PchipInterpolator
 from scipy.spatial import Delaunay
 from matplotlib.path import Path
-P_=argparse.ArgumentParser(); P_.add_argument('out'); P_.add_argument('--views',action='store_true'); P_.add_argument('--beauty',action='store_true'); P_.add_argument('--spp',type=int,default=16); P_.add_argument('--h',type=int,default=1024); P_.add_argument('--blend'); P_.add_argument('--only'); A=P_.parse_args()
+P_=argparse.ArgumentParser(); P_.add_argument('out'); P_.add_argument('--views',action='store_true'); P_.add_argument('--beauty',action='store_true'); P_.add_argument('--spp',type=int,default=16); P_.add_argument('--h',type=int,default=1024); P_.add_argument('--blend'); P_.add_argument('--only'); P_.add_argument('--hero',default='ice'); A=P_.parse_args(); ICE=A.hero=='ice'; FIRE=A.hero=='fire'
 HERE=os.path.dirname(os.path.abspath(__file__)); U=.01; CX,CY,GR=187.5,476.,812.
 W=lambda X,Y,Z:(X*U,Y*U,Z*U)                                   # X right on screen, Y back, Z up, in pixels
 lin=lambda c:tuple((x/255/12.92 if x<=10 else ((x/255+.055)/1.055)**2.4) for x in c)
-bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; col=bpy.data.collections.new('Ice'); sc.collection.children.link(col)
+bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; col=bpy.data.collections.new(A.hero.title()); sc.collection.children.link(col)
 CAL=json.load(open(HERE+'/ice_cal.json')) if os.path.exists(HERE+'/ice_cal.json') else {}
 # ---------- materials
 def mat(name): m=bpy.data.materials.new(name); m.use_nodes=True; n=m.node_tree.nodes; return m,n,m.node_tree.links,next(x for x in n if x.type=='BSDF_PRINCIPLED').inputs
@@ -36,6 +36,8 @@ def cloud(n,l): # soft frozen streaks
     t=n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=4.6; t.inputs['Detail'].default_value=9; t.inputs['Roughness'].default_value=.62; t.inputs['Distortion'].default_value=1.6; l.new(rest(n),t.inputs['Vector']); return t.outputs[0]
 def cal(name,c): g=CAL.get(name,[1,1,1]); return tuple(float(np.clip(a*b,0,1)) for a,b in zip(lin(c),g))
 SK=[(20,122,240),(66,166,250),(172,218,255)]
+VEIN,RIM,DEEP=((206,240,255),(176,232,255),(22,118,236)) if ICE else ((255,206,62),(255,214,74),(226,58,6))
+if FIRE: SK=[(224,48,4),(248,100,8),(255,170,26)]
 def ice(name,scale,vein=.028,facet=.5,veink=.8,cells=.55,upk=.16,base=0.,lr=.25,tk=.75):
     m,n,l,I=mat(name); g=n.new('ShaderNodeNewGeometry'); pos=rest(n); wv=n.new('ShaderNodeTexNoise'); wv.inputs['Scale'].default_value=1.6; l.new(pos,wv.inputs['Vector']); w1=n.new('ShaderNodeVectorMath'); w1.operation='MULTIPLY_ADD'; l.new(wv.outputs['Color'],w1.inputs[0]); w1.inputs[1].default_value=(.10,.10,.10); l.new(pos,w1.inputs[2]); vec=w1.outputs[0]
     mp=n.new('ShaderNodeVectorMath'); mp.operation='MULTIPLY'; mp.inputs[1].default_value=(1,1,.62); l.new(vec,mp.inputs[0]); vec=mp.outputs[0]
@@ -43,8 +45,8 @@ def ice(name,scale,vein=.028,facet=.5,veink=.8,cells=.55,upk=.16,base=0.,lr=.25,
     vo=n.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=scale; l.new(vec,vo.inputs['Vector']); ve=n.new('ShaderNodeTexVoronoi'); ve.feature='DISTANCE_TO_EDGE'; ve.inputs['Scale'].default_value=scale; l.new(vec,ve.inputs['Vector']); sp=n.new('ShaderNodeSeparateColor'); l.new(vo.outputs['Color'],sp.inputs[0])
     N=n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Normal'],N.inputs[0]); up=M_(n,l,'ADD',M_(n,l,'MULTIPLY',N.outputs[2],upk),M_(n,l,'MULTIPLY',M_(n,l,'MULTIPLY',N.outputs[0],N.outputs[1]),lr))                       # lighter on top faces, as painted
     t=M_(n,l,'ADD',M_(n,l,'ADD',M_(n,l,'MULTIPLY',sp.outputs[0],cells),M_(n,l,'MULTIPLY',noise(n,l,3.2,7),.40)),M_(n,l,'ADD',up,M_(n,l,'ADD',M_(n,l,'ADD',M_(n,l,'MULTIPLY',tn.outputs['Fac'],tk),M_(n,l,'MULTIPLY',M_(n,l,'SUBTRACT',cloud(n,l),.5),1.15)),base))); c=ramp(n,l,t,[(.12,cal(name,SK[0])),(.52,cal(name,SK[1])),(1.,cal(name,SK[2]))])
-    v=M_(n,l,'MULTIPLY',sm(n,l,ve.outputs['Distance'],0,vein,1,0),veink); br=sm(n,l,noise(n,l,2.1,3),.36,.56); v=M_(n,l,'MULTIPLY',v,br); c=mixc(n,l,v,c,lin((206,240,255)))
-    f=n.new('ShaderNodeLayerWeight'); f.inputs[0].default_value=.30; c=mixc(n,l,M_(n,l,'MULTIPLY',M_(n,l,'POWER',f.outputs['Facing'],3.0),.95),c,lin((176,232,255))); at_=n.new('ShaderNodeAttribute'); at_.attribute_name='deep'; c=mixc(n,l,M_(n,l,'MULTIPLY',at_.outputs['Fac'],.82),c,lin((22,118,236))); l.new(c,I['Base Color']); l.new(c,I['Emission Color']); I['Emission Strength'].default_value=.30
+    v=M_(n,l,'MULTIPLY',sm(n,l,ve.outputs['Distance'],0,vein,1,0),veink); br=sm(n,l,noise(n,l,2.1,3),.36,.56); v=M_(n,l,'MULTIPLY',v,br); c=mixc(n,l,v,c,lin(VEIN))
+    f=n.new('ShaderNodeLayerWeight'); f.inputs[0].default_value=.30; c=mixc(n,l,M_(n,l,'MULTIPLY',M_(n,l,'POWER',f.outputs['Facing'],3.0),.95),c,lin(RIM)); at_=n.new('ShaderNodeAttribute'); at_.attribute_name='deep'; c=mixc(n,l,M_(n,l,'MULTIPLY',at_.outputs['Fac'],.82),c,lin(DEEP)); l.new(c,I['Base Color']); l.new(c,I['Emission Color']); I['Emission Strength'].default_value=.30
     a1=n.new('ShaderNodeVectorMath'); a1.operation='SUBTRACT'; l.new(vo.outputs['Color'],a1.inputs[0]); a1.inputs[1].default_value=(.5,.5,.5); a2=n.new('ShaderNodeVectorMath'); a2.operation='SCALE'; a2.inputs['Scale'].default_value=facet; l.new(a1.outputs[0],a2.inputs[0]); a3=n.new('ShaderNodeVectorMath'); a3.operation='ADD'; l.new(a2.outputs[0],a3.inputs[0]); l.new(g.outputs['Normal'],a3.inputs[1]); a4=n.new('ShaderNodeVectorMath'); a4.operation='NORMALIZE'; l.new(a3.outputs[0],a4.inputs[0]); l.new(a4.outputs[0],I['Normal'])
     I['Roughness'].default_value=.24; I['Coat Weight'].default_value=.22; I['Coat Roughness'].default_value=.08; I['Subsurface Weight'].default_value=.15; I['Subsurface Radius'].default_value=(.1,.3,.6); I['Subsurface Scale'].default_value=.2; return m
 def plain(name,c,rough,em=0.,coat=0.,weave=0.):
@@ -52,8 +54,14 @@ def plain(name,c,rough,em=0.,coat=0.,weave=0.):
     if weave: b_=n.new('ShaderNodeBump'); b_.inputs['Strength'].default_value=weave; b_.inputs['Distance'].default_value=.006; l.new(noise(n,l,120,2),b_.inputs['Height']); b2=n.new('ShaderNodeBump'); b2.inputs['Strength'].default_value=.35; b2.inputs['Distance'].default_value=.05; l.new(noise(n,l,1.9,3),b2.inputs['Height']); l.new(b_.outputs[0],b2.inputs['Normal']); l.new(b2.outputs[0],I['Normal'])
     return m
 MT=dict(finger=ice('Finger_Ice',5.4,.024,.18,.85,.34,.16,.12),skin=ice('Skin_Ice',4.2,.016,.10,.45,.16,.10,.02),head=ice('Head_Ice',3.2,.012,.08,.45,.14,.10,-.03),hair=ice('Hair_Ice',3.0,.010,.10,.42,.16,.12,-.05,.20),edge=plain('Hair_Edge',(176,226,255),.2,.42),blue=plain('Shirt_Blue',(12,76,220),.75,.05,0,.3),white=plain('Cloth_White',(246,246,252),.75,.10,0,.25),stripe=plain('Stripe_Blue',(12,68,205),.75,.05,0,.2),boot=plain('Boot_White',(243,244,253),.46,.09,.12),bar=plain('Boot_Bar',(218,224,242),.5,.05),lace=plain('Boot_Lace',(240,242,253),.45,.04),eye=plain('Eye_White',(250,250,255),.25,.22,.4),rim=plain('Eye_Rim',(10,66,190),.4,.12),pupil=plain('Pupil',(4,28,104),.3,.1),brow=plain('Brow',(10,48,146),.42,.10,.2),mouth=plain('Mouth_Dark',(8,62,176),.5,.12),teeth=plain('Teeth',(248,248,255),.22,.16,.4),seam=plain('Seam_Blue',(8,48,160),.8),seamw=plain('Seam_White',(196,204,226),.8),glint=plain('Glint',(170,225,255),.2,.7))
-m=bpy.data.materials.new('Contour'); m.use_nodes=True; n,l=m.node_tree.nodes,m.node_tree.links; n.clear(); g=n.new('ShaderNodeNewGeometry'); lp=n.new('ShaderNodeLightPath'); e=n.new('ShaderNodeEmission'); e.inputs[0].default_value=(*lin((198,238,255)),1); e.inputs[1].default_value=.95; t=n.new('ShaderNodeBsdfTransparent'); x=n.new('ShaderNodeMixShader'); f=M_(n,l,'MULTIPLY',M_(n,l,'SUBTRACT',1.,g.outputs['Backfacing']),lp.outputs['Is Camera Ray']); l.new(f,x.inputs[0]); l.new(t.outputs[0],x.inputs[1]); l.new(e.outputs[0],x.inputs[2]); o=n.new('ShaderNodeOutputMaterial'); l.new(x.outputs[0],o.inputs[0]); MT['contour']=m
-m,n,l,I=mat('Iris'); g=n.new('ShaderNodeNewGeometry'); s_=n.new('ShaderNodeSeparateXYZ'); l.new(rest(n),s_.inputs[0]); c=ramp(n,l,sm(n,l,s_.outputs[2],(GR-338)*U,(GR-304)*U),[(0,lin((0,232,255))),(.45,lin((0,196,244))),(1,lin((0,104,210)))]); l.new(c,I['Base Color']); l.new(c,I['Emission Color']); I['Emission Strength'].default_value=.35; I['Roughness'].default_value=.2; MT['iris']=m
+if FIRE:
+    def hot(name,scale,vein,k,tk=.7,base=.0):
+        m=ice(name,scale,vein,.10,k,.55,.10,base,.1,tk); q=next(x for x in m.node_tree.nodes if x.type=='BSDF_PRINCIPLED').inputs; q['Emission Strength'].default_value=.42; q['Roughness'].default_value=.42; q['Coat Weight'].default_value=.05; return m
+    MT.update(skin=hot('Skin_Lava',4.8,.034,.85,.55,-.10),finger=hot('Finger_Lava',4.8,.030,.85,.5,.02),head=hot('Head_Lava',2.9,.018,.6,.5,-.10),hair=hot('Hair_Mass',2.6,.026,.8,.5,-.22),edge=plain('Hot_Edge',(255,214,78),.4,.6),rim=plain('Eye_Rim',(128,30,6),.4,.12),pupil=plain('Pupil',(46,14,8),.3,.1),brow=plain('Brow',(66,32,27),.42,.10,.2),mouth=plain('Mouth_Dark',(138,34,6),.5,.12),glint=plain('Glint',(255,220,170),.2,.7))
+    m,n,l,I=mat('Flame'); at=lambda k:(lambda a:(setattr(a,'attribute_name',k),a.outputs['Fac'])[1])(n.new('ShaderNodeAttribute')); t,e,q=at('ft'),at('fe'),at('tone'); u=M_(n,l,'ADD',M_(n,l,'ADD',M_(n,l,'MULTIPLY',t,.42),M_(n,l,'MULTIPLY',M_(n,l,'POWER',e,2.4),.46)),M_(n,l,'ADD',q,M_(n,l,'MULTIPLY',M_(n,l,'SUBTRACT',cloud(n,l),.5),.55)))
+    c=ramp(n,l,u,[(0.,lin((236,66,6))),(.30,lin((252,112,10))),(.58,lin((255,158,22))),(.86,lin((255,200,46))),(1.,lin((255,216,72)))]); c=mixc(n,l,M_(n,l,'MULTIPLY',sm(n,l,e,.86,.97),.85),c,lin((255,232,118))); mid=M_(n,l,'MULTIPLY',sm(n,l,M_(n,l,'ABSOLUTE',M_(n,l,'SUBTRACT',at('fs'),.12)),.0,.06,1,0),M_(n,l,'MULTIPLY',sm(n,l,t,.15,.35),.22)); c=mixc(n,l,mid,c,lin((255,214,84))); l.new(c,I['Base Color']); l.new(c,I['Emission Color']); I['Emission Strength'].default_value=.46; I['Roughness'].default_value=.45; MT['flame']=m
+m=bpy.data.materials.new('Contour'); m.use_nodes=True; n,l=m.node_tree.nodes,m.node_tree.links; n.clear(); g=n.new('ShaderNodeNewGeometry'); lp=n.new('ShaderNodeLightPath'); e=n.new('ShaderNodeEmission'); e.inputs[0].default_value=(*lin((198,238,255) if ICE else (255,206,70)),1); e.inputs[1].default_value=.95; t=n.new('ShaderNodeBsdfTransparent'); x=n.new('ShaderNodeMixShader'); f=M_(n,l,'MULTIPLY',M_(n,l,'SUBTRACT',1.,g.outputs['Backfacing']),lp.outputs['Is Camera Ray']); l.new(f,x.inputs[0]); l.new(t.outputs[0],x.inputs[1]); l.new(e.outputs[0],x.inputs[2]); o=n.new('ShaderNodeOutputMaterial'); l.new(x.outputs[0],o.inputs[0]); MT['contour']=m
+m,n,l,I=mat('Iris'); g=n.new('ShaderNodeNewGeometry'); s_=n.new('ShaderNodeSeparateXYZ'); l.new(rest(n),s_.inputs[0]); c=ramp(n,l,sm(n,l,s_.outputs[2],(GR-338)*U,(GR-304)*U),[(0,lin((0,232,255))),(.45,lin((0,196,244))),(1,lin((0,104,210)))] if ICE else [(0,lin((255,186,20))),(.45,lin((255,132,8))),(1,lin((168,28,4)))]); l.new(c,I['Base Color']); l.new(c,I['Emission Color']); I['Emission Strength'].default_value=.35; I['Roughness'].default_value=.2; MT['iris']=m
 # ---------- geometry tools
 def obj(name,v,f,mt,smooth=True,mod=None):
     me=bpy.data.meshes.new(name); me.from_pydata([W(*p) for p in v],[],[tuple(int(i) for i in q) for q in f]); me.update(); me.materials.append(MT[mt]); smooth and me.shade_smooth(); o=bpy.data.objects.new(name,me); col.objects.link(o); return o
@@ -144,6 +152,7 @@ def cutloft(name,sec,mt,d,seed,sd=1,n=2.15,keep=.72,rows=70,m=72,blend=.55,edge=
     for r0 in(0,rows-1): # closed ends
         e=[int(q) for q in sorted(np.flatnonzero(ids[:,0]==r0),key=lambda q:ids[q,1])]; ce+=[(e[0],e[k],e[k+1]) for k in range(1,len(e)-1)]
     return facets(name,flip(P,sd),T.tolist()+ce,L,mt,seed,skintone,(flip(v,sd),qf),blend,edge=edge)
+def smoothloft(name,sec,mt,d,seed,sd=1,n=2.15,**k): v,f=loft(sec,n=n,m=160,k=150); return paint(soft(name,flip(v,sd),f,mt),dy=-9)
 def hull(name,P,mt,seed,**k): # convex block from points
     P=np.asarray(P,'f8'); h=ConvexHull(P); u=np.unique(h.simplices); mp={a:b for b,a in enumerate(u)}; return cutfaces(obj(name,P[u],[[mp[a] for a in t] for t in h.simplices],mt,False),seed,k.pop('tone',skintone),**k)
 # ---------- head: widths from the front view, depth from the side view
@@ -160,7 +169,18 @@ for q in py:
         else: v.append((x,YC-CY+back*math.sin(a),GR-q))
 rg=np.random.default_rng(5); v=np.array(v); half=v[v[:,0]>=0]
 key=[(188,284),(188,304),(188,322),(188,333),(188,344),(188,379),(166,297),(150,286),(138,279),(162,266),(171,284),(120,345),(134,342),(118,336),(114.5,312),(115,290),(119,274),(126,356),(136,367),(152,375),(170,379.5),(176,340),(160,345),(150,344),(172,330),(120,322),(138,366)]
-K=[(abs(x-CX),float(face_y(x,q)),GR-q) for x,q in key]; K=[(0 if a<1 else a,b,c_) for a,b,c_ in K]; H_=scatter(half,17,rg,K); H_=np.concatenate([H_,(H_*[-1,1,1])[H_[:,0]>0]]); h_=ConvexHull(H_); T_=h_.simplices; i=np.arange(150*160).reshape(150,160); j=np.roll(i,-1,1); L_=pick(T_,.5,rg,H_,3.); head=facets('Head',H_,T_,L_,'head',5,near=(v,np.stack([i[:-1],j[:-1],j[1:],i[1:]],-1).reshape(-1,4).tolist()),blend=.6,edge=.0048,tone=lambda c,n,rg:.36+rg.uniform(-.24,.24)+.15*n[2]-.10*n[0])
+K=[(abs(x-CX),float(face_y(x,q)),GR-q) for x,q in key]; K=[(0 if a<1 else a,b,c_) for a,b,c_ in K]; H_=scatter(half,17,rg,K); H_=np.concatenate([H_,(H_*[-1,1,1])[H_[:,0]>0]]); h_=ConvexHull(H_); T_=h_.simplices; i=np.arange(150*160).reshape(150,160); j=np.roll(i,-1,1); L_=pick(T_,.5,rg,H_,3.); ns_=np.stack([i[:-1],j[:-1],j[1:],i[1:]],-1).reshape(-1,4).tolist(); head=facets('Head',H_,T_,L_,'head',5,near=(v,np.stack([i[:-1],j[:-1],j[1:],i[1:]],-1).reshape(-1,4).tolist()),blend=.6,edge=.0048,tone=lambda c,n,rg:.36+rg.uniform(-.24,.24)+.15*n[2]-.10*n[0])
+if FIRE:
+    sys.path.insert(0,HERE); import sheet_paint; SHEET=sheet_paint.Sheet(HERE+'/../../art/turn/fire.jpg',sheet_paint.fire)
+    m,n,l,I=mat('Painted'); a_=n.new('ShaderNodeAttribute'); a_.attribute_name='paint'; q_=n.new('ShaderNodeAttribute'); q_.attribute_name='warm'; c=mixc(n,l,q_.outputs['Fac'],a_.outputs['Color'],lin((255,206,60))); c=mixc(n,l,M_(n,l,'MULTIPLY',sm(n,l,cloud(n,l),.42,.62),.0),c,lin((255,150,20))); l.new(c,I['Base Color']); l.new(c,I['Emission Color']); I['Emission Strength'].default_value=.40; I['Roughness'].default_value=.55; I['Specular IOR Level'].default_value=.3
+    for k_ in('skin','finger','head','hair','flame'): MT[k_]=m
+def paint(o,N=None,warm=0.,dy=0.,pw=4.):
+    me=o.data; q=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',q); q=q.reshape(-1,3)/U
+    if N is None: nn=np.empty(len(q)*3); me.vertices.foreach_get('normal',nn); nn=nn.reshape(-1,3)
+    else: nn=np.asarray(N,'f8')
+    c=SHEET(q[:,0],q[:,1]+CY,GR-q[:,2],nn,dy,pw)**1.30; me.attributes.new('paint','FLOAT_COLOR','POINT').data.foreach_set('color',np.c_[c,np.ones(len(c))].astype('f4').ravel()); me.attributes.new('warm','FLOAT','POINT').data.foreach_set('value',np.full(len(q),warm,'f4')); return o
+def soft(name,v,f,mt,tone=.3): o=fixn(obj(name,v,f,mt)); o.data.attributes.new('tone','FLOAT','FACE').data.foreach_set('value',np.full(len(o.data.polygons),tone,'f4')); return o
+if FIRE: bpy.data.objects.remove(head); head=soft('Head',v,ns_+[tuple(i[0]),tuple(i[-1])],'head'); paint(head,dy=-8)
 # ---------- face pieces: the traced outlines laid on the face, each with its own thickness
 def patch(name,poly,mt,lift,bulge=0.,holes=(),smoothn=0,step=1.,yfn=face_y,sd=1,rim=1.6):
     B=[np.array(poly,'f8')]+[np.array(h,'f8') for h in holes]; Q=[]
@@ -175,11 +195,22 @@ def eye(sd,N):
     patch(f'Eye_Rim_{N}',[(133,295),(130.2,303),(129,314),(130.5,325),(134.4,334),(140,339.4),(152,340.6),(163,338.8),(169.8,333.4),(172,325),(170.5,316),(150,302)],'rim',.5,.3,smoothn=110,sd=sd); patch(f'Eye_White_{N}',[(135.5,297),(131.9,305),(130.6,315),(132,325),(136,333),(143,338.6),(153,340.2),(162.6,338.4),(169,333.2),(171.4,325),(170,316),(150,302)],'eye',1.1,1.2,smoothn=110,sd=sd)
     patch(f'Iris_{N}',el(155.3,319.5,12.2,17.2),'iris',2.4,.5,sd=sd); patch(f'Pupil_{N}',el(156,317.5,6.6,12.4),'pupil',3.1,.3,sd=sd,step=.7); patch(f'Glint_{N}',el(CX+sd*(162.5 if sd>0 else 144)-sd*CX if sd<0 else 162.,312.5,2.2,3.2,30) if sd>0 else el(145.,312.5,2.4,3.4,30),'glint',3.7,.2,sd=sd,step=.6)
     patch(f'Brow_{N}',[(121,296),(126.5,290.5),(133,286.8),(140,290.8),(160,304.5),(178.3,317),(175.5,322.3),(170,320.8),(150,309.5),(131,299.8)],'brow',4.6,2.0,sd=sd,rim=5)
-mirror(eye)
-patch('Mouth',[(144.5,345.8),(154,348.5),(170,351),(188,352),(206,351),(222,348.8),(231,347),(229.5,354),(225,361.5),(216,368),(204,372.8),(188,374.6),(171,372.8),(159,368),(151.5,361),(147,353.5)],'mouth',.5,.2,smoothn=130)
-patch('Teeth_Upper',[(146.8,348.2),(158,350.8),(172,352.6),(188,353.2),(204,352.6),(218,351),(228.8,349.2),(226.5,355),(223.5,359.4),(206,362.4),(188,363.3),(170,362),(153.5,358),(149.5,353.5)],'teeth',1.2,1.6); patch('Teeth_Lower',[(153.2,358.8),(170,362.8),(188,364.1),(206,363.2),(222.8,360.3),(215.5,366.3),(203,370.8),(188,372.6),(172,371),(161,366.6)],'teeth',1.0,1.5)
-patch('Nose',[(188,333.2),(190.3,337.6),(197,340),(190.6,341.3),(188,343),(185.4,341.3),(179,340),(185.7,337.6)],'edge',.3,1.0,step=.6)
-ct=spl([(126,266),(118,276),(114,292),(115,312),(118,336),(122.5,352),(133,365),(150,374.5),(168,379.5),(187.5,381)],70); P=[(x-CX,float(face_y(x,p,.15)),GR-p) for x,p in ct]; tube('Face_Contour',P+[(-a,b,c_) for a,b,c_ in P[:-1][::-1]],.55,'edge')
+SF=lambda P:[(x+4.25,y) for x,y in P]
+def eye_fire(sd,N):
+    patch(f'Eye_Rim_{N}',SF([(122,295),(119.3,305),(119.6,318),(123,329),(130,336.8),(140,340.4),(152,340.9),(162,338.4),(168.3,332),(169.9,323),(168,314),(145,300)]),'rim',.5,.3,smoothn=110,sd=sd); patch(f'Eye_White_{N}',SF([(125,297),(122,306),(122,317),(125,327),(131,334.5),(140,338.6),(152,339.1),(161,336.6),(166.6,331),(168,323),(166,315),(145,302)]),'eye',1.1,1.2,smoothn=110,sd=sd)
+    patch(f'Iris_Ring_{N}',SF(el(149.5,317.5,13.2,18.6)),'rim',2.0,.3,sd=sd); patch(f'Iris_{N}',SF(el(149.5,317.5,12.1,17.5)),'iris',2.6,.4,sd=sd); patch(f'Pupil_{N}',SF(el(149.8,316.5,7.0,12.6)),'pupil',3.2,.3,sd=sd,step=.7)
+    for k,(x,y,a,b) in enumerate(((141,312.5,2.4,1.9),(156.8,316.5,1.9,2.4))): patch(f'Glint_{k+1}_{N}',SF(el(x if sd>0 else 299-x,y,a,b,26)),'glint',3.9,.2,sd=sd,step=.6)
+    patch(f'Brow_{N}',SF([(114,291.5),(119.5,285.5),(126.5,281),(131,282.8),(145,293.2),(160,305.5),(169,312),(177,314.6),(175,319),(172,321.8),(165,319.8),(155,314),(140,306),(128,299.4),(120,296)]),'brow',4.6,2.0,sd=sd,rim=5)
+def mouth_fire():
+    patch('Mouth',SF([(135,344.2),(145,347.5),(160,350.5),(183.2,352),(206,350.5),(221,347.8),(231.4,344.6),(227,354),(221,361.8),(212,367.8),(199,372),(183.2,373.2),(166.5,371.6),(154,366.4),(144.5,358.5)]),'mouth',.5,.2)
+    patch('Teeth_Upper',SF([(140.5,347.6),(160,351.8),(183.2,353.2),(206,351.8),(225,348),(219.5,358.6),(200,362.2),(183.2,363.1),(165,361.8),(147.2,357.4)]),'teeth',1.2,1.6); patch('Teeth_Lower',SF([(148.6,359.2),(165,363),(183.2,364.2),(200,363.4),(218,360.2),(210,366.4),(198,370.6),(183.2,371.8),(168,370.4),(157,366.4)]),'teeth',1.0,1.5)
+if FIRE: mirror(eye_fire); mouth_fire()
+else:
+    mirror(eye)
+    patch('Mouth',[(144.5,345.8),(154,348.5),(170,351),(188,352),(206,351),(222,348.8),(231,347),(229.5,354),(225,361.5),(216,368),(204,372.8),(188,374.6),(171,372.8),(159,368),(151.5,361),(147,353.5)],'mouth',.5,.2,smoothn=130)
+    patch('Teeth_Upper',[(146.8,348.2),(158,350.8),(172,352.6),(188,353.2),(204,352.6),(218,351),(228.8,349.2),(226.5,355),(223.5,359.4),(206,362.4),(188,363.3),(170,362),(153.5,358),(149.5,353.5)],'teeth',1.2,1.6); patch('Teeth_Lower',[(153.2,358.8),(170,362.8),(188,364.1),(206,363.2),(222.8,360.3),(215.5,366.3),(203,370.8),(188,372.6),(172,371),(161,366.6)],'teeth',1.0,1.5)
+if ICE: patch('Nose',[(188,333.2),(190.3,337.6),(197,340),(190.6,341.3),(188,343),(185.4,341.3),(179,340),(185.7,337.6)],'edge',.3,1.0,step=.6)
+if ICE: ct=spl([(126,266),(118,276),(114,292),(115,312),(118,336),(122.5,352),(133,365),(150,374.5),(168,379.5),(187.5,381)],70); P=[(x-CX,float(face_y(x,p,.15)),GR-p) for x,p in ct]; tube('Face_Contour',P+[(-a,b,c_) for a,b,c_ in P[:-1][::-1]],.55,'edge')
 # ---------- crystal hair: tip and root in space (front x, side x, y), half width, thickness
 def gem(name,tip,root,w,th=.62,bend=0.,seed=0,roll=0.,rk=.5,pe=0):
     """a real cut crystal: long flat faces, a ridge that forks below the tip, bright cap faces, straight edges"""
@@ -190,18 +221,20 @@ def gem(name,tip,root,w,th=.62,bend=0.,seed=0,roll=0.,rk=.5,pe=0):
     sil=[(0,6),(6,2),(2,8),(8,10),(10,12),(12,14),(0,7),(7,3),(3,9),(9,11),(11,13),(13,15),(6,8),(7,9)]; Ls={tuple(sorted(q)) for q in want+sil}&E_
     tone=lambda c,n,rg:(.20+rg.uniform(-.16,.16)+.40*max(0,float(n@up))**1.3+(.34 if ((np.asarray(c)/U-a)@T)/L>.66 and n@up>-.2 else 0))
     return facets(name,P,h.simplices,Ls,'hair',seed,tone,edge=.0066 if w>30 else .0052,n=4,deep=lambda V:np.clip(1-((V-a)@T)/L*1.75,0,1))
-gem('Crystal_Center_Front',(0,472,161),(0,394,298),37,.70,.04,1,rk=.05); gem('Crystal_Center_Top',(-.5,541,137),(0,446,262),40,.8,.06,2); gem('Crystal_Center_Back',(0,583,182),(0,512,352),42,.66,.08,3,rk=.5)
 def pair(name,tip,root,w,seed,**k): mirror(lambda s,N:gem(f'{name}_{N}',(-s*tip[0],*tip[1:]),(-s*root[0],*root[1:]),w,seed=seed+(s<0)*50,**k))
-pair('Crystal_Front',(62,456,218),(17,396,291),23,10,th=.45,rk=.1,pe=1.6); pair('Crystal_Upper',(59.5,486,170),(34,410,276),31,11,th=.48,bend=.0,pe=1.6); pair('Crystal_Upper_Back',(60,585,170),(26,500,276),33,12,th=.5,bend=.02,pe=1.7); pair('Crystal_Upper_Small',(78,522,193),(48,476,262),19,13,th=.45,bend=0,pe=1.5)
-pair('Crystal_Side_Big',(109.5,546,203),(60,464,286),38,14,th=.42,bend=-.01,pe=1.6); pair('Crystal_Back_Big',(106,605,206),(44,520,292),38,15,th=.45,bend=0,pe=1.6); pair('Crystal_Side',(125,546,264),(66,466,310),29,16,th=.40,bend=-.02,pe=1.5); pair('Crystal_Back_Side',(122,608,263),(52,526,314),30,17,th=.42,bend=-.01,pe=1.55); pair('Crystal_Back_Mid',(94,594,281),(60,512,326),28,18,th=.5,bend=.02,pe=1.7)
-pair('Ear',(97,517,309),(76,484,352),16,40,th=.5); pair('Crystal_Ear',(112,540,318),(72,472,342),17,19,th=.42,bend=-.03,pe=1.5); pair('Crystal_Back_Ear',(110,598,318),(52,524,346),24,20,th=.42,bend=-.02,pe=1.5); pair('Crystal_Low_Side',(90,558,333),(58,494,350),21,21,th=.45,bend=-.02,pe=1.5); pair('Crystal_Low_Back',(51,592,289),(5,540,362),32,22,th=.6,bend=.06,pe=1.8,rk=.15)
-pair('Crystal_Neck',(83,564,357),(44,502,364),19,23,th=.42,bend=-.03,pe=1.5); pair('Crystal_Neck_Side',(57,527,373),(36,480,369),14,24,th=.42,bend=-.02,pe=1.5); pair('Crystal_Neck_Back',(47,574,361),(4,526,379),19,25,th=.5,rk=.2)
-pair('Crystal_Fill_Front',(38,470,178),(12,402,284),19,30); pair('Crystal_Fill_Back',(100,606,240),(40,540,310),22,33); pair('Crystal_Fill_Low',(102,566,298),(66,490,336),18,34)
+if ICE:
+    gem('Crystal_Center_Front',(0,472,161),(0,394,298),37,.70,.04,1,rk=.05); gem('Crystal_Center_Top',(-.5,541,137),(0,446,262),40,.8,.06,2); gem('Crystal_Center_Back',(0,583,182),(0,512,352),42,.66,.08,3,rk=.5)
+    pair('Crystal_Front',(62,456,218),(17,396,291),23,10,th=.45,rk=.1,pe=1.6); pair('Crystal_Upper',(59.5,486,170),(34,410,276),31,11,th=.48,bend=.0,pe=1.6); pair('Crystal_Upper_Back',(60,585,170),(26,500,276),33,12,th=.5,bend=.02,pe=1.7); pair('Crystal_Upper_Small',(78,522,193),(48,476,262),19,13,th=.45,bend=0,pe=1.5)
+    pair('Crystal_Side_Big',(109.5,546,203),(60,464,286),38,14,th=.42,bend=-.01,pe=1.6); pair('Crystal_Back_Big',(106,605,206),(44,520,292),38,15,th=.45,bend=0,pe=1.6); pair('Crystal_Side',(125,546,264),(66,466,310),29,16,th=.40,bend=-.02,pe=1.5); pair('Crystal_Back_Side',(122,608,263),(52,526,314),30,17,th=.42,bend=-.01,pe=1.55); pair('Crystal_Back_Mid',(94,594,281),(60,512,326),28,18,th=.5,bend=.02,pe=1.7)
+    pair('Ear',(97,517,309),(76,484,352),16,40,th=.5); pair('Crystal_Ear',(112,540,318),(72,472,342),17,19,th=.42,bend=-.03,pe=1.5); pair('Crystal_Back_Ear',(110,598,318),(52,524,346),24,20,th=.42,bend=-.02,pe=1.5); pair('Crystal_Low_Side',(90,558,333),(58,494,350),21,21,th=.45,bend=-.02,pe=1.5); pair('Crystal_Low_Back',(51,592,289),(5,540,362),32,22,th=.6,bend=.06,pe=1.8,rk=.15)
+    pair('Crystal_Neck',(83,564,357),(44,502,364),19,23,th=.42,bend=-.03,pe=1.5); pair('Crystal_Neck_Side',(57,527,373),(36,480,369),14,24,th=.42,bend=-.02,pe=1.5); pair('Crystal_Neck_Back',(47,574,361),(4,526,379),19,25,th=.5,rk=.2)
+    pair('Crystal_Fill_Front',(38,470,178),(12,402,284),19,30); pair('Crystal_Fill_Back',(100,606,240),(40,540,310),22,33); pair('Crystal_Fill_Low',(102,566,298),(66,490,336),18,34)
+if FIRE: exec(compile(open(HERE+'/fire_hair.py').read(),'fire_hair.py','exec'))
 # ---------- neck, arms, legs
-cutloft('Neck',[((161.5,374),(213.5,374),454,498),((161.5,408),(213.5,408),453,499)],'skin',14,3)
+(cutloft if ICE else smoothloft)('Neck',[((161.5,374),(213.5,374),454,498),((161.5,408),(213.5,408),453,499)],'skin',14,3)
 ARM=[((92,446),(120,474),463,506),((82,458),(116,482),464,507),((72,472),(109,492),462,507),((61.5,486),(106,502),459,508),((54,500),(102,515),460,508),((48,514),(92,525),461,505),((47,524),(82,534),463,500),((53,531),(77,538),468,494)]
 LEG=[((114,596),(176,596),446,510),((115,625),(170,632),447,508),((114,640),(165,641),451,507),((116.5,650),(159,656),455,508),((110,661),(157.5,664),461,512),((103,677),(159,679),463,522),((101.5,690),(160,692),464,523.5),((102.5,706),(155.5,706),468,522),((103,721),(148.5,721),471,521),((104,736),(144.5,741),474,520),((106,758),(142,758),476,519)]
-for nm,s_ in(('Arm',ARM),('Leg',LEG)): mirror(lambda sd,N:cutloft(f'{nm}_{N}',s_,'skin',17 if nm=='Arm' else 19,7 if nm=='Arm' else 11,sd))
+for nm,s_ in(('Arm',ARM),('Leg',LEG)): mirror(lambda sd,N:(cutloft if ICE else smoothloft)(f'{nm}_{N}',s_,'skin',17 if nm=='Arm' else 19,7 if nm=='Arm' else 11,sd))
 # ---------- shirt
 def dense(o,vox,it): add(o,'REMESH',mode='VOXEL',voxel_size=vox); q=add(o,'SMOOTH'); q.iterations=it; q.factor=.5; apply(o); o.data.shade_smooth(); return o
 def join(os_,name): bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in os_]; bpy.context.view_layer.objects.active=os_[0]; bpy.ops.object.join(); o=bpy.context.object; o.name=name; return o
@@ -221,7 +254,8 @@ def shirt_y(x,p):
     r=[]
     for a,b in zip(np.atleast_1d(x),np.atleast_1d(p)): h=bvh.ray_cast(Vector(((a-CX)*U,-5,(GR-b)*U)),Vector((0,1,0))); r.append(h[0].y/U if h[0] else -40)
     return np.array(r)
-patch('Number_1',[(163,437.5),(173.5,431),(180,431),(180,473.5),(184.3,473.5),(184.3,483),(165,483),(165,473.5),(169.3,473.5),(169.3,444),(163,446)],'white',.7,0,yfn=shirt_y); patch('Number_0',[(189,438.5),(197,431),(214,431),(222,438.5),(222,475.5),(214,483),(197.5,483),(189,475.5)],'white',.7,0,holes=[[(202,440.5),(209.5,440.5),(211.8,443),(211.8,470),(209.5,472.8),(202,472.8),(199.8,470),(199.8,443)]],yfn=shirt_y)
+if ICE: patch('Number_1',[(163,437.5),(173.5,431),(180,431),(180,473.5),(184.3,473.5),(184.3,483),(165,483),(165,473.5),(169.3,473.5),(169.3,444),(163,446)],'white',.7,0,yfn=shirt_y); patch('Number_0',[(189,438.5),(197,431),(214,431),(222,438.5),(222,475.5),(214,483),(197.5,483),(189,475.5)],'white',.7,0,holes=[[(202,440.5),(209.5,440.5),(211.8,443),(211.8,470),(209.5,472.8),(202,472.8),(199.8,470),(199.8,443)]],yfn=shirt_y)
+else: patch('Number_7',[(169.5,431),(211.5,431),(211.5,442),(196,484),(181.5,484),(195.5,444.5),(181,444.5),(181,452.5),(169.5,452.5)],'white',.7,0,yfn=shirt_y)
 for sd,N in((1,'R'),(-1,'L')):
     for face,(oy,dy) in dict(Front=(-5,1),Back=(5,-1)).items():
         q=spl([(125,402),(129.5,418),(133,438),(134.4,454)],40); P=[]
@@ -241,12 +275,13 @@ legs=mirror(lambda sd,N:fixn(obj('sh'+N,flip(loft(SH,n=2.7,k=80)[0],sd),loft(SH,
 for q,(a0,a1) in enumerate(((-.74,-.52),(-.30,-.06))): mirror(lambda sd,N:(lambda o:(add(o,'SOLIDIFY',thickness=.008,offset=0),o)[1])(fixn(obj(f'Stripe_{q+1}_{N}',flip(loft(SH[:-1]+[((101.7,619),(181.6,631),432,522.2)],n=2.7,k=80,m=14,off=.75,ang=(a0,a1),cap=False)[0],sd),loft(SH,n=2.7,k=80,m=14,off=.75,ang=(a0,a1),cap=False)[1],'stripe'))))
 hem=loft([((103,611),(182.5,618.5),431,521.6),((102.9,611.3),(182.4,618.8),431,521.6)],k=2,m=120,n=2.7,off=.5)[0][:120]; mirror(lambda sd,N:tube(f'Shorts_Seam_{N}',flip(hem,sd),.42,'seamw',closed=True))
 def hand(sd,N): # a closed fist: solid palm, four folded fingers side by side, thumb locked across them
-    def sweep(nm,K,ra,rb,n=13,box=.62,end=.10,start=.10,seed=0,m=8): # K: (x, sheet y, side y); ra radius along the path plane, rb across the fingers
-        c=spl([(x-CX,y-CY,GR-p) for x,p,y in K],n); T=np.gradient(c,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; t=np.linspace(0,1,n); f=np.sqrt(np.clip(1-np.clip((start-t)/start,0,1)**2,.30,1))*np.sqrt(np.clip(1-np.clip((t-1+end)/end,0,1)**2,.30,1)); a_=np.arange(m)*2*np.pi/m+np.pi/m; q1=np.sign(np.cos(a_))*abs(np.cos(a_))**box; q2=np.sign(np.sin(a_))*abs(np.sin(a_))**box; V=[]; ref=np.array(nm[1],'f8')
+    def sweep(nm,K,ra,rb,n=13,box=.62,end=.10,start=.10,seed=0,m=8):
+        if FIRE: n,m=44,28 # K: (x, sheet y, side y); ra radius along the path plane, rb across the fingers
+        c=spl([(x-CX,y-CY,GR-p) for x,p,y in K],n); T=np.gradient(c,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; t=np.linspace(0,1,n); f=np.sqrt(np.clip(1-np.clip((start-t)/start,0,1)**2,.30 if ICE else .004,1))*np.sqrt(np.clip(1-np.clip((t-1+end)/end,0,1)**2,.30 if ICE else .004,1)); a_=np.arange(m)*2*np.pi/m+np.pi/m; q1=np.sign(np.cos(a_))*abs(np.cos(a_))**box; q2=np.sign(np.sin(a_))*abs(np.sin(a_))**box; V=[]; ref=np.array(nm[1],'f8')
         A_=np.interp(t,np.linspace(0,1,len(ra)),ra); B_=np.interp(t,np.linspace(0,1,len(rb)),rb)
         for p,q,a,b,k in zip(c,T,A_,B_,f): e1=ref-q*(q@ref); e1/=np.linalg.norm(e1); e2=np.cross(q,e1); V+=list(p+k*(e1*(b*q1)[:,None]+e2*(a*q2)[:,None]))
-        i=np.arange(n*m).reshape(n,m); j_=np.roll(i,-1,1); return cutfaces(obj(nm[0],flip(np.array(V),sd),np.stack([i[:-1],j_[:-1],j_[1:],i[1:]],-1).reshape(-1,4).tolist()+[tuple(i[0]),tuple(i[-1])],'finger',False),seed,lambda c,n,rg:.27+rg.uniform(-.2,.2)+.20*n[2]-.12*n[0],edge=.0042,minang=24,keep=.62,merge=9)
-    cutloft(f'Palm_{N}',[((46,521),(84,534),460,502),((37,530),(86,545),452,505),((33,541),(85,556),449,506),((36,551),(82,565),449.5,505),((42,560),(77,571),451,503),((48,567),(70,575),453,500)],'skin',17,21,sd,n=2.9,keep=.7)
+        i=np.arange(n*m).reshape(n,m); j_=np.roll(i,-1,1); return (cutfaces if ICE else (lambda o,*a,**k:(fixn(o),o.data.shade_smooth(),paint(o,dy=-9),o)[3]))(obj(nm[0],flip(np.array(V),sd),np.stack([i[:-1],j_[:-1],j_[1:],i[1:]],-1).reshape(-1,4).tolist()+[tuple(i[0]),tuple(i[-1])],'finger',False),seed,lambda c,n,rg:.27+rg.uniform(-.2,.2)+.20*n[2]-.12*n[0],edge=.0042,minang=24,keep=.62,merge=9)
+    (cutloft if ICE else smoothloft)(f'Palm_{N}',[((46,521),(84,534),460,502),((37,530),(86,545),452,505),((33,541),(85,556),449,506),((36,551),(82,565),449.5,505),((42,560),(77,571),451,503),((48,567),(70,575),453,500)],'skin',17,21,sd,n=2.9,keep=.7)
     for k,(y,g,dz) in enumerate(((455.2,1.,0),(469.4,1.05,2.4),(483.2,1.,1.4),(496.,.90,-2.6))): # knuckle, first joint, second joint, tip pressed into the palm
         K=[(43,540+dz,y),(37.5,549+dz,y),(35.5,562+dz,y),(38.5,575+dz,y),(49,581+dz,y),(62,580+dz,y),(71,573+dz,y),(72.5,562+dz,y),(66,556+dz,y)]
         sweep((f'Finger_{k+1}_{N}',(0,1.,0)),K,[9.5*g,10.8*g,9.3*g,10.2*g,9.4*g,9.8*g,9.*g,8.*g,7.*g],[6.5*g,7.5*g,7.0*g,7.4*g,7.0*g,7.3*g,7.0*g,6.6*g,6*g],seed=70+k)
@@ -287,7 +322,9 @@ for o in col.objects:
 def contour(o,t): 
     o.data.materials.append(MT['contour']); q=add(o,'SOLIDIFY',thickness=t,offset=1,use_flip_normals=True,use_rim=False,material_offset=len(o.data.materials)-1); return q
 for o in list(col.objects):
-    if o.name.startswith(('Crystal','Ear')): contour(o,.0165)
+    if FIRE and o.name.startswith(('Finger','Thumb')): contour(o,.007)
+    elif o.name.startswith('Flame'): pass
+    elif o.name.startswith(('Crystal','Ear')): contour(o,.0165)
     elif o.type=='MESH' and o.name.split('_')[0] in('Arm','Leg','Palm','Head','Finger','Thumb','Neck'): contour(o,.0095)
 # ---------- studios
 def area(loc,at,size,p,c): d=bpy.data.lights.new('L','AREA'); d.size=size; d.energy=p; d.color=c; o=bpy.data.objects.new('L',d); sc.collection.objects.link(o); o.location=loc; o.rotation_euler=(Vector(at)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); return o
