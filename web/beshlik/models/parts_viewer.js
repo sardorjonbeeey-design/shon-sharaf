@@ -9,6 +9,7 @@ import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {make} from './full_powers.js';
 import * as ICE from './power_ice.js';
+import {iceEnv,dress} from './crystal_look.js';
 import {MOVES as M0} from './athlete_moves.js';
 const CH=window.CH,s=Math.sin,PI=Math.PI,J=window.BONES,END=J._.end,TOP=J._.top; delete J._; const names=Object.keys(J), V3=a=>new T.Vector3(...a), ss=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)}, col=c=>new T.Color(...c);
 const R=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:!!window.SHOT}); document.body.prepend(R.domElement); R.shadowMap.enabled=true; R.shadowMap.type=T.PCFSoftShadowMap; R.toneMapping=T.NeutralToneMapping; R.toneMappingExposure=1;
@@ -24,13 +25,15 @@ const bones=new T.Group(); bones.visible=false; S.add(bones); const bm=new T.Mes
 const L1=B.shinR.position.length(),L2=B.bootR.position.length(),LEG=(L1+L2)/2.13,BR=.6*LEG+.06, time={value:0};
 // what still moves on its own: flame, smoke, wind and water hair, driven by distance from the skull
 const SW={fire:.085,shadow:.07,wind:.05,water:.03}[CH.id]||0, SK=V3(J.head.pos); SK.y+=1;
-const PARTS=[],ex={v:0,to:0}; window.PARTS=PARTS;
+let IENV=null;const PARTS=[],ex={v:0,to:0}; window.PARTS=PARTS;
 async function load(){const u=new Uint8Array(await new Response(new Blob([Uint8Array.from(atob(window.GLB),c=>c.charCodeAt(0))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());window.GLB=null;const G=await new GLTFLoader().parseAsync(u.buffer,'');
   G.scene.updateMatrixWorld(true);const L=[];G.scene.traverse(o=>o.isSkinnedMesh&&L.push(o));for(const o of L){const g=o.geometry,m=o.material.clone(),k=new T.SkinnedMesh(g,m);k.name=o.name;k.frustumCulled=false;k.castShadow=k.receiveShadow=true;
     // same bones, by name, in this page's skeleton
     const map=o.skeleton.bones.map(b=>names.indexOf(b.name)),a=g.attributes.skinIndex,q=new Uint8Array(a.count*4);for(let i=0;i<a.count;i++)for(let c=0;c<4;c++)q[i*4+c]=map[a.getComponent(i,c)];g.setAttribute('skinIndex',new T.BufferAttribute(q,4));g.computeBoundingBox();const c=g.boundingBox.getCenter(new T.Vector3());
     const x=m.userData||{};if(m.map){m.map.anisotropy=8} if(SW&&/^Hair/.test(k.name))x.wave=1;
-    const off={value:new T.Vector3()};k.userData={c,off};m.onBeforeCompile=q=>{q.uniforms.uT=time;q.uniforms.uX=off;q.vertexShader=q.vertexShader.replace('#include <common>','#include <common>\nuniform float uT;uniform vec3 uX;').replace('#include <project_vertex>','transformed+=uX;\n#include <project_vertex>');if(x.wave)q.vertexShader=q.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n'+wave)};m.customProgramCacheKey=()=>'p'+(x.wave||0);
+    const off={value:new T.Vector3()};k.userData={c,off};const uni=q=>{q.uniforms.uT=time;q.uniforms.uX=off},vert=a=>{a=a.replace('#include <common>','#include <common>\nuniform float uT;uniform vec3 uX;').replace('#include <project_vertex>','transformed+=uX;\n#include <project_vertex>');return x.wave?a.replace('#include <begin_vertex>','#include <begin_vertex>\n'+wave):a};
+    if(CH.id==='ice'&&/^(Arm|Leg|Hand|Head|Ear|Hair)/.test(k.name)){const f=/^(Head|Ear)/.test(k.name),h=/^Hand/.test(k.name);m.envMap=IENV||(IENV=iceEnv(R));m.envMapIntensity=.42;m.roughness=.16;dress(m,{s:h?4.2:f?2.6:2.7,k:f?.38:h?.55:.85,uniforms:uni,vertex:vert,key:x.wave||0})}
+    else{m.onBeforeCompile=q=>{uni(q);q.vertexShader=vert(q.vertexShader)};m.customProgramCacheKey=()=>'p'+(x.wave||0)}
     root.add(k);k.bind(skel,new T.Matrix4());PARTS.push(k)}
   document.getElementById('load').remove();window.READY=true}
 const wave=`{float r=length(position-vec3(${SK.x.toFixed(2)},${SK.y.toFixed(2)},${SK.z.toFixed(2)})),k=smoothstep(1.,1.9,r);vec3 q=position*2.4;transformed+=k*${SW.toFixed(3)}*vec3(sin(q.y*1.7-uT*5.+q.x*2.),.7*sin(uT*6.+q.x*3.+q.z*2.),sin(q.y*1.9-uT*4.+2.));}`;
@@ -54,7 +57,7 @@ function apply(t,snap){const own=OWN&&pose==='power',o=own?OWN.pose(t):MOVES[pos
   root.position.set((o.x||0)*(own?1:LEG),0,(o.z||0)*(own?1:LEG));root.updateMatrixWorld(true);let lo=9;for(const[k,p]of SOLE)for(const a of p)lo=Math.min(lo,v.copy(a).applyMatrix4(B['boot'+k].matrixWorld).y);const hop=own?o.hop:pose==='run'?.09*Math.abs(s(t*10)):pose==='power'?Math.max(0,(o.y||0))*LEG:0;cur.y+=(hop-lo-cur.y)*(snap||own?1:.5);root.position.y=cur.y+.02;root.updateMatrixWorld(true);
   let b=o.ball;ball.visible=!!b;if(b==='R'){v.set(0,-J.bootR.pos[1],.22).applyMatrix4(B.bootR.matrixWorld);ball.position.set(v.x,BR,v.z+.02);ball.rotation.set(.5,.4,0)}else if(b){ball.position.set(b[0]*LEG,Math.max(BR,b[1]*LEG+BR-.6*LEG),b[2]*LEG+(pose==='run'?.15:.1));ball.rotation.set(b[2]*LEG/BR,.4,-b[0]*LEG/BR)}power(pose==='power'?t:99,HITP);shake=pose!=='power'?0:OWN?(t>OWN.HIT&&t<OWN.HIT+.5?.22*Math.pow(1-(t-OWN.HIT)/.5,2):0):t>.62&&t<.95?(.95-t)*.25:0;
   if(bones.visible)for(const[m,k,p]of links){B[k].getWorldPosition(m.position);if(p){const a=B[p].getWorldPosition(new T.Vector3()),d=m.position.clone().sub(a),n=d.length()||.001;m.position.copy(a);m.scale.set(1,n,1);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.divideScalar(n))}}}
-const power=OWN?OWN.make(S):make(CH.id,S);
+const power=OWN?OWN.make(S,R):make(CH.id,S);
 // where the fist lands, measured once from the pose itself
 if(OWN){pose='power';apply(OWN.HIT+OWN.FREEZE*.5,true);HITP=new T.Vector3(0,-.42,0).applyMatrix4(B.fistR.matrixWorld);window.HITY=HITP.y;HITP.y=0;pose='picture'}
 const comp=new EffectComposer(R,new T.WebGLRenderTarget(4,4,{type:T.HalfFloatType,samples:4}));comp.addPass(new RenderPass(S,C));comp.addPass(new UnrealBloomPass(new T.Vector2(4,4),.07,.5,1.15));comp.addPass(new OutputPass());
