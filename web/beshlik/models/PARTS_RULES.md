@@ -64,3 +64,9 @@ Kit must follow the pictures: plain blue (8,52,178), shallow V collar, block num
 
 ## Review rule (user, 2026-12-24)
 Work part by part, but ALWAYS show the FULL character for review, beside the turnaround sheet (`art/turn/<id>.jpg`), colours included. Build from measured sheet pixels (`pro/ice_full.py`: 1 px = 0.01 unit), not by patching the old model. Target 99/100.
+
+## Method that worked best (Fire, 2026-12-24) — use for the next heroes
+1. `sheet_hull.py`: hair, arms, fists and legs are solids that fit the sheet's front AND side outline, then split into named parts.
+2. The face surface uses the hero's own side profile, never another hero's head.
+3. `view_material()` in `fire_hair.py`: the surface carries all four drawings and shows the one facing the camera. Always check in-between angles too.
+4. Open point: when rigged, the view choice must follow the bone (head, arm), not only the object.
