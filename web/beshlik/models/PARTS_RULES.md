@@ -8,3 +8,10 @@
 7. Skeleton first, moves on the skeleton, and a standard `.glb` export for other uses.
 8. Full detail first; the light version for the match comes later.
 9. No look-alikes of real brands (no three side bands on the boot: ours carries an eight-pointed girih star).
+
+## Learned while finishing Ice (use for the other nine)
+10. Limb parts hidden under cloth are cut away, so nothing can poke through when he moves.
+11. Thin open things (shirt, shorts, collar) and spiky hair are built by code (`kit.py`, `hair()`), not by the image-to-3D step. Solid things (head, hand, boot) come from it, then get cleaned and cut into pieces.
+12. The arm moves only the sleeve; the body side of the shirt stays with the chest. The shorts stop just above the shirt hem.
+13. Build one section at a time (`hero2.py <scratch> <id> limbs|kit|head|hair|boot`), then put it together (`hero2.py <scratch> <id>`).
+14. The GLB holds the skeleton and all moves (Neutral, Pose, Run, Kick, Power). `small.sh` squeezes it for the page without dropping triangles.

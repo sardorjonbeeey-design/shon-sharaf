@@ -139,4 +139,5 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/turn/<id>.jpg` — neutral A-pose sheets of all 10 characters (front, left, back, right, top): the reference for the rigged 3D models. `all.jpg` = overview.
 - `../web/beshlik/models/PARTS_RULES.md` — **rules for all characters**: every detail a separate object. `parts.py` + `body2.py` + `hero2.py` + `glb.py` build `<id>.glb`; `parts_build.sh` makes the page; `../web/beshlik/art/parts/` = clean picture per part.
 - `../web/beshlik/models/power_ice.js` — Ice **Glass Pitch** power (body moves, mirror floor, crystals, sound); preview `../web/beshlik/art/powers/glass_pitch_preview.mp4` (head, body and boots are stand-ins). Power list: `56_Game_Design/POWERS.md`.
+- `../web/beshlik/models/ice.glb` — **Ice v2, finished**: 53 separate pieces, 15 bones, 5 moves inside. Views `../web/beshlik/art/parts/ice_v2_views.jpg`, pieces `ice_v2_parts.jpg`. Built by `hero2.py` + `kit.py` + `boot.py`.
 - `../web/beshlik/models/crystal_look.js` — detailed ice look (fracture planes inside, cut edges, glints), used on the crystals and on Ice’s body.
