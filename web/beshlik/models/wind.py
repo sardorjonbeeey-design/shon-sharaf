@@ -36,7 +36,7 @@ body(P,{-1:openhand(-1,.1,.62),1:sfist(1,40)},mint,'wind',twist,cut=0)
 bp=lambda x,y,z:((x-480)/165,3.7+(405-y)/165,z); a=np.linspace(0,2*np.pi,40); col=V(.22,.80,.62)
 v,t,c=join([ribbon([(.47*np.sin(q),3.68+.05*np.cos(q),.05+.47*np.cos(q)) for q in np.linspace(0,2*np.pi,14)],[.15,.17,.15],col,(0,1,.35),.07,50),ribbon([bp(440,415,.35),bp(330,412,.2),bp(240,360,-.05),bp(170,290,-.2),bp(105,270,-.15),bp(80,235,0.),bp(100,206,.05),bp(155,200,.05)],[.16,.2,.19,.15,.1,.01],col*1.05,(0,1,0),.03,60),
  ribbon([bp(520,425,.42),bp(640,440,.4),bp(750,470,.2),bp(822,540,.0),bp(800,610,-.3),bp(700,680,-.8),bp(520,715,-1.05),bp(350,725,-.8),bp(290,680,-.4),bp(330,610,-.15),bp(420,590,.0)],[.13,.2,.25,.24,.2,.16,.12,.01],col,(0,.55,.85),.03,90)])
-P.append(('scarf','chest',Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w:None,'wind'))
+v=v*[1,1,1]-[0,.22,-.06]; P.append(('scarf','chest',Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w:None,'wind'))
 def ring(r,y,tl,a0,a1,w): return ribbon([(r*np.cos(q),y+tl*np.sin(q+.6),r*.75*np.sin(q)) for q in np.linspace(a0,a1,12)],[.01,w,w*1.1,.01],V(.25,.85,.7),(0,1,0),.01,50)
 v,t,c=join([ring(1.75,1.15,.22,2.2,5.6,.13),ring(1.95,1.45,-.25,-1.2,1.1,.12),ring(1.7,.5,.12,3.4,6.0,.1)]); P.append(('gusts','hips',Raw(v,t,c),(0,0,0),(1,1,1),.01,0,lambda t_,w:None,'veil'))
 # ---------- streams of air wound round arms and legs

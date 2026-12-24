@@ -18,13 +18,13 @@ function weigh(g,b){const cl=g.attributes.color;const p=g.attributes.position,n=
     I.set([id(c),id(a),0,0],i*4);W.set([1-w,w,0,0],i*4)}
   g.setAttribute('skinIndex',new T.BufferAttribute(I,4));g.setAttribute('skinWeight',new T.BufferAttribute(W,4));return g}
 export async function gunzip(b64){const z=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));return new Uint8Array(await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}
-export function unpack(u,skip){const dv=new DataView(u.buffer,u.byteOffset),hl=dv.getUint32(0,true),H=JSON.parse(new TextDecoder().decode(u.subarray(4,4+hl))),M={};let o=4+hl; const take=n=>u.subarray(o,o+=n);
+export function unpack(u,skip,thin){const dv=new DataView(u.buffer,u.byteOffset),hl=dv.getUint32(0,true),H=JSON.parse(new TextDecoder().decode(u.subarray(4,4+hl))),M={};let o=4+hl; const take=n=>u.subarray(o,o+=n);
   for(const h of H){const n=h.v,p=new Float32Array(n*3),no=new Int8Array(n*3),c=new Uint16Array(n*4),ix=new Uint32Array(h.i);
     for(let k=0;k<3;k++){const a=take(n),b=take(n);let x=0;for(let i=0;i<n;i++){x=(x+(a[i]|b[i]<<8))&65535;p[i*3+k]=h.lo[k]+x/65535*h.s}}
     for(let k=0;k<3;k++){const a=take(n);let x=0;for(let i=0;i<n;i++){x=(x+a[i])&255;no[i*3+k]=x<<24>>24}}
     for(let k=0;k<4;k++){const a=take(n);let x=0;for(let i=0;i<n;i++){x=(x+a[i])&255;c[i*4+k]=x*x/65025*65535}}
     const a=take(h.i),b=take(h.i),d=take(h.i);let mx=-1;for(let i=0;i<h.i;i++){const x=mx+1-(a[i]|b[i]<<8|d[i]<<16);ix[i]=x;if(x>mx)mx=x}
-    const off=skip&&skip(h.b);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(no,3,true));g.setAttribute('color',new T.BufferAttribute(c,4,true));g.setIndex(new T.BufferAttribute(ix,1));if(off)(off[h.m]??=[]).push(g);else (M[h.m]??=[]).push(weigh(g,h.b))}
+    const tn=thin&&thin(h.b);if(tn)for(let i=0;i<n;i++)for(const k of[0,2])p[i*3+k]=J[h.b].pos[k]+(p[i*3+k]-J[h.b].pos[k])*tn;if(thin&&h.b==='chest')for(let i=0;i<n;i++)if(Math.abs(p[i*3])<.42&&p[i*3+1]>4.02){const y=p[i*3+1];p[i*3+1]=4.02+(y-4.02)*.45;p[i*3+2]-=.3*Math.min(1,(y-4.02)*2.5)}const off=skip&&skip(h.b);const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(p,3));g.setAttribute('normal',new T.BufferAttribute(no,3,true));g.setAttribute('color',new T.BufferAttribute(c,4,true));g.setIndex(new T.BufferAttribute(ix,1));if(off)(off[h.m]??=[]).push(g);else (M[h.m]??=[]).push(weigh(g,h.b))}
   return M}
 const s=Math.sin,PI=Math.PI; export const POSES={
  stand:t=>({chest:[.03+.02*s(t*1.8),0,0],head:[-.02,.15*s(t*.6),0],armR:[.16+.03*s(t*1.8),0,-.08],armL:[.16+.03*s(t*1.8),0,.08],foreR:[-.3,0,.08],foreL:[-.3,0,-.08],legR:[-.08,-.16,-.05],legL:[-.08,.16,.05],shinR:[.12,0,0],shinL:[.12,0,0],bootR:[-.07,0,.05],bootL:[-.07,0,-.05]}),
