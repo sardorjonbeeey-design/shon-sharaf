@@ -54,7 +54,7 @@ Game UI: **English + Russian** only for now. Instagram content stays Uzbek. All 
 | 1 | Ice | Лёд |
 | 2 | Fire | Огонь |
 | 3 | Stone | Камень |
-| 4 | Lightning | Молния |
+| 4 | Thunder | Гром |
 | 5 | Water | Вода |
 | 6 | Wind | Ветер |
 | 7 | Sand | Песок |

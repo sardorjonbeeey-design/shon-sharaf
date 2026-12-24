@@ -41,3 +41,6 @@
 30. Fire and other warm effects use normal blending. Added light turns orange into pink on the blue pitch.
 31. **Boot and ball are always connected (`touch.js`).** The ball never moves on its own timer: where it lies, is lifted, let go and struck is measured from the real path of the boot tip. Check with the gap between boot and ball at the touch (0 to .05).
 32. Show the touch: Kick and shooting powers use a directed camera (`cam`, `kickCam`) from the kicking side, then return to the user's view.
+33. **Thunder / Гром** is the name shown to people; files and ids stay `lightning`.
+34. Electricity (`bolts.js`): break a line again and again in the middle (`jag`), never an even zigzag. Afterimages (`ghost`) share the hero's parts with about 12% of the triangles; only the real one has a shadow and the ball.
+35. A cloud needs lobes of very different sizes; equal balls look like grapes.

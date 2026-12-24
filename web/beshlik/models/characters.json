@@ -174,15 +174,15 @@
   "backR": 1.0
  },
  "lightning": {
-  "title": "Lightning",
-  "ru": "Молния",
+  "title": "Thunder",
+  "ru": "Гром",
   "skin": "cloud",
   "rough": 0.6,
   "power": [
-   "Storm",
-   "Гроза"
+   "Three Places",
+   "Три места"
   ],
-  "about": "The Lightning footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and storm moves.",
+  "about": "The Thunder footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and Three Places.",
   "zoom": 0.8,
   "pose": "wide",
   "floor": "#142a72",

@@ -60,12 +60,12 @@ window.CARDS={
   "art": "04_chaqmoq",
   "num": 11,
   "en": [
-   "LIGHTNING",
+   "THUNDER",
    "Three Places",
    "Rivals see three of him,<br>only one has the ball"
   ],
   "ru": [
-   "МОЛНИЯ",
+   "ГРОМ",
    "Три места",
    "Соперники видят троих,<br>но мяч только у одного"
   ],

@@ -14,9 +14,41 @@ def cells(p,size,seed=1,stretch=(1,.62,1),wob=.30):
     g=np.random.default_rng(seed); w=warp(p*np.array(stretch),2.2/size*.35,wob*size*2); lo,hi=np.array([-3.2,-.8,-3.2]),np.array([3.2,8.,3.2]); n=np.ceil((hi-lo)/size).astype(int); G3=np.stack(np.meshgrid(*[np.arange(k) for k in n],indexing='ij'),-1).reshape(-1,3); P=lo+(G3+g.uniform(.08,.92,G3.shape))*size; d,k=cKDTree(P).query(w,k=2,workers=2); return g.random(len(P))[k[:,0]],1-np.clip((d[:,1]-d[:,0])/(size*.5),0,1)
 def fire(p,q,L,seed=1,deep=0.):
     u=nz(p-HC); hr=np.where(p[:,1]>4.15,np.maximum(st(5.22,5.62,p[:,1]+.10*np.abs(p[:,0])+.25*(fbm(p,3.)-.5)),st(.62,.85,np.abs(p[:,0]))*st(.4,.0,p[:,2])),0); a,e=cells(p,.25,5); t=.36+.22*a+.55*(fbm(p,2.6)-.5)+.30*e**2.-.40*hr-deep; c=lerp(np.clip(t,0,1),[(0,(200,34,0)),(.25,(232,70,0)),(.5,(252,116,0)),(.75,(255,152,8)),(1,(255,186,28))]); return mix(c,(255,216,70),.30*np.clip((e-.84)/.16,0,1)**1.3)
+def zigzag(g,a,h,da,dh,n,br=.45,w=1.):
+    """one branching bolt in a flat plane: pieces (x0,y0,x1,y1,width)"""
+    L=[]; 
+    for i in range(n):
+        q=(a+da*g.uniform(.4,1.)*(1 if i%2 else -1)+g.uniform(-.3,.3)*da,h+dh*g.uniform(.6,1.4)); L.append((a,h,*q,w*(1-.6*i/n)))
+        if g.random()<br and i<n-1:
+            b=q; sg=g.choice([-1,1])
+            for m in range(int(g.integers(1,4))): c=(b[0]+sg*da*g.uniform(.3,1.1)*(1 if m%2==0 else -.4),b[1]+dh*g.uniform(.4,.9)); L.append((*b,*c,w*.55*(1-.25*m))); b=c
+        a,h=q
+    return L
+def seg_d(X,L,wrap=0.):
+    """distance to the bolt, already divided by its width"""
+    d=np.full(len(X),9.)
+    for x0,y0,x1,y1,w in L:
+        A=np.array([x0,y0]); e=np.array([x1,y1])-A; r=X-A
+        if wrap: r=r.copy(); r[:,0]=(r[:,0]+wrap/2)%wrap-wrap/2
+        t=np.clip(r@e/(e@e),0,1); d=np.minimum(d,np.linalg.norm(r-t[:,None]*e,axis=1)/w)
+    return d
+def bolts_on(p):
+    """0..1 lightning drawn round the forearm and the shin; 1 = bright core, soft light beside it"""
+    q=p.copy(); q[:,0]=-np.abs(p[:,0]); d=np.full(len(p),9.)
+    for a,b,rad,sd,lo,hi in((R['elb'],R['wri'],.27,4,-.42,.86),(R['knee'],R['ank'],.30,9,-.22,.92)):
+        ax=nz(b-a); l=np.linalg.norm(b-a); x=nz(np.cross(ax,[0,0,1.])); z=np.cross(x,ax); r=q-a; h=r@ax; an=np.arctan2(r@z,r@x)*rad; ok=(h>lo*l-.1)&(h<hi*l+.1)&(np.linalg.norm(r-h[:,None]*ax,axis=1)<.62)
+        g=np.random.default_rng(sd); W_=2*np.pi*rad; L=[]
+        for k in range(4): L+=zigzag(g,W_*(k+.3)/4,lo*l+.03*k,.11,(hi-lo)*l/7,7,.55)
+        if ok.any(): d[ok]=np.minimum(d[ok],seg_d(np.stack([an[ok],h[ok]],1),L,W_))
+    return d
+def bolts_head(p):
+    """thin bolts that run down the cloud from the two big ones"""
+    u=nz(p-HC); X=np.stack([np.arctan2(np.abs(u[:,0]),u[:,2]+1e-9),np.arcsin(np.clip(u[:,1],-1,1))],1); g=np.random.default_rng(21); L=[]
+    for a,n,s_ in((.98,4,.75),(1.55,6,.8),(2.35,5,.7)): L+=zigzag(g,a,.72,.10,-.17,n,.6,s_)
+    return seg_d(X,L)
 def lightning(p,q,L,seed=1,deep=0.):
-    t=.5+1.1*(fbm(p,2.4,seed)-.5)+.12*(noise(p,16)-.5)-deep; c=lerp(np.clip(t,0,1),[(0,(44,24,92)),(.5,(74,46,142)),(1,(116,84,190))]); 
-    k=ridge(warp(p,5,.12),1.15,11,.0075)*st(3.5,3.3,p[:,1]); gl=ridge(warp(p,5,.12),1.15,11,.035)*st(3.5,3.3,p[:,1]); return mix(mix(c,(214,120,30),.45*gl),(255,222,40),np.clip(k*2,0,1))
+    t=.5+.95*(fbm(p,2.4,seed)-.5)+.40*(fbm(p,7.,seed+3)-.5)+.10*(noise(p,18)-.5)-deep; c=lerp(np.clip(t,0,1),[(0,(38,28,102)),(.45,(66,55,152)),(1,(106,95,198))])
+    d=np.where(p[:,1]<4.05,bolts_on(p),bolts_head(p) if deep==-.001 else 9.) ; return mix(mix(c,(226,140,40),.55*np.exp(-(d/.030)**1.3)),(255,226,52),st(.016,.009,d))
 def water(p,q,L,seed=1,deep=0.):
     w=warp(p*[1,.55,1],1.8,.6); t=.46+1.0*(fbm(w,1.9,seed)-.5)-deep; c=lerp(np.clip(t,0,1),[(0,(0,110,226)),(.45,(6,160,246)),(1,(66,208,255))]); return mix(c,(190,244,255),.6*ridge(w,2.6,5,.022)+.22*ridge(w,2.6,5,.09))
 def wind(p,q,L,seed=1,deep=0.):
@@ -31,7 +63,7 @@ def tree(p,q,L,seed=1,deep=0.):
 G_=dict
 SKINS=dict(
  fire=G_(num='7',fn=fire,mouth='beam',iris=[(176,46,0),(255,176,20)],brow=(.030,.012,.008),line=(.10,.018,.004),pupil=(.045,.008,.002),glint=(1.,.86,.55),rim=(1.,.62,.10),shade=(236,214,204),rough=.8,glow=.60,wave=1),
- lightning=G_(num='11',fn=lightning,iris=[(226,140,0),(255,232,40)],brow=(.020,.010,.05),line=(.022,.010,.06),pupil=(.03,.012,.05),glint=(1,1,.8),rim=(.11,.055,.32),shade=(206,204,232),rough=.85,glow=.12,mouth='open'),
+ lightning=G_(num='11',fn=lightning,iris=[(244,176,0),(255,240,40)],brow=(.020,.010,.05),line=(.022,.010,.06),pupil=(.03,.012,.05),glint=(1,1,.8),rim=(.11,.055,.32),shade=(206,204,232),rough=.85,glow=.12,mouth='open'),
  water=G_(num='8',fn=water,iris=[(0,84,190),(40,200,255)],brow=(.006,.035,.20),line=(.004,.07,.34),pupil=(.004,.025,.15),glint=(.8,.97,1.),rim=(.36,.84,1.),shade=(176,222,250),rough=.10,glow=.30,wave=1),
  wind=G_(num='9',fn=wind,iris=[(0,120,70),(70,226,150)],brow=(.02,.20,.20),line=(.012,.10,.11),pupil=(.004,.05,.035),glint=(.9,1,.95),rim=(.30,.80,.70),shade=(186,234,228),rough=.6,glow=.12,mouth='smile',wink=1,wave=1),
  sand=G_(num='6',fn=sand,iris=[(190,84,0),(255,190,30)],brow=(.10,.040,.010),line=(.14,.055,.012),pupil=(.06,.02,.004),glint=(1,.95,.8),rim=(.80,.47,.13),shade=(236,220,200),rough=.95,glow=.10),
@@ -161,16 +193,20 @@ def hair_water(S,G,add):
     for x,y,z,s in((.10,6.42,.22,.24),(.42,6.40,.16,.27),(.74,6.18,.10,.25),(.98,5.90,.02,.22),(1.12,5.60,-.10,.18),(-.22,6.46,.16,.19),(.30,6.44,-.22,.25),(.68,6.20,-.34,.26),(1.0,5.84,-.42,.23),(.12,6.34,-.60,.22),(.52,6.12,-.76,.24),(.86,5.72,-.80,.20),(-.30,6.36,-.40,.18),(1.16,5.36,-.40,.15),(.62,5.70,-1.05,.18),(.20,6.02,-1.0,.17)):
         for _ in range(7): C.append(np.array([x,y,z])+g.normal(size=3)*[.15,.10,.15]); r.append(s*g.uniform(.35,.85))
     m=blob(C,r,.030,.026); m.smooth(2); u=unwrap(m); im=paint(u,1024,lambda p,n,z:mix(np.tile([232,246,255.],(len(p),1)),(120,206,255),np.clip(.9*(.55-fbm(p,5.))+.35*np.clip(-n[:,1],0,1),0,1))); add('Foam',u,G.material('Foam',tex=G.image(im),rough=.55,glow=.25),one(u,'head'),u.uv)
-def plate_bolt(P,z0,th):
-    """zigzag bolt with bevelled edges"""
+def bolt(sg):
+    """big cut-crystal bolt; stands at 45 degrees so it reads as a bolt from the front and from the side"""
     from hero2 import plate
-    q=plate(np.array(P),lambda x,y:np.zeros_like(x)+z0,th,.05,.014); a=q.v.copy(); n=len(a)//2; a[:n,2]=z0+(a[:n,2]-z0); a[n:,2]=2*z0-a[:n,2]; q=M(a,q.f); q.f=q.f if q.tm().volume>0 else q.f[:,::-1]; return q
+    P=np.array([(1.056,6.75),(.83,6.31),(1.13,6.16),(.80,5.72),(.88,5.50),(.40,5.70),(.61,6.10),(.386,6.25)]); P=(np.c_[P[:,0]/.707,P[:,1]]-[.85,5.5])*1.16+[.80,5.60]; q=plate(P,lambda x,y:np.zeros_like(x),.02,.02,.013); n=len(q.v)//2; e=np.clip(-poly(q.v[:n,:2],P),0,1); h=.022+np.minimum(e*.95,.105); v=q.v.copy(); v[:n,2]=h; v[n:,2]=-h; u,y,t=v.T
+    m=M(np.stack([u*.707+t*.707,y,.66-u*.707+t*.707],1),q.f); m.f=m.f if m.tm().volume>0 else m.f[:,::-1]; m=m if sg>0 else mirror(m); return m
 def hair_lightning(S,G,add):
-    g=np.random.default_rng(2); C=[];r=[]
-    fc=lambda x,y,z:(z>.10 and y<.42 and abs(x)<.74) or y<-.86
-    for d in roots(64,fc): s=g.uniform(.27,.42)*(1-.12*(d[1]<-.4)); c=onskull(S,d)*1.+d*(.02+.10*g.random())+[0,.02,-.06]; e=np.hypot(c[0]/(.70+s*.80),(c[1]-4.86)/(.66+s*.80)) if c[2]>-.05 else 9; C.append(c); r.append(s if e>1 else .001)
-    C,r=zip(*[q for q in zip(C,r) if q[1]>.01]); m=blob(C,r,.035,.034); m.smooth(1); u=unwrap(m); u.ao=hollow(m,.10)[u.src]; u.aoc=(.55,.60,.42); im=paint(u,2048,lambda p,n,z:mix(lightning(p,None,None,4,.0),(150,116,220),.35*np.clip(n[:,1],0,1)**1.5)); add('Cloud',u,G.material('Cloud',tex=G.image(im),rough=.95,glow=.10),one(u,'head'),u.uv)
-    B0=[(0,0),(.17,.30),(.02,.33),(.24,.66),(.11,.69),(.52,1.22),(.44,.84),(.56,.82),(.36,.47),(.50,.43),(.20,-.04)]; bm=G.material('Bolt',(1.,.70,.01),.35,glow=.75); q=plate_bolt([(x*1.35+.36,y*1.05+5.92) for x,y in B0],-.02,.075); [add('Bolt_'+s,k,bm,one(k,'head')) for s,k in(('L',q),('R',mirror(q)))]
+    B=[(0,5.80,.06,.41),(0,5.47,.23,.27),(.38,5.90,-.50,.32),(.28,5.55,.18,.24),(.60,5.50,.05,.34),(.96,5.46,-.22,.33),(1.12,5.12,-.20,.25),(.80,5.24,-.55,.47),(.90,5.02,-.02,.23),(1.00,4.80,-.22,.31),(.78,4.60,-.12,.20),(.68,4.42,-.30,.24),(.55,5.80,-.66,.36),(0,5.90,-.55,.40),(.42,5.42,-1.00,.36),(0,5.55,-1.08,.34),(.42,4.92,-.96,.40),(0,5.02,-1.10,.36),(.68,5.02,-.80,.38),(.34,4.58,-.72,.32),(0,4.56,-.82,.30),(.84,5.18,-.62,.36)]
+    C=[];r=[]
+    for x,y,z,a in B:
+        for sg in((1,-1) if x else (1,)): C.append((x*sg,y,z)); r.append(a)
+    m=blob(C,r,.026,.024); m.v=m.v+m.n*(.020*(fbm(m.v,4.2)-.5)+.016*(fbm(m.v,10.)-.5))[:,None]; m.smooth(1); u=unwrap(m); u.ao=hollow(m,.10)[u.src]; u.aoc=(.46,.42,.66)
+    im=paint(u,2048,lambda p,n,z:mix(lightning(p,None,None,4,-.001),(150,128,226),.28*np.clip(n[:,1],0,1)**1.5)); add('Cloud',u,G.material('Cloud',tex=G.image(im),rough=.95,glow=.12),one(u,'head'),u.uv)
+    bm=G.material('Bolt',(1.,.76,.004),.24,glow=.40)
+    for s_,sg in(('L',1),('R',-1)): q=bolt(sg); add('Bolt_'+s_,q,bm,one(q,'head'))
 def hair_sand(S,G,add):
     g=np.random.default_rng(8); L=[]; cc=np.array([0,5.52,-.20]); rr=np.array([1.13,.98,1.16])
     def fn(t,e,x,k): q=sp(t*6,x,k,3,1.); s=.62-.42*e**2+.4*(fbm(q,1.6)-.5)+.35*(noise(q,14)-.5); return mix(lerp(np.clip(s,0,1),[(0,(182,116,32)),(.5,(238,180,78)),(1,(255,224,142))]),(150,88,18),.5*ridge(q*[.3,1.6,1],1.4,3,.03))
