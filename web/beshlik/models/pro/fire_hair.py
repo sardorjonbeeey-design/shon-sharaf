@@ -6,7 +6,9 @@ def part(name,V,N,C,T,W4,Np):
     if len(T)<8: return
     u,Q=np.unique(T,return_inverse=True); Q=Q.reshape(-1,3); me=bpy.data.meshes.new(name); me.from_pydata((V[u]*U).tolist(),[],Q.tolist()); me.update(); me.materials.append(MT['views']); me.shade_smooth()
     for k,ty,dom,z in(('tone','FLOAT','FACE',np.full(len(Q),.3)),('warm','FLOAT','POINT',np.zeros(len(u)))): me.attributes.new(k,ty,dom).data.foreach_set('value',z.astype('f4'))
-    [me.attributes.new(f'view{k}','FLOAT_COLOR','POINT').data.foreach_set('color',np.c_[c[u],np.ones(len(u))].astype('f4').ravel()) for k,c in enumerate(W4)]; me.attributes.new('wn','FLOAT_VECTOR','POINT').data.foreach_set('vector',Np[u].astype('f4').ravel()); me.attributes.new('custom_normal','FLOAT_VECTOR','POINT').data.foreach_set('vector',N[u].astype('f4').ravel()); o=bpy.data.objects.new(name,me); col.objects.link(o); return o
+    [me.attributes.new(f'view{k}','FLOAT_COLOR','POINT').data.foreach_set('color',np.c_[c[u],np.ones(len(u))].astype('f4').ravel()) for k,c in enumerate(W4)]; me.attributes.new('wn','FLOAT_VECTOR','POINT').data.foreach_set('vector',Np[u].astype('f4').ravel()); me.attributes.new('custom_normal','FLOAT_VECTOR','POINT').data.foreach_set('vector',N[u].astype('f4').ravel()); [me.attributes.new(f'bw{j}','FLOAT','POINT').data.foreach_set('value',np.full(len(u),float(j==0),'f4')) for j in(0,1,2)]; o=bpy.data.objects.new(name,me); col.objects.link(o)
+    for j in(0,1,2): o[f'ax{j}']=[1.,0.,0.]; o[f'ay{j}']=[0.,1.,0.]
+    return o
 def colour(V,N,pw,Xb=None):
     c=SHEET(V[:,0],V[:,1]+FY,GR-V[:,2],N,0.,pw,Xb)**1.08*.86; c[:,0]=np.maximum(c[:,0],.66); c[:,1]=np.minimum(c[:,1],.74*c[:,0]); c[:,2]=np.minimum(c[:,2],.10); return c
 lin_=lambda c:np.where(c<=.04045,c/12.92,((c+.055)/1.055)**2.4)
@@ -15,7 +17,15 @@ def four(V,Xb=None):
     for c in SHEET.four(V[:,0],V[:,1]+FY,GR-V[:,2],Xb): c=lin_(c)**1.08*.86; c[:,0]=np.maximum(c[:,0],.66); c[:,1]=np.minimum(c[:,1],.74*c[:,0]); c[:,2]=np.minimum(c[:,2],.10); R.append(c)
     return R
 def view_material(): # shows, for every point, the drawing that faces both the surface and the camera
-    m,n,l,I=mat('Painted_4_Views'); A_=lambda k,o:(lambda a:(setattr(a,'attribute_name',k),a.outputs[o])[1])(n.new('ShaderNodeAttribute')); g=n.new('ShaderNodeNewGeometry'); sv=n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Incoming'],sv.inputs[0]); sn=n.new('ShaderNodeSeparateXYZ'); l.new(A_('wn','Vector'),sn.inputs[0]); tot=None; acc=None
+    m,n,l,I=mat('Painted_4_Views'); A_=lambda k,o:(lambda a:(setattr(a,'attribute_name',k),a.outputs[o])[1])(n.new('ShaderNodeAttribute')); g=n.new('ShaderNodeNewGeometry')
+    def O_(k): a=n.new('ShaderNodeAttribute'); a.attribute_type='OBJECT'; a.attribute_name=k; return a.outputs['Vector']
+    def ax_(k): # hero's own axis after the bones moved it (set by ice_rig.follow), blended across the elbow / knee / wrist
+        t=None
+        for j in(0,1,2):
+            q=n.new('ShaderNodeVectorMath'); q.operation='DOT_PRODUCT'; l.new(g.outputs['Incoming'],q.inputs[0]); l.new(O_(f'{k}{j}'),q.inputs[1]); w=M_(n,l,'MULTIPLY',q.outputs['Value'],A_(f'bw{j}','Fac')); t=w if t is None else M_(n,l,'ADD',t,w)
+        return t
+    class sv: outputs=[ax_('ax'),ax_('ay')]
+    sn=n.new('ShaderNodeSeparateXYZ'); l.new(A_('wn','Vector'),sn.inputs[0]); tot=None; acc=None
     for k,(ax,sg) in enumerate(((1,-1),(0,1),(1,1),(0,-1))):
         a=M_(n,l,'ADD',M_(n,l,'MAXIMUM',M_(n,l,'MULTIPLY',sv.outputs[ax],sg),0.),.04); b=M_(n,l,'ADD',M_(n,l,'MAXIMUM',M_(n,l,'MULTIPLY',sn.outputs[ax],sg),0.),.12); w=M_(n,l,'MULTIPLY',M_(n,l,'POWER',a,4.),M_(n,l,'POWER',b,2.)); v=n.new('ShaderNodeVectorMath'); v.operation='SCALE'; l.new(A_(f'view{k}','Color'),v.inputs[0]); l.new(w,v.inputs['Scale'])
         if acc is None: acc,tot=v.outputs[0],w
