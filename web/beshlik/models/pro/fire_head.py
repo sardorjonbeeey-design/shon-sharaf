@@ -1,16 +1,6 @@
-# Fire's head: ONE continuous surface measured from the sheet (front widths, side profile), then split into Head (face) and Hair_Mass
+# Fire's face surface measured from the sheet: front widths, side profile, depth of the cheeks
 nd_=sheet_paint.nd; FY=CY-6 # the side view of this sheet stands 6 px further left than Ice's
 MS=np.array([(150,5,486,504),(160,14,458,508),(180,32,424,530),(200,51,407,546),(220,65,395,557),(240,75,389,564),(260,83,384.5,566),(280,87,382.5,564),(300,87,384,558),(318,86,388.5,550),(330,83,394,542),(345,78,395.5,532),(355,73,397.5,524),(365,64,402,514),(373,52,407,505),(379,34,412,480),(383,12,418,448)],'f8'); NP,NT=300,640
 fp_=PchipInterpolator(MS[:,0],MS[:,1:]); fp=lambda p:fp_(np.clip(p,150,383)); Gs=PchipInterpolator([0,.05,.17,.35,.56,.71,.80,.92,.98,1.],[0,.022,.115,.27,.44,.58,.675,.82,.92,1.]); sm_=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1))
 def face_y(x,py,off=0.):
     x=np.asarray(x,'f8')-CX; py=np.asarray(py,'f8'); q=fp(py); s=np.clip(np.abs(x)/q[...,0],0,1); mid=(q[...,1]+q[...,2])/2; g=(1-np.sqrt(1-s*s)); k=sm_((py-236)/44); g=g*(1-k)+Gs(np.clip(np.sqrt(s*s+.0081)-.09*(1-s),0,1))*k; return q[...,1]+(mid-q[...,1])*g-FY-off-5.2*np.exp(-(x/9.)**2-((py-341.)/6.)**2)
-pp=np.linspace(150,383,NP); q=fp(pp); th=np.linspace(0,2*np.pi,NT,endpoint=False); C_,S_=np.cos(th),np.sin(th); X=q[:,:1]*np.sign(C_)*np.abs(C_)**.92; mid=(q[:,1]+q[:,2])/2; yb=mid[:,None]-FY+(q[:,2]-mid)[:,None]*np.abs(S_)**.92; v=np.stack([X,np.where(S_<0,face_y(X+CX,np.repeat(pp[:,None],NT,1)),yb),np.repeat((GR-pp)[:,None],NT,1)],-1); i=np.arange(NP*NT).reshape(NP,NT); j=np.roll(i,-1,1)
-def nrm(v): a=np.roll(v,-1,1)-np.roll(v,1,1); b=np.gradient(v,axis=0); n=np.cross(a,b); n/=np.linalg.norm(n,axis=-1,keepdims=True)+1e-9; return n*np.sign((n*(v-v.mean((0,1)))).sum(-1,keepdims=True)+1e-9)
-n=nrm(v); n=nd_.gaussian_filter(n,(1.5,2.5,0),mode=('nearest','wrap','nearest')); n/=np.linalg.norm(n,axis=-1,keepdims=True); c=SHEET(v[...,0].ravel(),v[...,1].ravel()+FY,GR-v[...,2].ravel(),n.reshape(-1,3),pw=6).reshape(NP,NT,3); g=nd_.gaussian_filter(c[...,1],(1.8,2.4),mode=('nearest','wrap')); r_=np.clip((g-.13)/.42,0,1); r_=r_*r_*(3-2*r_); fade=np.clip((pp-150)/14,0,1)*np.clip((383-pp)/14,0,1); fc=sm_((pp-246)/30)[:,None]*sm_((86-np.abs(v[...,0]))/16)*(S_<0); v2=v+n*(6.5*r_*fade[:,None]*(1-fc))[...,None]; n2=nrm(v2); FN=n.reshape(-1,3)
-quads=np.stack([i[:-1],j[:-1],j[1:],i[1:]],-1); isf=((pp[:-1,None]>262)&(np.abs(v[:-1,:,0])<76)&(S_<0)); V2=v2.reshape(-1,3); N2=n2.reshape(-1,3)
-def shell(name,Q,mt,caps=()):
-    u=np.unique(Q); mp=np.full(len(V2),-1); mp[u]=np.arange(len(u)); me=bpy.data.meshes.new(name); me.from_pydata((V2[u]*U).tolist(),[],mp[Q].tolist()+[mp[np.array(k)].tolist() for k in caps]); me.update(); o=bpy.data.objects.new(name,me); col.objects.link(o); me.materials.append(MT[mt]); me.shade_smooth(); me.attributes.new('tone','FLOAT','FACE').data.foreach_set('value',np.full(len(me.polygons),.3,'f4'))
-    f=me.polygons[len(Q)//2]; s=float(np.dot(np.array(f.normal),N2[u][list(f.vertices)[0]])); 
-    if s<0: me.flip_normals()
-    me.attributes.new('custom_normal','FLOAT_VECTOR','POINT').data.foreach_set('vector',N2[u].astype('f4').ravel()); return paint(o,FN[u],pw=6,dy=FY-CY)
-head=shell('Head',quads[isf],'head'); shell('Hair_Mass',quads[~isf],'hair',(i[0],i[-1]))

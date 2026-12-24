@@ -230,12 +230,12 @@ if ICE:
     pair('Ear',(97,517,309),(76,484,352),16,40,th=.5); pair('Crystal_Ear',(112,540,318),(72,472,342),17,19,th=.42,bend=-.03,pe=1.5); pair('Crystal_Back_Ear',(110,598,318),(52,524,346),24,20,th=.42,bend=-.02,pe=1.5); pair('Crystal_Low_Side',(90,558,333),(58,494,350),21,21,th=.45,bend=-.02,pe=1.5); pair('Crystal_Low_Back',(51,592,289),(5,540,362),32,22,th=.6,bend=.06,pe=1.8,rk=.15)
     pair('Crystal_Neck',(83,564,357),(44,502,364),19,23,th=.42,bend=-.03,pe=1.5); pair('Crystal_Neck_Side',(57,527,373),(36,480,369),14,24,th=.42,bend=-.02,pe=1.5); pair('Crystal_Neck_Back',(47,574,361),(4,526,379),19,25,th=.5,rk=.2)
     pair('Crystal_Fill_Front',(38,470,178),(12,402,284),19,30); pair('Crystal_Fill_Back',(100,606,240),(40,540,310),22,33); pair('Crystal_Fill_Low',(102,566,298),(66,490,336),18,34)
-if FIRE: exec(compile(open(HERE+'/fire_hair.py').read(),'fire_hair.py','exec'))
 # ---------- neck, arms, legs
 (cutloft if ICE else smoothloft)('Neck',[((161.5,374),(213.5,374),454,498),((161.5,408),(213.5,408),453,499)],'skin',14,3)
 ARM=[((92,446),(120,474),463,506),((82,458),(116,482),464,507),((72,472),(109,492),462,507),((61.5,486),(106,502),459,508),((54,500),(102,515),460,508),((48,514),(92,525),461,505),((47,524),(82,534),463,500),((53,531),(77,538),468,494)]
 LEG=[((114,596),(176,596),446,510),((115,625),(170,632),447,508),((114,640),(165,641),451,507),((116.5,650),(159,656),455,508),((110,661),(157.5,664),461,512),((103,677),(159,679),463,522),((101.5,690),(160,692),464,523.5),((102.5,706),(155.5,706),468,522),((103,721),(148.5,721),471,521),((104,736),(144.5,741),474,520),((106,758),(142,758),476,519)]
-for nm,s_ in(('Arm',ARM),('Leg',LEG)): mirror(lambda sd,N:(cutloft if ICE else smoothloft)(f'{nm}_{N}',s_,'skin',17 if nm=='Arm' else 19,7 if nm=='Arm' else 11,sd))
+for nm,s_ in(('Arm',ARM),('Leg',LEG)) if ICE else(): mirror(lambda sd,N:(cutloft if ICE else smoothloft)(f'{nm}_{N}',s_,'skin',17 if nm=='Arm' else 19,7 if nm=='Arm' else 11,sd))
+if FIRE: exec(compile(open(HERE+'/fire_hair.py').read(),'fire_hair.py','exec'))
 # ---------- shirt
 def dense(o,vox,it): add(o,'REMESH',mode='VOXEL',voxel_size=vox); q=add(o,'SMOOTH'); q.iterations=it; q.factor=.5; apply(o); o.data.shade_smooth(); return o
 def join(os_,name): bpy.ops.object.select_all(action='DESELECT'); [o.select_set(True) for o in os_]; bpy.context.view_layer.objects.active=os_[0]; bpy.ops.object.join(); o=bpy.context.object; o.name=name; return o
@@ -289,7 +289,7 @@ def hand(sd,N): # a closed fist: solid palm, four folded fingers side by side, t
     sweep((f'Thumb_{N}',(0,1.,.15)),[(76,532,464),(79.5,545,453),(77,556,446),(66,565,443),(51,566.5,443.5),(43,564,445)],[9.5,11.2,10,8.8,9.4,7.8],[8,8.8,7.8,6.8,7.0,5.8],box=.75,end=.14,n=9,seed=81)
     # the thumb nail and the crease lines that separate the joints
     for k,(x,p) in enumerate(((66,565),)): pass
-mirror(hand)
+if ICE: mirror(hand)
 # ---------- hands and boots: the sculpted parts, fitted to the measured boxes
 def take(names,box,rot=0.,mt=None):
     with bpy.data.libraries.load('/dev/null') if False else open('/dev/null') as _: pass
@@ -323,8 +323,7 @@ for o in col.objects:
 def contour(o,t): 
     o.data.materials.append(MT['contour']); q=add(o,'SOLIDIFY',thickness=t,offset=1,use_flip_normals=True,use_rim=False,material_offset=len(o.data.materials)-1); return q
 for o in list(col.objects):
-    if FIRE and o.name in('Head','Hair_Mass'): pass
-    elif FIRE and o.name.startswith(('Finger','Thumb')): contour(o,.007)
+    if FIRE: pass
     elif o.name.startswith('Flame'): pass
     elif o.name.startswith(('Crystal','Ear')): contour(o,.0165)
     elif o.type=='MESH' and o.name.split('_')[0] in('Arm','Leg','Palm','Head','Finger','Thumb','Neck'): contour(o,.0095)
