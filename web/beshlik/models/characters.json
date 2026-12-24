@@ -537,10 +537,10 @@
   "skin": "shade",
   "rough": 0.6,
   "power": [
-   "Vanish",
-   "Исчезновение"
+   "Swap",
+   "Подмена"
   ],
-  "about": "The Shadow footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and vanish moves.",
+  "about": "The Shadow footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and Swap moves.",
   "zoom": 0.86,
   "floor": "#142a72",
   "ring": [

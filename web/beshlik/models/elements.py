@@ -62,12 +62,12 @@ def tree(p,q,L,seed=1,deep=0.):
     w=warp(p,3.,.10); r=w*[1,.22,1]; t=.5+.95*(fbm(r,4.2,seed)-.5)+.25*(noise(w*[1,.3,1],22)-.5)-deep; c=lerp(np.clip(t,0,1),[(0,(122,76,38)),(.5,(178,118,66)),(1,(220,164,102))]); return mix(c,(84,46,20),.7*ridge(r,3.6,3,.016))
 G_=dict
 SKINS=dict(
- fire=G_(num='7',fn=fire,mouth='beam',iris=[(176,46,0),(255,176,20)],brow=(.030,.012,.008),line=(.10,.018,.004),pupil=(.045,.008,.002),glint=(1.,.86,.55),rim=(1.,.62,.10),shade=(236,214,204),rough=.8,glow=.60,wave=1),
+ fire=G_(num='7',fn=fire,mouth='beam',iris=[(176,46,0),(255,176,20)],brow=(.030,.012,.008),line=(.10,.018,.004),pupil=(.045,.008,.002),glint=(1.,.86,.55),rim=(1.,.62,.10),shade=(236,214,204),rough=.8,glow=.60,wave=1,headk=(1.15,.07),fist=1.18,eye=(.322,.134,.180)),
  lightning=G_(num='11',fn=lightning,iris=[(244,176,0),(255,240,40)],brow=(.020,.010,.05),line=(.022,.010,.06),pupil=(.03,.012,.05),glint=(1,1,.8),rim=(.11,.055,.32),shade=(206,204,232),rough=.85,glow=.12,mouth='open',headk=(1.15,.07),fist=1.30,eye=(.300,.140,.186)),
  water=G_(num='8',fn=water,iris=[(0,84,190),(40,200,255)],brow=(.006,.035,.20),line=(.004,.07,.34),pupil=(.004,.025,.15),glint=(.8,.97,1.),rim=(.36,.84,1.),shade=(176,222,250),rough=.10,glow=.30,wave=1),
  wind=G_(num='9',fn=wind,iris=[(0,120,70),(70,226,150)],brow=(.02,.20,.20),line=(.012,.10,.11),pupil=(.004,.05,.035),glint=(.9,1,.95),rim=(.30,.80,.70),shade=(186,234,228),rough=.6,glow=.12,mouth='smile',wink=1,wave=1),
  sand=G_(num='6',fn=sand,iris=[(190,84,0),(255,190,30)],brow=(.10,.040,.010),line=(.14,.055,.012),pupil=(.06,.02,.004),glint=(1,.95,.8),rim=(.80,.47,.13),shade=(236,220,200),rough=.95,glow=.10),
- shadow=G_(num='13',fn=shadow,iris=[(0,0,0),(0,0,0)],brow=(0,0,0),line=(.004,.001,.02),pupil=(0,0,0),glint=(1,1,1),rim=(.2,.06,.6),shade=(220,200,255),rough=.6,glow=.42,mouth='grin',void=1,wave=1),
+ shadow=G_(num='13',fn=shadow,iris=[(0,0,0),(0,0,0)],brow=(0,0,0),line=(.004,.001,.02),pupil=(0,0,0),glint=(1,1,1),rim=(.2,.06,.6),shade=(220,200,255),rough=.6,glow=.42,mouth='grin',void=1,wave=1,headk=(1.15,.07),fist=1.2),
  tree=G_(num='4',fn=tree,iris=[(6,92,14),(90,206,50)],brow=(.030,.014,.006),line=(.045,.018,.006),pupil=(.004,.03,.006),glint=(1,1,.95),rim=(.20,.095,.038),shade=(220,222,206),rough=.85,glow=.08,mouth='line'))
 # ---- locks: a flat tapered tongue swept along a curve; u = along, v = across (one strip of a shared picture)
 def lock(P,w,th,prof,nr=22,ns=12,k=0,nk=4,c=HC,out=None):
@@ -136,36 +136,24 @@ def swept(f,n,face,seed,flow,size,prof,lift=(.0,.06),amp=.075,leave=.55,flick=(1
         P=np.array(C)+np.array(X)*o[:,None]; L.append(lock(P,w,w*thick,prof,nr=nr,ns=ns,k=int(g.integers(4))))
     return L
 def hair_fire(S,G,add):
-    hair=lambda u:st(-.10,.50,np.maximum(np.maximum(u[:,1]-.46-.05*np.abs(u[:,0]),np.abs(u[:,0])-.80),.02-u[:,2]))
-    def grow(u): h=hair(u); y=np.clip(u[:,1],0,1); b=np.clip(-u[:,2],0,1); return -.03+h*(.06+.20*y+.24*np.clip(u[:,1],0,1)**3*np.clip(1-1.5*np.abs(u[:,0]),0,1)+.40*b*(.75+.25*y)+.14*np.abs(u[:,0])),np.stack([0*y,h*(.12*y+.06*b),-h*.14*y],1)
-    f0=shell(S,grow); s=trimesh.creation.icosphere(6); m=M(f0(np.asarray(s.vertices)),s.faces); m.smooth(14); u=unwrap(m); T_=cKDTree(nz(m.v-HC)); R_=np.linalg.norm(m.v-HC,axis=1)
-    def f(u): d,i=T_.query(np.atleast_2d(u),k=6); w=1/(d+1e-3); u=np.atleast_2d(u); return HC+u*((R_[i]*w).sum(1)/w.sum(1))[:,None]
-    add('Hair_Base',u,G.material('Hair_Base',tex=G.image(paint(u,2048,lambda p,n,z:fire(p,None,None,1,-.04))),rough=.8,glow=.60),one(u,'head'),u.uv)
-    fc=lambda x,y,z:(z>.02 and y<.46+.10*abs(x) and abs(x)<.80) or y<-.86
-    flow=lambda u:up*(.86-.2*max(u[1],0))+back*(.78+.30*max(u[1],0))+np.array([u[0]*.45*(u[1]<.3),0,0]); size=lambda d:(1.42+.22*max(d[1],0)+.08*max(-d[2],0)-.50*max(-d[1],0),.235+.05*max(d[1],0)-.07*max(-d[1],0))
-    pf=[(0,.02),(.07,.30),(.18,.74),(.32,1.),(.48,.96),(.62,.78),(.75,.55),(.87,.33),(.95,.16),(1,.02)]
-    A=swept(f,40,fc,4,flow,size,pf,lift=(-.03,.05),amp=.095,leave=.72,flick=(1.2,.5),thick=.26)+swept(f,30,fc,9,flow,lambda d:tuple(np.array(size(d))*[.66,.60]),pf,lift=(-.03,.04),amp=.11,leave=.70,flick=(1.6,.5),thick=.28)
-    # the bold flames that draw the outline: crown and sides face the front, the ridge down the back faces the side
-    g=np.random.default_rng(2); hp=[(0,.55),(.12,.86),(.28,1.),(.44,.90),(.60,.66),(.75,.42),(.88,.23),(.96,.11),(1,.02)]
-    def hero(u,d,l,w,out,sd):
-        u=nz(np.array(u,'f8')); d=nz(np.array(d,'f8')); o=np.array(out,'f8'); x=np.cross(d,o)*sd; p=f(u)[0]-u*.16; t=np.linspace(0,1,9); P=p+d*(l*t)[:,None]+x*(l*.15*np.sin(2*np.pi*t*.98-.25)*(.45+.95*t))[:,None]; A.append(lock(P,w,w*.42,hp,nr=40,ns=16,k=int(g.integers(4)),out=o))
-    Z=[0,0,1.]
-    for x,z,l,w,sd in((0,.12,1.02,.27,1),(-.34,.16,.80,.22,1),(.36,.10,.84,.23,-1),(-.66,.0,.72,.20,1),(.68,-.04,.70,.20,-1),(.14,-.42,.92,.24,-1),(-.20,-.55,.86,.24,1)): hero((x,1,z),(x*.75,1,-.18),l,w,[.55*sd,0,.85],sd)
-    for k,(y,z,l,w) in enumerate(((.56,.02,.92,.24),(.22,-.05,.94,.24),(-.10,-.02,.84,.21),(-.38,-.08,.70,.17),(-.60,-.12,.52,.13))):
-        for sg in(-1,1): hero((sg,y+.05*sg,z+.22*((k%2)*2-1)+.10),(sg*.74,.62,-.50),l*g.uniform(1.0,1.16),w*1.08,[sg*.80,0,.62],-sg)
-    for a,y,l,w in((.35,1.0,.92,.25),(.95,.72,.86,.23),(.18,.55,.95,.25),(.70,.34,.92,.24),(1.05,.12,.84,.22),(.32,.10,.88,.23),(.72,-.16,.78,.20),(.20,-.34,.66,.18),(1.0,-.34,.64,.17),(.55,-.58,.50,.14)):
-        for sg in(-1,1): b=a+.10*sg; c,q=np.cos(b),np.sin(b); hero((sg*q,y+.07*sg,-c),(sg*q*.42,.66,-.40-.45*c),l*g.uniform(.9,1.12),w,[sg*(q+.35),0,-c],sg)
-    t=strip(FIRE); put(G,add,split3(A),t,.8,.66); limb_tongues(add,G,t,.8,.66,1.15)
-def hood():
-    """a cloak hood: egg shape with a pointed opening for the face"""
-    s=trimesh.creation.icosphere(6); u=np.asarray(s.vertices); r=np.array([1.10,1.16,1.14]); v=HC+[0,.06,-.10]+u*r; v[:,2]+=.10*st(.2,1,u[:,2]); v[:,1]+=.16*st(.6,1,u[:,1]); m=M(v,s.faces); return m
+    import sheet as Q
+    sh=Q.Sheet('fire',lambda i,h,y:(np.abs(h)<.74)&(y<5.40) if i==0 else (h>.02)&(y<5.42) if i in(1,3) else h>9,rough=.8,glow=.62)
+    from face import field
+    V=np.load(S+'/skull_ice.npz')['v']; z=field(V,2)
+    def shape(m):                                                            # the hair grows out of the forehead without a step
+        x,y=m.v[:,0],m.v[:,1]; g=-.09+.105*st(5.30,5.48,y)+.42*st(5.50,6.05,y)+1.5*st(5.85,5.95,y)+1.6*st(.62,.84,np.abs(x)); lim=z(x,np.minimum(y,5.88))+g; m.v[:,2]=np.where(m.v[:,2]>0,np.minimum(m.v[:,2],np.maximum(lim,0)),m.v[:,2]); m.smooth(2); return m
+    Q.flame_hair(G,add,sh,'Hair','Hair',0,bump=.055,wide=(4.2,4.3),shape=shape,look=lambda c:c*[1.,.87,.6]); limb_tongues(add,G,strip(FIRE),.8,.66,1.15)
 def hair_shadow(S,G,add):
+    """the hood and its smoke, from the sheet; the opening is a wide diamond"""
     from face import arc,ribbon,field
-    O=np.r_[arc([(0,5.74),(.30,5.58),(.60,5.28),(.76,4.92),(.70,4.55),(.44,4.26),(0,4.14)],40)[:-1],arc([(0,4.14),(-.44,4.26),(-.70,4.55),(-.76,4.92),(-.60,5.28),(-.30,5.58),(0,5.74)],40)[:-1]]
-    m=hood(); f=np.where(m.v[:,2]>0,poly(m.v[:,:2],O),1.); z=field(m.v,1); m=cut(m,-f)[0]; u=unwrap(m); im=paint(u,1024,lambda p,n,q:shadow(p,None,None,3,-.18)); im=im; add('Hood',u,G.material('Hood',tex=G.image(im),rough=.6,glow=.5,double=True),one(u,'head'),u.uv); r=ribbon(O[::2],z,.035,.0,.05); add('Hood_Edge',r,G.material('Hood_Edge',(.18,.06,.72),.5,glow=.5),one(r,'head'))
-    f=lambda d:.40*d+up*(.85+.2*max(d[1],0))+back*(.45-.2*max(d[1],0)); z=lambda d:(.80+.42*max(d[1],0)-.12*max(-d[1],0),.22); g=[]
-    f=lambda d:(.40+.45*(d[1]<.25))*d+up*(.85+.2*max(d[1],0))+back*(.45-.2*max(d[1],0)); g=tongues(S,104,8,f,lambda d:(.74+.46*max(d[1],0)-.10*max(-d[1],0),.25),root=lambda d:HC+[0,.06,-.10]+d*np.array([1.03,1.09,1.07]))
-    t=strip(VIOL); put(G,add,split3(g),t,.6,.55); limb_tongues(add,G,t,.6,.5,.8,9)
+    import sheet as Q
+    h=[(0,5.42),(.30,5.32),(.58,5.10),(.80,4.82),(.74,4.55),(.48,4.36),(0,4.27)]; O=np.r_[arc(h,40)[:-1],arc([(-x,y) for x,y in h[::-1]],40)[:-1]]
+    sh=Q.Sheet('shadow',lambda i,h,y:poly(np.stack([h.ravel(),y.ravel()],1),O*[1.05,1]).reshape(h.shape)<.03 if i==0 else ((h>-.26)&(y<5.02+.75*(h+.2)))|(y<4.50) if i in(1,3) else h>9,rough=.7,glow=.50)
+    E_={}; dk=lambda c:255*(c/255)**[1.18,1.9,1.05]*(np.array([1.,1.,.72])+np.array([0,0,.28])*np.clip(c[:,:1]/110,0,1))
+    def cutter(v): E_['m']=v; E_['z']=field(v,1); return np.where(v[:,2]>0,-poly(v[:,:2],O),-1.)
+    def edge(m): r=ribbon(O[::2],E_['z'],.026,.0,.04); add('Hood_Edge',r,G.material('Hood_Edge',(.22,.07,.85),.5,glow=.6),one(r,'head'))
+    m=Q.flame_hair(G,add,sh,'Hood','Hood',0,cutter=cutter,after=edge,bump=.05,wide=(4.2,4.3),look=dk)
+    b=Q.turned(sh,0,(4.2,4.3)); b.smooth(8); k=(b.v[:,2]>.0)&(poly(b.v[:,:2],O)>-.03); b=M(b.v-b.n*.09,b.f[k[b.f].all(1)]).tidy(); add('Void',b,G.material('Void',(.004,.001,.012),.9,double=True),one(b,'head')); limb_tongues(add,G,strip(VIOL),.6,.5,.8,9)
 def hair_wind(S,G,add):
     g=np.random.default_rng(6); L=[]; pf=[(0,.04),(.08,.5),(.22,1.),(.42,.92),(.62,.62),(.82,.34),(1,.03)]
     def fn(t,e,x,k): s=.5+.5*np.sin(x*8+t*5+k+2*fbm(sp(t,x,k,2,.8),1.5)); c=lerp(np.clip(.18+.40*t+.40*s*(.4+.6*e),0,1),[(0,(24,140,142)),(.4,(70,196,186)),(.75,(130,232,216)),(1,(206,252,242))]); return mix(c,(238,255,252),np.clip((e-.8)/.2,0,1)*.7)

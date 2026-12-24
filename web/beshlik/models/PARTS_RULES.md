@@ -47,3 +47,7 @@
 36. Before polishing a face, compare **head size to shoulder width** with the sheet (`headk` scales the finished head, `fist` the hands). A head that is too small hides the chin in the collar and squashes the smile.
 37. An open mouth needs its own dark cavity further back, held level at the bottom, or the collar shows through from the side.
 38. When several copies are on screen, the hero himself also switches to the light version (`light` in `bolts.js`).
+39. Hair that is a painted mass (fire, smoke) comes **from the turnaround sheet** (`sheet.py`): body turned from the front and side outlines, painted by all four views, tongues cut out of the outline and planted on the body. Leave out of the paint whatever shows face, eyes or collar.
+40. Tongues need a closed skin and a thickness that tapers to the tip; flat cards show a seam from behind.
+41. Hair must grow out of the forehead: keep its front just behind the skull at the brow and let it rise slowly.
+42. A power that needs an opponent uses `ghost()` recoloured as a grey rival in red (`power_shadow.js`). `pitch` and `abs` in a pose tip the hero over and sink him through the floor.
