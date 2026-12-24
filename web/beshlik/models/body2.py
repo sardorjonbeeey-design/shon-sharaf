@@ -56,11 +56,11 @@ def lerp(x,pts):
     a=np.array([q[0] for q in pts]); c=np.array([q[1] for q in pts],'f8'); return np.stack([np.interp(x,a,c[:,i]) for i in range(3)],-1)
 def ice(p,q,L,seed=1,deep=0.):
     """painted ice: q = crystal face of each texel, L = the low crystal. Every face has its own blue, soft clouds, a fine pale line where two faces really meet at an angle"""
-    V,F,ang=L; g=np.random.default_rng(seed); a=g.random(len(F)); dr=g.normal(size=(len(F),3)); T=V[F]; c=T.mean(1); r=np.linalg.norm(T[:,0]-c,axis=1); x=np.einsum('ij,ij->i',p-c[q],dr[q])/r[q]
+    V,F,ang=L; g=np.random.default_rng(seed); a=g.random(len(F)); dr=g.normal(size=(len(F),3)); T=V[F]; c=T.mean(1); r=np.linalg.norm(T[:,0]-c,axis=1); x=np.einsum('ij,ij->i',p-c[q],dr[q])/(r[q]+1e-9)
     t=.55*a[q]+.12*x+.6*(fbm(p,2.2)-.5)+.24-deep; col=lerp(np.clip(t,0,1),[(0,(24,112,236)),(.3,(52,148,255)),(.62,(98,186,255)),(1,(170,225,255))]); v=np.abs(fbm(p,2.6,7)-.5); col+=(np.array([215,240,255])-col)*(.28*np.clip(1-v/.014,0,1))[:,None]; k=np.zeros(len(p))
     for i in range(3):
-        A,Bq=T[q,i],T[q,(i+1)%3]; e=Bq-A; u=np.clip(((p-A)*e).sum(1)/(e*e).sum(1),0,1); d=np.linalg.norm(p-A-u[:,None]*e,axis=1); s=ang[q,i]; k=np.maximum(k,np.clip(1-d/.022,0,1)**1.3*s); k=np.maximum(k,.3*np.clip(1-d/.09,0,1)**2*s)
-    return col+(np.array([222,245,255])-col)*(.72*k)[:,None]
+        A,Bq=T[q,i],T[q,(i+1)%3]; e=Bq-A; u=np.clip(((p-A)*e).sum(1)/((e*e).sum(1)+1e-12),0,1); d=np.linalg.norm(p-A-u[:,None]*e,axis=1); s=ang[q,i]; k=np.maximum(k,np.clip(1-d/.022,0,1)**1.3*s); k=np.maximum(k,.3*np.clip(1-d/.09,0,1)**2*s)
+    return col+(np.array([196,240,255])-col)*(.72*np.minimum(k,1.15))[:,None]
 def paint(m,TX,fn): A,on,z=texels(m,TX); q=A[on]; n=q[:,3:6]; n/=np.linalg.norm(n,axis=1,keepdims=True)+1e-9; t=np.zeros((TX,TX,3),'f4'); t[on]=fn(q[:,:3].astype('f8'),n,z[on]); a=np.clip(q[:,6],0,1)[:,None]; t[on]*=1-a*np.array(getattr(m,'aoc',(.75,.55,.3))); return Image.fromarray(fill(t,on).clip(0,255).astype('u1'))
 def hollow(m,r=.07,k=3.):
     """0..1 per vertex: how deep in a crease it sits"""
