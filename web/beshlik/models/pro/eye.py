@@ -65,17 +65,13 @@ for sd,N in((-1,'R'),(1,'L')):
     v,f=grid(np.linspace(0,1,48),PH,lambda u,ph:(lambda a:sph(a+(math.pi-a)*u,ph))(math.asin(el(ph,iw,ih))),True); new(f'Eyeball_{N}',v,f,white,look)
     # iris: a shallow bowl, so it has real depth; u,v for the fibres
     pw,ph_=.27,.40; U=np.linspace(0,1,40)
-    def bowl(u,ph): a=math.asin(el(ph,pw*.92,ph_*.92)); b=math.asin(el(ph,iw,ih))+.030; r=1.004-.17*(1-u**2.4); return sph(a+(b-a)*u,ph,r)
+    def bowl(u,ph): a=.004; b=math.asin(el(ph,iw,ih))+.030; r=1.004-.17*(1-u**4); return sph(a+(b-a)*u,ph,r)
     v,f=grid(U,PH,bowl,True); o=new(f'Iris_{N}',v,f,irism,look); uvl=o.data.uv_layers.new(name='uv'); nP=len(PH)
     for lp in o.data.loops: i=lp.vertex_index; u,k=divmod(i,nP); uvl.data[lp.index].uv=(U[u],k/nP)
     for pl in o.data.polygons: # close the seam in the angle
         L=[uvl.data[i] for i in pl.loop_indices]
         if max(q.uv[1] for q in L)-min(q.uv[1] for q in L)>.5: [setattr(q,'uv',(q.uv[0],q.uv[1]+1)) for q in L if q.uv[1]<.5]
-    o.shape_key_add(name='Basis'); k=o.shape_key_add(name='wide'); k.slider_min=-1.8; k.slider_max=2
-    def bowl2(u,ph,s=1.3): a=math.asin(el(ph,pw*.92*s,ph_*.92*s)); b=math.asin(el(ph,iw,ih))+.030; r=1.004-.17*(1-u**2.4); return sph(a+(b-a)*u,ph,r)
-    for i,p in enumerate([bowl2(u,ph) for u in U for ph in PH]): k.data[i].co=p
-    drive(k,'value',None,'(p-1)/.3',p='pupil')
-    po=empty(f'Pupil_Size_{N}',look); [drive(po,'scale',i,'p',p='pupil') for i in(0,2)]; v,f=grid(np.linspace(.001,1,16),PH,lambda u,ph:(lambda q:(q[0],-.846+.03*u*u,q[2]))(sph(math.asin(el(ph,pw,ph_))*u,ph,1.)),True); new(f'Pupil_{N}',v,f,pup,po)
+    po=empty(f'Pupil_Size_{N}',look); [drive(po,'scale',i,'p',p='pupil') for i in(0,2)]; v,f=grid(np.linspace(.001,1,16),PH,lambda u,ph:(lambda q:(q[0],-.856+.03*u*u,q[2]))(sph(math.asin(el(ph,pw,ph_))*u,ph,1.)),True); new(f'Pupil_{N}',v,f,pup,po)
     v,f=grid(np.linspace(.001,1,30),PH,lambda u,ph:sph(math.asin(el(ph,iw,ih))*1.06*u,ph,1.006+.026*(1-u*u)),True); new(f'Cornea_{N}',v,f,corn,look)
     # glint belongs to the light, not to the gaze
     on=lambda x,z:(x,-math.sqrt(1.040**2-x*x-z*z),z); gl=empty(f'Glint_Place_{N}',look); v,f=grid(np.linspace(.001,1,10),PH[::3],lambda u,ph:on(.27+.055*u*math.cos(ph),.34+.070*u*math.sin(ph)),True); new(f'Glint_{N}',v,f,glint,gl); v,f=grid(np.linspace(.001,1,8),PH[::3],lambda u,ph:on(-.22+.024*u*math.cos(ph),-.36+.030*u*math.sin(ph)),True); new(f'Glint_Small_{N}',v,f,glint,gl)
