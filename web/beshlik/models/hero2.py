@@ -16,7 +16,10 @@ def pair(name,m,mat,wf,uv=None):
     for s in'RL':
         q=m if s=='R' else mirror(m); add(name+'_'+s,q,mat,wf(m,s),uv)
 one=lambda m,b:W(m,**{b:1.})
-def skin(m,nt,TX,seed,**k): q,L=crystal(m,nt,seed=seed,**k); u=unwrap(q); return u,G.image(paint(u,TX,lambda p,n,z:SKIN['fn'](p,z,L,seed)))
+def skin(m,nt,TX,seed,hide=None,**k):
+    q,L=crystal(m,nt,seed=seed,**k)
+    if hide is not None: b=hide(q.v)[q.f].all(1); fid=q.fid[~b]; q=M(q.v,q.f[~b]).tidy(); q.fid=fid     # nobody sees the part under the cloth
+    u=unwrap(q); return u,G.image(paint(u,TX,lambda p,n,z:SKIN['fn'](p,z,L,seed)))
 # the outline of a closed 2D shape, filled with an even grid and given thickness: used for brows
 def plate(P,z,h,edge,step=.012):
     """P = outline (x,y); z(x,y) = surface it sits on; h = thickness; rounded edge"""
@@ -95,17 +98,45 @@ def simp(m,n):
     import fast_simplification as fs
     if len(m.f)<=n: return m
     v,f=fs.simplify(m.v.astype('f4'),m.f.astype('u4'),target_count=n); return M(v,f)
+# ---- crystal hair: every spike is a cut crystal of its own, placed after the turnaround sheet (root, tip, width)
+HAIR_C=[((0,5.44,.56),(0,6.86,-.30),.56),((0,5.92,.10),(0,6.82,-.95),.62),((0,5.82,-.62),(0,6.62,-1.45),.68),((0,5.34,-.98),(0,6.22,-1.72),.76),((0,4.90,-.93),(0,5.70,-1.80),.74),((0,4.56,-.70),(0,5.10,-1.60),.62),((0,4.62,-.58),(0,4.42,-1.20),.38)]
+HAIR_P=[('Front',(.27,5.50,.50),(.58,6.52,-.10),.40),('Front',(.47,5.54,.34),(.98,6.28,-.16),.40),('Front',(.13,5.62,.47),(.27,6.32,.06),.28),('Side',(.60,5.46,.10),(1.24,5.92,-.28),.44),('Side',(.68,5.30,-.14),(1.40,5.50,-.52),.45),('Side',(.67,5.32,.13),(1.06,5.35,-.04),.22),
+ ('Side',(.62,5.42,-.40),(1.44,5.72,-1.00),.56),('Side',(.60,5.20,-.60),(1.42,5.28,-1.14),.50),('Side',(.55,5.00,-.72),(1.30,4.98,-1.20),.42),('Side',(.48,4.80,-.66),(1.00,4.54,-1.08),.33),
+ ('Top',(.32,5.94,.02),(.68,6.70,-.72),.52),('Top',(.52,5.68,-.14),(1.16,6.26,-.80),.56),('Top',(.18,5.92,-.25),(.36,6.70,-1.14),.46),('Top',(.44,5.70,-.48),(.96,6.42,-1.20),.58),
+ ('Back',(.28,5.62,-.78),(.55,6.42,-1.50),.62),('Back',(.46,5.32,-.80),(.98,5.98,-1.54),.62),('Back',(.30,5.12,-.94),(.50,5.98,-1.76),.56),('Back',(.44,4.96,-.80),(1.02,5.42,-1.58),.58),('Back',(.28,4.72,-.78),(.54,5.26,-1.64),.54),('Back',(.38,4.72,-.60),(.92,4.88,-1.42),.48),('Back',(.22,4.62,-.58),(.50,4.46,-1.22),.38)]
+def spike(a,b,w,g,c=np.array([0,5.2,-.3])):
+    a,b=np.array(a,'f8'),np.array(b,'f8'); ax=b-a; L=np.linalg.norm(ax); ax/=L; up=a*.5+b*.5-c; up-=(up@ax)*ax; up/=np.linalg.norm(up); sd=np.cross(up,ax); V=[]; F=[]; rn=lambda k:g.uniform(-k,k)
+    lv=[(-.10,.50),(.16+rn(.03),.86),(.42+rn(.04),1.),(.72+rn(.04),.60)]; sec=[(0,.40),(.30,.30),(.5,.02),(.26,-.20),(-.26,-.20),(-.5,.02),(-.30,.30)]; off=rn(.06)
+    for t,f in lv:
+        o=a+ax*L*t+up*(.10*L*np.sin(np.pi*np.clip(t,0,1)))
+        for i,(x,y) in enumerate(sec): V.append(o+sd*w*f*(x+(off if i==0 else rn(.035)))+up*w*f*(y+rn(.03))+ax*L*rn(.025))
+    n=len(sec); V.append(b); tip=len(V)-1; V.append(a-ax*L*.12); bot=len(V)-1
+    for l in range(len(lv)-1):
+        for i in range(n): p,q,r_,s=l*n+i,l*n+(i+1)%n,(l+1)*n+i,(l+1)*n+(i+1)%n; F+=[(p,q,s),(p,s,r_)] if (i+l)%2 else [(p,q,r_),(q,s,r_)]
+    l=(len(lv)-1)*n
+    for i in range(n): F+=[(l+i,l+(i+1)%n,tip),((i+1)%n,i,bot)]
+    m=M(V,F); 
+    if m.tm().volume<0: m.f=m.f[:,::-1]
+    return m
+def hair():
+    g=np.random.default_rng(11); P={}
+    for a,b,w in HAIR_C: P.setdefault('Hair_Middle',[]).append(spike(a,b,w,g))
+    for k,a,b,w in HAIR_P:
+        m=spike(a,b,w,g); P.setdefault(f'Hair_{k}_L',[]).append(m); P.setdefault(f'Hair_{k}_R',[]).append(mirror(m))
+    for i,(k,L) in enumerate(P.items()): m=join(L); q,Lw=refine(m.v,m.f,6,1); u=unwrap(q); add(k,u,G.material(k,tex=G.image(paint(u,1024,lambda p,n,z:SKIN['fn'](p,z,Lw,20+i,-.06))),rough=.2,glow=.12),one(u,'head'),u.uv)
 # ---- hands, arms, legs, trunk
 def limbs():
     q=RAW('hand'); q.v-=[(q.v[:,0].min()+q.v[:,0].max())/2,q.v[:,1].max(),(q.v[:,2].min()+q.v[:,2].max())/2]; w=q.v[:,1]>-.35; q.v-=[q.v[w][:,0].mean(),0,q.v[w][:,2].mean()]      # the wrist is the origin
     a=np.radians(-58); c,s=np.cos(a),np.sin(a); q.v=q.v@np.array([[c,0,-s],[0,1,0],[s,0,c]]).T; q.v*=.66; q.v[:,1]+=.40; q=mirror(q); q.smooth(3); q=cut(q,q.v[:,1]-.16)[0]; t=st(-.05,.15,q.v[:,1])[:,None]; w=q.v[:,1]>.0; ctr=q.v[w].mean(0)*[1,0,1]; rad=np.linalg.norm((q.v-ctr)[:,[0,2]],axis=1)[:,None]; q.v[:,[0,2]]=(ctr+(q.v-ctr)*(1-t+t*.172/np.maximum(rad,.05)))[:,[0,2]]                       # his right hand; back of the hand outwards, thumb to the front
     d=R['wri']-R['elb']; d=d/np.linalg.norm(d); d=d*.6+np.array([0,-1,0])*.4; d/=np.linalg.norm(d); y=-d; x=np.cross(y,[0,0,1]); x/=np.linalg.norm(x); z=np.cross(x,y); q.v=q.v@np.stack([x,y,z])+R['wri']
     u,t=soft_skin(q,170,1024,2,'Skin_Hand',.6,.02,40000,.05); pair('Hand',u,t,lambda m,s:one(m,'fist'+s),u.uv)
-    u,t=skin(arm(),150,1024,4); pair('Arm',u,G.material('Skin_Arm',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k:W(m,**{'arm'+s:1-k,'fore'+s:k}))(chain(m,'arm'+s,'fore'+s,'fist'+s)),u.uv)
-    u,t=skin(leg(),150,1024,6); pair('Leg',u,G.material('Skin_Leg',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k,b:W(m,**{'leg'+s:1-k,'shin'+s:k*(1-b),'boot'+s:k*b}))(chain(m,'leg'+s,'shin'+s,'boot'+s),st(R['ank'][1]+.05,R['ank'][1]-.12,m.v[:,1])),u.uv)
+    u,t=skin(arm(),150,1024,4,hide=lambda v:(v-R['sho'])@((R['elb']-R['sho'])/np.linalg.norm(R['elb']-R['sho']))<.50); pair('Arm',u,G.material('Skin_Arm',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k:W(m,**{'arm'+s:1-k,'fore'+s:k}))(chain(m,'arm'+s,'fore'+s,'fist'+s)),u.uv)
+    u,t=skin(leg(),150,1024,6,hide=lambda v:v[:,1]>2.10); pair('Leg',u,G.material('Skin_Leg',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k,b:W(m,**{'leg'+s:1-k,'shin'+s:k*(1-b),'boot'+s:k*b}))(chain(m,'leg'+s,'shin'+s,'boot'+s),st(R['ank'][1]+.05,R['ank'][1]-.12,m.v[:,1])),u.uv)
 def dump(): json.dump({k:{'parent':p,'pos':[round(float(x),4) for x in q]} for k,(p,q) in B.items()}|{'_':{'top':6.84,'end':{},'sole':0}},open(f'{K}_parts.json','w')); G.save(f'{K}.glb'); print(len(objs),'objects',sum(o[2] for o in objs),'triangles',round(os.path.getsize(f'{K}.glb')/1e6,1),'MB'); [print('  ',*o) for o in objs]
 if __name__=='__main__':
     on=lambda k:os.path.exists(f'{S}/tsg/out/{k}.npz')
-    limbs()
-    if on('bald'): head()
+    if not os.environ.get("NOLIMB"): limbs()
+    import kit; os.environ.get('NOKIT') or kit.build(G,add,SKIN['num'],FONT)
+    if on('bald') and not os.environ.get('NOHEAD'): head()
+    hair()
     dump()

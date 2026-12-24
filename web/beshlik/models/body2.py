@@ -70,7 +70,10 @@ def hollow(m,r=.07,k=3.):
 def crystal(m,nt,k=8,seed=0,jit=.018,soft=1,agg=5):
     """rough-cut a smooth shape into about nt flat crystal faces, then refine it so that it can bend; edges stay slightly rounded"""
     import fast_simplification as fs
-    g=np.random.default_rng(seed); v=m.v+m.n*(jit*2*(fbm(m.v,5.,seed)-.5)*2)[:,None]; V,F=fs.simplify(v.astype('f4'),m.f.astype('u4'),target_count=nt,agg=agg); V=V.astype('f8'); F=F.astype('i8'); fn=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); fn/=np.linalg.norm(fn,axis=1,keepdims=True)+1e-12
+    g=np.random.default_rng(seed); v=m.v+m.n*(jit*2*(fbm(m.v,5.,seed)-.5)*2)[:,None]; V,F=fs.simplify(v.astype('f4'),m.f.astype('u4'),target_count=nt,agg=agg); return refine(V.astype('f8'),F.astype('i8'),k,soft)
+def refine(V,F,k=7,soft=1):
+    """flat cut faces V,F -> fine mesh with slightly rounded edges that remembers which face every triangle came from"""
+    fn=np.cross(V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]); fn/=np.linalg.norm(fn,axis=1,keepdims=True)+1e-12
     E={}; ang=np.zeros((len(F),3))
     for a,t in enumerate(F):
         for i in range(3): E.setdefault(tuple(sorted((t[i],t[(i+1)%3]))),[]).append((a,i))

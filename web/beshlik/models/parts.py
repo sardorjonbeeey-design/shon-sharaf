@@ -45,11 +45,11 @@ def shell(m,h,down=.01):
     n=m.n; N=len(m.v); e=np.concatenate([m.f[:,[0,1]],m.f[:,[1,2]],m.f[:,[2,0]]]); k=np.sort(e,1); _,i,c=np.unique(k,axis=0,return_index=True,return_counts=True); b=e[i[c==1]]; f=[m.f,m.f[:,::-1]+N,np.stack([b[:,1],b[:,0],b[:,0]+N],1),np.stack([b[:,1],b[:,0]+N,b[:,1]+N],1)]; return M(np.concatenate([m.v+n*h,m.v-n*down]),np.concatenate(f))
 def poly(p,P):
     """signed distance of 2D points to a closed polygon (negative inside)"""
-    P=np.asarray(P,'f8'); a=P; b=np.roll(P,-1,0); d=np.full(len(p),1e9); w=np.zeros(len(p),bool)
+    P=np.asarray(P,'f8'); a=P; b=np.roll(P,-1,0); d=np.full(len(p),1e9); w=np.zeros(len(p),int)
     for q,r in zip(a,b):
         if np.abs(r-q).max()<1e-9: continue
-        e=r-q; x=p-q; t=np.clip(x@e/(e@e),0,1); d=np.minimum(d,np.linalg.norm(x-t[:,None]*e,axis=1)); c=(q[1]>p[:,1])!=(r[1]>p[:,1]); w^=c&(p[:,0]<(r[0]-q[0])*(p[:,1]-q[1])/((r[1]-q[1])+1e-15)+q[0])
-    return np.where(w,-d,d)
+        e=r-q; x=p-q; t=np.clip(x@e/(e@e),0,1); d=np.minimum(d,np.linalg.norm(x-t[:,None]*e,axis=1)); c=(q[1]>p[:,1])!=(r[1]>p[:,1]); w+=np.where(c&(p[:,0]<(r[0]-q[0])*(p[:,1]-q[1])/((r[1]-q[1])+1e-15)+q[0]),1 if r[1]>q[1] else -1,0)
+    return np.where(w!=0,-d,d)
 def line(p,P):
     """distance of points to an open polyline, and how far along it (0..1)"""
     P=np.asarray(P,'f8'); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(P,axis=0),axis=1))]; d=np.full(len(p),1e9); s=np.zeros(len(p))
@@ -80,7 +80,8 @@ def glyphs(text,font,size):
         x+=S[C[ord(ch)]].width
     A=np.concatenate(polys); lo,hi=A.min(0),A.max(0); k=size/(hi[1]-lo[1]); polys=[(q-(lo+hi)/2)*k for q in polys]
     def field(p):
-        d=np.stack([poly(p,q) for q in polys]); inside=(d<0).sum(0)%2==1; m=np.abs(d).min(0); return np.where(inside,-m,m)
+        ar=[.5*np.sum(q[:,0]*np.roll(q[:,1],-1)-np.roll(q[:,0],-1)*q[:,1]) for q in polys]; o=np.sign(ar[int(np.argmax(np.abs(ar)))])
+        out=np.min([poly(p,q) for q,a in zip(polys,ar) if a*o>0],0); hol=[poly(p,q) for q,a in zip(polys,ar) if a*o<0]; return np.maximum(out,-np.min(hol,0)) if hol else out
     return field
 def facet(m,r,k=1.,seed=0,minrad=None):
     """cut the surface into flat crystal faces about r wide; returns face id and distance to the nearest face border per vertex"""
