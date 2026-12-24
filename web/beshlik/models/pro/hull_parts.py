@@ -9,9 +9,10 @@ fill=lambda m,r=3:nd.binary_fill_holes(nd.binary_closing(np.pad(m,r+1),iteration
 HERO=dict(ice=dict(face=(272,379,325,50,68,26),hair=1.6),fire=dict(face=(258,373,318,56,72,26),hair=1.35),
  lightning=dict(face=(258,392,322,66,84,30),hair=1.7),water=dict(face=(262,398,325,60,76,24),hair=1.35),wind=dict(face=(260,390,322,54,70,22),hair=1.3),sand=dict(face=(258,398,330,82,90,32),hair=1.9),shadow=dict(face=(268,394,338,34,78,34),hair=1.35),tree=dict(face=(262,388,322,64,78,26),hair=1.8),
  stone=dict(face=(338,399,362,33,37,17),hair=2.4),iron=dict(face=None,hair=5.))
-def neck(z,s): # the neck goes straight down into the collar
+def neck(z,s,i=0): # the neck goes straight down into the collar
+    if s.k=='ice': l,r=[(CX-23,CX+30),(CX-6,CX+33)][i]; z=z.copy(); z[364:s.col+12]|=(np.arange(W)>=l)&(np.arange(W)<=r); return z
     if s.k in('stone','wind','iron'): return z
-    a=[p for p in range(s.col-(30 if s.k!='ice' else 11),s.col-7) if z[p].any()]; w=[min(runs(z[p]),key=lambda q:abs((q[0]+q[1])/2-CX-6)) for p in a]; q=int(np.argmin([r-l+99*(r-l<16) for l,r in w])); l,r=w[q]; r-=1; z=z.copy(); z[a[q]:s.col+12]|=(np.arange(W)>=l)&(np.arange(W)<=r); return z
+    a=[p for p in range(s.col-30,s.col-7) if z[p].any()]; w=[min(runs(z[p]),key=lambda q:abs((q[0]+q[1])/2-CX-6)) for p in a]; q=int(np.argmin([r-l+99*(r-l<16) for l,r in w])); l,r=w[q]; r-=1; z=z.copy(); z[a[q]:s.col+12]|=(np.arange(W)>=l)&(np.arange(W)<=r); return z
 def runs(r): d=np.flatnonzero(np.diff(np.r_[0,r.astype(int),0])); return list(zip(d[::2],d[1::2]))
 class Hero:
     def __init__(s,k):
@@ -119,12 +120,15 @@ def build(k):
     SH.MS=9.; V,N,T=solid(h0['torso'],h1['torso'],2.3,60); V[:,2]=np.maximum(V[:,2],GR-hm-2.); out['torso']=(V,N,T); out['shorts']=solid(h0['shorts'],h1['shorts'],2.4,60)
     SH.MS=4.; out['arm']=solid(big(h0['arm']&R_),h1['arm'],2.05,34 if k not in('stone','iron') else 60)
     f=big(h0['leg']&R_); u=ext(f,s.sb+12); d=ext(f,s.bt-3); X0=np.arange(W); f[s.sb-26:s.sb+12]=(X0>=u[0]+1)&(X0<=u[1]-1); f[s.bt-3:s.bt+34]=(X0>=d[0]+1)&(X0<=d[1]-1); out['leg']=solid(f,h1['leg'],2.05,40)
-    out['boot']=solid(big(h0['boot']&R_),big(h1['boot']),2.7,26,it=6,blur=.6); also=[]; f,z=neck(h0['head'],s),neck(h1['head'],s)
+    out['boot']=solid(big(h0['boot']&R_),big(h1['boot']),2.7,26,it=6,blur=.6); also=[]; f,z=neck(h0['head'],s),neck(h1['head'],s,1)
+    if k=='sand': tf,ts=f&(XX<-92-np.clip(306-PP,0,40)*.5)&(PP>284),z&(XX>96+np.clip(296-PP,0,60)*.35)&(PP>258); tf,ts=big(nd.binary_opening(tf,iterations=2)),big(nd.binary_opening(ts,iterations=2)); s.tail=(tf,ts); f=f&~((XX<-100-np.clip(316-PP,0,40)*1.2)&(PP>290)); z=z&~((XX>104+np.clip(300-PP,0,40)*1.2)&(PP>272)); f,z=big(nd.binary_opening(f,iterations=2)),big(nd.binary_opening(z,iterations=2))
     if s.p['face']:
         a,b,m,w0,w1,w2=s.p['face']; ps=np.arange(a-14,b+1); hw=np.interp(ps,[a-14,a,m,(m+b)/2,b-8,b],[3,w0,w1,w1*.9,w2*1.35,w2*.7]); hw=G1(hw,4); also=[(band(ps,CX-hw,CX+hw)&f,z,1.5,60)]; s.ff=(ps,hw)
     out['head']=solid(f,z,s.p['hair'],70,it=26,blur=.8,also=also)
     if s.ff: # the face is one clean surface that follows his own profile
         V,N,T=out['head']; lo=table(z,ps)[:,0]-CX; lo=G1(nd.median_filter(lo,3),1.6); s.ff=(ps,hw,lo); s.erase=70 if k=='shadow' else 50; p_=GR-V[:,2]; h_=np.interp(p_,ps,hw,left=0,right=0); l_=np.interp(p_,ps,lo); u=np.clip(np.abs(V[:,0])/np.maximum(h_,1),0,1); fy=l_+.72*hw.max()*(1-(1-u**1.55)**(1/1.55)); sst=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1)); w=sst((h_*1.0-np.abs(V[:,0]))/12)*sst((p_-ps[0]-10)/16)*sst((ps[-1]-p_)/8)*(N[:,1]<.5)*(V[:,1]-fy<26)*(V[:,1]-fy>-70); rw=sst((p_-ps[0]-4)/24)*sst((ps[-1]-p_)/14); D_=.72*hw.max(); lim=l_+D_*.62; beyond=(h_>0)&(np.abs(V[:,0])>h_*.86)&(N[:,1]<.6)&(V[:,1]<lim); V=V.copy(); V[beyond,1]+=((lim-V[:,1])*rw*sst((np.abs(V[:,0])-h_*.86)/(h_*.14+1e-3)))[beyond]; V[:,1]=V[:,1]*(1-w)+fy*w; V=SH.smooth(V,T,6); out['head']=(V,SH.normals(V,T),T)
+    if k=='sand':
+        tf,ts=s.tail; a_,b_=np.flatnonzero(tf.any(1))[[0,-1]]; c_,d_=np.flatnonzero(ts.any(1))[[0,-1]]; out['tail']=solid(tf,ts,2.1,24,it=8,blur=.6); TL=[(XX<-94)&(PP>290),(XX>100)&(PP>266),(XX>92)&(PP>290),(XX<-100)&(PP>266)]; s.keep=[dict(q,tail=q['head']&TL[j],head=q['head']&~TL[j]) for j,q in enumerate(s.keep)]
     if k=='lightning':
         B=[solid(big(h0['bolt']&r),h1['bolt'],4.,40,it=8,blur=.6) for r in(XX<0,XX>=0)]; out['bolt']=(np.r_[B[0][0],B[1][0]],np.r_[B[0][1],B[1][1]],np.r_[B[0][2],B[1][2]+len(B[0][0])])
     if k=='wind':

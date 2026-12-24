@@ -34,3 +34,5 @@ for q_,nm in enumerate(['Head','Eye_R','Eye_L','Brow_R','Brow_L','Mouth_Upper' i
 if 'bolt' in d['parts']:
     V,N,T=d['parts']['bolt']; Np=paintn(N,T,.3,8); r_=V[T].mean(1)[:,0]<0; part('Bolt_R',MA['bolt'],V,N,T[r_],Np); part('Bolt_L',MA['bolt'],V,N,T[~r_],Np)
 if 'scarf' in d['parts']: V,N,T=d['parts']['scarf']; part('Scarf',MA['scarf'],V,N,T,paintn(N,T,.4))
+
+if 'tail' in d['parts']: V,N,T=d['parts']['tail']; part('Turban_Tail',MA['tail'],V,N,T,paintn(N,T,.4))

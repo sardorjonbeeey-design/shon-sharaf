@@ -6,7 +6,7 @@ from ice_rig import follow,key,st
 FACE={ # movement -> (control bone, axis, sign): .3 m of travel = 1
  'Blink_R':('Face_Lid_R',2,-1),'Blink_L':('Face_Lid_L',2,-1),'Squint_R':('Face_LidLow_R',2,1),'Squint_L':('Face_LidLow_L',2,1),'Look_Right':('Face_Eyes',0,-1),'Look_Left':('Face_Eyes',0,1),'Look_Up':('Face_Eyes',2,1),'Look_Down':('Face_Eyes',2,-1),
  'Brow_Up_R':('Face_Brow_R',2,1),'Brow_Up_L':('Face_Brow_L',2,1),'Brow_Angry_R':('Face_Brow_R',2,-1),'Brow_Angry_L':('Face_Brow_L',2,-1),'Brow_Sad_R':('Face_Brow_R',0,1),'Brow_Sad_L':('Face_Brow_L',0,-1),
- 'Jaw_Open':('Face_Jaw',2,-1),'Lips_Close':('Face_Lips',2,-1),'Mouth_Narrow':('Face_Lips',0,1),'Smile_R':('Face_Mouth_R',2,1),'Smile_L':('Face_Mouth_L',2,1),'Cheek_Puff_R':('Face_Cheek_R',1,-1),'Cheek_Puff_L':('Face_Cheek_L',1,-1),'Cheek_Up_R':('Face_Cheek_R',2,1),'Cheek_Up_L':('Face_Cheek_L',2,1)}
+ 'Open_L':('Face_Lid_L',2,1),'Jaw_Open':('Face_Jaw',2,-1),'Lips_Close':('Face_Lips',2,-1),'Mouth_Narrow':('Face_Lips',0,1),'Smile_R':('Face_Mouth_R',2,1),'Smile_L':('Face_Mouth_L',2,1),'Cheek_Puff_R':('Face_Cheek_R',1,-1),'Cheek_Puff_L':('Face_Cheek_L',1,-1),'Cheek_Up_R':('Face_Cheek_R',2,1),'Cheek_Up_L':('Face_Cheek_L',2,1)}
 BOTH={'Smile_R','Smile_L'}
 def joints(L,k,parts):
     G=812; U=.01
@@ -67,15 +67,17 @@ def rig(col,L,k,parts,SHAPES):
         m=o.modifiers.new('Skeleton','ARMATURE'); m.object=A; m.use_deform_preserve_volume=True; o.parent=A
     # controls -> shape keys
     for n,obs in SHAPES.items():
-        mid=n.startswith(('BlinkMid','SquintMid')); b,a,s=FACE[n.replace('Mid','')]
+        mid='Mid' in n; b,a,s=FACE[n.replace('Mid','')]
         for on in obs:
             K=bpy.data.objects[on].data.shape_keys.key_blocks[n]; dr=K.driver_add('value').driver; dr.type='SCRIPTED'; va=dr.variables.new(); va.name='v'; va.type='TRANSFORMS'; t=va.targets[0]; t.id=A; t.bone_target=b; t.transform_type='LOC_'+'XYZ'[a]; t.transform_space='LOCAL_SPACE'
             e=f'v*{s/.3:.4f}'; dr.expression=f'4*min(max({e},0),1)*(1-min(max({e},0),1))' if mid else (f'min(max({e},-1),1)' if n in BOTH else f'min(max({e},0),1)')
+    if 'Open_L' in SHAPES: A['Open_L']=1
     A['joints']=json.dumps({a:list(map(float,b)) for a,b in J.items()}); bpy.context.view_layer.update(); return A
 def face(A,f,**k):
     L={}
     for b in A.pose.bones:
         if b.name.startswith('Face_'): L[b.name]=[0.,0.,0.]
     for n,v in k.items():
+        if n=='Open_L' and 'Open_L' not in A: continue
         for m in([n] if n in FACE else [n+'_R',n+'_L']): b,a,s=FACE[m]; L[b][a]+=.3*s*v
     for b,l in L.items(): q=A.pose.bones[b]; m=q.bone.matrix_local.to_3x3().inverted(); q.location=Vector(l); q.keyframe_insert('location',frame=f)
