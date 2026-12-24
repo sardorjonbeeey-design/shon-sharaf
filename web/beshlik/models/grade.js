@@ -1,0 +1,5 @@
+// Colour match with the locked pictures: a tone ramp per hero (his own dark, middle and light colours), measured by grade.py. White (foam, teeth) and yellow bolts keep their colour.
+import G from './grade.json';
+const f=x=>x.toFixed(4);
+export const grade=(q,id)=>{const g=G[id];if(!g||window.NOGRADE)return;const n=g.t.length,c=g.c.map(v=>`vec3(${v.map(f).join(',')})`);let s=`vec3 r=${c[0]}*clamp(l/${f(g.t[0])},.25,1.);`;for(let i=1;i<n;i++)s+=`r=mix(r,${c[i]},clamp((l-${f(g.t[i-1])})/${f(g.t[i]-g.t[i-1])},0.,1.));`;
+ q.fragmentShader=q.fragmentShader.replace('#include <opaque_fragment>',`{vec3 o=pow(max(outgoingLight,vec3(0.)),vec3(.4545));float l=dot(o,vec3(.3,.55,.15)),hi=max(o.r,max(o.g,o.b)),lo=min(o.r,min(o.g,o.b)),sa=(hi-lo)/max(hi,.001);${s}r=mix(r,vec3(1.),smoothstep(${f(g.t[n-1])},${f(g.t[n-1]+.25)},l)*.7);float w=${id==='lightning'?'(1.-smoothstep(-.05,.12,o.r-o.b))':'1.'}*smoothstep(.10,.26,sa)*${({ice:.62,fire:.72})[id]||.88};outgoingLight=pow(mix(o,r,w),vec3(2.2));}\n#include <opaque_fragment>`)};

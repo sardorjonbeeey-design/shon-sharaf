@@ -19,7 +19,7 @@ def torso(p,g=0.):
     x,y,z=p.T; w=W_(y)+g; d=np.where(z>0,F_(y),K_(y))+g; n=2.5; return ((np.abs(x)/w)**n+(np.abs(z)/d)**n)**(1/n)*np.minimum(w,d)-np.minimum(w,d)
 def neckline(p):
     """>0 above the neck opening: a V in front, a shallow curve at the back"""
-    x,y,z=p.T; ax=np.abs(x); t=st(-.12,.22,z); front=4.05+.95*np.sqrt(ax*ax+.0012); back=4.33+.22*ax**2; return y-(back+(front-back)*t)
+    x,y,z=p.T; ax=np.abs(x); t=st(-.12,.22,z); front=4.15+.66*np.sqrt(ax*ax+.0016); back=4.33+.22*ax**2; return y-(back+(front-back)*t)
 def shirt_f(p):
     q=p.copy(); q[:,0]=-np.abs(p[:,0]); x,y,z=p.T; ax=np.abs(x)
     d=torso(p)-.05*np.exp(-((ax-.34)/.24)**2-((y-3.74)/.17)**2)*(z>0)-.03*np.exp(-((ax-.36)/.22)**2-((y-3.80)/.25)**2)*(z<0)+.022*np.exp(-(x/.10)**2)*np.exp(-((y-3.7)/.35)**2)
@@ -27,15 +27,15 @@ def shirt_f(p):
     # folds: from the armpit across the chest, on the sleeve, and gathered above the hem
     a=np.array([-.70,3.52]); vx,vy=ax-.70,y-3.52; r=np.hypot(vx,vy); th=np.arctan2(vy,-vx); d=d+.009*np.sin(th*7+2.4*np.sin(r*3))*np.exp(-((r-.32)/.22)**2)*(ax<.75)
     d=d+.012*np.sin(u*26+5*np.arctan2(z,y-3.7))*np.exp(-((u-.42)/.2)**2)*(ax>.8)+.012*np.sin(y*24+np.cos(x*5+1.)*2.2+z*3)*np.exp(-((y-2.93)/.13)**2)
-    d=smax(d,2.60-y+.02*np.cos(x*3),.03); d=smax(d,neckline(p),.02)
+    d=smax(d,2.55-y+.02*np.cos(x*3),.03); d=smax(d,neckline(p),.02)
     # hollow openings, so sleeves, neck and hem have real cloth thickness
     s2,_=capsule(q,SH,SH+SD*(SL+.3),.29,.36); d=np.maximum(d,-np.maximum(s2,SL-.16-u)); d=np.maximum(d,-np.maximum(torso(p,-.045),y-2.72)); d=np.maximum(d,-np.maximum(np.hypot(x/.97,z/.92)-.315,3.95-y)); return d
 def shorts_f(p):
     x,y,z=p.T; ax=np.abs(x); w=Pc([1.7,2.3,2.6,2.75,2.9,3.1],[.74,.72,.66,.64,.62,.60])(y); d0=Pc([1.7,2.3,2.6,2.9,3.1],[.46,.46,.45,.43,.42])(y); n=2.6; hip=((ax/w)**n+(np.abs(z)/d0)**n)**(1/n)*.46-.46; hip=smax(hip,2.27-y-.10*ax,.10)
-    q=np.stack([-ax,y,z],1); A,Bq=np.array([-.33,2.62,.0]),np.array([-.475,1.84,.03]); l,t=capsule(q,A,Bq,.35,.455); e=(Bq-A)/np.linalg.norm(Bq-A); u=(q-A)@e; L=np.linalg.norm(Bq-A); l=smax(l,u-L,.025); l=np.maximum(l,.022-ax)
+    q=np.stack([-ax,y,z],1); A,Bq=np.array([-.33,2.62,.0]),np.array([-.490,1.75,.03]); l,t=capsule(q,A,Bq,.35,.475); e=(Bq-A)/np.linalg.norm(Bq-A); u=(q-A)@e; L=np.linalg.norm(Bq-A); l=smax(l,u-L,.025); l=np.maximum(l,.022-ax)
     d=smin(hip,l,.24); d=smax(d,y-2.80,.02)
     d=d+.014*np.sin((y-2.3)*15+ax*9+z*4)*np.exp(-((y-2.25)/.2)**2-((ax-.15)/.17)**2)+.010*np.sin(np.arctan2(z,ax-.45)*7)*np.exp(-((y-1.98)/.16)**2)
-    s2,_=capsule(q,A,Bq+e*.3,.29,.47); d=np.maximum(d,-np.maximum(s2,L-.26-u)); return d
+    s2,_=capsule(q,A,Bq+e*.3,.29,.49); d=np.maximum(d,-np.maximum(s2,L-.26-u)); return d
 def patch(m,sel,off): """a raised copy of a cut-out piece"""; return shell(m,off,.012)
 def cloth(m,TX,base,G,name,rough=.72,pat=0.,tris=60000):
     """woven fabric: plain colour + darker creases + fine weave + faint tone-on-tone eight-pointed stars"""
@@ -55,22 +55,23 @@ def wshirt(m):
 def wshorts(m):
     y=m.v[:,1]; k=st(2.72,2.18,y); r=st(.07,-.07,m.v[:,0]); return W(m,hips=1-k,legR=k*r,legL=k*(1-r))
 def split(m): L=[]; [L.append((s,M(m.v,m.f[(m.v[m.f][:,:,0].mean(1)*g)>0]).tidy())) for g,s in((-1,'R'),(1,'L'))]; return L
-def build(G,add,num,font,blue=(16,60,214),white=(218,226,244),res=.0125):
+def build(G,add,num,font,blue=(8,52,178),white=(226,232,246),res=.0100):
     m=surface(shirt_f,(-1.5,2.5,-.72),(1.5,4.62,.78),res); m.smooth(6); v=m.v; ax=np.abs(v[:,0]); q=v.copy(); q[:,0]=-ax; u=(q-SH)@SD; arm=ax>.80
     # collar band, sleeve band with a blue edge under it, hem band
     nk=neckline(v); col=np.maximum(-nk-.085,ax-.55); c,m1=cut(m,col); v=m1.v; ax=np.abs(v[:,0]); q=v.copy(); q[:,0]=-ax; u=(q-SH)@SD; band=np.maximum(np.maximum(SL-.20-u,u-SL+.075),.78-ax); cu,m2=cut(m1,band)
-    u,t=cloth(m2,2048,blue,G,'Shirt_Blue',pat=.16,tris=70000); add('Shirt',u,t,wshirt(u),u.uv)
+    u,t=cloth(m2,4096,blue,G,'Shirt_Blue',pat=0.,tris=130000); add('Shirt',u,t,wshirt(u),u.uv)
     wm=G.material('Cloth_White',tuple((np.array(white)/255)**2.2),.7)
     cu=shell(cu,.012); c=shell(c,.014); add('Collar',c,wm,wshirt(c)); [add('Cuff_'+s,k,wm,wshirt(k)) for s,k in split(cu)]
-    base=m2; g=glyphs(num,font,1.)
+    base=m2; g=__import__('blocknum').field(num)
+    e=np.abs(base.v[:,1]-2.735)-.006; k=cut(base,np.where(np.abs(base.v[:,0])>.95,1,np.where(base.n[:,1]<-.6,1,e)))[0]; k=shell(k,.007); add('Shirt_Seam',k,G.material('Seam_Blue',tuple((np.array(blue)/255*.62)**2.2),.8),wshirt(k))
     for nm,z,size,cy in(('Number_Front',1,.60,3.44),('Number_Back',-1,.80,3.50)):
         side=base.n[:,2]*z>.15; d=np.where(side&(np.abs(base.v[:,0])<.8)&(np.abs(base.v[:,1]-cy)<size),g(np.stack([base.v[:,0]*z,base.v[:,1]-cy],1)/size)*size if 0 else 9.,9.); i=np.where(d==9.)[0]; i=i[side[i]&(np.abs(base.v[i,0])<.62)&(np.abs(base.v[i,1]-cy)<size*.7)&(base.v[i,2]*z>.1)]; d[i]=g(np.stack([base.v[i,0]*z,base.v[i,1]-cy],1)/size)*size
         k=cut(base,d)[0]; k=shell(k,.014); add(nm,k,wm,wshirt(k))
-    s=surface(shorts_f,(-1.05,1.7,-.65),(1.05,3.1,.7),res); s.smooth(6); v=s.v; ax=np.abs(v[:,0])
+    s=surface(shorts_f,(-1.15,1.5,-.72),(1.15,3.1,.76),res); s.smooth(6); v=s.v; ax=np.abs(v[:,0])
     # two stripes down each side: measured around the leg, so they stay parallel
     y=v[:,1]; cx=.36+.115*(2.62-y)/.78; a=np.arctan2(v[:,2]-.01,ax-cx)*.45; hemy=1.965; out=(ax>cx)
-    f=np.minimum(np.abs(a-.085),np.abs(a+.085))-.043; f=np.where(out,np.maximum(np.maximum(f,y-2.95),-9),1.); inside=((s.n[:,0]*np.sign(v[:,0]))<.05); f=np.where(inside,np.maximum(f,.02),f); st_,s1=cut(s,f)
-    u,t=cloth(s1,1024,white,G,'Shorts_White',tris=50000); add('Shorts',u,t,wshorts(u),u.uv); bm=G.material('Cloth_Blue',tuple((np.array(blue)/255)**2.2),.7)
+    f=np.minimum(np.abs(a-.135),np.abs(a+.015))-.045; f=np.where(out,np.maximum(np.maximum(f,y-2.95),-9),1.); inside=((s.n[:,0]*np.sign(v[:,0]))<.05); f=np.where(inside,np.maximum(f,.02),f); st_,s1=cut(s,f)
+    u,t=cloth(s1,2048,white,G,'Shorts_White',tris=90000); add('Shorts',u,t,wshorts(u),u.uv); bm=G.material('Cloth_Blue',tuple((np.array(blue)/255)**2.2),.7)
     [add('Stripe_'+k,q,bm,wshorts(q)) for k,q in split(shell(st_,.008))]
     # stitched seam line above the hem
-    v=s1.v; e=np.abs(v[:,1]-1.965-.02*0)-.006; e=np.where(s1.n[:,1]<-.6,1,e); k=cut(s1,e)[0]; k=shell(k,.008); add('Shorts_Seam',k,G.material('Seam',(.55,.62,.80),.8),wshorts(k))
+    v=s1.v; e=np.abs(v[:,1]-1.875)-.006; e=np.where(s1.n[:,1]<-.6,1,e); k=cut(s1,e)[0]; k=shell(k,.008); add('Shorts_Seam',k,G.material('Seam',(.55,.62,.80),.8),wshorts(k))

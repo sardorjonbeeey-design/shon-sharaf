@@ -51,3 +51,8 @@
 40. Tongues need a closed skin and a thickness that tapers to the tip; flat cards show a seam from behind.
 41. Hair must grow out of the forehead: keep its front just behind the skull at the brow and let it rise slowly.
 42. A power that needs an opponent uses `ghost()` recoloured as a grey rival in red (`power_shadow.js`). `pitch` and `abs` in a pose tip the hero over and sink him through the floor.
+
+## Two versions of every hero (user, 2026-12-24)
+1. **Marketing hero** (now): best possible look, file size does not matter. No cutting of detail, high textures, matched to the locked picture by measured colours.
+2. **Game hero** (later): light version baked from the finished marketing hero. Do not trade quality for size before that step.
+Kit must follow the pictures: plain blue (8,52,178), shallow V collar, block number, two stripes, hem seams, white boots with pale side bars and pale studs, real pentagon/hexagon ball.

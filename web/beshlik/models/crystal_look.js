@@ -1,5 +1,6 @@
 // Detailed ice: fracture planes and cells INSIDE the body (they shift as you turn it), glints, milky veils, bright cut edges. Works on skinned parts and on instanced crystals.
 import * as T from 'three';
+import {grade} from './grade.js';
 export function iceEnv(R){const S=new T.Scene();S.add(new T.Mesh(new T.SphereGeometry(20,32,16),new T.MeshBasicMaterial({color:0x04113a,side:T.BackSide})));
   const q=(c,k,w,h,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(c).multiplyScalar(k),side:2}));m.position.set(x,y,z);m.lookAt(0,0,0);S.add(m)};
   q(0xffffff,9,5,9,-9,7,6);q(0xbfe8ff,6,2,12,9,3,5);q(0xffffff,7,8,3,0,12,-2);q(0x66c4ff,5,3,10,-8,1,-8);q(0xa9b8ff,4,6,2,7,8,-8);q(0x2f8dff,2,18,3,0,-9,0);q(0xffffff,8,1,7,3,2,11);
@@ -29,7 +30,7 @@ export function dress(m,o={}){const s=(o.s||2.2).toFixed(2),k=(o.k??1).toFixed(2
    diffuseColor.rgb=c;vec3 rb=.6+.4*cos(6.283*(a.w+vec3(0.,.33,.67)+2.*fr));
    totalEmissiveRadiance+=K*(g1*vec3(.22,.46,.70)*.55+g2*mix(vec3(.8,.95,1.),rb,.45)*.55+fr*vec3(.10,.30,.60)*.8);
    ${o.glow?`{vec3 nn=normalize(vNormal);float rim=pow(1.-clamp(dot(nn,V),0.,1.),2.4),core=clamp(dot(nn,V),0.,1.);totalEmissiveRadiance+=${o.glow.toFixed(2)}*(rim*vec3(.26,.62,1.)*.95+pow(diffuseColor.rgb,vec3(1.25,1.08,.9))*vec3(.62,.98,1.45)*(.40+.22*core));diffuseColor.rgb*=vec3(.80,.97,1.08);diffuseColor.rgb*=1.-.34*${o.glow.toFixed(2)};}`:''} // light carried inside the ice: soft core, bright edge
-   roughnessFactor=mix(roughnessFactor,.55,${o.edge?'max(base*.8,veil*.3)':'veil*.35'});}`);if(o.fragment)q.fragmentShader=o.fragment(q.fragmentShader)};
+   roughnessFactor=mix(roughnessFactor,.55,${o.edge?'max(base*.8,veil*.3)':'veil*.35'});}`);if(o.fragment)q.fragmentShader=o.fragment(q.fragmentShader);if(o.glow)grade(q,'ice')};
   m.customProgramCacheKey=()=>'ice'+s+k+(o.edge?1:0)+'g'+(o.glow||0)+(o.key||'');return m}
 // a natural six-sided crystal: uneven faces, uneven shoulders, an off-centre point; ed = distance to the left, right and shoulder edge
 export function crystalGeo(seed){const rn=n=>{const x=Math.sin(seed*91.7+n*47.3)*43758.5;return x-Math.floor(x)},P=[],E=[],N=6,ring=[...Array(N)].map((_,i)=>{const a=(i+.55*(rn(i)-.5))/N*Math.PI*2,r=.86+.26*rn(i+9);return{x:Math.cos(a)*r,z:Math.sin(a)*r,y:.60+.20*rn(i+20)}}),ap=[.26*(rn(40)-.5),1,.26*(rn(41)-.5)];

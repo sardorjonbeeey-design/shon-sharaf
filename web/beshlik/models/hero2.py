@@ -136,6 +136,10 @@ def hair():
         m=spike(a,b,w,g); P.setdefault(f'Hair_{k}_L',[]).append(m); P.setdefault(f'Hair_{k}_R',[]).append(mirror(m))
     for i,(k,L) in enumerate(P.items()): m=join(L); q,Lw=refine(m.v,m.f,6,1); u=unwrap(q); add(k,u,G.material(k,tex=G.image(paint(u,1024,lambda p,n,z:SKIN['fn'](p,z,Lw,20+i,-.06))),rough=.2,glow=.12),one(u,'head'),u.uv)
 # ---- hands, arms, legs, trunk
+def plump(a,l):
+    """the pictures have strong forearms, knees and calves: thicker there, unchanged under the cuff, at the wrist and in the boot"""
+    u=(a.v-R['sho'])@((R['elb']-R['sho'])/np.linalg.norm(R['elb']-R['sho'])); a.v=a.v+a.n*(.050*st(.52,.95,u)*st(R['wri'][1]-.05,R['wri'][1]+.30,a.v[:,1]))[:,None]
+    y=l.v[:,1]; l.v=l.v+l.n*(.055*st(.72,1.15,y)*st(1.86,1.60,y))[:,None]
 def limbs():
     q=RAW('hand'); q.v-=[(q.v[:,0].min()+q.v[:,0].max())/2,q.v[:,1].max(),(q.v[:,2].min()+q.v[:,2].max())/2]; w=q.v[:,1]>-.35; q.v-=[q.v[w][:,0].mean(),0,q.v[w][:,2].mean()]      # the wrist is the origin
     a=np.radians(-58); c,s=np.cos(a),np.sin(a); q.v=q.v@np.array([[c,0,-s],[0,1,0],[s,0,c]]).T; q.v*=.66; q.v[:,1]+=.40; q=mirror(q); q.smooth(3); q=cut(q,q.v[:,1]-.16)[0]; t=st(-.05,.15,q.v[:,1])[:,None]; w=q.v[:,1]>.0; ctr=q.v[w].mean(0)*[1,0,1]; rad=np.linalg.norm((q.v-ctr)[:,[0,2]],axis=1)[:,None]; q.v[:,[0,2]]=(ctr+(q.v-ctr)*(1-t+t*.172/np.maximum(rad,.05)))[:,[0,2]]                       # his right hand; back of the hand outwards, thumb to the front
@@ -144,12 +148,14 @@ def limbs():
     u,t=soft_skin(q,170,1024,2,'Skin_Hand',.6,.02,40000,.05); pair('Hand',u,t,lambda m,s:one(m,'fist'+s),u.uv)
     if K!='ice':
         ax=(R['elb']-R['sho'])/np.linalg.norm(R['elb']-R['sho']); a=arm(); a=cut(a,.48-(a.v-R['sho'])@ax)[0]; l=leg(); l=cut(l,l.v[:,1]-2.14)[0]
+        plump(a,l)
         for m in(a,l):
             if K in('tree','lightning'): m.v=m.v+m.n*((.05*(fbm(m.v*[1,.25,1],3.4)-.5) if K=='tree' else .10*(fbm(m.v,2.6)-.5))*(1-st(.35,0,0*m.v[:,0]+1)))[:,None]
         u,t=soft_skin(a,150,1024,4,'Skin_Arm',.6,.0,26000,.05); pair('Arm',u,t,lambda m,s:(lambda k:W(m,**{'arm'+s:1-k,'fore'+s:k}))(chain(m,'arm'+s,'fore'+s,'fist'+s)),u.uv)
         u,t=soft_skin(l,150,1024,6,'Skin_Leg',.6,.0,26000,.05); pair('Leg',u,t,lambda m,s:(lambda k,b:W(m,**{'leg'+s:1-k,'shin'+s:k*(1-b),'boot'+s:k*b}))(chain(m,'leg'+s,'shin'+s,'boot'+s),st(R['ank'][1]+.05,R['ank'][1]-.12,m.v[:,1])),u.uv); return
-    u,t=skin(arm(),150,1024,4,hide=lambda v:(v-R['sho'])@((R['elb']-R['sho'])/np.linalg.norm(R['elb']-R['sho']))<.50); pair('Arm',u,G.material('Skin_Arm',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k:W(m,**{'arm'+s:1-k,'fore'+s:k}))(chain(m,'arm'+s,'fore'+s,'fist'+s)),u.uv)
-    u,t=skin(leg(),150,1024,6,hide=lambda v:v[:,1]>2.10); pair('Leg',u,G.material('Skin_Leg',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k,b:W(m,**{'leg'+s:1-k,'shin'+s:k*(1-b),'boot'+s:k*b}))(chain(m,'leg'+s,'shin'+s,'boot'+s),st(R['ank'][1]+.05,R['ank'][1]-.12,m.v[:,1])),u.uv)
+    a_,l_=arm(),leg(); plump(a_,l_)
+    u,t=skin(a_,150,1024,4,hide=lambda v:(v-R['sho'])@((R['elb']-R['sho'])/np.linalg.norm(R['elb']-R['sho']))<.50); pair('Arm',u,G.material('Skin_Arm',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k:W(m,**{'arm'+s:1-k,'fore'+s:k}))(chain(m,'arm'+s,'fore'+s,'fist'+s)),u.uv)
+    u,t=skin(l_,150,1024,6,hide=lambda v:v[:,1]>2.10); pair('Leg',u,G.material('Skin_Leg',tex=t,rough=.3,glow=.12),lambda m,s:(lambda k,b:W(m,**{'leg'+s:1-k,'shin'+s:k*(1-b),'boot'+s:k*b}))(chain(m,'leg'+s,'shin'+s,'boot'+s),st(R['ank'][1]+.05,R['ank'][1]-.12,m.v[:,1])),u.uv)
 def replay(G,ops):
     got=[]; f=lambda x:got[x[1]] if isinstance(x,tuple) and len(x)==2 and isinstance(x[0],str) and x[0]=='ref' else x
     for o in ops:
