@@ -22,15 +22,24 @@ def atlas(d,g,ks,k=3,raw=False):
     A=[]; Z=shapes(d,g)
     for i in range(4):
         v_=d['v'][i]; kp=ks[g][i]
-        if g=='head' and d['k']=='iron' and i in(1,3) and not raw: X=np.arange(W); f0=np.flatnonzero(kp[212:290].any(0)); edge=f0[0]+26 if i==1 else f0[-1]-26; kp=kp&~((X<edge if i==1 else X>edge)[None]&(np.arange(H)[:,None]>205)&(np.arange(H)[:,None]<300))
-        if g=='head' and d['lm'].get('ff') and i in(1,3) and not raw: # face features come from the front drawing only
-            ps,hw,lo=d['lm']['ff']; E=np.zeros((H,W),bool); X=np.arange(W)-CX
-            for p,l_ in zip(ps,lo): E[p]=(X<l_+d['lm']['erase']) if i==1 else (-X<l_+d['lm']['erase'])
-            kp=kp&~E
-        a,q=fit(v_,kp,Z[i],g in('arm','leg','boot') and i in(0,2),dict(head=9.,tail=9.).get(g,2.),g!='knot' and not(g=='head' and d['k']=='sand') and not(i==1 or (i==0 and g in('head','torso','shorts','scarf','bolt','tail','knot')))); q=nd.binary_erosion(q,iterations=2); idx=nd.distance_transform_edt(~q,sampling=(1,5) if g=='shorts' and i in(1,3) else (1,1),return_distances=False,return_indices=True); 
+        cut=None
+        if g=='torso': # no white of the shorts at the hem
+            c_=nd.gaussian_filter(v_,(.6,.6,0)); wh_=(c_.min(2)>120)&(np.arange(H)[:,None]>d['lm']['hem']-22); kp=kp&~nd.binary_dilation(wh_,iterations=2)
+        if g=='head' and i in(1,3) and not raw: # face features come from the front drawing only
+            X=np.arange(W)-CX; E=np.zeros((H,W),bool)
+            if d['k']=='iron': f0=np.flatnonzero(kp[258:330].any(0)); E=((X<f0[0]-CX+44) if i==1 else (X>f0[-1]-CX-44))[None]&(np.arange(H)[:,None]>258)&(np.arange(H)[:,None]<338)
+            elif d['lm'].get('ff'):
+                ps,hw,lo=d['lm']['ff']; e_=d['lm']['erase']+dict(shadow=22,tree=10).get(d['k'],7)
+                for p,l_ in zip(ps,lo): E[p]=((X if i==1 else -X)<l_+e_)
+            cut=E
+        a,q=fit(v_,kp,Z[i],g in('arm','leg','boot') and i in(0,2),dict(head=9.,tail=9.).get(g,2.),g!='knot' and not(g=='head' and d['k']=='sand') and not(i==1 or (i==0 and g in('head','torso','shorts','scarf','bolt','tail','knot')))); q=nd.binary_erosion(q,iterations=3 if g in('arm','leg') else 2); q=q if cut is None else q&~cut; idx=nd.distance_transform_edt(~q,sampling=(1,5) if g=='shorts' and i in(1,3) else (1,1),return_distances=False,return_indices=True); 
         if g=='shorts' and i in(1,3): # what the hand hides is continued upwards from below it
             L=d['lm']; low=q&(np.arange(H)[:,None]>L['a1']+7); j2=nd.distance_transform_edt(~low,sampling=(1,9),return_distances=False,return_indices=True); hid=(np.arange(H)[:,None]<=L['a1']+7); idx=np.where((hid&~q)[None],j2,idx)
         a=a[idx[0],idx[1]]; a=np.where(q[...,None],a,nd.gaussian_filter(a,(1.,1.,0))); im=Image.fromarray(np.clip(a,0,255).astype('u1')).resize((W*k,H*k),Image.LANCZOS); b=np.asarray(im).astype('f4'); b=b+.75*(b-nd.gaussian_filter(b,(3.,3.,0)))+.5*(b-nd.gaussian_filter(b,(1.3,1.3,0))); A.append(np.clip(b,0,255).astype('u1'))
+    if g=='shorts' and d['k']=='stone': # his arms hide the sides on the sheet: plain cloth with the same two stripes
+        f=A[0]; r0,r1=(d['lm']['hem']+8)*k,(d['lm']['sb']-3)*k; s_=(d['lm']['hem']+40)*k; w_=f[s_:s_+60,(CX-34)*k:(CX-10)*k].reshape(-1,3).mean(0); bl_=np.array([30,70,190.]); y0=float(np.mean(d['parts']['shorts'][0][:,1]))
+        for i,sg in((1,1),(3,-1)):
+            z=np.tile(w_,(H*k,W*k,1)); sh=np.linspace(1.02,.90,r1-r0)[:,None,None]; z[r0:r1]*=sh; X=np.arange(W*k)/k-CX-sg*y0; m=nd.gaussian_filter1d(((np.abs(np.abs(X)-10)<4.5)).astype('f4'),1.5)[None,:,None]; z=z*(1-m)+bl_*m; e=(d['lm']['sb']-9)*k; z[e:e+2]*=.8; A[i]=np.clip(z,0,255).astype('u1')
     return np.concatenate(A,1)
 def views(d):
     v=[]

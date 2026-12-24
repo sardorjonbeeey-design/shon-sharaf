@@ -16,7 +16,7 @@ def joints(L,k,parts):
     top=L['sb']+14; h=cen('leg',top); J['hip']=np.array([h[0],h[1],(G-L['hem']-30)*U]); J['kn']=cen('leg',(L['sb']+L['bt'])//2)+[0,-.05,0]; J['an']=cen('leg',L['bt']-3); J['an'][2]=(G-L['bt']-22)*U
     t=lambda r:cen('torso',r)[1]
     J['hips']=np.array([0,t(L['hem']-6),(G-L['hem']-8)*U]); J['spine']=np.array([0,t(L['hem']-28),(G-L['hem']+30)*U]); J['chest']=np.array([0,t(L['arm']),(G-L['arm']+4)*U]); J['neck']=np.array([0,t(L['col']+12),(G-L['col']-8)*U]); J['head']=np.array([0,J['neck'][1],(G-L['col']+14)*U]); return J
-def rig(col,L,k,parts,SHAPES):
+def rig(col,L,k,parts,SHAPES,FIST={}):
     sc=bpy.context.scene; J=joints(L,k,parts); U=.01; G=812; ob=list(col.objects); ad=bpy.data.armatures.new(k.title()+'_Skeleton'); A=bpy.data.objects.new(k.title()+'_Skeleton',ad); sc.collection.objects.link(A); bpy.context.view_layer.objects.active=A; bpy.ops.object.mode_set(mode='EDIT'); eb=ad.edit_bones; R3=lambda a:np.array([[float(q) for q in v] for v in a])
     def bone(n,h,t=None,par=None,deform=True): b=eb.new(n); b.head=Vector(h); b.tail=Vector(t) if t is not None else Vector(h)+Vector((0,.3,0)); b.use_deform=deform; b.parent=eb[par] if par else None
     bone('root',(0,0,0),deform=False); [bone(n,J[n],par=p) for n,p in(('hips','root'),('spine','hips'),('chest','spine'),('neck','chest'),('head','neck'))]
@@ -24,6 +24,8 @@ def rig(col,L,k,parts,SHAPES):
         m=np.array([s,1,1]); q={j:J[j]*m for j in('sh','el','wr','hip','kn','an')}
         bone('upper_'+N,q['sh'],q['el'],'chest'); bone('fore_'+N,q['el'],q['wr'],'upper_'+N); bone('hand_'+N,q['wr'],None,'fore_'+N); bone('thigh_'+N,q['hip'],q['kn'],'hips'); bone('shin_'+N,q['kn'],q['an'],'thigh_'+N); bone('foot_'+N,q['an'],None,'root')
         bone('ik_'+N,q['wr'],None,'root',False); bone('pole_arm_'+N,q['el']+[-.25*s,1.6,-.3],None,'root',False); bone('pole_leg_'+N,q['kn']+[-.35*s,-2.,0],None,'root',False)
+    for s,N in((1,'R'),(-1,'L')):
+        for n_,p_ in FIST.items(): bone(f'{n_}_{N}',p_*[s,1,1],None,'hand_'+N)
     fz={}; ox=lambda n:R3([v.co for v in bpy.data.objects[n].data.vertices]).mean(0) if n in bpy.data.objects else None; E=[ox('Eye_R'),ox('Eye_L')]; M=ox('Mouth_Upper'); M=ox('Mouth') if M is None else M; f=min(E[0][1],E[1][1])-.6; w=abs(E[0][0]-E[1][0])/2; z=(E[0][2]+E[1][2])/2; c=(E[0][0]+E[1][0])/2
     for n,p in(('Face_Eyes',(c,z)),('Face_Lid_R',(E[0][0],z+.1)),('Face_Lid_L',(E[1][0],z+.1)),('Face_LidLow_R',(E[0][0],z-.12)),('Face_LidLow_L',(E[1][0],z-.12)),('Face_Brow_R',(E[0][0],z+.32)),('Face_Brow_L',(E[1][0],z+.32)),('Face_Jaw',(M[0],M[2]-.3)),('Face_Lips',(M[0],M[2])),('Face_Mouth_R',(M[0]-w,M[2])),('Face_Mouth_L',(M[0]+w,M[2])),('Face_Cheek_R',(M[0]-w*1.5,M[2]+.08)),('Face_Cheek_L',(M[0]+w*1.5,M[2]+.08))): bone(n,(p[0],f,p[1]),(p[0],f+.08,p[1]),'head',False)
     bpy.ops.object.mode_set(mode='OBJECT')
@@ -47,7 +49,8 @@ def rig(col,L,k,parts,SHAPES):
     def head(v): x,y,z=v[:,0],v[:,1],v[:,2]; core=(1-st(np.hypot(x-J['neck'][0],(y-J['neck'][1])*.9),.30,.42)); low=1-st(z,zc+.04,zc+.22); w=core*low; c=w*(1-st(z,zc-.12,zc+.06)); return {'head':1-w,'neck':w-c,'chest':c}
     for o in ob:
         me=o.data; v=np.empty(len(me.vertices)*3,'f4'); me.vertices.foreach_get('co',v); v=v.reshape(-1,3); n=o.name; N=n[-1]; q=n.split('_')[0]
-        if q in('Arm','Sleeve','Cuff','Palm','Finger','Thumb'): W=arm(v,N)
+        if q in('Finger','Thumb') and n in ad.bones: W={n:np.ones(len(v))}
+        elif q in('Arm','Sleeve','Cuff','Palm','Finger','Thumb'): W=arm(v,N)
         elif q=='Leg': W=leg(v,N)
         elif q in('Shirt','Number','Collar'): W=torso(v)
         elif q in('Shorts','Stripe'): W=shorts(v)

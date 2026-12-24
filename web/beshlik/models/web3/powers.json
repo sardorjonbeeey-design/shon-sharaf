@@ -1,0 +1,33 @@
+{
+ "wind": {
+  "power": [
+   "Paper Ball",
+   "Лёгкий мяч"
+  ]
+ },
+ "sand": {
+  "power": [
+   "Quicksand",
+   "Зыбучий песок"
+  ]
+ },
+ "tree": {
+  "power": [
+   "Living Net",
+   "Живая сеть"
+  ]
+ },
+ "stone": {
+  "power": [
+   "Mountain",
+   "Гора"
+  ],
+  "ru": "Камень"
+ },
+ "iron": {
+  "power": [
+   "Polarity",
+   "Полярность"
+  ]
+ }
+}

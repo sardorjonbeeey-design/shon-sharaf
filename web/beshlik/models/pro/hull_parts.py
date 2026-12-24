@@ -80,7 +80,10 @@ def side_masks(s,i):
         if k=='stone' and p<a0+12: m=ext(M,p); lo=62 if p<345 else max(62-(p-345)*.7,24); lo=lo+s.off; t.append((CX+lo,m[1]))
         elif p<a0+3: q=(a0+3-p)/max(a0+3-sh,1); u=np.clip((p-sh+3)/24,0,1); hh=(w+wide*q)*np.sqrt(u*(2-u)); m=c+(ax-c)*q; t.append((m-hh,m+hh))
         else: t.append(tuple(ae[p-a0]))
-    t=np.array(t,'f8'); n=a0+3-sh; t[:n+8]=np.stack([nd.gaussian_filter1d(t[:,q],2.5,mode='nearest') for q in(0,1)],1)[:n+8]; b=band(pa,t[:,0],t[:,1]); h['arm']=b&(rowsm(0,a0+7)|a); v['arm']=M&b&(rowsm(0,a0+5)|a)&~nd.binary_dilation(wh&rowsm(0,a0-(24 if k!='stone' else 200)),iterations=2)
+    t=np.array(t,'f8'); n=a0+3-sh; t[:n+8]=np.stack([nd.gaussian_filter1d(t[:,q],2.5,mode='nearest') for q in(0,1)],1)[:n+8]
+    if k=='stone': # the leg behind the fist is not part of it
+        j0=len(t)-40; c0,w0=t[j0].mean(),(t[j0,1]-t[j0,0])/2; q=np.arange(40)/40.; hh=w0*np.sqrt(1-.72*q*q); t[j0:,0]=np.maximum(t[j0:,0],c0-hh); t[j0:,1]=np.minimum(t[j0:,1],c0+hh)
+    b=band(pa,t[:,0],t[:,1]); h['arm']=b&(rowsm(0,a0+7)|a); v['arm']=M&b&(rowsm(0,a0+5)|a)&~nd.binary_dilation(wh&rowsm(0,a0-(24 if k!='stone' else 200)),iterations=2)
     # shorts
     z=kit&~ad&rowsm(hm+5,s.sb+2); v['shorts']=z; te=table(h['torso'],[hm-3])[0]; r1=min(max(a1+7,hm+30),s.sb-14); lw=table(nd.binary_closing(z,iterations=3),range(r1,s.sb-2)); lw=lw if k!='stone' else np.stack([lw[:,0],0*lw[:,1]+te[1]-8],1); up=np.stack([np.linspace(te[q]+[-1,1][q],lw[:4,q].mean(),r1-hm-5) for q in(0,1)],1); e=np.r_[up,lw]; e=sm2(np.r_[np.repeat(e[:1],14,0),e,np.repeat(e[-1:],3,0)],4.); e[:13]+=[[6,-6]]; h['shorts']=band(range(hm-9,s.sb+1),e[:,0],e[:,1])
     # leg, boot

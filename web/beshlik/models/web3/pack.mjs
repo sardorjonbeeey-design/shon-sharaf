@@ -1,0 +1,17 @@
+// node pack.mjs <dir from export_web.py> <out.hero> : fewer triangles, 16-bit numbers, meshopt; drawings stay webp
+import fs from 'fs';import {createRequire} from 'module';const rq=createRequire(process.env.B3+'/x.js');const {MeshoptSimplifier:SI,MeshoptEncoder:EN}=rq('meshoptimizer');await SI.ready;await EN.ready;
+const[D,OUT]=process.argv.slice(2),J=JSON.parse(fs.readFileSync(D+'/raw.json')),raw=fs.readFileSync(D+'/raw.bin'),ab=raw.buffer.slice(raw.byteOffset,raw.byteOffset+raw.length),blobs=[];let off=0,tri=0,vert=0;
+const push=u=>{const p=(4-u.length%4)%4,o=off;blobs.push(Buffer.from(u.buffer,u.byteOffset,u.length),Buffer.alloc(p));off+=u.length+p;return[o,u.length]};
+const F=(o,n)=>new Float32Array(ab,o,n),U=(o,n)=>new Uint32Array(ab,o,n);const q16=(a,n,s)=>{let lo=1e9,hi=-1e9;for(const x of a){if(x<lo)lo=x;if(x>hi)hi=x}const k=(hi-lo)||1,r=new Uint16Array(n*4);for(let i=0;i<n;i++)for(let c=0;c<s;c++)r[i*4+c]=Math.round((a[i*s+c]-lo)/k*65535);return{r,lo,k}};
+const vb=(ta,n,st)=>push(EN.encodeVertexBuffer(new Uint8Array(ta.buffer,ta.byteOffset,ta.byteLength),n,st));const P=[];
+for(const e of J.parts){const pos=F(e.pos,e.n*3),idx=U(e.idx,e.t*3);const face=/^(Eye|Iris|Lid|Lash|Lip|Brow|Mouth|Tongue)/.test(e.name),r=face?.55:/^Head/.test(e.name)?.4:/^(Palm|Finger|Thumb)/.test(e.name)?.30:/^(Shirt|Shorts|Boot|Sleeve)/.test(e.name)?.10:.15;let id=idx;
+ if(e.t>400){[id]=SI.simplify(new Uint32Array(idx),pos,3,Math.floor(e.t*r)*3,.004,['LockBorder'])}
+ const map=new Int32Array(e.n).fill(-1),ord=[];const ix=new Uint32Array(id.length);for(let i=0;i<id.length;i++){const v=id[i];if(map[v]<0){map[v]=ord.length;ord.push(v)}ix[i]=map[v]}
+ const[re,cnt]=EN.reorderMesh(ix,true,true),o2=new Array(cnt);for(let i=0;i<ord.length;i++)if(re[i]!==4294967295)o2[re[i]]=ord[i];const n=cnt,take=(o,s)=>{const a=F(o,e.n*s),b=new Float32Array(n*s);for(let i=0;i<n;i++)for(let c=0;c<s;c++)b[i*s+c]=a[o2[i]*s+c];return b};
+ const p=take(e.pos,3),rs=take(e.rest,3);let d=0;for(let i=0;i<p.length;i++)d=Math.max(d,Math.abs(p[i]-rs[i]));const A={},Q=q16(p,n,3);A.p=[vb(Q.r,n,8),Q.lo,Q.k];if(d>.002){const q=q16(rs,n,3);A.r=[vb(q.r,n,8),q.lo,q.k]}
+ const no=take(e.nor,3),wn=take(e.wn,3),ff=take(e.ff,1),nb=new Int8Array(n*8);for(let i=0;i<n;i++){for(let c=0;c<3;c++){nb[i*8+c]=Math.round(no[i*3+c]*127);nb[i*8+4+c]=Math.round(wn[i*3+c]*127)}nb[i*8+3]=Math.round(ff[i]*127)}A.n=[vb(nb,n,8)];
+ const ji=U(e.ji,e.n*4),jw=take(e.jw,4),jb=new Uint8Array(n*8);for(let i=0;i<n;i++){let s=0;for(let c=0;c<4;c++){const w=Math.round(jw[i*4+c]*255);jb[i*8+c]=w?ji[o2[i]*4+c]:0;jb[i*8+4+c]=w;s+=w}jb[i*8+4]+=255-s}A.j=[vb(jb,n,8)];
+ if(e.uv!=null){const q=q16(take(e.uv,2),n,2);A.u=[vb(q.r,n,8),q.lo,q.k]}const M={};for(const m in e.morph){const q=q16(take(e.morph[m],3),n,3);M[m]=[vb(q.r,n,8),q.lo,q.k]}
+ const i=push(EN.encodeIndexBuffer(new Uint8Array(ix.buffer),ix.length,4));tri+=ix.length/3;vert+=n;P.push({name:e.name,mat:e.mat,img:e.img,col:e.col,n,c:ix.length,i,A,M})}
+const X={};for(const t in J.tex){const a=J.tex[t];X[t]={...a,file:push(fs.readFileSync(D+'/'+a.file))};if(a.file2)X[t].file2=push(fs.readFileSync(D+'/'+a.file2))}
+const h=Buffer.from(JSON.stringify({id:J.id,bones:J.bones,names:J.names,morphs:J.morphs,parts:P,tex:X})),hp=Buffer.concat([h,Buffer.alloc((4-h.length%4)%4,32)]),l=Buffer.alloc(4);l.writeUInt32LE(hp.length);fs.writeFileSync(OUT,Buffer.concat([l,hp,...blobs]));console.log(J.id,'tri',tri,'vert',vert,(off/1e6).toFixed(2)+' MB');
