@@ -4,7 +4,7 @@ import bpy,math,sys,os,argparse,pickle,numpy as np
 from mathutils import Vector
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import paint as PT, canon as C, sheet_hull as SH; from canon import W,H,CX,GR
 from scipy import ndimage as nd
-P_=argparse.ArgumentParser(); P_.add_argument('S'); P_.add_argument('k'); P_.add_argument('--views',action='store_true'); P_.add_argument('--only'); P_.add_argument('--spp',type=int,default=6); P_.add_argument('--h',type=int,default=1000); P_.add_argument('--blend'); A=P_.parse_args(); U=.01
+P_=argparse.ArgumentParser(); P_.add_argument('S'); P_.add_argument('k'); P_.add_argument('--views',action='store_true'); P_.add_argument('--only'); P_.add_argument('--spp',type=int,default=6); P_.add_argument('--h',type=int,default=1000); P_.add_argument('--blend'); P_.add_argument('--rig',action='store_true'); A=P_.parse_args(); U=.01
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; col=bpy.data.collections.new(A.k.title()); sc.collection.children.link(col); os.makedirs(A.S+'/hv',exist_ok=True)
 d=PT.views(pickle.load(open(f'{A.S}/hull_{A.k}.pkl','rb'))); KS=PT.keeps(d); L=d['lm']; CLS=[C.classes(nd.gaussian_filter(v,(.5,.5,0))) for v in d['v']]
 def material(g):
@@ -34,11 +34,11 @@ def material(g):
     l.new(q.outputs[0],B['Base Color']); l.new(q.outputs[0],B['Emission Color']); B['Emission Strength'].default_value=.40; rf,sp=dict(torso=(.8,.12),shorts=(.8,.12),boot=(.5,.25)).get(g,(.55,.25)); B['Roughness'].default_value=rf; B['Specular IOR Level'].default_value=sp
     if A.k=='iron' and g in('head','arm','leg'): B['Roughness'].default_value=.36; B['Specular IOR Level'].default_value=.6
     return m
-def part(name,m,V,N,T,Np,ff=None):
+def part(name,m,V,N,T,Np,ff=None,rest=None,cn=True):
     if len(T)<8: return
     u,Q=np.unique(T,return_inverse=True); Q=Q.reshape(-1,3).astype('i4'); me=bpy.data.meshes.new(name); me.vertices.add(len(u)); me.vertices.foreach_set('co',(V[u]*U).astype('f4').ravel()); me.loops.add(Q.size); me.loops.foreach_set('vertex_index',Q.ravel()); me.polygons.add(len(Q)); me.polygons.foreach_set('loop_start',np.arange(0,Q.size,3,'i4')); me.update(calc_edges=True); me.materials.append(m); me.shade_smooth()
     at=lambda n,t,z:me.attributes.new(n,t,'POINT').data.foreach_set('vector' if t=='FLOAT_VECTOR' else 'value',np.asarray(z,'f4').ravel())
-    at('rest','FLOAT_VECTOR',V[u]*U); at('wn','FLOAT_VECTOR',Np[u]); at('custom_normal','FLOAT_VECTOR',N[u]); at('ff','FLOAT',np.zeros(len(u)) if ff is None else ff[u]); [at(f'bw{j}','FLOAT',np.full(len(u),float(j==0))) for j in(0,1,2)]; o=bpy.data.objects.new(name,me); col.objects.link(o)
+    at('rest','FLOAT_VECTOR',(V if rest is None else rest)[u]*U); at('wn','FLOAT_VECTOR',Np[u]); (me.normals_split_custom_set_from_vertices(N[u].astype('f4')) if cn else None); at('ff','FLOAT',np.zeros(len(u)) if ff is None else ff[u]); [at(f'bw{j}','FLOAT',np.full(len(u),float(j==0))) for j in(0,1,2)]; o=bpy.data.objects.new(name,me); col.objects.link(o)
     for j in(0,1,2): o[f'ax{j}']=[1.,0.,0.]; o[f'ay{j}']=[0.,1.,0.]
 def seen(V,Np,T): # colour class of every triangle in the drawing that shows it best
     c=V[T].mean(1); q=Np[T].mean(1); w=np.stack([-q[:,1],q[:,0],q[:,1],-q[:,0]],1); b=w.argmax(1); p=np.clip(np.round(GR-c[:,2]),0,H-1).astype(int); X=np.stack([CX+c[:,0],CX+c[:,1],CX-c[:,0],CX-c[:,1]],1); x=np.clip(np.round(X[np.arange(len(b)),b]),0,W-1).astype(int); bl=np.zeros(len(b),bool); wh=bl.copy()
@@ -51,6 +51,7 @@ def lap(z,T,it):
 def paintn(N,T,z=.35,it=12): q=np.stack([lap(N[:,a],T,it) for a in range(3)],1)*[1,1,z]; return q/(np.linalg.norm(q,axis=1,keepdims=True)+1e-9)
 exec(compile(open(os.path.dirname(os.path.abspath(__file__))+'/hero_split.py').read(),'hero_split.py','exec'))
 print('PIECES',len(col.objects),sorted(o.name for o in col.objects))
+if A.rig: exec(compile(open(os.path.dirname(os.path.abspath(__file__))+'/face_rig.py').read(),'face_rig.py','exec')); import hero_rig as HR; ARM=HR.rig(col,L,A.k,d['parts'],SHAPES)
 if A.blend: bpy.ops.wm.save_as_mainfile(filepath=A.blend)
 if A.views:
     lin=lambda c:tuple(((x/255+.055)/1.055)**2.4 for x in c); r=sc.render; r.engine='CYCLES'; sc.cycles.samples=A.spp; sc.cycles.use_denoising=True; sc.view_settings.view_transform='Standard'; w=bpy.data.worlds.new('W'); sc.world=w; w.use_nodes=True; bg=w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[0].default_value=(*lin((205,206,208)),1); bg.inputs[1].default_value=.62

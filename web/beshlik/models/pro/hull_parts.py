@@ -6,7 +6,8 @@ G1=nd.gaussian_filter1d
 big=lambda m:(lambda l,n:l==1+int(np.argmax(nd.sum(m,l,range(1,n+1)))) if n else m)(*nd.label(m))
 fill=lambda m,r=3:nd.binary_fill_holes(nd.binary_closing(np.pad(m,r+1),iterations=r)[r+1:-r-1,r+1:-r-1])
 # face: rows top, chin, widest row, half widths at top / widest / chin, roundness; hair e = how slim the tips are
-HERO=dict(lightning=dict(face=(258,392,322,66,84,30),hair=1.7),water=dict(face=(262,398,325,60,76,24),hair=1.35),wind=dict(face=(260,390,322,54,70,22),hair=1.3),sand=dict(face=(258,398,330,82,90,32),hair=1.9),shadow=dict(face=(268,394,338,34,78,34),hair=1.35),tree=dict(face=(262,388,322,64,78,26),hair=1.8),
+HERO=dict(ice=dict(face=(272,379,325,50,68,26),hair=1.6),fire=dict(face=(258,373,318,56,72,26),hair=1.35),
+ lightning=dict(face=(258,392,322,66,84,30),hair=1.7),water=dict(face=(262,398,325,60,76,24),hair=1.35),wind=dict(face=(260,390,322,54,70,22),hair=1.3),sand=dict(face=(258,398,330,82,90,32),hair=1.9),shadow=dict(face=(268,394,338,34,78,34),hair=1.35),tree=dict(face=(262,388,322,64,78,26),hair=1.8),
  stone=dict(face=(338,399,362,33,37,17),hair=2.4),iron=dict(face=None,hair=5.))
 def neck(z,s): # the neck goes straight down into the collar
     if s.k in('stone','wind','iron'): return z
@@ -28,7 +29,7 @@ class Hero:
         for p in range(s.col,hm+1):
             r=[q for q in runs(F[p]) if q[0]<=CX<q[1]]
             if r and len(runs(F[p]))>=3: tw[p]=min(CX-r[0][0],r[0][1]-CX)
-        ok=np.flatnonzero(np.isfinite(tw)); s.arm=int(ok[0]) if len(ok) else s.col+80; s.tw=np.interp(np.arange(H),ok,tw[ok]); s.tw[hm-4:]=s.tw[hm-5]; s.tw[s.arm:hm+20]=G1(nd.median_filter(s.tw,7),3)[s.arm:hm+20]; s.tw[:s.arm]=s.tw[s.arm]
+        ok=np.flatnonzero(np.isfinite(tw)); s.arm=int(ok[0]) if len(ok) else s.col+80; s.tw=np.interp(np.arange(H),ok,tw[ok]); s.tw[hm-4:]=s.tw[hm-5]; s.tw[s.arm:hm+20]=G1(nd.median_filter(s.tw,7),3)[s.arm:hm+20]; s.tw=np.minimum(s.tw,s.tw[hm]*1.08) if s.k in('ice','fire') else s.tw; s.tw[:s.arm]=s.tw[s.arm]
         # shorts
         z=(wh|bl)&F; z[:hm+1]=0; z[hm+150:]=0; z&=np.abs(np.arange(W)-CX)[None]<s.tw[hm]+22; z=big(fill(z,4)); z=nd.binary_opening(z,iterations=2); s.shorts=z; s.sb=int(np.flatnonzero(z.sum(1)>12)[-1])
         # boots: white from the ground up
