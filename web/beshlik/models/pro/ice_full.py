@@ -212,7 +212,7 @@ sl=mirror(lambda sd,N:fixn(obj('sl'+N,flip(loft(SLV,n=2.2)[0],sd),loft(SLV,n=2.2
 def drape(o,amp,hem=0.):
     q=np.empty(len(o.data.vertices)*3); o.data.vertices.foreach_get('co',q); q=q.reshape(-1,3); nn=np.empty(len(q)*3); o.data.vertices.foreach_get('normal',nn); nn=nn.reshape(-1,3); x,y,z=q.T/U; p=GR-z; low=np.clip((p-455)/70,0,1); pit=np.exp(-((np.abs(x)-52)/16)**2-((p-478)/22)**2); f=low*np.sin(x*.19+np.sin(p*.05)*1.3+y*.1)*.9+pit*np.sin((np.abs(x)*.75+p)*.42)*1.3+.5*low*np.sin(p*.23+x*.07); f*=np.clip((np.abs(x)-24)/14,.12,1); q+=nn*(f*amp*U)[:,None]; q[:,2]-=hem*np.clip((p-500)/35,0,1)*(1-(x/66)**2)*U; o.data.vertices.foreach_set('co',q.ravel()); o.data.update()
 drape(shirt,1.,3.2)
-mirror(lambda sd,N:fixn(obj(f'Cuff_White_{N}',flip(loft([((90.2,440.7),(127.6,478.3),453.4,515.6),((83.2,450.2),(122.8,482.6),455.4,514.8)],k=8,n=2.2,off=.9)[0],sd),loft([((90.2,440.7),(127.6,478.3),453.4,515.6),((83.2,450.2),(122.8,482.6),455.4,514.8)],k=8,n=2.2,off=.9)[1],'white')))
+mirror(lambda sd,N:fixn(obj(f'Cuff_White_{N}',flip(loft([((90.2,440.7),(127.6,478.3),453.4,515.6),((83.2,450.2),(122.8,482.6),455.4,514.8)],k=8,n=2.2,off=1.9)[0],sd),loft([((90.2,440.7),(127.6,478.3),453.4,515.6),((83.2,450.2),(122.8,482.6),455.4,514.8)],k=8,n=2.2,off=1.9)[1],'white')))
 fixn(obj('Shirt_Hem',*loft([((CX-61.8,531.5),(CX+61.8,531.5),416.8,511),((CX-65.2,538),(CX+65.2,538),416.6,513),((CX-65.8,543),(CX+65.8,543),416.8,513.4),((CX-64,543.6),(CX+64,543.6),418.5,512)],k=14,n=2.45,off=.8),'blue')); drape(bpy.data.objects['Shirt_Hem'],.6,3.2); tube('Shirt_Hem_Seam',[(p[0],p[1],p[2]-3.2*.9*(1-(p[0]/66)**2)) for p in loft([((CX-61.8,531),(CX+61.8,531),416.8,511),((CX-61.9,531.2),(CX+61.9,531.2),416.8,511)],k=2,n=2.45,off=.9,m=120)[0][:120]],.5,'seam',closed=True)
 from mathutils.bvhtree import BVHTree
 def ray(o,origin,d,ev=False): b=BVHTree.FromObject(o,bpy.context.evaluated_depsgraph_get()); return b
@@ -224,7 +224,7 @@ def shirt_y(x,p):
 patch('Number_1',[(163,437.5),(173.5,431),(180,431),(180,473.5),(184.3,473.5),(184.3,483),(165,483),(165,473.5),(169.3,473.5),(169.3,444),(163,446)],'white',.7,0,yfn=shirt_y); patch('Number_0',[(189,438.5),(197,431),(214,431),(222,438.5),(222,475.5),(214,483),(197.5,483),(189,475.5)],'white',.7,0,holes=[[(202,440.5),(209.5,440.5),(211.8,443),(211.8,470),(209.5,472.8),(202,472.8),(199.8,470),(199.8,443)]],yfn=shirt_y)
 for sd,N in((1,'R'),(-1,'L')):
     for face,(oy,dy) in dict(Front=(-5,1),Back=(5,-1)).items():
-        q=spl([(125,402),(129.5,418),(133,438),(135.2,466)],40); P=[]
+        q=spl([(125,402),(129.5,418),(133,438),(134.4,454)],40); P=[]
         for x,p in q:
             h=bvh.ray_cast(Vector((sd*(x-CX)*U,oy,(GR-p)*U)),Vector((0,dy,0)))
             if h[0]: P.append((sd*(x-CX),h[0].y/U-dy*.05,GR-p))
@@ -240,14 +240,19 @@ SH=[((125,540.5),(191.5,540.5),426,507),((122.2,546),(191.5,546),423,510),((117,
 legs=mirror(lambda sd,N:fixn(obj('sh'+N,flip(loft(SH,n=2.7,k=80)[0],sd),loft(SH,n=2.7,k=80)[1],'white'))); shorts=dense(join(legs,'Shorts'),.016,5)
 for q,(a0,a1) in enumerate(((-.74,-.52),(-.30,-.06))): mirror(lambda sd,N:(lambda o:(add(o,'SOLIDIFY',thickness=.008,offset=0),o)[1])(fixn(obj(f'Stripe_{q+1}_{N}',flip(loft(SH[:-1]+[((101.7,619),(181.6,631),432,522.2)],n=2.7,k=80,m=14,off=.75,ang=(a0,a1),cap=False)[0],sd),loft(SH,n=2.7,k=80,m=14,off=.75,ang=(a0,a1),cap=False)[1],'stripe'))))
 hem=loft([((103,611),(182.5,618.5),431,521.6),((102.9,611.3),(182.4,618.8),431,521.6)],k=2,m=120,n=2.7,off=.5)[0][:120]; mirror(lambda sd,N:tube(f'Shorts_Seam_{N}',flip(hem,sd),.42,'seamw',closed=True))
-def hand(sd,N):
-    cutloft(f'Palm_{N}',[((45,522),(84,535),460,502),((35,531),(86,545),453,504),((30,544),(86,557),448,505),((31,555),(82,567),450,503),((38,564),(74,574),453,501),((46,570),(64,577),458,496)],'skin',17,21,sd,n=2.6,keep=.7)
-    def finger(nm,K,r0,r1): # mesh tube with round ends, one closed finger
-        c=spl(K,44); T=np.gradient(c,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; t=np.linspace(0,1,44); R=(r0+(r1-r0)*t)*np.sqrt(np.clip(1-np.clip((.10-t)/.10,0,1)**2,.002,1))*np.sqrt(np.clip(1-np.clip((t-.88)/.12,0,1)**2,.002,1)); a_=np.linspace(0,2*np.pi,28,endpoint=False); V=[]
-        for p,q,rr in zip(c,T,R): e1=np.array([0,1.,0])-q*q[1]; e1/=np.linalg.norm(e1); e2=np.cross(q,e1); V+=[p+rr*(e1*np.sign(math.cos(x))*abs(math.cos(x))**.8*.84+e2*np.sign(math.sin(x))*abs(math.sin(x))**.8) for x in a_]
-        i=np.arange(44*28).reshape(44,28); j_=np.roll(i,-1,1); return fixn(obj(nm,flip(np.array(V),sd),np.stack([i[:-1],j_[:-1],j_[1:],i[1:]],-1).reshape(-1,4).tolist()+[tuple(i[0]),tuple(i[-1])],'finger'))
-    for k,(y,rr,dz) in enumerate(((454,10.2,0),(468,10.6,2.4),(481.8,10.1,1.2),(494.6,9.1,-2.8))): finger(f'Finger_{k+1}_{N}',[(x-CX,y-CY,GR-p-dz) for x,p in((40,549),(36.5,563),(39.5,576),(52,581),(64,575),(64.5,564),(55,560),(48.5,565),(52,570))],rr,rr*.86)
-    finger(f'Thumb_{N}',[(x-CX,y-CY,GR-p) for x,p,y in((72,534,464),(76.5,546,453),(76.5,559,446),(70,570,442.5))],10.4,8.6)
+def hand(sd,N): # a closed fist: solid palm, four folded fingers side by side, thumb locked across them
+    def sweep(nm,K,ra,rb,n=13,box=.62,end=.10,start=.10,seed=0,m=8): # K: (x, sheet y, side y); ra radius along the path plane, rb across the fingers
+        c=spl([(x-CX,y-CY,GR-p) for x,p,y in K],n); T=np.gradient(c,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; t=np.linspace(0,1,n); f=np.sqrt(np.clip(1-np.clip((start-t)/start,0,1)**2,.30,1))*np.sqrt(np.clip(1-np.clip((t-1+end)/end,0,1)**2,.30,1)); a_=np.arange(m)*2*np.pi/m+np.pi/m; q1=np.sign(np.cos(a_))*abs(np.cos(a_))**box; q2=np.sign(np.sin(a_))*abs(np.sin(a_))**box; V=[]; ref=np.array(nm[1],'f8')
+        A_=np.interp(t,np.linspace(0,1,len(ra)),ra); B_=np.interp(t,np.linspace(0,1,len(rb)),rb)
+        for p,q,a,b,k in zip(c,T,A_,B_,f): e1=ref-q*(q@ref); e1/=np.linalg.norm(e1); e2=np.cross(q,e1); V+=list(p+k*(e1*(b*q1)[:,None]+e2*(a*q2)[:,None]))
+        i=np.arange(n*m).reshape(n,m); j_=np.roll(i,-1,1); return cutfaces(obj(nm[0],flip(np.array(V),sd),np.stack([i[:-1],j_[:-1],j_[1:],i[1:]],-1).reshape(-1,4).tolist()+[tuple(i[0]),tuple(i[-1])],'finger',False),seed,lambda c,n,rg:.27+rg.uniform(-.2,.2)+.20*n[2]-.12*n[0],edge=.0042,minang=24,keep=.62,merge=9)
+    cutloft(f'Palm_{N}',[((46,521),(84,534),460,502),((37,530),(86,545),452,505),((33,541),(85,556),449,506),((36,551),(82,565),449.5,505),((42,560),(77,571),451,503),((48,567),(70,575),453,500)],'skin',17,21,sd,n=2.9,keep=.7)
+    for k,(y,g,dz) in enumerate(((455.2,1.,0),(469.4,1.05,2.4),(483.2,1.,1.4),(496.,.90,-2.6))): # knuckle, first joint, second joint, tip pressed into the palm
+        K=[(43,540+dz,y),(37.5,549+dz,y),(35.5,562+dz,y),(38.5,575+dz,y),(49,581+dz,y),(62,580+dz,y),(71,573+dz,y),(72.5,562+dz,y),(66,556+dz,y)]
+        sweep((f'Finger_{k+1}_{N}',(0,1.,0)),K,[9.5*g,10.8*g,9.3*g,10.2*g,9.4*g,9.8*g,9.*g,8.*g,7.*g],[6.5*g,7.5*g,7.0*g,7.4*g,7.0*g,7.3*g,7.0*g,6.6*g,6*g],seed=70+k)
+    sweep((f'Thumb_{N}',(0,1.,.15)),[(76,532,464),(79.5,545,453),(77,556,446),(66,565,443),(51,566.5,443.5),(43,564,445)],[9.5,11.2,10,8.8,9.4,7.8],[8,8.8,7.8,6.8,7.0,5.8],box=.75,end=.14,n=9,seed=81)
+    # the thumb nail and the crease lines that separate the joints
+    for k,(x,p) in enumerate(((66,565),)): pass
 mirror(hand)
 # ---------- hands and boots: the sculpted parts, fitted to the measured boxes
 def take(names,box,rot=0.,mt=None):
