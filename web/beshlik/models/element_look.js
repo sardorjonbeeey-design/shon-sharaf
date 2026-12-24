@@ -4,7 +4,7 @@ const RIM={fire:'vec3(1.0,.46,.03)*.42',shadow:'vec3(.38,.10,1.0)*.42',water:'ve
 const LIVE={
  fire:'float fl=cN(vO*vec3(2.6,1.7,2.6)-vec3(0.,uT*2.2,0.));fl=fl*.6+.4*cN(vO*5.2-vec3(0.,uT*3.4,0.));totalEmissiveRadiance*=.72+.75*fl;diffuseColor.rgb*=vec3(.42,.32,.10);',
  shadow:'float fl=cN(vO*vec3(2.2,1.4,2.2)-vec3(0.,uT*1.1,0.));totalEmissiveRadiance*=.45+1.2*fl;',
- water:'vec3 wq=vO*1.7+vec3(0.,-uT*.35,uT*.2);wq+=.5*vec3(cN(vO*2.+uT*.3),cN(vO*2.+7.),cN(vO*2.-uT*.2));float cw=abs(cN(wq)-.5);totalEmissiveRadiance+=vec3(.20,.55,.75)*(1.-smoothstep(0.,.055,cw))*.55;',
+ water:'vec3 wq=vO*1.7+vec3(0.,-uT*.35,uT*.2);wq+=.5*vec3(cN(vO*2.+uT*.3),cN(vO*2.+7.),cN(vO*2.-uT*.2));float cw=abs(cN(wq)-.5);totalEmissiveRadiance+=vec3(.20,.55,.75)*(1.-smoothstep(0.,.055,cw))*.26;',
  wind:'float fl=cN(vO*1.8+vec3(uT*.5,-uT*.8,0.));totalEmissiveRadiance*=.8+.45*fl;',
  lightning:'float yl=smoothstep(.25,.6,diffuseColor.r-diffuseColor.b*1.6);totalEmissiveRadiance+=vec3(1.,.72,.08)*yl*(.55+.55*step(.35,cN(vec3(uT*9.,vO.y*.7,3.))));',
  sand:'',tree:''};

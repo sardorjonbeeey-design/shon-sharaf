@@ -50,7 +50,7 @@ def lightning(p,q,L,seed=1,deep=0.):
     t=.5+.95*(fbm(p,2.4,seed)-.5)+.40*(fbm(p,7.,seed+3)-.5)+.10*(noise(p,18)-.5)-deep; c=lerp(np.clip(t,0,1),[(0,(38,28,102)),(.45,(66,55,152)),(1,(106,95,198))])
     d=np.where(p[:,1]<4.05,bolts_on(p),bolts_head(p)*1.15 if deep==-.001 else 9.) ; return mix(mix(c,(226,140,40),.55*np.exp(-(d/.030)**1.3)),(255,226,52),st(.016,.009,d))
 def water(p,q,L,seed=1,deep=0.):
-    w=warp(p*[1,.55,1],1.8,.6); t=.46+1.0*(fbm(w,1.9,seed)-.5)-deep; c=lerp(np.clip(t,0,1),[(0,(0,110,226)),(.45,(6,160,246)),(1,(66,208,255))]); return mix(c,(190,244,255),.6*ridge(w,2.6,5,.022)+.22*ridge(w,2.6,5,.09))
+    w=warp(p*[1,.55,1],1.8,.6); t=.46+1.0*(fbm(w,1.9,seed)-.5)-deep; c=lerp(np.clip(t,0,1),[(0,(0,126,222)),(.45,(0,176,240)),(1,(74,222,255))]); return mix(c,(190,244,255),.6*ridge(w,2.6,5,.022)+.22*ridge(w,2.6,5,.09))
 def wind(p,q,L,seed=1,deep=0.):
     w=warp(p,1.6,.7); s=.5+.5*np.sin((w[:,1]*3.2+w[:,0]*2.+w[:,2]*1.4)*3.); t=.40+.42*s+.4*(fbm(w,2.2)-.5)-deep; c=lerp(np.clip(t,0,1),[(0,(40,170,166)),(.5,(84,208,196)),(1,(158,238,222))]); return mix(c,(236,255,250),.35*np.clip((s-.82)/.18,0,1))
 def sand(p,q,L,seed=1,deep=0.):
@@ -64,7 +64,7 @@ G_=dict
 SKINS=dict(
  fire=G_(num='7',fn=fire,mouth='beam',iris=[(176,46,0),(255,176,20)],brow=(.030,.012,.008),line=(.10,.018,.004),pupil=(.045,.008,.002),glint=(1.,.86,.55),rim=(1.,.62,.10),shade=(236,214,204),rough=.8,glow=.60,wave=1,headk=(1.15,.07),fist=1.18,eye=(.322,.134,.180)),
  lightning=G_(num='11',fn=lightning,iris=[(244,176,0),(255,240,40)],brow=(.020,.010,.05),line=(.022,.010,.06),pupil=(.03,.012,.05),glint=(1,1,.8),rim=(.11,.055,.32),shade=(206,204,232),rough=.85,glow=.12,mouth='open',headk=(1.15,.07),fist=1.30,eye=(.300,.140,.186)),
- water=G_(num='8',fn=water,iris=[(0,84,190),(40,200,255)],brow=(.006,.035,.20),line=(.004,.07,.34),pupil=(.004,.025,.15),glint=(.8,.97,1.),rim=(.36,.84,1.),shade=(176,222,250),rough=.10,glow=.30,wave=1),
+ water=G_(num='8',fn=water,iris=[(0,118,168),(48,214,226)],brow=(.006,.035,.20),line=(.004,.07,.34),pupil=(.004,.025,.15),glint=(.8,.97,1.),rim=(.36,.84,1.),shade=(176,222,250),rough=.10,glow=.30,wave=1,mouth='beam',headk=(1.15,.07),fist=1.22,eye=(.303,.140,.186)),
  wind=G_(num='9',fn=wind,iris=[(0,120,70),(70,226,150)],brow=(.02,.20,.20),line=(.012,.10,.11),pupil=(.004,.05,.035),glint=(.9,1,.95),rim=(.30,.80,.70),shade=(186,234,228),rough=.6,glow=.12,mouth='smile',wink=1,wave=1),
  sand=G_(num='6',fn=sand,iris=[(190,84,0),(255,190,30)],brow=(.10,.040,.010),line=(.14,.055,.012),pupil=(.06,.02,.004),glint=(1,.95,.8),rim=(.80,.47,.13),shade=(236,220,200),rough=.95,glow=.10),
  shadow=G_(num='13',fn=shadow,iris=[(0,0,0),(0,0,0)],brow=(0,0,0),line=(.004,.001,.02),pupil=(0,0,0),glint=(1,1,1),rim=(.2,.06,.6),shade=(220,200,255),rough=.6,glow=.42,mouth='grin',void=1,wave=1,headk=(1.15,.07),fist=1.2),
@@ -170,17 +170,19 @@ def balls(C,r,k=.10):
 def blob(C,r,k,res,pad=.12):
     from kit import surface
     C=np.array(C); r=np.array(r); f=balls(C,r,k); F=lambda p:np.concatenate([f(p[i:i+60000]) for i in range(0,len(p),60000)]); return surface(F,tuple((C-r[:,None]).min(0)-pad),tuple((C+r[:,None]).max(0)+pad),res)
+def forehead(S,out=(.62,.84)):
+    """hair front that grows out of the forehead without a step"""
+    from face import field
+    V=np.load(S+'/skull_ice.npz')['v']; z=field(V,2)
+    def shape(m):
+        x,y=m.v[:,0],m.v[:,1]; g=-.09+.105*st(5.30,5.48,y)+.42*st(5.50,6.05,y)+1.5*st(5.85,5.95,y)+1.6*st(*out,np.abs(x)); lim=z(x,np.minimum(y,5.88))+g; m.v[:,2]=np.where(m.v[:,2]>0,np.minimum(m.v[:,2],np.maximum(lim,0)),m.v[:,2]); m.smooth(5); return m
+    return shape
 def hair_water(S,G,add):
-    g=np.random.default_rng(12); L=[]; pf=[(0,.03),(.08,.45),(.22,1.),(.5,.95),(.75,.62),(.92,.28),(1,.03)]
-    def fn(t,e,x,k): s=.5+.5*np.sin(x*9+3*fbm(sp(t,x,k,1.6,.8),1.5)+k*2); c=lerp(np.clip(.15+.30*t+.42*s,0,1),[(0,(0,104,214)),(.4,(8,154,242)),(.75,(60,204,255)),(1,(170,242,255))]); return mix(c,(214,250,255),np.clip((e-.84)/.16,0,1)*.8)
-    side=np.array([-1.,0,0])
-    for d in roots(80,face_):
-        o=onskull(S,d)-d*.09; f=nz(.30*d+up*(.45+.35*max(d[1],0))+back*.42+side*(.50*(d[1]>.1)+.0)+(.35*d if d[1]<.1 else 0)); l=(.82+.22*max(d[1],0)-.10*max(-d[1],0))*g.uniform(.85,1.15); sd=nz(np.cross(f,d)+1e-6)*g.choice([-1,1]); w=.27*l+.02; L.append(lock([o,o+f*l*.34+d*.14,o+f*l*.68+d*.12+sd*.05*l,o+f*l*.92-d*.02+sd*.14*l,o+f*l*.98-d*.16-up*.05+sd*.20*l],w,w*.42,pf,nr=24,k=int(g.integers(4))))
-    P=split3(L); a=np.linspace(0,1.55*np.pi,9); cx,cy=-1.12,5.42; cur=[(-.05,6.02,.30),(-.55,6.16,.32),(-.95,6.0,.30)]+[(cx-(.42-.045*i)*np.sin(q)*.95,cy+(.42-.045*i)*np.cos(q),.28-.02*i) for i,q in enumerate(a)]; q=lock(cur,.34,.20,[(0,.3),(.18,1.),(.5,.85),(.8,.5),(1,.05)],nr=64,ns=18,k=1,out=np.array([0,.0,1.])); q.v=q.v; P['Hair_Curl']=q; put(G,add,P,strip(fn),.10,.34)
-    C=[];r=[]
-    for x,y,z,s in((.10,6.42,.22,.24),(.42,6.40,.16,.27),(.74,6.18,.10,.25),(.98,5.90,.02,.22),(1.12,5.60,-.10,.18),(-.22,6.46,.16,.19),(.30,6.44,-.22,.25),(.68,6.20,-.34,.26),(1.0,5.84,-.42,.23),(.12,6.34,-.60,.22),(.52,6.12,-.76,.24),(.86,5.72,-.80,.20),(-.30,6.36,-.40,.18),(1.16,5.36,-.40,.15),(.62,5.70,-1.05,.18),(.20,6.02,-1.0,.17)):
-        for _ in range(7): C.append(np.array([x,y,z])+g.normal(size=3)*[.15,.10,.15]); r.append(s*g.uniform(.35,.85))
-    m=blob(C,r,.030,.026); m.smooth(2); u=unwrap(m); im=paint(u,1024,lambda p,n,z:mix(np.tile([232,246,255.],(len(p),1)),(120,206,255),np.clip(.9*(.55-fbm(p,5.))+.35*np.clip(-n[:,1],0,1),0,1))); add('Foam',u,G.material('Foam',tex=G.image(im),rough=.55,glow=.25),one(u,'head'),u.uv)
+    """a breaking wave: curl on his right, foam where the sheet is white"""
+    import sheet as Q
+    sh=Q.Sheet('water',lambda i,h,y:(np.abs(h)<.74)&(y<5.36) if i==0 else (h>.02)&(y<5.40) if i in(1,3) else h>9,rough=.38,glow=.42)
+    foam=lambda c:.10*st(150,225,c[:,0])
+    Q.flame_hair(G,add,sh,'Hair','Hair',0,bump=.03,rise=foam,wide=(4.2,4.3),shape=forehead(S,(.60,1.10)),shift=1.,thick=1.8,fs=1.,inside=.30,turns=(),lines=7,look=lambda c:255*(c/255)**[1.25,1.06,1.])
 def bolt(sg):
     """big cut-crystal bolt; stands at 45 degrees so it reads as a bolt from the front and from the side"""
     from hero2 import plate

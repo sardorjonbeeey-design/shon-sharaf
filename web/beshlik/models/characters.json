@@ -271,10 +271,10 @@
   "skin": "aqua",
   "rough": 0.6,
   "power": [
-   "Wave",
-   "Волна"
+   "Tidal Ride",
+   "Прилив"
   ],
-  "about": "The Water footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and wave moves.",
+  "about": "The Water footballer in full 3D detail: turn him, zoom in, and try the pose, run, kick and Tidal Ride moves.",
   "zoom": 0.88,
   "pose": "wide",
   "floor": "#0f3f9a",
