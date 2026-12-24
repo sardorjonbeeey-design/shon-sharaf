@@ -21,3 +21,7 @@
 16. Judge it from the picture's own camera with a 50/50 overlay, then from the front, side and in every move.
 17. No tube brows, no block teeth, no flat white eyes. Iris and pupil follow the viewer (`gaze` in `parts_viewer.js`), as in the picture.
 18. Skin and hair are lit from inside (`glow` in `crystal_look.js`).
+
+## Card and match (user, 2026-12-24: "on game you'll not see face of character. But on card you'll see")
+19. The card carries the face: it uses the locked picture itself (`../cards/card.html`).
+20. In the match the hero is small: silhouette, colour, moves and power matter. No face animation; do not spend more time on face detail there.
