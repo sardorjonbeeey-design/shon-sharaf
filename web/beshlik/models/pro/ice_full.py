@@ -178,9 +178,9 @@ def paint(o,N=None,warm=0.,dy=0.,pw=4.):
     me=o.data; q=np.empty(len(me.vertices)*3); me.vertices.foreach_get('co',q); q=q.reshape(-1,3)/U
     if N is None: nn=np.empty(len(q)*3); me.vertices.foreach_get('normal',nn); nn=nn.reshape(-1,3)
     else: nn=np.asarray(N,'f8')
-    c=SHEET(q[:,0],q[:,1]+CY,GR-q[:,2],nn,dy,pw)**1.30; me.attributes.new('paint','FLOAT_COLOR','POINT').data.foreach_set('color',np.c_[c,np.ones(len(c))].astype('f4').ravel()); me.attributes.new('warm','FLOAT','POINT').data.foreach_set('value',np.full(len(q),warm,'f4')); return o
+    c=SHEET(q[:,0],q[:,1]+CY,GR-q[:,2],nn,dy,pw)**1.10*.84; c[:,0]=np.maximum(c[:,0],.70); c[:,1]=np.minimum(c[:,1],.74*c[:,0]); c[:,2]=np.minimum(c[:,2],.10); me.attributes.new('paint','FLOAT_COLOR','POINT').data.foreach_set('color',np.c_[c,np.ones(len(c))].astype('f4').ravel()); me.attributes.new('warm','FLOAT','POINT').data.foreach_set('value',np.full(len(q),warm,'f4')); return o
 def soft(name,v,f,mt,tone=.3): o=fixn(obj(name,v,f,mt)); o.data.attributes.new('tone','FLOAT','FACE').data.foreach_set('value',np.full(len(o.data.polygons),tone,'f4')); return o
-if FIRE: bpy.data.objects.remove(head); head=soft('Head',v,ns_+[tuple(i[0]),tuple(i[-1])],'head'); paint(head,dy=-8)
+if FIRE: bpy.data.objects.remove(head); exec(compile(open(HERE+'/fire_head.py').read(),'fire_head.py','exec'))
 # ---------- face pieces: the traced outlines laid on the face, each with its own thickness
 def patch(name,poly,mt,lift,bulge=0.,holes=(),smoothn=0,step=1.,yfn=face_y,sd=1,rim=1.6):
     B=[np.array(poly,'f8')]+[np.array(h,'f8') for h in holes]; Q=[]
@@ -197,13 +197,14 @@ def eye(sd,N):
     patch(f'Brow_{N}',[(121,296),(126.5,290.5),(133,286.8),(140,290.8),(160,304.5),(178.3,317),(175.5,322.3),(170,320.8),(150,309.5),(131,299.8)],'brow',4.6,2.0,sd=sd,rim=5)
 SF=lambda P:[(x+4.25,y) for x,y in P]
 def eye_fire(sd,N):
-    patch(f'Eye_Rim_{N}',SF([(122,295),(119.3,305),(119.6,318),(123,329),(130,336.8),(140,340.4),(152,340.9),(162,338.4),(168.3,332),(169.9,323),(168,314),(145,300)]),'rim',.5,.3,smoothn=110,sd=sd); patch(f'Eye_White_{N}',SF([(125,297),(122,306),(122,317),(125,327),(131,334.5),(140,338.6),(152,339.1),(161,336.6),(166.6,331),(168,323),(166,315),(145,302)]),'eye',1.1,1.2,smoothn=110,sd=sd)
+    patch(f'Eye_Rim_{N}',SF([(122,295),(119.3,305),(119.6,318),(123,329),(130,336.8),(140,340.4),(152,340.9),(162,338.4),(168.3,332),(169.9,323),(168,314),(145,300)]),'rim',.4,.1,smoothn=110,sd=sd,rim=.8); patch(f'Eye_White_{N}',SF([(125,297),(122,306),(122,317),(125,327),(131,334.5),(140,338.6),(152,339.1),(161,336.6),(166.6,331),(168,323),(166,315),(145,302)]),'eye',1.1,1.2,smoothn=110,sd=sd)
     patch(f'Iris_Ring_{N}',SF(el(149.5,317.5,13.2,18.6)),'rim',2.0,.3,sd=sd); patch(f'Iris_{N}',SF(el(149.5,317.5,12.1,17.5)),'iris',2.6,.4,sd=sd); patch(f'Pupil_{N}',SF(el(149.8,316.5,7.0,12.6)),'pupil',3.2,.3,sd=sd,step=.7)
-    for k,(x,y,a,b) in enumerate(((141,312.5,2.4,1.9),(156.8,316.5,1.9,2.4))): patch(f'Glint_{k+1}_{N}',SF(el(x if sd>0 else 299-x,y,a,b,26)),'glint',3.9,.2,sd=sd,step=.6)
-    patch(f'Brow_{N}',SF([(114,291.5),(119.5,285.5),(126.5,281),(131,282.8),(145,293.2),(160,305.5),(169,312),(177,314.6),(175,319),(172,321.8),(165,319.8),(155,314),(140,306),(128,299.4),(120,296)]),'brow',4.6,2.0,sd=sd,rim=5)
+    for k,(x,y,a,b) in enumerate(((141,312.5,2.4,1.9),(156.8,316.5,1.9,2.4))): patch(f'Glint_{k+1}_{N}',SF(el(x if sd>0 else 299-x,y if sd>0 else 629.5-y,a,b,26)),'glint',3.9,.2,sd=sd,step=.6)
+    patch(f'Brow_{N}',SF([(114,291.5),(119.5,285.5),(126.5,281),(131,282.8),(145,293.2),(160,305.5),(169,312),(177,314.6),(175,319),(172,321.8),(165,319.8),(155,314),(140,306),(128,299.4),(120,296)]),'brow',2.4,1.5,sd=sd,rim=5)
 def mouth_fire():
-    patch('Mouth',SF([(135,344.2),(145,347.5),(160,350.5),(183.2,352),(206,350.5),(221,347.8),(231.4,344.6),(227,354),(221,361.8),(212,367.8),(199,372),(183.2,373.2),(166.5,371.6),(154,366.4),(144.5,358.5)]),'mouth',.5,.2)
-    patch('Teeth_Upper',SF([(140.5,347.6),(160,351.8),(183.2,353.2),(206,351.8),(225,348),(219.5,358.6),(200,362.2),(183.2,363.1),(165,361.8),(147.2,357.4)]),'teeth',1.2,1.6); patch('Teeth_Lower',SF([(148.6,359.2),(165,363),(183.2,364.2),(200,363.4),(218,360.2),(210,366.4),(198,370.6),(183.2,371.8),(168,370.4),(157,366.4)]),'teeth',1.0,1.5)
+    lip=lambda up,lo:np.r_[spl(SF(up),70),spl(SF(lo),70)[1:-1]]
+    patch('Mouth',lip([(135,344.2),(145,347.6),(160,350.6),(183.2,352),(206,350.6),(221,347.8),(231.4,344.6)],[(231.4,344.6),(227.5,353.5),(221,361.8),(212,367.8),(199,372),(183.2,373.2),(166.5,371.6),(154,366.4),(144.5,358.5),(135,344.2)]),'mouth',.4,.1,rim=.8)
+    patch('Teeth_Upper',lip([(139.5,347.),(160,351.7),(183.2,353.1),(206,351.7),(226.6,347.2)],[(226.6,347.2),(220.5,358.4),(200,362.2),(183.2,363.1),(165,361.8),(146.4,357.2),(139.5,347.)]),'teeth',.9,1.2,rim=.8); patch('Teeth_Lower',lip([(147.4,358.4),(165,362.9),(183.2,364.2),(200,363.3),(219.4,359.5)],[(219.4,359.5),(210.5,366.7),(198,370.9),(183.2,372.1),(168,370.7),(156.5,366.4),(147.4,358.4)]),'teeth',.8,1.1,rim=.8)
 if FIRE: mirror(eye_fire); mouth_fire()
 else:
     mirror(eye)
@@ -322,7 +323,8 @@ for o in col.objects:
 def contour(o,t): 
     o.data.materials.append(MT['contour']); q=add(o,'SOLIDIFY',thickness=t,offset=1,use_flip_normals=True,use_rim=False,material_offset=len(o.data.materials)-1); return q
 for o in list(col.objects):
-    if FIRE and o.name.startswith(('Finger','Thumb')): contour(o,.007)
+    if FIRE and o.name in('Head','Hair_Mass'): pass
+    elif FIRE and o.name.startswith(('Finger','Thumb')): contour(o,.007)
     elif o.name.startswith('Flame'): pass
     elif o.name.startswith(('Crystal','Ear')): contour(o,.0165)
     elif o.type=='MESH' and o.name.split('_')[0] in('Arm','Leg','Palm','Head','Finger','Thumb','Neck'): contour(o,.0095)
