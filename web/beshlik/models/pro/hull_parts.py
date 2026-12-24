@@ -11,7 +11,7 @@ HERO=dict(ice=dict(face=(272,379,325,50,68,26),hair=1.6),fire=dict(face=(258,373
  stone=dict(face=(338,399,362,33,37,17),hair=2.4),iron=dict(face=None,hair=5.))
 def neck(z,s): # the neck goes straight down into the collar
     if s.k in('stone','wind','iron'): return z
-    a=[p for p in range(s.col-30,s.col-7) if z[p].any()]; w=[min(runs(z[p]),key=lambda q:abs((q[0]+q[1])/2-CX-6)) for p in a]; q=int(np.argmin([r-l+99*(r-l<16) for l,r in w])); l,r=w[q]; r-=1; z=z.copy(); z[a[q]:s.col+12]|=(np.arange(W)>=l)&(np.arange(W)<=r); return z
+    a=[p for p in range(s.col-(30 if s.k!='ice' else 11),s.col-7) if z[p].any()]; w=[min(runs(z[p]),key=lambda q:abs((q[0]+q[1])/2-CX-6)) for p in a]; q=int(np.argmin([r-l+99*(r-l<16) for l,r in w])); l,r=w[q]; r-=1; z=z.copy(); z[a[q]:s.col+12]|=(np.arange(W)>=l)&(np.arange(W)<=r); return z
 def runs(r): d=np.flatnonzero(np.diff(np.r_[0,r.astype(int),0])); return list(zip(d[::2],d[1::2]))
 class Hero:
     def __init__(s,k):
