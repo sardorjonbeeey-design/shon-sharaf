@@ -1,29 +1,34 @@
 // Fire — Comet Shot. He drags his foot back, scoops the ball up, leaps and volleys it; the ball leaves as a comet and its line burns across the pitch for two seconds.
 import * as T from 'three';
-import {PI,cl,ss,out,inn,rnd,timeline,flames,burningBall,synth} from './fx.js';
+import {TIP,LACES,touching} from './touch.js';
+import {PI,cl,ss,out,swing,rnd,timeline,flames,burningBall,synth} from './fx.js';
 const s=Math.sin,c=Math.cos;
-export const DUR=4.7, HIT=1.24, FREEZE=.10, PROBE={bone:'bootR',at:[0,-.16,.62],keepY:true};
+export const DUR=4.8, HIT=1.34, FREEZE=.10;
 export const warp=t=>t<HIT?t:t<HIT+FREEZE?HIT:t-FREEZE;
-const YAW=.24,DIR=new T.Vector3(s(YAW),0,c(YAW)),SPEED=15,LINE=8.2,DIE=3.45;
+const YAW=.24,DIR=new T.Vector3(s(YAW),0,c(YAW)),SPEED=15,LINE=8.2,DIE=3.55;
 const P={
  rest:{armR:[.05,0,.12],armL:[.05,0,-.12],foreR:[-.35,0,.1],foreL:[-.35,0,-.1]},
  drag:{hips:[.30,.32,0],chest:[.34,.38,0],head:[-.48,-.55,0],legR:[.80,0,-.14],shinR:[.50,0,0],bootR:[.10,0,0],legL:[-.95,.1,.12],shinL:[1.15,0,0],bootL:[-.42,0,0],armR:[.95,0,-.45],foreR:[-.55,0,0],armL:[-.95,0,.45],foreL:[-.9,0,0]},
- scoop:{hips:[-.05,-.12,0],chest:[.12,-.2,0],head:[.05,.2,0],legR:[-.85,0,-.04],shinR:[.40,0,0],bootR:[-.40,0,0],legL:[-.25,0,.1],shinL:[.5,0,0],bootL:[-.25,0,0],armR:[-.35,0,-.7],foreR:[-.5,0,0],armL:[.35,0,.7],foreL:[-.5,0,0]},
+ under:{hips:[.10,.10,0],chest:[.26,.05,0],head:[-.05,-.05,0],legR:[-.42,0,-.04],shinR:[.36,0,0],bootR:[.10,0,0],legL:[-.62,0,.1],shinL:[.98,0,0],bootL:[-.36,0,0],armR:[.1,0,-.6],foreR:[-.5,0,0],armL:[-.1,0,.6],foreL:[-.5,0,0]},
+ scoop:{hips:[-.05,-.12,0],chest:[.12,-.2,0],head:[.05,.2,0],legR:[-1.18,0,-.04],shinR:[.72,0,0],bootR:[-.10,0,0],legL:[-.25,0,.1],shinL:[.5,0,0],bootL:[-.25,0,0],armR:[-.35,0,-.7],foreR:[-.5,0,0],armL:[.35,0,.7],foreL:[-.5,0,0]},
  cock:{hips:[-.18,.55,.1],chest:[-.28,.55,.05],head:[.12,-.85,0],legR:[1.10,0,-.28],shinR:[1.75,0,0],bootR:[.6,0,0],legL:[-.55,0,.12],shinL:[.95,0,0],bootL:[.3,0,0],armL:[-1.45,0,.75],foreL:[-.2,0,0],armR:[.9,0,-1.05],foreR:[-.65,0,0]},
- strike:{hips:[-.40,-.35,.16],chest:[.16,-.5,.05],head:[.16,.6,-.05],legR:[-1.38,0,.10],shinR:[.06,0,0],bootR:[.55,0,0],legL:[.45,0,.1],shinL:[1.05,0,0],bootL:[.5,0,0],armL:[1.05,0,.95],foreL:[-.35,0,0],armR:[-1.05,0,-.85],foreR:[-.45,0,0]},
- follow:{hips:[-.42,-.60,.2],chest:[.24,-.62,.05],head:[.05,.75,-.05],legR:[-1.85,0,.28],shinR:[.18,0,0],bootR:[.45,0,0],legL:[.25,0,.1],shinL:[.7,0,0],bootL:[.4,0,0],armL:[1.2,0,.8],foreL:[-.4,0,0],armR:[-1.2,0,-.55],foreR:[-.6,0,0]},
+ strike:{hips:[-.40,-.35,.16],chest:[.16,-.5,.05],head:[.16,.6,-.05],legR:[-1.36,0,.10],shinR:[.06,0,0],bootR:[1.05,0,0],legL:[.45,0,.1],shinL:[1.05,0,0],bootL:[.5,0,0],armL:[1.05,0,.95],foreL:[-.35,0,0],armR:[-1.05,0,-.85],foreR:[-.45,0,0]},
+ follow:{hips:[-.42,-.60,.2],chest:[.24,-.62,.05],head:[.05,.75,-.05],legR:[-1.85,0,.28],shinR:[.18,0,0],bootR:[.85,0,0],legL:[.25,0,.1],shinL:[.7,0,0],bootL:[.4,0,0],armL:[1.2,0,.8],foreL:[-.4,0,0],armR:[-1.2,0,-.55],foreR:[-.6,0,0]},
  land:{hips:[.34,-.15,0],chest:[.42,-.1,0],head:[-.62,.2,0],legR:[-1.25,-.2,-.18],shinR:[1.45,0,0],bootR:[-.42,0,0],legL:[-.55,.2,.2],shinL:[1.25,0,0],bootL:[-.35,0,0],armR:[.7,0,-.75],foreR:[-.45,0,0],armL:[.5,0,.8],foreL:[-.45,0,0]},
  win:{hips:[0,.05,-.05],chest:[-.10,.16,.03],head:[.02,-.18,.06],armR:[-.55,0,-.95],foreR:[-1.65,0,.15],armL:[.12,0,.30],foreL:[-.45,0,-.12],legR:[-.06,-.2,-.2],shinR:[.08,0,0],legL:[-.06,.2,.2],shinL:[.08,0,0]}};
-const at=timeline(P,[[0,'rest'],[.42,'drag',ss],[.56,'drag',ss],[.74,'scoop',out],[1.02,'cock',ss],[HIT,'strike',inn],[1.46,'follow',out],[1.92,'land',ss],[2.02,'land',ss],[2.45,'win',ss],[4.15,'win',ss],[DUR,'rest',ss]]);
-const jump=t=>.72*s(PI*cl((t-.84)/.98));
-export function pose(t0){const t=warp(t0),o=at(t),k=ss(.05,.42,t)*(1-ss(2.05,2.45,t)),f=.85*ss(.8,1.75,t)*(1-ss(4.15,DUR,t));o.yaw=YAW*k;o.x=DIR.x*f;o.z=DIR.z*f;o.hop=jump(t);if(t>.42&&t<.56)o.chest[1]+=.03*s(t*90);if(t>2.45&&t<4.15)o.chest[0]+=.02*s((t-2.45)*6);return o}
+const at=timeline(P,[[0,'rest'],[.40,'drag',ss],[.50,'drag',ss],[.66,'under',ss],[.82,'scoop',out],[1.06,'cock',ss],[HIT,'strike',swing],[1.56,'follow',out],[2.02,'land',ss],[2.12,'land',ss],[2.55,'win',ss],[4.25,'win',ss],[DUR,'rest',ss]]);
+const jump=t=>.72*s(PI*cl((t-.94)/.98));
+export function pose(t0){const t=warp(t0),o=at(t),k=ss(.05,.42,t)*(1-ss(2.15,2.55,t)),f=.85*ss(.9,1.85,t)*(1-ss(4.25,DUR,t));o.yaw=YAW*k;o.x=DIR.x*f;o.z=DIR.z*f;o.hop=jump(t);if(t>.40&&t<.50)o.chest[1]+=.03*s(t*90);if(t>2.55&&t<4.25)o.chest[0]+=.02*s((t-2.45)*6);return o}
 // how strongly his hair flares up
-export const flare=t0=>{const t=warp(t0);return ss(.1,.5,t)*(1-.55*ss(HIT,1.6,t))*(1-ss(2.1,2.9,t))+.35*Math.exp(-6*Math.abs(t-HIT))};
-const START=DIR.clone().multiplyScalar(1.35).add(new T.Vector3(-.16,0,-.05));
-const fly=t=>cl(t-HIT,0,9);
-export function ballAt(t0,hit,r){const t=warp(t0);if(!hit||t>HIT+.62||t<.02)return null;const p=new T.Vector3();
-  if(t<.62)p.copy(START).setY(r);else if(t<HIT){const k=(t-.62)/(HIT-.62);p.copy(START).setY(r).lerp(hit,ss(0,1,k));p.y=r+(hit.y-r)*k+1.15*s(PI*k)*(1-.45*k)}else p.copy(hit).addScaledVector(DIR,SPEED*fly(t)).setY(hit.y+(1.25-hit.y)*ss(0,.3,fly(t)));
-  return{p,scale:out(.02,.24,t),heat:.65+.22*ss(.5,HIT,t),spin:t<.62?0:t<HIT?-(t-.62)*16:(t-HIT)*40}}
+export const flare=t0=>{const t=warp(t0);return ss(.1,.5,t)*(1-.55*ss(HIT,1.7,t))*(1-ss(2.2,3.,t))+.35*Math.exp(-6*Math.abs(t-HIT))};
+const fly=t=>cl(t-HIT,0,9),UNDER=.66,LIFT=.82,GR=15;
+let P0,OFF0,P1,V1,HITB; const UP=new T.Vector3(0,1,0),OFF1=new T.Vector3(DIR.x*.30,.95,DIR.z*.30).normalize(),l0=new T.Vector3(...TIP),l1=new T.Vector3(...LACES);
+const onBoot=(m,k,r)=>new T.Vector3().lerpVectors(l0,l1,k).applyMatrix4(m).add(OFF0.clone().lerp(OFF1,k).setLength(r*(1-.05*k)));
+// everything the ball does is measured from the boot: where it is picked up, let go and struck
+export function prepare(trace,r){const a=trace('power',UNDER,TIP);P0=touching(a,DIR,r);OFF0=P0.clone().sub(a);const mk=t=>{trace('power',t,TIP);return trace.boot().clone()};P1=onBoot(mk(LIFT),1,r);HITB=trace('power',HIT,TIP).addScaledVector(DIR,r*.93);const d=HIT-LIFT;V1=HITB.clone().sub(P1).divideScalar(d);V1.y+=.5*GR*d;return HITB}
+export function ballAt(t0,hit,r,boot){const t=warp(t0);if(!hit||t>HIT+.62||t<.02)return null;const p=new T.Vector3();let z=1;
+  if(t<UNDER)p.copy(P0);else if(t<LIFT)p.copy(onBoot(boot,ss(0,1,(t-UNDER)/(LIFT-UNDER)),r));else if(t<HIT){const d=t-LIFT;p.copy(P1).addScaledVector(V1,d);p.y-=.5*GR*d*d}else{p.copy(HITB).addScaledVector(DIR,SPEED*fly(t)).setY(HITB.y+(1.25-HITB.y)*ss(0,.3,fly(t)));if(t0<HIT+FREEZE)z=.78}
+  return{p,scale:out(.02,.24,t),squash:z,heat:.65+.22*ss(.5,HIT,t),spin:t<UNDER?0:t<HIT?-(t-UNDER)*9*(1-ss(HIT-.12,HIT,t)):(t-HIT)*40}}
 export function make(S,Rr,B,C,BR){const G=new T.Group();G.visible=false;S.add(G);const F=flames(G,220,C),v=new T.Vector3(),o=new T.Object3D(),Q=new T.Quaternion().setFromUnitVectors(new T.Vector3(0,0,1),DIR),SIDE=new T.Vector3(DIR.z,0,-DIR.x);
   // the burnt strip on the ground
   const U={uT:{value:0},uHead:{value:0},uHeat:{value:1},uA:{value:1}},strip=new T.Mesh(new T.PlaneGeometry(1.9,LINE+.6,1,1).rotateX(-PI/2),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:U,vertexShader:`varying vec2 vP;void main(){vP=position.xz;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -42,17 +47,17 @@ export function make(S,Rr,B,C,BR){const G=new T.Group();G.visible=false;S.add(G)
   const Ls=S.children.filter(l=>l.isLight).map(l=>[l,l.intensity]),bg=S.background.clone(),dark=new T.Color(0x050a24);let was=false;
   const mood=k=>{S.background.copy(bg).lerp(dark,k);S.fog.color.copy(S.background);for(const[l,i]of Ls)l.intensity=i*(1-.52*k)};
   return(t0,hit)=>{const on=t0<DUR+.15&&!!hit;G.visible=on;if(!on){if(was){mood(0);was=false}return}was=true;const t=warp(t0),w=t-HIT,L=[],fw=fly(t);
-    mood(ss(.12,.6,t)*(1-.45*ss(HIT,HIT+.1,t))*(1-ss(3.5,4.4,t)));
+    mood(ss(.12,.6,t)*(1-.45*ss(HIT,HIT+.1,t))*(1-ss(3.6,4.5,t)));
     // the ball: small flames while it waits, a comet once it is struck
-    const b=ballAt(t0,hit,BR);if(b){const k=b.scale*(t<.62?.75+.5*ss(.3,.62,t):1.35);L.push(...burningBall(b.p,BR,w>0?2.3:k,w>0?v.copy(DIR).multiplyScalar(-3).clone():new T.Vector3(),C));if(w>0)for(let i=0;i<16;i++){const a=i*2.4,r=BR*.62*Math.sqrt(rnd(i,1)),len=(1.6+3.2*(1-r/BR)*(.6+.4*rnd(i,2)))*ss(0,.10,fw+.02);L.push([b.p.x+SIDE.x*c(a)*r-DIR.x*.1,b.p.y+s(a)*r,b.p.z+SIDE.z*c(a)*r-DIR.z*.1,BR*(.62+.35*rnd(i,3)),-DIR.x*len,.12*len*(rnd(i,4)-.3),-DIR.z*len,rnd(i,5),1])}lamp.position.copy(b.p);lamp.intensity=(w>0?46:9+16*ss(.2,HIT,t))*b.scale}else lamp.intensity=0;
+    const b=ballAt(t0,hit,BR,B.bootR.matrixWorld);if(b){const k=b.scale*(t<UNDER?.75+.5*ss(.3,UNDER,t):1.35);L.push(...burningBall(b.p,BR,w>0?2.3:k,w>0?v.copy(DIR).multiplyScalar(-3).clone():new T.Vector3(),C));if(w>0)for(let i=0;i<16;i++){const a=i*2.4,r=BR*.62*Math.sqrt(rnd(i,1)),len=(1.6+3.2*(1-r/BR)*(.6+.4*rnd(i,2)))*ss(0,.10,fw+.02);L.push([b.p.x+SIDE.x*c(a)*r-DIR.x*.1,b.p.y+s(a)*r,b.p.z+SIDE.z*c(a)*r-DIR.z*.1,BR*(.62+.35*rnd(i,3)),-DIR.x*len,.12*len*(rnd(i,4)-.3),-DIR.z*len,rnd(i,5),1])}lamp.position.copy(b.p);lamp.intensity=(w>0?46:9+16*ss(.2,HIT,t))*b.scale}else lamp.intensity=0;
     // his striking foot burns from the drag to the landing
-    const fk=ss(.18,.5,t)*(1-ss(1.6,1.95,t));if(fk>.01){const m=B.bootR.matrixWorld;for(let i=0;i<13;i++){v.set((rnd(i,1)-.5)*.62,-.30+.42*rnd(i,2),-.25+1.05*rnd(i,3)).applyMatrix4(m);const h=(.45+.6*rnd(i,4))*fk;L.push([v.x,v.y,v.z,.15+.09*rnd(i,5),DIR.x*-.30*h,h,DIR.z*-.30*h,rnd(i,6),1])}}
+    const fk=ss(.18,.5,t)*(1-ss(1.7,2.05,t));if(fk>.01){const m=B.bootR.matrixWorld;for(let i=0;i<13;i++){v.set((rnd(i,1)-.5)*.62,-.30+.42*rnd(i,2),-.25+1.05*rnd(i,3)).applyMatrix4(m);const h=(.45+.6*rnd(i,4))*fk;L.push([v.x,v.y,v.z,.15+.09*rnd(i,5),DIR.x*-.30*h,h,DIR.z*-.30*h,rnd(i,6),1])}}
     // the burning line
     const head=.35+SPEED*fw*1.0,die=ss(DIE,DIE+.6,t);if(w>0)for(let i=0;i<110;i++){const d=.55+(LINE-.7)*(i+rnd(i,1)*.9)/110,age=(head-d)/SPEED;if(age<=0)continue;const up=out(0,.16,age)*(1+.45*Math.exp(-7*age)),h=(.62+.95*rnd(i,2)*(1+.35*s(t*3+i)))*up*(1-ss(0,1,cl(die*1.7-.7*rnd(i,3))))*(.55+.45*s(PI*cl(d/LINE*1.05+.05))),sd=(rnd(i,4)-.5)*.62;if(h<.03)continue;L.push([hit.x*0+LX(d,hit).x+SIDE.x*sd,.02,LX(d,hit).z+SIDE.z*sd,(.24+.17*rnd(i,5))*Math.min(1,h*1.6),.10*h*s(i),h,.10*h*c(i*2),rnd(i,6),1])}
     // the little flame he keeps on his fist, until he lets it go out
-    const hk=ss(2.5,2.75,t)*(1-ss(3.95,4.15,t));if(hk>.01){v.set(0,-.30,.05).applyMatrix4(B.fistR.matrixWorld);for(let i=0;i<5;i++)L.push([v.x+(i-2)*.10,v.y+.12,v.z+.05*(i%2),.20,(i-2)*.05,(.62+.5*rnd(i,1)-.12*Math.abs(i-2))*hk,0,rnd(i,2),1])}
+    const hk=ss(2.6,2.85,t)*(1-ss(4.05,4.25,t));if(hk>.01){v.set(0,-.30,.05).applyMatrix4(B.fistR.matrixWorld);for(let i=0;i<5;i++)L.push([v.x+(i-2)*.10,v.y+.12,v.z+.05*(i%2),.20,(i-2)*.05,(.62+.5*rnd(i,1)-.12*Math.abs(i-2))*hk,0,rnd(i,2),1])}
     F.draw(L,t0);
-    U.uT.value=t0;U.uHead.value=w>0?head:0;U.uHeat.value=1-.92*ss(DIE-.1,DIE+.8,t);U.uA.value=1-ss(4.05,DUR,t);const m0=LX((LINE+.6)/2,hit);strip.position.x=m0.x;strip.position.z=m0.z;strip.visible=w>0;
+    U.uT.value=t0;U.uHead.value=w>0?head:0;U.uHeat.value=1-.92*ss(DIE-.1,DIE+.8,t);U.uA.value=1-ss(4.15,DUR,t);const m0=LX((LINE+.6)/2,hit);strip.position.x=m0.x;strip.position.z=m0.z;strip.visible=w>0;
     const mid=LX(3.2,hit);glow.position.set(mid.x,1.1,mid.z);glow.intensity=w>0?ss(.05,.3,w)*(1-die)*(30+7*s(t*19)+4*s(t*31)):0;
     rings.forEach((m,i)=>{const d=[.15,1.7,3.4,5.2][i],a=w-d/SPEED;m.visible=a>0&&a<.55;if(!m.visible)return;const q=out(0,.55,a);m.position.copy(hit).addScaledVector(DIR,d);m.scale.set(.35+(1.75-.22*i)*q,.35+(1.75-.22*i)*q,1.4*(1-q)+.2);m.material.opacity=(1-q)*.95});
     const u=t0-HIT;flash.visible=u>-.02&&u<.26;if(flash.visible){flash.position.copy(hit);flash.scale.setScalar(1.2+2.6*out(-.02,.09,u));flash.material.opacity=1-ss(.08,.26,u)}
@@ -62,4 +67,6 @@ export function make(S,Rr,B,C,BR){const G=new T.Group();G.visible=false;S.add(G)
      o.position.set(x,y,z);v.set(vx,vy,vz);const sp=v.length();o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),sp>.01?v.divideScalar(sp):v.set(0,1,0));o.scale.set(k+1e-5,k*(i<130?1.5+sp*.42:1.7)+1e-5,k+1e-5);o.updateMatrix();sm.setMatrixAt(i,o.matrix)}sm.instanceMatrix.needsUpdate=true}}
 const _l=new T.Vector3(),LX=(d,hit)=>_l.set(hit.x,0,hit.z).addScaledVector(DIR,d-.3);
 // sound: rising fire while he draws back, a tick when the ball lifts, a cannon hit, the comet passing, two seconds of crackling
-export function sound(){const{noise,tone}=synth(.8,7000);noise(.1,1.1,180,900,.7,.55,.85);tone(.1,1.1,55,120,.22,'sawtooth');noise(.64,.10,1400,700,2,.35);noise(.86,.38,700,2600,1.1,.4,.8);tone(HIT,.7,170,34,1.);tone(HIT,.16,420,90,.5,'triangle');noise(HIT,.24,1500,260,.5,1.2,.04);noise(HIT+.08,.95,2400,240,.8,.9,.12);noise(HIT+.15,2.5,520,300,.4,1.3,.12);for(let i=0;i<54;i++)noise(HIT+.25+2.1*rnd(i,1),.018+.03*rnd(i,2),1400+3800*rnd(i,3),900+1500*rnd(i,4),3,.5+2.2*rnd(i,5)*rnd(i,6),.05);noise(DIE+FREEZE,.7,900,160,.6,.3);noise(4.02+FREEZE,.16,1500,400,.8,.28)}
+export function sound(){const{noise,tone}=synth(.8,7000);noise(.1,1.1,180,900,.7,.55,.85);tone(.1,1.1,55,120,.22,'sawtooth');noise(.68,.12,1400,700,2,.35);noise(.98,.36,700,2600,1.1,.4,.8);tone(HIT,.7,170,34,1.);tone(HIT,.16,420,90,.5,'triangle');noise(HIT,.24,1500,260,.5,1.2,.04);noise(HIT+.08,.95,2400,240,.8,.9,.12);noise(HIT+.15,2.5,520,300,.4,1.3,.12);for(let i=0;i<54;i++)noise(HIT+.25+2.1*rnd(i,1),.018+.03*rnd(i,2),1400+3800*rnd(i,3),900+1500*rnd(i,4),3,.5+2.2*rnd(i,5)*rnd(i,6),.05);noise(DIE+FREEZE,.7,900,160,.6,.3);noise(4.12+FREEZE,.16,1500,400,.8,.28)}
+// camera: beside his kicking foot until the strike, then round to the front with the comet
+export const cam=t0=>{const t=warp(t0),q=ss(HIT+.04,HIT+.80,t);return{k:ss(0,.38,t)*(1-ss(4.0,DUR,t)),az:-.80+.90*q,y:2.5+2.3*q,d:18.4-1.0*ss(.9,HIT,t)*(1-q)-1.2*q,tx:.2,ty:2.75,tz:1.45*(1-q)+.5*q}};

@@ -1,6 +1,6 @@
 // Shared tools for the powers: easing, flame cards, a small synthesizer.
 import * as T from 'three';
-export const PI=Math.PI,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},out=(a,b,x)=>1-Math.pow(1-cl((x-a)/(b-a)),3),inn=(a,b,x)=>Math.pow(cl((x-a)/(b-a)),3),rnd=(i,n)=>{const x=Math.sin(i*127.1+n*311.7)*43758.5;return x-Math.floor(x)};
+export const PI=Math.PI,cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ss=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},out=(a,b,x)=>1-Math.pow(1-cl((x-a)/(b-a)),3),swing=(a,b,x)=>Math.pow(cl((x-a)/(b-a)),1.8),inn=(a,b,x)=>Math.pow(cl((x-a)/(b-a)),3),rnd=(i,n)=>{const x=Math.sin(i*127.1+n*311.7)*43758.5;return x-Math.floor(x)};
 // blend named key poses on a timeline: TL=[[time,name,ease],...]
 export function timeline(P,TL){const K=[...new Set(Object.values(P).flatMap(o=>Object.keys(o)))];return t=>{let i=1;while(i<TL.length-1&&t>TL[i][0])i++;const[a,A]=TL[i-1],[b,B,e]=TL[i],k=e(a,b,cl(t,a,b)),o={};for(const n of K){const x=P[A][n]||[0,0,0],y=P[B][n]||[0,0,0];o[n]=x.map((v,j)=>v+(y[j]-v)*k)}return o}}
 // Flames: cards that always face the camera around their own axis. Painted with normal blending, because added light turns orange into pink on a blue pitch.

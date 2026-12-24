@@ -39,3 +39,5 @@
 28. Shared tools are in `fx.js` (key-pose timeline, flame cards, burning ball, synthesizer). Each power is its own file `power_<id>.js` exporting DUR, HIT, FREEZE, PROBE, pose, make, sound and, if needed, ballAt and flare.
 29. Aim shots towards the viewer: a phone screen is narrow, so sideways shots leave the picture at once.
 30. Fire and other warm effects use normal blending. Added light turns orange into pink on the blue pitch.
+31. **Boot and ball are always connected (`touch.js`).** The ball never moves on its own timer: where it lies, is lifted, let go and struck is measured from the real path of the boot tip. Check with the gap between boot and ball at the touch (0 to .05).
+32. Show the touch: Kick and shooting powers use a directed camera (`cam`, `kickCam`) from the kicking side, then return to the user's view.
