@@ -56,3 +56,8 @@
 1. **Marketing hero** (now): best possible look, file size does not matter. No cutting of detail, high textures, matched to the locked picture by measured colours.
 2. **Game hero** (later): light version baked from the finished marketing hero. Do not trade quality for size before that step.
 Kit must follow the pictures: plain blue (8,52,178), shallow V collar, block number, two stripes, hem seams, white boots with pale side bars and pale studs, real pentagon/hexagon ball.
+
+## Pro workflow (user, 2026-12-24: "Work on each detail separately! I want pro version! Don't try to finish model... perfect for videos, photos, animations")
+- One detail at a time, made in Blender (`models/pro/<part>.py`), every piece its own named object with its own controls. No fused shapes.
+- A detail is done only when it holds up in a close-up photo AND in motion. Then the next detail. Do not hurry to assemble a hero.
+- Sculpted heads from the shape tool are references or cut into parts, never used as one piece.
