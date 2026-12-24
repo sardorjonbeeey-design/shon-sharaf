@@ -30,13 +30,14 @@ def ramp(n,l,src,st):
     for p,c in st[1:-1]: e.new(p).color=(*c,1)
     l.new(src,r.inputs[0]); return r.outputs[0]
 def sm(n,l,x,a,b,c=0.,d=1.): m=n.new('ShaderNodeMapRange'); m.interpolation_type='SMOOTHSTEP'; [setattr(m.inputs[i+1],'default_value',v) for i,v in enumerate((a,b,c,d))]; l.new(x,m.inputs[0]); return m.outputs[0]
-def noise(n,l,s,d,vec=None): t=n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=s; t.inputs['Detail'].default_value=d; g=n.new('ShaderNodeNewGeometry'); l.new(vec or g.outputs['Position'],t.inputs['Vector']); return t.outputs[0]
+def rest(n): a=n.new('ShaderNodeAttribute'); a.attribute_name='rest'; return a.outputs['Vector']
+def noise(n,l,s,d,vec=None): t=n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=s; t.inputs['Detail'].default_value=d; l.new(vec or rest(n),t.inputs['Vector']); return t.outputs[0]
 def cloud(n,l): # soft frozen streaks
-    t=n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=4.6; t.inputs['Detail'].default_value=9; t.inputs['Roughness'].default_value=.62; t.inputs['Distortion'].default_value=1.6; g=n.new('ShaderNodeNewGeometry'); l.new(g.outputs['Position'],t.inputs['Vector']); return t.outputs[0]
+    t=n.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=4.6; t.inputs['Detail'].default_value=9; t.inputs['Roughness'].default_value=.62; t.inputs['Distortion'].default_value=1.6; l.new(rest(n),t.inputs['Vector']); return t.outputs[0]
 def cal(name,c): g=CAL.get(name,[1,1,1]); return tuple(float(np.clip(a*b,0,1)) for a,b in zip(lin(c),g))
 SK=[(20,122,240),(66,166,250),(172,218,255)]
 def ice(name,scale,vein=.028,facet=.5,veink=.8,cells=.55,upk=.16,base=0.,lr=.25,tk=.75):
-    m,n,l,I=mat(name); g=n.new('ShaderNodeNewGeometry'); pos=g.outputs['Position']; wv=n.new('ShaderNodeTexNoise'); wv.inputs['Scale'].default_value=1.6; l.new(pos,wv.inputs['Vector']); w1=n.new('ShaderNodeVectorMath'); w1.operation='MULTIPLY_ADD'; l.new(wv.outputs['Color'],w1.inputs[0]); w1.inputs[1].default_value=(.10,.10,.10); l.new(pos,w1.inputs[2]); vec=w1.outputs[0]
+    m,n,l,I=mat(name); g=n.new('ShaderNodeNewGeometry'); pos=rest(n); wv=n.new('ShaderNodeTexNoise'); wv.inputs['Scale'].default_value=1.6; l.new(pos,wv.inputs['Vector']); w1=n.new('ShaderNodeVectorMath'); w1.operation='MULTIPLY_ADD'; l.new(wv.outputs['Color'],w1.inputs[0]); w1.inputs[1].default_value=(.10,.10,.10); l.new(pos,w1.inputs[2]); vec=w1.outputs[0]
     mp=n.new('ShaderNodeVectorMath'); mp.operation='MULTIPLY'; mp.inputs[1].default_value=(1,1,.62); l.new(vec,mp.inputs[0]); vec=mp.outputs[0]
     tn=n.new('ShaderNodeAttribute'); tn.attribute_name='tone'
     vo=n.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value=scale; l.new(vec,vo.inputs['Vector']); ve=n.new('ShaderNodeTexVoronoi'); ve.feature='DISTANCE_TO_EDGE'; ve.inputs['Scale'].default_value=scale; l.new(vec,ve.inputs['Vector']); sp=n.new('ShaderNodeSeparateColor'); l.new(vo.outputs['Color'],sp.inputs[0])
@@ -52,7 +53,7 @@ def plain(name,c,rough,em=0.,coat=0.,weave=0.):
     return m
 MT=dict(finger=ice('Finger_Ice',5.4,.024,.18,.85,.34,.16,.12),skin=ice('Skin_Ice',4.2,.016,.10,.45,.16,.10,.02),head=ice('Head_Ice',3.2,.012,.08,.45,.14,.10,-.03),hair=ice('Hair_Ice',3.0,.010,.10,.42,.16,.12,-.05,.20),edge=plain('Hair_Edge',(176,226,255),.2,.42),blue=plain('Shirt_Blue',(12,76,220),.75,.05,0,.3),white=plain('Cloth_White',(246,246,252),.75,.10,0,.25),stripe=plain('Stripe_Blue',(12,68,205),.75,.05,0,.2),boot=plain('Boot_White',(243,244,253),.46,.09,.12),bar=plain('Boot_Bar',(218,224,242),.5,.05),lace=plain('Boot_Lace',(240,242,253),.45,.04),eye=plain('Eye_White',(250,250,255),.25,.22,.4),rim=plain('Eye_Rim',(10,66,190),.4,.12),pupil=plain('Pupil',(4,28,104),.3,.1),brow=plain('Brow',(10,48,146),.42,.10,.2),mouth=plain('Mouth_Dark',(8,62,176),.5,.12),teeth=plain('Teeth',(248,248,255),.22,.16,.4),seam=plain('Seam_Blue',(8,48,160),.8),seamw=plain('Seam_White',(196,204,226),.8),glint=plain('Glint',(170,225,255),.2,.7))
 m=bpy.data.materials.new('Contour'); m.use_nodes=True; n,l=m.node_tree.nodes,m.node_tree.links; n.clear(); g=n.new('ShaderNodeNewGeometry'); lp=n.new('ShaderNodeLightPath'); e=n.new('ShaderNodeEmission'); e.inputs[0].default_value=(*lin((198,238,255)),1); e.inputs[1].default_value=.95; t=n.new('ShaderNodeBsdfTransparent'); x=n.new('ShaderNodeMixShader'); f=M_(n,l,'MULTIPLY',M_(n,l,'SUBTRACT',1.,g.outputs['Backfacing']),lp.outputs['Is Camera Ray']); l.new(f,x.inputs[0]); l.new(t.outputs[0],x.inputs[1]); l.new(e.outputs[0],x.inputs[2]); o=n.new('ShaderNodeOutputMaterial'); l.new(x.outputs[0],o.inputs[0]); MT['contour']=m
-m,n,l,I=mat('Iris'); g=n.new('ShaderNodeNewGeometry'); s_=n.new('ShaderNodeSeparateXYZ'); l.new(g.outputs['Position'],s_.inputs[0]); c=ramp(n,l,sm(n,l,s_.outputs[2],(GR-338)*U,(GR-304)*U),[(0,lin((0,232,255))),(.45,lin((0,196,244))),(1,lin((0,104,210)))]); l.new(c,I['Base Color']); l.new(c,I['Emission Color']); I['Emission Strength'].default_value=.35; I['Roughness'].default_value=.2; MT['iris']=m
+m,n,l,I=mat('Iris'); g=n.new('ShaderNodeNewGeometry'); s_=n.new('ShaderNodeSeparateXYZ'); l.new(rest(n),s_.inputs[0]); c=ramp(n,l,sm(n,l,s_.outputs[2],(GR-338)*U,(GR-304)*U),[(0,lin((0,232,255))),(.45,lin((0,196,244))),(1,lin((0,104,210)))]); l.new(c,I['Base Color']); l.new(c,I['Emission Color']); I['Emission Strength'].default_value=.35; I['Roughness'].default_value=.2; MT['iris']=m
 # ---------- geometry tools
 def obj(name,v,f,mt,smooth=True,mod=None):
     me=bpy.data.meshes.new(name); me.from_pydata([W(*p) for p in v],[],[tuple(int(i) for i in q) for q in f]); me.update(); me.materials.append(MT[mt]); smooth and me.shade_smooth(); o=bpy.data.objects.new(name,me); col.objects.link(o); return o
@@ -171,11 +172,11 @@ def patch(name,poly,mt,lift,bulge=0.,holes=(),smoothn=0,step=1.,yfn=face_y,sd=1,
     return fixn(obj(name,np.r_[v,np.array(ex)],F,mt))
 el=lambda cx,cy,rx,ry,n=90:[(cx+rx*math.cos(a),cy+ry*math.sin(a)) for a in np.linspace(0,2*np.pi,n,endpoint=False)]
 def eye(sd,N):
-    patch(f'Eye_Rim_{N}',[(131,295),(127.8,303),(126.6,314),(128.3,325),(132.8,334),(140,339.4),(152,340.6),(163,338.8),(169.8,333.4),(172,325),(170.5,316),(150,302)],'rim',.5,.3,smoothn=110,sd=sd); patch(f'Eye_White_{N}',[(134.5,297),(130.2,305),(128.8,315),(130.3,325),(135,333.3),(143,338.6),(153,340.2),(162.6,338.4),(169,333.2),(171.4,325),(170,316),(150,302)],'eye',1.1,1.2,smoothn=110,sd=sd)
+    patch(f'Eye_Rim_{N}',[(133,295),(130.2,303),(129,314),(130.5,325),(134.4,334),(140,339.4),(152,340.6),(163,338.8),(169.8,333.4),(172,325),(170.5,316),(150,302)],'rim',.5,.3,smoothn=110,sd=sd); patch(f'Eye_White_{N}',[(135.5,297),(131.9,305),(130.6,315),(132,325),(136,333),(143,338.6),(153,340.2),(162.6,338.4),(169,333.2),(171.4,325),(170,316),(150,302)],'eye',1.1,1.2,smoothn=110,sd=sd)
     patch(f'Iris_{N}',el(155.3,319.5,12.2,17.2),'iris',2.4,.5,sd=sd); patch(f'Pupil_{N}',el(156,317.5,6.6,12.4),'pupil',3.1,.3,sd=sd,step=.7); patch(f'Glint_{N}',el(CX+sd*(162.5 if sd>0 else 144)-sd*CX if sd<0 else 162.,312.5,2.2,3.2,30) if sd>0 else el(145.,312.5,2.4,3.4,30),'glint',3.7,.2,sd=sd,step=.6)
     patch(f'Brow_{N}',[(121,296),(126.5,290.5),(133,286.8),(140,290.8),(160,304.5),(178.3,317),(175.5,322.3),(170,320.8),(150,309.5),(131,299.8)],'brow',4.6,2.0,sd=sd,rim=5)
 mirror(eye)
-patch('Mouth',[(142.5,345.5),(154,348.5),(170,351),(188,352),(206,351),(222,348.8),(233,346.8),(230.5,354),(225,361.5),(216,368),(204,372.8),(188,374.6),(171,372.8),(159,368),(150.5,361),(145.5,353.5)],'mouth',.5,.2,smoothn=130)
+patch('Mouth',[(144.5,345.8),(154,348.5),(170,351),(188,352),(206,351),(222,348.8),(231,347),(229.5,354),(225,361.5),(216,368),(204,372.8),(188,374.6),(171,372.8),(159,368),(151.5,361),(147,353.5)],'mouth',.5,.2,smoothn=130)
 patch('Teeth_Upper',[(146.8,348.2),(158,350.8),(172,352.6),(188,353.2),(204,352.6),(218,351),(228.8,349.2),(226.5,355),(223.5,359.4),(206,362.4),(188,363.3),(170,362),(153.5,358),(149.5,353.5)],'teeth',1.2,1.6); patch('Teeth_Lower',[(153.2,358.8),(170,362.8),(188,364.1),(206,363.2),(222.8,360.3),(215.5,366.3),(203,370.8),(188,372.6),(172,371),(161,366.6)],'teeth',1.0,1.5)
 patch('Nose',[(188,333.2),(190.3,337.6),(197,340),(190.6,341.3),(188,343),(185.4,341.3),(179,340),(185.7,337.6)],'edge',.3,1.0,step=.6)
 ct=spl([(126,266),(118,276),(114,292),(115,312),(118,336),(122.5,352),(133,365),(150,374.5),(168,379.5),(187.5,381)],70); P=[(x-CX,float(face_y(x,p,.15)),GR-p) for x,p in ct]; tube('Face_Contour',P+[(-a,b,c_) for a,b,c_ in P[:-1][::-1]],.55,'edge')
@@ -193,7 +194,7 @@ gem('Crystal_Center_Front',(0,472,161),(0,394,298),37,.70,.04,1,rk=.05); gem('Cr
 def pair(name,tip,root,w,seed,**k): mirror(lambda s,N:gem(f'{name}_{N}',(-s*tip[0],*tip[1:]),(-s*root[0],*root[1:]),w,seed=seed+(s<0)*50,**k))
 pair('Crystal_Front',(62,456,218),(17,396,291),23,10,th=.45,rk=.1,pe=1.6); pair('Crystal_Upper',(59.5,486,170),(34,410,276),31,11,th=.48,bend=.0,pe=1.6); pair('Crystal_Upper_Back',(60,585,170),(26,500,276),33,12,th=.5,bend=.02,pe=1.7); pair('Crystal_Upper_Small',(78,522,193),(48,476,262),19,13,th=.45,bend=0,pe=1.5)
 pair('Crystal_Side_Big',(109.5,546,203),(60,464,286),38,14,th=.42,bend=-.01,pe=1.6); pair('Crystal_Back_Big',(106,605,206),(44,520,292),38,15,th=.45,bend=0,pe=1.6); pair('Crystal_Side',(125,546,264),(66,466,310),29,16,th=.40,bend=-.02,pe=1.5); pair('Crystal_Back_Side',(122,608,263),(52,526,314),30,17,th=.42,bend=-.01,pe=1.55); pair('Crystal_Back_Mid',(94,594,281),(60,512,326),28,18,th=.5,bend=.02,pe=1.7)
-pair('Crystal_Ear',(112,517,318),(72,472,342),17,19,th=.42,bend=-.03,pe=1.5); pair('Crystal_Back_Ear',(110,598,318),(52,524,346),24,20,th=.42,bend=-.02,pe=1.5); pair('Crystal_Low_Side',(90,558,333),(58,494,350),21,21,th=.45,bend=-.02,pe=1.5); pair('Crystal_Low_Back',(51,592,289),(5,540,362),32,22,th=.6,bend=.06,pe=1.8,rk=.15)
+pair('Ear',(97,517,309),(76,484,352),16,40,th=.5); pair('Crystal_Ear',(112,540,318),(72,472,342),17,19,th=.42,bend=-.03,pe=1.5); pair('Crystal_Back_Ear',(110,598,318),(52,524,346),24,20,th=.42,bend=-.02,pe=1.5); pair('Crystal_Low_Side',(90,558,333),(58,494,350),21,21,th=.45,bend=-.02,pe=1.5); pair('Crystal_Low_Back',(51,592,289),(5,540,362),32,22,th=.6,bend=.06,pe=1.8,rk=.15)
 pair('Crystal_Neck',(83,564,357),(44,502,364),19,23,th=.42,bend=-.03,pe=1.5); pair('Crystal_Neck_Side',(57,527,373),(36,480,369),14,24,th=.42,bend=-.02,pe=1.5); pair('Crystal_Neck_Back',(47,574,361),(4,526,379),19,25,th=.5,rk=.2)
 pair('Crystal_Fill_Front',(38,470,178),(12,402,284),19,30); pair('Crystal_Fill_Back',(100,606,240),(40,540,310),22,33); pair('Crystal_Fill_Low',(102,566,298),(66,490,336),18,34)
 # ---------- neck, arms, legs
@@ -243,9 +244,9 @@ def hand(sd,N):
     cutloft(f'Palm_{N}',[((45,522),(84,535),460,502),((35,531),(86,545),453,504),((30,544),(86,557),448,505),((31,555),(82,567),450,503),((38,564),(74,574),453,501),((46,570),(64,577),458,496)],'skin',17,21,sd,n=2.6,keep=.7)
     def finger(nm,K,r0,r1): # mesh tube with round ends, one closed finger
         c=spl(K,44); T=np.gradient(c,axis=0); T/=np.linalg.norm(T,axis=1)[:,None]; t=np.linspace(0,1,44); R=(r0+(r1-r0)*t)*np.sqrt(np.clip(1-np.clip((.10-t)/.10,0,1)**2,.002,1))*np.sqrt(np.clip(1-np.clip((t-.88)/.12,0,1)**2,.002,1)); a_=np.linspace(0,2*np.pi,28,endpoint=False); V=[]
-        for p,q,rr in zip(c,T,R): e1=np.array([0,1.,0])-q*q[1]; e1/=np.linalg.norm(e1); e2=np.cross(q,e1); V+=[p+rr*(e1*np.sign(math.cos(x))*abs(math.cos(x))**.8*.92+e2*np.sign(math.sin(x))*abs(math.sin(x))**.8) for x in a_]
+        for p,q,rr in zip(c,T,R): e1=np.array([0,1.,0])-q*q[1]; e1/=np.linalg.norm(e1); e2=np.cross(q,e1); V+=[p+rr*(e1*np.sign(math.cos(x))*abs(math.cos(x))**.8*.84+e2*np.sign(math.sin(x))*abs(math.sin(x))**.8) for x in a_]
         i=np.arange(44*28).reshape(44,28); j_=np.roll(i,-1,1); return fixn(obj(nm,flip(np.array(V),sd),np.stack([i[:-1],j_[:-1],j_[1:],i[1:]],-1).reshape(-1,4).tolist()+[tuple(i[0]),tuple(i[-1])],'finger'))
-    for k,(y,rr,dz) in enumerate(((454.5,9.6,0),(468.5,9.9,2.2),(482,9.5,1.2),(494.5,8.6,-2.6))): finger(f'Finger_{k+1}_{N}',[(x-CX,y-CY,GR-p-dz) for x,p in((40,549),(36.5,563),(39.5,576),(52,581),(64,575),(64.5,564),(55,560),(48.5,565),(52,570))],rr,rr*.86)
+    for k,(y,rr,dz) in enumerate(((454,10.2,0),(468,10.6,2.4),(481.8,10.1,1.2),(494.6,9.1,-2.8))): finger(f'Finger_{k+1}_{N}',[(x-CX,y-CY,GR-p-dz) for x,p in((40,549),(36.5,563),(39.5,576),(52,581),(64,575),(64.5,564),(55,560),(48.5,565),(52,570))],rr,rr*.86)
     finger(f'Thumb_{N}',[(x-CX,y-CY,GR-p) for x,p,y in((72,534,464),(76.5,546,453),(76.5,559,446),(70,570,442.5))],10.4,8.6)
 mirror(hand)
 # ---------- hands and boots: the sculpted parts, fitted to the measured boxes
@@ -266,7 +267,7 @@ for sd,N in((1,'R'),(-1,'L')):
     bx=lambda a,b:sorted((sd*(a-CX),sd*(b-CX))); take([f'{k}_{N}' for k in BT],[bx(58.5,152.5),(400.5-CY,539-CY),(0,86)],sd*math.radians(-13),BT)
 bpy.context.view_layer.update()
 for sd,N in((1,'R'),(-1,'L')):
-    th_=np.linspace(0,2*np.pi,60,endpoint=False); tube(f'Boot_Collar_{N}',[(sd*(124-CX+1.5+17.5*math.cos(a)),508-CY+21*math.sin(a),GR-(752+4.5*math.cos(2*a)*1.+(-3 if math.sin(a)>0 else 0)*abs(math.sin(a)))) for a in th_],6.2,'boot',16,True)
+    th_=np.linspace(0,2*np.pi,60,endpoint=False); tube(f'Boot_Collar_{N}',[(sd*(124-CX+1.5+16*math.cos(a)),508-CY+21*math.sin(a),GR-(752+4.5*math.cos(2*a)*1.+(-3 if math.sin(a)>0 else 0)*abs(math.sin(a)))) for a in th_],4.4,'boot',16,True)
     b_=BVHTree.FromObject(bpy.data.objects[f'Boot_Upper_{N}'],bpy.context.evaluated_depsgraph_get())
     for q,L_ in enumerate(([(527,764),(519,771),(511,783),(506,795)],[(446,776),(466,768),(486,762),(497,776),(503,794)],[(437,772),(446,780),(452,795)])):
         for side in(1,-1):
@@ -275,10 +276,13 @@ for sd,N in((1,'R'),(-1,'L')):
                 h=b_.ray_cast(Vector((sd*(105.5-CX)*U-side*sd*3,(y-CY)*U,(GR-p)*U)),Vector((side*sd,0,0)))
                 if h[0]: O.append((h[0].x/U-side*sd*.05,y-CY,GR-p))
             if len(O)>3: tube(f'Boot_Seam_{q}_{"ab"[side<0]}_{N}',O,.42,'bar',4)
+bpy.ops.object.select_all(action='DESELECT'); cv=[o for o in col.objects if o.type=='CURVE']; [o.select_set(True) for o in cv]; bpy.context.view_layer.objects.active=cv[0]; bpy.ops.object.convert(target='MESH')
+for o in col.objects:
+    q=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',q); M=np.array(o.matrix_world); o.data.attributes.new('rest','FLOAT_VECTOR','POINT').data.foreach_set('vector',(q.reshape(-1,3)@M[:3,:3].T+M[:3,3]).astype('f4').ravel())
 def contour(o,t): 
     o.data.materials.append(MT['contour']); q=add(o,'SOLIDIFY',thickness=t,offset=1,use_flip_normals=True,use_rim=False,material_offset=len(o.data.materials)-1); return q
 for o in list(col.objects):
-    if o.name.startswith('Crystal'): contour(o,.0165)
+    if o.name.startswith(('Crystal','Ear')): contour(o,.0165)
     elif o.type=='MESH' and o.name.split('_')[0] in('Arm','Leg','Palm','Head','Finger','Thumb','Neck'): contour(o,.0095)
 # ---------- studios
 def area(loc,at,size,p,c): d=bpy.data.lights.new('L','AREA'); d.size=size; d.energy=p; d.color=c; o=bpy.data.objects.new('L',d); sc.collection.objects.link(o); o.location=loc; o.rotation_euler=(Vector(at)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); return o
