@@ -86,3 +86,4 @@ function size(){const w=innerWidth,h=innerHeight,p=Math.min(devicePixelRatio,2);
 C.position.set(-2.9,.8,8.2); let t=0,t0=0; const ck=new T.Clock();
 window.view=(p,a,tt=0,y=2.4,d=9.4)=>{pose=p;apply(tt,true);C.position.set(s(a)*d,y,Math.cos(a)*d);C.lookAt(O.target);fx(tt);comp.render()};
 if(!window.SHOT)R.setAnimationLoop(()=>{t+=Math.min(ck.getDelta(),.05);if(pose==='block'&&t-t0>1.7){pose='stand';t0=t;mark()}C.zoom+=((pose==='dive'?.46:pose==='block'?.64:pose==='run'?.74:pose==='stand'?.86:1)-C.zoom)*.08;C.updateProjectionMatrix();apply(t-t0);fx(t);O.update();comp.render()});
+if(window.SHOT)window.SCENE=S;

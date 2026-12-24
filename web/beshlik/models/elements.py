@@ -65,10 +65,10 @@ SKINS=dict(
  fire=G_(num='7',fn=fire,mouth='beam',iris=[(176,46,0),(255,176,20)],brow=(.030,.012,.008),line=(.10,.018,.004),pupil=(.045,.008,.002),glint=(1.,.86,.55),rim=(1.,.62,.10),shade=(236,214,204),rough=.8,glow=.60,wave=1,headk=(1.15,.07),fist=1.18,eye=(.322,.134,.180)),
  lightning=G_(num='11',fn=lightning,iris=[(244,176,0),(255,240,40)],brow=(.020,.010,.05),line=(.022,.010,.06),pupil=(.03,.012,.05),glint=(1,1,.8),rim=(.11,.055,.32),shade=(206,204,232),rough=.85,glow=.12,mouth='open',headk=(1.15,.07),fist=1.30,eye=(.300,.140,.186)),
  water=G_(num='8',fn=water,iris=[(0,118,168),(48,214,226)],brow=(.006,.035,.20),line=(.004,.07,.34),pupil=(.004,.025,.15),glint=(.8,.97,1.),rim=(.36,.84,1.),shade=(176,222,250),rough=.10,glow=.30,wave=1,mouth='beam',headk=(1.15,.07),fist=1.22,eye=(.303,.140,.186)),
- wind=G_(num='9',fn=wind,iris=[(0,120,70),(70,226,150)],brow=(.02,.20,.20),line=(.012,.10,.11),pupil=(.004,.05,.035),glint=(.9,1,.95),rim=(.30,.80,.70),shade=(186,234,228),rough=.6,glow=.12,mouth='smile',wink=1,wave=1),
- sand=G_(num='6',fn=sand,iris=[(190,84,0),(255,190,30)],brow=(.10,.040,.010),line=(.14,.055,.012),pupil=(.06,.02,.004),glint=(1,.95,.8),rim=(.80,.47,.13),shade=(236,220,200),rough=.95,glow=.10),
+ wind=G_(num='9',fn=wind,iris=[(0,120,70),(70,226,150)],brow=(.02,.20,.20),line=(.012,.10,.11),pupil=(.004,.05,.035),glint=(.9,1,.95),rim=(.30,.80,.70),shade=(186,234,228),rough=.6,glow=.12,mouth='smile',wink=1,wave=1,headk=(1.15,.07),fist=1.18,eye=(.303,.140,.186)),
+ sand=G_(num='6',fn=sand,iris=[(190,84,0),(255,190,30)],brow=(.10,.040,.010),line=(.14,.055,.012),pupil=(.06,.02,.004),glint=(1,.95,.8),rim=(.80,.47,.13),shade=(236,220,200),rough=.95,glow=.10,mouth='beam',headk=(1.15,.07),fist=1.22,eye=(.303,.140,.186)),
  shadow=G_(num='13',fn=shadow,iris=[(0,0,0),(0,0,0)],brow=(0,0,0),line=(.004,.001,.02),pupil=(0,0,0),glint=(1,1,1),rim=(.2,.06,.6),shade=(220,200,255),rough=.6,glow=.42,mouth='grin',void=1,wave=1,headk=(1.15,.07),fist=1.2),
- tree=G_(num='4',fn=tree,iris=[(6,92,14),(90,206,50)],brow=(.030,.014,.006),line=(.045,.018,.006),pupil=(.004,.03,.006),glint=(1,1,.95),rim=(.20,.095,.038),shade=(220,222,206),rough=.85,glow=.08,mouth='line'))
+ tree=G_(num='4',fn=tree,iris=[(6,92,14),(90,206,50)],brow=(.030,.014,.006),line=(.045,.018,.006),pupil=(.004,.03,.006),glint=(1,1,.95),rim=(.20,.095,.038),shade=(220,222,206),rough=.85,glow=.08,mouth='line',headk=(1.15,.07),fist=1.2,eye=(.303,.140,.186)))
 # ---- locks: a flat tapered tongue swept along a curve; u = along, v = across (one strip of a shared picture)
 def lock(P,w,th,prof,nr=22,ns=12,k=0,nk=4,c=HC,out=None):
     from scipy.interpolate import CubicSpline
