@@ -1,0 +1,61 @@
+<!DOCTYPE html><html><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(../../web/city/assets/fonts/Montserrat_900Black.ttf)}
+*{box-sizing:border-box;margin:0}body{background:#04103a;color:#fff;font:500 27px/1.32 Montserrat,Inter,"DejaVu Sans",system-ui,sans-serif}
+.pg{width:1080px;height:1350px;position:relative;overflow:hidden;padding:56px 60px;background:linear-gradient(#0a2470,#04103a 60%)}
+h1{font:60px/1.05 M;margin-bottom:10px}.sub{color:#b8d2ff;font-size:28px;margin-bottom:34px}
+b,h2,.m{font-family:M;font-weight:400}h2{font-size:31px;line-height:1.15}
+.box{background:#0d2a7d;border:3px solid #4a7dea;border-radius:26px;padding:24px 28px}
+.y{color:#ffd23f}.lt{color:#c9dcff}
+.h{border-radius:50%;background-color:#04103a;background-repeat:no-repeat;display:inline-block;flex:none}
+svg{position:absolute;inset:0;pointer-events:none}
+.abs{position:absolute}
+</style><body><script>
+const A={ice:['01_muz',49,20],fire:['02_olov',52,21],stone:['03_tosh',57,19],lightning:['04_chaqmoq',50,23],water:['05_suv',50,22],wind:['06_shamol',47,23],sand:['07_qum',50,22],shadow:['08_soya',50,22],tree:['09_daraxt',50,22],iron:['10_temir',50,23]};
+// round portrait cut from the locked picture; k = zoom
+const H=(id,d,ring='#7fb0ff',st='',k=1.75)=>{const[a,x,y]=A[id],w=d*k,h=w*4/3;return `<span class="h" style="width:${d}px;height:${d}px;box-shadow:0 0 0 5px ${ring};background-image:url(../../../web/beshlik/art/element_${a}.jpg);background-size:${w}px ${h}px;background-position:${d/2-w*x/100}px ${Math.min(0,d/2-h*y/100)}px;${st}"></span>`};
+const at=(x,y,w,html,c='',s='')=>`<div class="abs ${c}" style="left:${x}px;top:${y}px;width:${w}px;${s}">${html}</div>`;
+const mk=`<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#ffd23f"/></marker></defs>`;
+const ln=(d,dash='')=>`<path d="${d}" fill="none" stroke="#ffd23f" stroke-width="6" marker-end="url(#a)" ${dash&&'stroke-dasharray="14 12"'}/>`;
+const page=(t,s,b)=>`<div class="pg"><h1>${t}</h1><div class="sub">${s}</div>${b}</div>`;
+let o='';
+// 1 whole system
+o+=page('The whole game','What runs where',`
+<svg viewBox="0 0 1080 1350">${mk}${ln('M330 560V646')}${ln('M750 646V560')}${ln('M330 972V1048')}${ln('M750 972V1048')}</svg>`+
+at(60,215,960,`<h2 class="y">PLAYER’S PHONE</h2><div style="display:flex;gap:18px;margin:18px 0 18px 5px">${['stone','iron','ice','water','fire'].map(i=>H(i,118)).join('<i></i>')}</div><div class="lt">Runs the match, draws it in 3D.<br>Menus in English and Russian.</div>`,'box','height:345px')+
+at(350,583,220,'Your taps','m')+at(770,583,260,'Checked score','m')+
+at(60,655,960,`<h2 class="y">SERVER · Cloudflare</h2><div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;margin-top:20px" class="lt"><div><b style="color:#fff">Referee</b><br>Replays every match and counts the score</div><div><b style="color:#fff">Game files</b><br>Heroes, sound, pages</div><div><b style="color:#fff">Accounts</b><br>Guest or Telegram sign-in</div><div><b style="color:#fff">Sunday cup</b><br>Starts rounds by itself</div></div>`,'box','height:317px')+
+at(60,1058,960,`<h2 class="y">DATABASE · Neon</h2><div class="lt" style="margin-top:14px">Players, heroes, teams, matches, friend teams, cups.<br>Separate from the ZAMIN FK city.</div>`,'box','height:190px'));
+// 2 match
+const P=(id,x,y,r,t='')=>at(x-52,y-52,104,H(id,104,r)+(t?`<div class="m" style="font-size:20px;text-align:center;margin:8px -40px 0;text-shadow:0 2px 5px #000">${t}</div>`:''));
+const B='#3d8bff',R='#ff4757';
+o+=page('One match','5 v 5, 90 seconds. Concept, not a screenshot.',`
+<div class="abs" style="left:60px;top:205px;width:640px;height:900px;border:6px solid #fff;border-radius:18px;background:repeating-linear-gradient(#2f8f3f 0 75px,#38a04a 75px 150px)"></div>
+<svg viewBox="0 0 1080 1350">${mk}<g fill="none" stroke="#ffffffcc" stroke-width="5"><path d="M63 655H697"/><circle cx="380" cy="655" r="85"/><rect x="220" y="208" width="320" height="120"/><rect x="220" y="982" width="320" height="120"/></g><rect x="295" y="194" width="170" height="16" fill="#fff"/><rect x="295" y="1100" width="170" height="16" fill="#fff"/>
+<path d="M375 440L445 222" stroke="#ffd23f" stroke-width="8" stroke-dasharray="4 16" stroke-linecap="round" marker-end="url(#a)"/><circle cx="374" cy="446" r="15" fill="#fff" stroke="#04103a" stroke-width="4"/></svg>`+
+P('tree',350,278,R)+P('sand',215,415,R)+P('shadow',540,560,R)+P('wind',165,600,R)+P('lightning',535,865,R)+
+P('fire',375,510,B,'FIRE')+P('ice',205,765,B,'ICE')+P('water',605,680,B,'WATER')+P('iron',365,855,B,'IRON')+P('stone',380,1030,B)+
+at(735,205,290,`<b class="y">TAP a teammate</b><br><span class="lt">Pass</span><br><br><b class="y">DRAG the ball</b><br><span class="lt">Aim and shoot</span><br><br><b class="y">DRAG + HOLD</b><br><span class="lt">High chip shot</span><br><br><b class="y">TAP a portrait</b><br><span class="lt">Hero’s power</span><br><br><b class="y">TAP a rival</b><br><span class="lt">Press him</span>`)+
+at(735,830,290,`<b>No luck</b><br><span class="lt">Tree stops chips, so shoot low into the corner.</span>`,'box','padding:20px 22px')+
+at(60,1145,960,`<div style="display:flex;align-items:center;justify-content:space-between">${['stone','iron','ice','water','fire'].map((i,n)=>`<div style="text-align:center">${H(i,96,n==4?'#ffd23f':'#7fb0ff')}<div class="m" style="font-size:22px;margin-top:9px">${[5,6,5,5,6][n]}</div></div>`).join('')}<div style="width:270px"><b>ENERGY 6 / 10</b><div style="height:26px;border-radius:13px;background:#04103a;margin-top:12px"><div style="width:60%;height:100%;border-radius:13px;background:linear-gradient(90deg,#7a3cff,#e05cff)"></div></div></div></div>`,'box','padding:20px 28px'));
+// 3 fair score
+const S=(y,n,t,d,id)=>at(60,y,960,`<div style="display:flex;gap:26px;align-items:center"><span class="m y" style="font-size:62px;width:56px">${n}</span>${H(id,112)}<div><h2>${t}</h2><div class="lt" style="margin-top:6px">${d}</div></div></div>`,'box','height:160px;padding:20px 28px');
+o+=page('Nobody can fake a score','The phone plays. The server is the referee.',
+S(205,1,'Start','Server gives a match number and a rival team','wind')+S(385,2,'Play','90 seconds, works without internet','fire')+S(565,3,'Send','Phone sends your taps, not only the score','lightning')+S(745,4,'Replay','Server plays the same taps with the same rules','iron')+
+at(60,940,465,`<h2 style="color:#7dffb0">HONEST</h2><div style="margin-top:14px">Phone says <b>3 : 1</b><br>Server gets <b>3 : 1</b></div><div class="m" style="margin-top:16px;color:#7dffb0">Saved + reward</div>`,'box','border-color:#38c978;height:235px')+
+at(555,940,465,`<h2 style="color:#ff8d98">CHANGED</h2><div style="margin-top:14px">Phone says <b>9 : 0</b><br>Server gets <b>1 : 2</b></div><div class="m" style="margin-top:16px;color:#ff8d98">Rejected</div>`,'box','border-color:#ff4757;height:235px')+
+at(60,1205,960,'This stops fake scores, not a program that plays for someone. We watch the winning replays before any prize.','lt'));
+// 4 model weight
+const V='background:url(../../../web/beshlik/art/parts/ice_v2_views.jpg) 0 0/1707px 600px no-repeat;';
+const bar=(l,a,b,w)=>`<div style="margin-top:24px"><b>${l}</b><div style="display:flex;align-items:center;gap:16px;margin-top:8px"><div style="height:34px;width:640px;background:#ff4757;border-radius:8px"></div><span class="m">${a}</span></div><div style="display:flex;align-items:center;gap:16px;margin-top:8px"><div style="height:34px;width:${w}px;background:#38c978;border-radius:4px"></div><span class="m">${b}</span></div></div>`;
+o+=page('Heroes need a light version','Ice today is too heavy for a phone match',
+`<div class="abs" style="left:60px;top:205px;width:427px;height:600px;border-radius:26px;${V}"></div>`+
+at(520,205,500,`<h2 class="y">MASTER · we have it</h2><div class="lt" style="margin-top:12px">Full detail. For cards, pictures and films.</div>`,'box','height:180px')+
+at(520,410,500,`<h2 style="color:#7dffb0">MATCH · to make</h2><div class="lt" style="margin-top:12px">Same look from far away, same skeleton. Small detail is painted, not built.</div>`,'box','height:215px;border-color:#38c978')+
+at(520,650,500,`<b>10 heroes on the pitch</b><br><span class="lt">Today: about 410 MB<br>Target: up to 10 MB</span>`,'box','height:155px;padding:20px 28px')+
+at(60,820,960,bar('File size, one hero','41 MB','up to 1 MB',16)+bar('Triangles, one hero','890,930','up to 12,000',9)+bar('Materials, one hero','36','1–2',36)));
+// 5 build order
+const T=[['Match rules','Simple shapes, no graphics. Is it fun?','stone'],['Light heroes','Ice first, then the other nine','ice'],['Full match on the web','3D, menus, sound, five heroes','fire'],['Accounts and server','Checked scores, saved teams','iron'],['Sunday cup','Friend teams, 16 enter, one survives','shadow'],['App stores','Google Play and App Store','tree']];
+o+=page('Build order','Steps 1 and 2 can run together. Nothing is built yet.',T.map(([t,d,id],i)=>at(60,205+i*158,960,`<div style="display:flex;gap:26px;align-items:center"><span class="m y" style="font-size:58px;width:54px">${i+1}</span>${H(id,98)}<div><h2>${t}</h2><div class="lt" style="margin-top:5px">${d}</div></div></div>`,'box',`height:140px;padding:18px 28px;${i<2?'border-color:#ffd23f':''}`)).join('')+
+at(60,1170,960,'<b>Cost:</b> <span class="lt">$0 while building, then from $5 a month for Cloudflare at launch. Database plan and store fees are extra.</span>'));
+document.body.innerHTML=o;
+</script></body></html>
