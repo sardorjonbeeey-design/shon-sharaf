@@ -1,7 +1,8 @@
 """hero_web.py <scratch> <id> [tris] : light copy of a finished hero for the web stadium, every part keeps its own name and points, colours fixed to the points -> <scratch>/hb/<id>_web.npz"""
 import bpy,sys,os,json,numpy as np; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../fix')); import moves as MV
 S,k=sys.argv[1:3]; TR=int((sys.argv[3:] or [42000])[0]); bpy.ops.wm.open_mainfile(filepath=f'{S}/hb/{k}.blend'); sc=bpy.context.scene; A=next(o for o in bpy.data.objects if o.type=='ARMATURE'); names=[b.name for b in A.data.bones]; par={b.name:(b.parent.name if b.parent else None) for b in A.data.bones}; size=A.scale[0]; J={a:np.array(b) for a,b in json.loads(A['joints']).items()}; sc.render.engine='CYCLES'; sc.cycles.samples=1; dg=bpy.context.evaluated_depsgraph_get()
-O=[o for o in sc.objects if o.type=='MESH' and not o.hide_render]; print(len(O)); P=[]
+OLDHAIR=('Crystals','Flames','Cloud','Smoke','Leaves') # made of single pieces by hair_parts.py
+O=[o for o in sc.objects if o.type=='MESH' and not o.hide_render and o.name not in OLDHAIR]; print(len(O)); P=[]
 for o in O:
     me=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); 
     if not len(me.polygons): continue
@@ -12,7 +13,10 @@ mats={tuple(np.round(np.array(q.matrix_world).ravel(),3)) for q in P}; print('ma
 for q in P: # lighten first
     t=len(q.data.polygons)
     fine=q.name.split('_')[0] in('Number','Eye','Brow','Mouth','Teeth','Shirt','Pupil','Iris'); print(q.name,t) if fine else 0
-    if t>600: d=q.modifiers.new('d','DECIMATE'); d.ratio=min(1,max(TR/n,300/t)*(4 if fine else .8))
+    goal=dict(Head=11000,Neck=700,Arm=4200,Palm=1500,Finger=800,Thumb=800,Leg=4200,Eye=2600,Brow=1100,Mouth=3000,Number=3000,Shirt=9000,Shorts=5000,Collar=900,Cuff=700,Stripe=700,Crown=4000,Shoulder=1500,In=600,Bolt=600,Apple=260).get(q.name.split('_')[0],None)
+    if q.name.startswith('Boot'): goal=dict(Sole=900,Collar=600,Upper=2200,Tongue=400,Laces=1100,Panel=500,Studs=700).get(q.name.split('_')[1],600)
+    if 'Moss' in q.name: goal=700
+    if goal and t>goal: d=q.modifiers.new('d','DECIMATE'); d.ratio=goal/t
 for q in P: # which points belong to the kit, so a rival team can wear another colour
     a=q.data.attributes.new('Kit','FLOAT','POINT'); a.data.foreach_set('value',np.full(len(q.data.vertices),float(q.name.split('_')[0] in('Shirt','Shorts','Stripe','Sleeve','Cuff','Collar')),'f4'))
 NM=[q.name[:-2] for q in P]
