@@ -200,7 +200,7 @@ def ballm(x,y,r=.24):
     for d in D: # own design: blue discs with a gold ring
         u=np.cross(d,[.3,.5,.8]); u/=np.linalg.norm(u); w=np.cross(d,u); A=np.arange(28)*2*PI/28; c_=lambda q:(lambda v:v/np.linalg.norm(v,axis=1,keepdims=True)*r*1.006+[x,y,r+.03])(d+q*(np.cos(A)[:,None]*u+np.sin(A)[:,None]*w))
         for q0,q1,m_ in((.001,.20,('ballblue',(24,84,220))),(.20,.26,('ballgold',(255,196,40))),(.26,.40,('ballblue',(24,84,220)))): mesh('Ball_Patch',np.r_[c_(q0),c_(q1)],[(k,(k+1)%28,28+(k+1)%28,28+k) for k in range(28)],mat(*m_,.25,coat=.6),True)
-ballm(*((.15,-3.0) if view in('main','web') else (8.75,.45)))
+if not WEB: ballm(*((.15,-3.0) if view=='main' else (8.75,.45)))
 sky((16,30,92),(214,128,150),.75,(.5,(.70,.80,1),(50,0,-50))) if view=='outside' else sky((6,10,30),(26,38,88),.35)
 if WEB: WX.save(out,S,('stone','ice','fire'),HS); sys.exit()
 V=VW[view]

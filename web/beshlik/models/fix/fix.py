@@ -110,6 +110,7 @@ if O.k=='stone': # thighs stay inside the shorts
     for o in col.objects:
         if o.name.startswith('Leg'):
             v=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); zt=(GR-L['sb'])*U; t=np.clip((v[:,2]-zt+.10)/.10,0,1)[:,None]; c=(v[v[:,2]>zt,:2].min(0)+v[v[:,2]>zt,:2].max(0))/2; v[:,:2]=c+(v[:,:2]-c)*(1-.16*t); o.data.vertices.foreach_set('co',v.ravel()); o.data.update()
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import skeleton as SKL; JT=SKL.joints(L,O.k,d['parts'],FIST); SKL.bind(col,L,O.k,JT)
 def chubby(v):
     """Stone: round belly, thicker legs, normal shoulders, same height (user, 2026-12-25). One smooth warp of space, so every part stays attached."""
     x,y,z=v[:,0],v[:,1],v[:,2]; sg,ax=np.sign(x),np.abs(x); ss=lambda a,b,q:(lambda t:t*t*(3-2*t))(np.clip((q-a)/(b-a),0,1)); I=lambda *p:np.interp(z,[q[0] for q in p],[q[1] for q in p])
@@ -123,7 +124,8 @@ if O.k=='stone' and O.fat:
             c=BC[b]; up_=b.startswith(('Shoulder_Peak','Shoulder_Top')); sg_=np.sign(c[0]); n_=chubby(c[None])[0]; k_=np.array([.70,.74,.62]) if up_ else np.array([.90,.96,.86]); n_=n_+np.array([sg_*(.10 if b.startswith('Shoulder_Top') else -.02 if up_ else 0),0,-.16 if up_ else .02]); v=n_+(v-c)*k_
         else: v=chubby(v)
         o.data.vertices.foreach_set('co',v.astype('f4').ravel()); o.data.update()
-for o in col.objects: o.scale=(SIZE,)*3
+if O.k=='stone' and O.fat: JT={n:(chubby(np.array([p],'f8'))[0] if n!='root' else p) for n,p in JT.items()}
+SKL.build(col,O.k,JT,SIZE)
 if O.blend: bpy.ops.wm.save_as_mainfile(filepath=O.blend)
 lin=lambda c:tuple(((x/255+.055)/1.055)**2.4 for x in c); r=sc.render; r.engine='CYCLES'; sc.cycles.samples=O.spp; sc.cycles.use_denoising=True; sc.view_settings.view_transform='Standard'; w=bpy.data.worlds.new('W'); sc.world=w; w.use_nodes=True; bg=w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[0].default_value=(*lin((205,206,208)),1); bg.inputs[1].default_value=.74
 cam=bpy.data.cameras.new('C'); co=bpy.data.objects.new('C',cam); sc.collection.objects.link(co); sc.camera=co; cam.type='ORTHO'; cam.ortho_scale=O.scale; r.resolution_x,r.resolution_y=O.w,O.h; r.film_transparent=True; r.use_persistent_data=True; key=bpy.data.objects.new('R',None); sc.collection.objects.link(key)

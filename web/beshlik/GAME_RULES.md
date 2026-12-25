@@ -5,3 +5,8 @@
 - Game languages: English + Russian.
 - Arenas: several to choose from, built one by one, real buildable infrastructure (no floating islands, titans or lava), but never simple blocks: "these are so simple" (user, 2026-12-25).
 - Match sizes (2026-12-25, `models/arena/balance.py`): pitch 30 x 18 m, goal **4.8 x 2.8 m**, ball 0.48 m, Stone 2.43 m tall and 2.07 m wide (not taller: a bit fatty with normal shoulders, user), the others 2.21-2.31 m with hair and 1.07-1.22 m wide. A 6.0 x 3.2 m goal was tried and looked too big beside the slim heroes (user). Goals are balanced by speed, not by a bigger goal: Stone dives 1.4 m/s, reacts in 0.35 s; a slim keeper 2.6 m/s, 0.25 s. Shot 19 m/s from about 8 m. To be tuned in the real match.
+
+# Skeletons and moves (2026-12-25)
+- All ten repaired heroes have one shared skeleton layout (30 bones: root, hips, spine, chest, neck, head, shoulder, upper arm, forearm, hand, 4 fingers, thumb, thigh, shin, foot). `models/fix/skeleton.py`, called by `fix.py`.
+- Moves live in ONE place, `models/fix/moves.py`: Stand, Run, Shot, Ready, Dive_L, Dive_R, Celebrate. Every hero has his own tempo and bounce (`STYLE`). Blender (`pose_sheet.py`) and the web match (`arena/hero_web.py` -> `web_viewer.js`) both use it.
+- Not done yet: face movement on the repaired models, open hands for keepers, Pass, Tackle, powers.
