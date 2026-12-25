@@ -169,3 +169,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/match/` — first playable 3 v 3 match of the element game (rules, controls, sounds, test); see `../web/beshlik/GAME_RULES.md`
 - `../web/beshlik/match/sound/` — all match sounds, one function each (`make.py`), CC0 sources in `SOURCES.md`, listening page `board.py`
 - `../web/beshlik/art/wow/` — 3 pictures of the new vertical one-thumb game idea (power cards, powers mixing, goal scene)
+- `../web/beshlik/art/ice_versions.jpg` — five versions of Ice, numbered; the user picks which hair/look is right (asked 2026-12-25). `models/arena/hair_approved.py` puts a finished hero's own hair with its picture into the match (trial, not in the live page)
