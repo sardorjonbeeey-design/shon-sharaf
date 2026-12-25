@@ -57,6 +57,15 @@ def fist(D,nm,W0,d,o,sc,style,mat,R=.72):
     V,T=v.mesh(p,.8); paint(D,'Palm_'+nm,V,T,style,mat,'hand')
     for j,(fj,rf) in enumerate(fg): L_=1-.05*abs(j-1.2); g=chain(X,[at(30,fj,4.),at(41.5*L_,fj,-1.5),at(41*L_,fj*.97,-14),at(30.5,fj*.95,-17.5),at(24,fj*.93,-13)],[rf*q*sc*.96 for q in(.96,1,.97,.9,.8)],2.*sc); V,T=v.mesh(g,.8); paint(D,f'Finger_{j+1}_{nm}',V,T,style,mat,'hand')
     V,T=v.mesh(chain(X,[at(8,13,-3),at(18,21.5,-9),at(29,21.5,-17),at(37,14.5,-22.5)],[8.4*sc,8.2*sc,7.6*sc,6.2*sc],3.*sc),.8); paint(D,'Thumb_'+nm,V,T,style,mat,'hand')
+def openhand(D,nm,W0,d,o,sc,style,mat,claw=0.,R=.72):
+    """the same hand as fist(), with open fingers: claw 0 = relaxed open, 1 = hooked"""
+    W0,d,o=[np.array(q,'f8') for q in(W0,d,o)]; d/=np.linalg.norm(d); o-=(o@d)*d; o/=np.linalg.norm(o); f=np.array([0,-1.,0]); f-=(f@d)*d; f-=(f@o)*o; f/=np.linalg.norm(f); at=lambda i,j,k:W0+(d*i+f*j+o*k)*sc; c=at(38,2,-6); v=Vol(c-58*sc,c+58*sc,R); X=v.P; loc=[sum((X[i]-W0[i])*e[i] for i in range(3))/sc for e in(d,f,o)]; bx=lambda ce,h,rr:(lambda q:np.sqrt(sum(np.maximum(k,0)**2 for k in q))-rr)([np.abs(l-c_)-(hh-rr) for l,c_,hh in zip(loc,ce,h)])*sc
+    p=bx((20.5,0,0),(16.5,20.5,10.),9.); p=smin(p,cone(X,at(-5,0,0),at(9,0,0),12.*sc,12.5*sc),9.*sc); fg=((15.6,8.6,.26,.84),(5.0,9.,.06,.90),(-5.8,8.7,-.12,.85),(-15.6,7.8,-.32,.74)); V,T=v.mesh(p,.8); paint(D,'Palm_'+nm,V,T,style,mat,'hand')
+    for j,(fj,rf,sp,L_) in enumerate(fg):
+        P=[np.array([29.,fj,1.])]; a=.10+.25*claw
+        for q,l in enumerate((16.5,13.,10.)): P.append(P[-1]+l*L_*np.array([np.cos(a)*np.cos(sp),np.sin(sp),-np.sin(a)])); a+=.24+.62*claw
+        g=chain(X,[at(*q) for q in P],[rf*q*sc for q in(.98,1.02,.98,.84-.3*claw)],2.*sc); V,T=v.mesh(g,.8); paint(D,f'Finger_{j+1}_{nm}',V,T,style,mat,'hand')
+    V,T=v.mesh(chain(X,[at(8,13,-2),at(18,25,-5),at(28,33,-9-6*claw),at(37,37,-12-14*claw)],[8.8*sc,8.6*sc,8.*sc,(6.6-2.4*claw)*sc],3.*sc),.8); paint(D,'Thumb_'+nm,V,T,style,mat,'hand')
 def boots(sc,x,y):
     import boot_master as BM; D={}
     for k,(V0,N0,T0,ao) in BM.pieces().items():
