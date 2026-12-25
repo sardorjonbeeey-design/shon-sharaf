@@ -12,7 +12,8 @@
 - Not done yet: face movement on the repaired models, open hands for keepers, Pass, Tackle, powers.
 
 ## Game screens (UI/UX, 2026-12-25)
-- Source `web/beshlik/ui/`: `screens.js` (26 screens, EN + RU in one place), `ui.css` (look), `app.js` (clickable prototype), `build.py`, `pdf.js` (Canva pages), `shots.js` (pictures + text-fit check), `sheet.py`. Built `app.html` is not in git.
+- Source `web/beshlik/ui/`: `screens.js` (26 screens, EN + RU in one place), `ui.css` (look), `app.js` (clickable prototype), `build.py`, `pdf.js` (all pages as PDF), `layers.js` + `canva.py` (Canva pages), `shots.js` (pictures + text-fit check), `sheet.py`. Built `app.html` is not in git.
 - Look: royal blue, yellow main button, white second button, red rivals, Rubik Black Italic. Portrait phone 393 × 852.
 - Match: stick left; Shoot, Pass, Run and the power ring right. In defence Shoot becomes Tackle and Pass becomes Switch.
 - "ELEMENT 3v3", player names, prices, levels and hero numbers are placeholders until the user decides.
+- Canva (editable texts, 26 pages each): English https://www.canva.com/d/LGAfcykJqmgehSw (`DAHev97eqPw`), Russian https://www.canva.com/d/nzEPuK_iGYV-WWk (`DAHevybjrA8`). Each page = a text-free picture (`layers.js`) + texts from `canva.py`; font Rubik. Buttons and heroes are part of the picture. Clickable prototype: https://claude.ai/artifact/TZhHzTErjhLWrm97bLm7sa (private).

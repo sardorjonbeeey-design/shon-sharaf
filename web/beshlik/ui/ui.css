@@ -21,3 +21,6 @@
 .av{display:block;border-radius:14px;overflow:hidden;background:var(--deep);flex:none;position:relative}.av img{position:absolute;width:150%;left:-25%;top:-6%}
 .pdf .bar i,.pdf *{text-shadow:none!important}
 .card.k4 .f{font-size:12.5px;padding-left:6px}.card.k4 .f small{font-size:10.5px!important}
+.rb svg{margin:0 auto}
+.btn{position:relative}.ic{position:absolute;left:16px;top:0;bottom:0;display:flex;align-items:center}
+.btn.x{white-space:nowrap;padding:0 8px;gap:4px;font-size:13.5px!important}
