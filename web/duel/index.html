@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Ice v Stone</title>
+<meta name="claude:search" content="A playable 3D football scene at night in a full stadium: Ice runs at Stone's goal, can freeze the pitch into cracked glass, aims and shoots, and the stone goalkeeper dives. Third person camera, slow motion strike, touch and keyboard controls. Also called a one on one, penalty style game or quality test.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik:ital,wght@0,500;0,700;1,900&display=swap');
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#050a18;color:#fff;font:500 16px/1.4 Rubik,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none;overscroll-behavior:none;color-scheme:dark}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block}button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}[hidden]{display:none!important}
+.bar{position:fixed;left:0;right:0;height:9vh;background:#000;z-index:2;transition:transform .5s;pointer-events:none}#b1{top:0;transform:translateY(-100%)}#b2{bottom:0;transform:translateY(100%)}.film .bar{transform:none}
+#hud{position:fixed;inset:0;z-index:3;pointer-events:none;transition:opacity .25s}.film #pads,.film #tally{opacity:0}
+#tally{position:absolute;top:calc(14px + env(safe-area-inset-top));left:calc(18px + env(safe-area-inset-left));font-weight:700;font-size:17px;text-shadow:0 1px 6px #000a}
+#big{position:absolute;left:0;right:0;top:20%;text-align:center;font:italic 900 clamp(48px,13vw,150px)/.95 Rubik,sans-serif;opacity:0;transform:scale(1.25);transition:opacity .16s,transform .28s cubic-bezier(.2,1.4,.4,1);text-shadow:0 6px 40px #0a3cffaa}#big small{display:block;font:700 clamp(16px,2.2vw,24px)/1.4 Rubik,sans-serif}#big.on{opacity:1;transform:none}
+#tip{position:absolute;left:16px;right:16px;bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;font-weight:700;text-shadow:0 1px 8px #000;opacity:0;transition:opacity .3s}#tip.on{opacity:1}@media(pointer:coarse){#tip{bottom:calc(210px + env(safe-area-inset-bottom))}}
+#aim{position:absolute;left:0;top:0;width:54px;height:54px;margin:-27px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 18px #7fd0ff,inset 0 0 12px #7fd0ff88;opacity:0}#aim::after{content:'';position:absolute;inset:19px;border-radius:50%;background:#fff}#aim.on{opacity:1}
+#pads{transition:opacity .25s}#stick{position:absolute;left:calc(28px + env(safe-area-inset-left));bottom:calc(30px + env(safe-area-inset-bottom));width:124px;height:124px;border-radius:50%;background:#0b173066;border:2px solid #ffffff66}#knob{position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px;border-radius:50%;background:#ffffffe0}
+#shoot,#power{position:absolute;border-radius:50%;pointer-events:auto;touch-action:none;font-weight:700}#shoot{right:calc(24px + env(safe-area-inset-right));bottom:calc(30px + env(safe-area-inset-bottom));width:104px;height:104px;background:#0a3cff;border:2px solid #9fc4ff;font-size:18px}#power{right:calc(140px + env(safe-area-inset-right));bottom:calc(34px + env(safe-area-inset-bottom));width:82px;height:82px;background:#dff4ff;color:#06245f;border:2px solid #fff;font-size:15px}#power.used{opacity:.3}#shoot.down{transform:scale(.92)}
+@media(pointer:fine){#pads{display:none}}
+#start{position:fixed;inset:0;z-index:4;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:7vh 6vw calc(8vh + env(safe-area-inset-bottom));background:linear-gradient(0deg,#030815f2,#0308158c 45%,#03081500 75%)}h1{font:italic 900 clamp(46px,10vw,112px)/.95 Rubik,sans-serif;margin:0 0 12px}#start p{margin:0 0 20px;max-width:46ch}#go{min-height:58px;min-width:210px;padding:0 30px;border-radius:16px;background:#fff;color:#06245f;font-weight:700;font-size:20px}#go:disabled{background:#ffffff33;color:#fff}
+</style></head><body><canvas id="c"></canvas><div class="bar" id="b1"></div><div class="bar" id="b2"></div>
+<div id="hud"><div id="tally"></div><div id="big" role="status"></div><div id="tip"></div><div id="aim"></div><div id="pads"><div id="stick"><div id="knob"></div></div><button id="power">Freeze</button><button id="shoot">Shoot</button></div></div>
+<div id="start"><h1>Ice v Stone</h1><p>Run at the goal, freeze the pitch, pick your corner. A quality test: one attack at a time.</p><button id="go" disabled>Loading 0%</button></div>
+<script type="module" src="duel.js"></script></body></html>
