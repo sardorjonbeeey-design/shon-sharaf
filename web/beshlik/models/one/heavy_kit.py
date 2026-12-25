@@ -1,0 +1,72 @@
+"""STONE (boulders, moss) and IRON (plates, rivets, magnet): every rock, plate and rivet is its own piece. Units as in wind_face.py."""
+import numpy as np,sys,pickle; from scipy import ndimage as nd; import wind_face as F, wind_body as B, styles as ST, body_kit as K, hair_kit as H
+G=812.; cv,st,mix,hexc=F.cv,F.st,F.mix,F.hexc; Vol,tube,add,smin,smax,plate=B.Vol,B.tube,B.add,B.smin,B.smax,B.plate
+def rock(D,nm,c,r,seed,moss=0.,n=20,nu=110,nv=200,R=None,dark=0.):
+    """a boulder: flat faces with a soft bright bevel; moss>0 grows a separate moss cushion on its top"""
+    g=np.random.default_rng(seed); i=np.arange(n)+.5; ph=np.arccos(1-2*i/n); th=i*2.39996+g.uniform(0,6.3); P=np.stack([np.cos(th)*np.sin(ph),np.sin(th)*np.sin(ph),np.cos(ph)],1)+g.normal(size=(n,3))*.16; P/=np.linalg.norm(P,axis=1,keepdims=True); of=g.uniform(.84,1.,n); t=np.linspace(1e-3,np.pi-1e-3,nu); f=np.linspace(0,2*np.pi,nv+1); d=np.stack([np.sin(t)[:,None]*np.cos(f),np.sin(t)[:,None]*np.sin(f),np.cos(t)[:,None]+0*f],-1).reshape(-1,3); co=d@P.T; q=np.where(co>.12,of/np.maximum(co,.12),9.); o=np.sort(q,1); k=.045; h=np.clip(.5+.5*(o[:,1]-o[:,0])/k,0,1); rad=o[:,1]*(1-h)+o[:,0]*h-k*h*(1-h); c=np.array([c[0],c[1],G-c[2]],'f8'); r=np.array(r,'f8'); V=c+d*rad[:,None]*r; n1=ST.noise(V,9.,seed%9,3); n2=ST.noise(V,2.6,seed%7,2); V=V+d*(.55*n1+.16*n2)[:,None]; V,T=F.grid_mesh(V.reshape(nu,nv+1,3)); T=F.orient(V,T,lambda m:m-c); N=F.normals(V,T); w=q.argmin(1); tone=g.uniform(-.22,.22,n)[w]; b=1-st(o[:,1]-o[:,0],.0,.05); C=mix(hexc(84,92,110),hexc(158,168,188),np.clip(.46+tone+.34*n1+.12*n2+.16*N[:,2]-dark,0,1)); C=mix(C,hexc(196,205,222),.62*b*st(n1,-.6,.3)); cr=np.abs(ST.noise(V,13.,seed%5+3,2)); C=mix(C,hexc(66,72,88),.5*(1-st(cr,0,.03))); C=mix(C,hexc(58,64,82),.45*st(-N[:,2],.35,1.)); D[nm]=dict(V=V,N=N,T=T,C=C,mat='rock')
+    if moss>0:
+        up=(V[:,2]-c[2])/r[2]; e=ST.noise(V,8.,seed%6,2); m=st(up+.30*e-.18*(V[:,1]-c[1])/r[1]*0,1-moss-.16,1-moss+.16); lump=ST.noise(V,4.2,seed%8+1,2); fine=ST.noise(V,1.3,2,2); W=V+N*(-1.6+m*(4.4+1.5*lump+.8*fine))[:,None]; T2=T[(m>.05)[T].any(1)]; u,i=np.unique(T2,return_inverse=True); W,T2=W[u],i.reshape(-1,3); N2=F.normals(W,T2); C=mix(hexc(52,98,26),hexc(136,186,56),np.clip(.42+.42*lump[u]+.4*fine[u]+.22*N2[:,2],0,1)); D[nm+'_Moss']=dict(V=W,N=N2,T=T2,C=C,mat='moss')
+def front(D,names,x,row,rad=2.):
+    y=[D[n]['V'][(np.abs(D[n]['V'][:,0]-x)<rad)&(np.abs(G-D[n]['V'][:,2]-row)<rad),1].min(initial=99) for n in names]; return min(y)
+def egg(c,r,nu=70,nv=120): t=np.linspace(0,np.pi,nu); f=np.linspace(0,2*np.pi,nv+1); c=np.array([c[0],c[1],G-c[2]],'f8'); V,T=F.grid_mesh(np.stack([c[0]+r[0]*np.sin(t)[:,None]*np.cos(f),c[1]+r[1]*np.sin(t)[:,None]*np.sin(f),c[2]+r[2]*np.cos(t)[:,None]+0*f],-1)); return V,F.orient(V,T,lambda m:m-c)
+def stone():
+    D=K.shirt(dict(HW=[(356,44),(364,66),(376,80),(395,87),(420,86),(450,82),(485,78),(515,75),(537,77)],FF=[(356,12),(366,24),(380,38),(400,54),(430,69),(480,75),(520,75),(537,76)],BB=[(356,36),(366,46),(385,56),(410,62),(450,65),(500,62),(537,61)],SA=(88,18,402),SB=(116,24,459),R0=37.,R1=42.,hem=536.5,neck=(50,50.,42.,11.),cy=2.,sq=(2.5,1.12),num=(0,450,40,64),bnum=(0,452,44,70)),'1','1',(lambda V,N,T,p:(V,N,np.tile(hexc(96,104,122),(len(V),1))),'rock'),R=1.)
+    D.update(K.shorts([(511,524),(552,592),(601,618),(609,628)],[(511,1.38),(530,1.36),(560,1.24),(609,1.14)],[(511,1.52),(560,1.42),(609,1.3)],15.,-3.)); D.update(K.boots(1.24,86,14))
+    # head
+    for a in [('Head_Jaw',(0,-14,369),(34,33,19),3,0,16),('Head_Main',(0,-10,346),(38,36,30),11,0,18),('Brow_R',(-20,-38,337.5),(24,15,9.5),5,0,14),('Brow_L',(20,-38,337.5),(24,15,9.5),5,0,14),('Crown_R',(-17,-12,318),(21,24,15),7,.85),('Crown_L',(17,-10,317),(21,24,16),8,.85),('Crown_Front',(0,-24,318),(17,14,12),9,.75),('Crown_Top',(1,-12,306),(15,16,13),10,.55),('Head_Back',(0,14,336),(30,22,26),12,.5),('Neck',(0,-4,392),(40,36,18),13,0)]: rock(D,a[0],a[1],a[2],a[3],*a[4:])
+    for nm,s in(('R',-1),('L',1)):
+        x=17*s; y=min(front(D,['Head_Main','Head_Jaw'],q_,352) for q_ in(-17,17)); V,T=egg((x,y+4.2,351),(13.6,6.5,8.6)); u=np.clip((V[:,2]-(G-358))/16,0,1); add(D,'Eye_'+nm,V,T,mix(hexc(255,226,70),hexc(240,150,16),st(u,.3,1)),'eye'); V,T=egg((x-.6*s,y-1.9,352.4),(4.6,1.4,5.2)); add(D,'Pupil_'+nm,V,T,np.tile(hexc(48,30,12),(len(V),1)),'eye'); V,T=egg((x+1.5,y-3.1,353.2),(1.2,.6,1.3),30,40); add(D,'Glint_'+nm,V,T,np.tile(hexc(255,255,255),(len(V),1)),'glint'); V,T=egg((x,y+4.2,351),(14.6,7.4,9.4),140,160); T=T[(V[:,2]>G-352.4+.10*(V[:,0]*s-17))[T].all(1)]; N=F.normals(V,T); n_=ST.noise(V,7.,3,3); add(D,'Lid_'+nm,V,T,mix(hexc(92,100,120),hexc(150,160,182),np.clip(.45+.4*n_+.3*N[:,2],0,1)),'rock'); rock(D,'Under_'+nm,(x*1.03,y+3.,361.),(17,9,5.6),33,0,12); rock(D,'Cheek_'+nm,(23*s,y+6.,363.5),(14,10,6.5),30,0,14)
+    xs=np.linspace(-17,17,15); rw=369+4.*(np.abs(xs)/17)**2.4; ys=nd.gaussian_filter1d(np.array([front(D,['Head_Jaw','Head_Main','Cheek_R','Cheek_L'],a,b,3.) for a,b in zip(xs,rw)]),1.5); V,T,_,_,_=tube([(a,c,G-b) for a,b,c in zip(xs,rw,ys)],[(1.6,1.5)]*15,nu=90,nv=20); add(D,'Mouth',V,T,np.tile(hexc(36,38,50),(len(V),1)),'ink'); rock(D,'Nose',(0,front(D,['Head_Main','Head_Jaw'],0,357)+1.,357),(6.,5,5.),44,0,12)
+    for n_,e_ in D.items(): # the head sits forward and clear of the collar
+        if n_.startswith(('Head','Brow','Crown','Eye','Pupil','Glint','Lid','Cheek','Mouth','Nose')): e_['V']=(e_['V']-[0,-10,G-372])*1.10+[0,-19,G-369]
+    L=[('Shoulder_Top',(80,22,346),(31,30,23),51,.75),('Shoulder_Mid',(104,28,368),(35,36,27),52,.8),('Shoulder_Out',(126,30,388),(27,32,30),53,.45),('Shoulder_Front',(100,0,396),(33,26,33),54,.18),('Shoulder_Back',(104,56,392),(32,26,32),55,.35),('Shoulder_In',(62,14,362),(18,24,18),56,.7),
+     ('Elbow',(113,26,482),(30,32,24),61,0),('Arm_Up',(140,26,510),(37,42,32),62,.62),('Arm_In',(116,18,526),(26,32,30),63,.2),('Arm_Low',(150,20,552),(39,43,36),64,.12),('Wrist',(124,14,564),(27,32,26),65,0),('Palm',(139,14,592),(37,34,33),66,0),
+     ('Finger_1',(117,-13,588),(16,17,17),71,0,16),('Finger_2',(137,-19,586),(16,17,18),72,0,16),('Finger_3',(157,-14,590),(15,17,17),73,0,16),('Finger_4',(168,2,596),(14,17,16),74,0,16),('Finger_Tip_1',(120,-14,609),(14,15,13),75,0,14),('Finger_Tip_2',(139,-18,610),(14,15,14),76,0,14),('Finger_Tip_3',(156,-11,611),(13,15,13),77,0,14),('Thumb',(108,-2,574),(13,18,17),78,0,14),
+     ('Thigh',(60,8,630),(33,34,20),81,.3),('Knee',(58,-20,646),(23,17,19),82,.55),('Calf',(64,10,680),(45,43,38),83,.62),('Calf_In',(42,8,694),(26,32,26),84,.15),('Calf_Low',(66,12,712),(37,38,22),85,0),('Ankle',(74,16,732),(28,30,17),86,0)]
+    for nm,s in(('R',-1),('L',1)):
+        for a in L: rock(D,a[0]+'_'+nm,(a[1][0]*s,a[1][1],a[1][2]),a[2],a[3]+40*(s>0),*a[4:])
+    return D
+# ---------- iron
+def steel(V,N,T,part='',tone=0.): a=ST.noise(V,12.,1,3); b=ST.noise(V*[1,1,.12],1.6,4,2); c=np.abs(ST.noise(V*[.5,.5,1.4],8.,7,2)); C=mix(hexc(104,118,146),hexc(176,190,214),np.clip(.5+tone+.32*a+.13*b+.18*N[:,2],0,1)); C=mix(C,hexc(208,218,236),.45*(1-st(c,0,.03))); return V,N,C
+def put(D,nm,V,T,mat='metal',tone=0.,N=None): N=F.normals(V,T) if N is None else N; V,N,C=steel(V,N,T,'',tone); D[nm]=dict(V=V,N=N,T=T,C=C,mat=mat)
+def bar(D,nm,c,h,ax=None,rr=3.,tone=0.,R=.8,mat='metal'):
+    """a block with rounded edges; ax = its three directions"""
+    c=np.array([c[0],c[1],G-c[2]],'f8'); A=np.eye(3) if ax is None else np.array(ax,'f8'); A/=np.linalg.norm(A,axis=1,keepdims=True); h=np.array(h,'f8'); m=np.abs(A.T)@h+2; v=Vol(c-m,c+m,R); q=[np.abs(sum((v.P[i]-c[i])*A[k,i] for i in range(3)))-(h[k]-rr) for k in range(3)]; g=np.sqrt(sum(np.maximum(a,0)**2 for a in q))+np.minimum(np.maximum(np.maximum(q[0],q[1]),q[2]),0)-rr; V,T=v.mesh(g,.45); put(D,nm,V,T,mat,tone)
+def rivet(D,nm,c,n,r=3.4):
+    n=np.array(n,'f8'); n/=np.linalg.norm(n); a=np.cross(n,[0,0,1.]) if abs(n[2])<.9 else np.array([1.,0,0]); a/=np.linalg.norm(a); b=np.cross(n,a); t=np.linspace(0,np.pi/2+.35,22); f=np.linspace(0,2*np.pi,41); V,T=F.grid_mesh(np.array(c)+(n*(.72*np.cos(t))[:,None,None]+a*(np.sin(t)[:,None]*np.cos(f))[...,None]+b*(np.sin(t)[:,None]*np.sin(f))[...,None])*r); put(D,nm,V,F.orient(V,T,lambda m:m-np.array(c)+n*.4),tone=.2)
+def ring(D,nm,a,b,ra,rb,lip=2.6,riv=7,ph=0.,sq=1.,edge=4.,tone=0.):
+    """a riveted band from a to b (x,y,row), with a raised lip at each end"""
+    a,b=[np.array([q[0],q[1],G-q[2]],'f8') for q in(a,b)]; L=np.linalg.norm(b-a); u=np.array([0,.02,.05,edge/L,edge/L+.03,.5,1-edge/L-.03,1-edge/L,.95,.98,1.]); r=ra+(rb-ra)*u+np.array([-6.,-.8,0,0,-lip,-lip,-lip,0,0,-.8,-6.]); s=np.interp(np.linspace(0,1,130),np.linspace(0,1,11),u); R=np.interp(s,u,r); f=np.linspace(0,2*np.pi,181); d=(b-a)/L; p=np.array([0,-1.,0]); p-=(p@d)*d; p/=np.linalg.norm(p); q=np.cross(d,p); V,T=F.grid_mesh(a+(b-a)*s[:,None,None]+(p*np.cos(f)[:,None]*sq+q*np.sin(f)[:,None])*R[:,None,None]); T=F.orient(V,T,lambda m:m-(a+((m-a)@d)[:,None]*d)); put(D,nm,V,T,tone=tone)
+    for i in range(riv): w=ph+i*2*np.pi/riv; n=p*np.cos(w)*sq+q*np.sin(w); rivet(D,f'{nm}_Rivet_{i+1}',a+(b-a)*.5+n*((ra+rb)/2-lip-.2),n)
+class Flat:
+    def __init__(s,y): s.y=y
+    def at(s,q,h=0.): q=np.asarray(q,'f8'); return np.stack([q[...,0],s.y-np.asarray(h)*np.ones(q.shape[:-1]),G-q[...,1]],-1)
+def decal(D,nm,y,poly,th,col,mat): V,T,W=plate(Flat(y),[poly],.0,th,.5); add(D,nm,V,F.orient(V,T,F.toward),col(W) if callable(col) else np.tile(hexc(*col),(len(V),1)),mat)
+def iron():
+    D=K.shirt(dict(HW=[(342,40),(349,58),(358,72),(372,80),(395,80),(430,75),(470,71),(507,74)],FF=[(342,24),(350,36),(362,44),(385,52),(430,56),(470,57),(507,57)],BB=[(342,30),(350,42),(362,50),(390,55),(430,54),(470,49),(507,47)],SA=(74,14,378),SB=(112,18,430),R0=36.,R1=38.5,hem=506.5,neck=(46,42.,35.,10.),cy=0.,sq=(2.6,1.04),num=(0,428,46,74),bnum=(0,430,48,76)),'5','5',(lambda V,N,T,p:(V,N,np.tile(hexc(70,78,98),(len(V),1))),'metal'),R=1.)
+    D.update(K.shorts([(511,494),(552,556),(601,597),(609,606)],[(511,1.30),(530,1.28),(560,1.24),(609,1.17)],[(511,1.18),(609,1.12)],5.)); D.update(K.boots(1.2,80,33))
+    f=-54.; bar(D,'Head',(0,-4,297),(60,50,46),rr=5.); bar(D,'Face_Plate',(0,-53,297),(55,3.2,41),rr=2.,tone=.08); V,T=egg((0,2,352),(33,31,24)); put(D,'Neck',V,T,tone=-.4)
+    for i,(x,p) in enumerate(((-48,263),(48,263),(-48,331),(48,331))): rivet(D,f'Face_Rivet_{i+1}',(x,-55.6,G-p),(0,-1,0),4.); rivet(D,f'Back_Rivet_{i+1}',(x,45.6,G-p),(0,1,0),4.)
+    fy=-56.2
+    for nm,s in(('R',-1),('L',1)):
+        m=np.array([s,1]); lid=lambda x:280+(46-np.abs(x))*.47; e=[(46,280),(9,297.5),(9.5,304),(14,310.5),(24,313.5),(35,312),(43,305),(46.5,293)]; wh=lambda W:mix(hexc(168,178,206),hexc(252,253,255),st(W[:,1]-lid(W[:,0]),1,11)); decal(D,'Eye_Line_'+nm,fy,(np.array([(48,279),(7,296),(7.5,305),(13,312.5),(24,315.6),(36,314),(45,306.5),(48.6,293)])*m),.7,(44,50,70),'ink'); decal(D,'Eye_White_'+nm,fy-.6,np.array(e)*m,.7,wh,'eye')
+        def disc(r1,r2,c,cl=True): a=np.linspace(0,2*np.pi,65)[:-1]; q=np.stack([c[0]+r1*np.cos(a),c[1]+r2*np.sin(a)],1); q[:,1]=np.minimum(np.maximum(q[:,1],lid(q[:,0])+.4 if cl else -9e9),312.6); return q*m
+        decal(D,'Iris_'+nm,fy-1.2,disc(10.8,12.2,(22,300)),.6,lambda W:mix(mix(hexc(20,96,196),hexc(96,206,255),st(W[:,1],296,310)),hexc(8,40,110),st(np.hypot((np.abs(W[:,0])-22)/10.8,(W[:,1]-300)/12.2),.84,.97)),'eye'); decal(D,'Pupil_'+nm,fy-1.7,disc(5.2,6.6,(21.4,300.5)),.5,(6,18,48),'eye'); decal(D,'Glint_'+nm,fy-2.1,disc(2.4,2.6,(21.4-3.6*s,297.5+0*s),False),.4,(255,255,255),'glint')
+        d=np.array([.905*s,0,.425]); u=np.array([-.425*s,0,.905]); bar(D,'Brow_'+nm,(27.5*s,-62,281.5),(25.5,9.5,6.6),(d,(0,1,0),u),2.4,tone=.06,R=.7)
+        # ear drum: two steps and a cap
+        for j,(x0,x1,r_) in enumerate(((56,70,25),(66,82,20.5),(80,85.5,12))): V,T,_,_,_=tube([((x0+(x1-x0)*q)*s,8,G-296) for q in np.linspace(0,1,9)],[(r_*k_,r_*k_) for k_ in(.6,.97,1,1,1,1,1,.96,.004)],nu=80,nv=120,ref=(0,0,1)); put(D,f'Ear_{j+1}_{nm}',V,T,tone=(-.05,.08,.2)[j])
+        for i,(y,p) in enumerate(((-38,264),(34,264),(-38,330),(34,330))): rivet(D,f'Side_Rivet_{i+1}_{nm}',(60.4*s,y,G-p),(s,0,0),4.)
+    a=np.linspace(-1,1,15); decal(D,'Mouth',fy+.3,np.r_[np.c_[a*37,319.5+5.5*np.abs(a)**4],np.c_[a*37,322.8+5.5*np.abs(a)**4][::-1]],.6,(30,34,50),'ink')
+    v=Vol((-70,-22,G-264),(70,28,G-148),.85); x,y,z=v.P; r=G-z; ax=np.abs(x); c0=192; d2=np.where(r<c0,np.abs(ax-45)-21,np.abs(np.sqrt(x**2+(r-c0)**2)-45)-21); g=np.maximum(d2,150-r); g=np.maximum(g,np.maximum(np.abs(y-3)-21,r-262)); g=np.maximum(g,(d2+np.abs(y-3)-21)*.707+3.2); g=np.broadcast_to(g,[len(q) for q in v.ax])
+    V,T=v.mesh(np.maximum(g,184.5-r),.4); add(D,'Magnet',V,T,mix(hexc(196,14,22),hexc(236,34,38),np.clip(.5+.45*ST.noise(V,10.,3,2),0,1)),'paint')
+    for nm,s in(('R',-1),('L',1)): V,T=v.mesh(np.maximum(np.maximum(g-.5,r-184.8),-x*s),.4); put(D,'Magnet_Tip_'+nm,V,T,tone=.22)
+    bar(D,'Magnet_Clamp',(0,1,240),(13.5,28.5,16),rr=3.,tone=.05); rivet(D,'Clamp_Rivet',(0,-28.2,G-238),(0,-1,0),4.4)
+    for nm,s in(('R',-1),('L',1)):
+        q=lambda x,y,p:(x*s,y,p); V,T,_,_,_=tube([(x*s,y,G-p) for x,y,p in((108,18,424),(114,17,446),(121,14,470),(130,10,500),(136,7,526))],[(25,23),(25,24),(27,26),(28,27),(24,23)],nu=90,nv=110); put(D,'Arm_'+nm,V,T,tone=-.34); ring(D,'Arm_Band_1_'+nm,q(114,17,449),q(120,14.5,470),31,33.5,ph=.3); ring(D,'Arm_Band_2_'+nm,q(121,14,472),q(128,11.5,495),34,36,ph=.7); ring(D,'Arm_Band_3_'+nm,q(129,11,497),q(136,8,520),35.5,34,ph=.1)
+        K.fist(D,nm,(139*s,7,G-524),(.20*s,-.10,-.97),(.95*s,0,.30),1.62,lambda V,N,T,p:metalcut(V,N,T),'metal',R=.95)
+        V,T=egg((54*s,4,616),(30,31,26)); put(D,'Knee_Joint_'+nm,V,T,tone=-.36); bar(D,'Knee_Cap_'+nm,(56*s,-22,628),(15,12,17),((1,0,.12*s),(0,1,.2),(-.12*s,-.2,1)),4.,tone=.02); V,T,_,_,_=tube([(x*s,y,G-p) for x,y,p in((56,6,632),(61,10,660),(68,18,694),(75,27,724),(79,33,748))],[(25,25),(27,27),(28,28),(27,27),(18,18)],nu=110,nv=120); put(D,'Shin_'+nm,V,T,tone=-.12); ring(D,'Leg_Band_'+nm,q(60,9,648),q(68,16,686),36.5,38.5,lip=3.,ph=.35,riv=8,edge=9.)
+    return D
+def metalcut(V,N,T): W,M,ed,r=ST.facets(V,N,T,15.,5+len(V)%5,3.,(1,1,1)); V2,N2,C=steel(W,M,T,'',.0); C=mix(C,hexc(212,222,240),.5*(1-st(ed,0,.7))); return W,M,mix(C,C*.86,r*.5)
+if __name__=='__main__':
+    import time
+    for k in sys.argv[2:]: t=time.time(); D=globals()[k](); pickle.dump(D,open(f'{sys.argv[1]}/{k}_body.pkl','wb')); print(k,round(time.time()-t),'s',len(D),sum(len(e['T']) for e in D.values()))

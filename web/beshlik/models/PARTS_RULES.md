@@ -98,3 +98,8 @@ Work part by part, but ALWAYS show the FULL character for review, beside the tur
 - New models live in `one/`. Every detail is sculpted as its own closed piece with its own colour fixed on it: face, hair, ears, arms, hands, kit, legs, boots.
 - One detail at a time. A detail is done only after a FULL TURN in 5 degree steps was looked at, not four sides.
 - Order: Wind first (face, hair, scarf, kit, arms and hands, legs), then the other nine.
+
+## All ten as normal models (2026-12-25)
+- Folder `one/`: `styles.py` (what a hero is made of: relief and colour on the mesh), `face_kit.py` (shared face, SPEC per hero), `body_kit.py` (shirt, collar, cuffs, number, shorts, arms, legs, fists), `hair_kit.py` (crystals, flames, wave and foam, cloud and bolts, turban, hood, leaves and apples), `heavy_kit.py` (Stone from boulders, Iron from plates), `wind_*.py` (Wind), `show.py` + `stage.py` (pictures).
+- Build: `face_kit.py <dir> <hero>`, `body_kit.py <dir> <hero>`, `hair_kit.py <dir> <hero>` (also writes Shadow's face), `heavy_kit.py <dir> stone iron`; then `show.py <pieces.pkl,...> <out> <angles> --beauty 1`.
+- No hero uses a projected drawing. Colours are fixed on the surface, so nothing doubles when he turns.
