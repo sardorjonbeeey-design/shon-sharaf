@@ -49,7 +49,7 @@ import pickle
 BODY=pickle.load(open(f"{O.S}/{dict(wind='wb').get(O.k,O.k+'_body')}.pkl",'rb'))
 if O.k not in('stone','iron'): # the arm is cut square to its own axis, just inside the sleeve
     V_=BODY['Arm_R']['V'].astype('f8'); z1,z2=np.percentile(V_[:,2],[45,80]); sl_=lambda z_:(lambda q:np.r_[(q[:,:2].min(0)+q[:,:2].max(0))/2,z_])(V_[np.abs(V_[:,2]-z_)<6]); ACARM,c2=sl_(z1),sl_(z2); AXARM=(c2-ACARM)/np.linalg.norm(c2-ACARM); TCUT=float(np.percentile((BODY['Cuff_R']['V']-ACARM)@AXARM,1))+5
-CUTS={}
+CUTS={}; SIZE=1.28 if O.k=='stone' else .90 # Stone is the biggest and strongest, the others are a bit shorter
 def armcut(c,s,p,a0,kit):
     if O.k in('stone','iron'): return p>a0+7
     q=c*[s,1,1]-ACARM; t=q@AXARM; rad=np.linalg.norm(q-t[:,None]*AXARM,axis=1); z=t[kit&(p<a0+16)&(rad<48)]; CUTS[s]=max(min(TCUT,(np.percentile(z,3) if len(z)>50 else TCUT)-11,TCUT-17),TCUT-46); print('CUT',s,round(TCUT,1),round(CUTS[s],1)); return (t<CUTS[s])&((rad<34)|(t<TCUT-40))
@@ -70,7 +70,7 @@ if O.kit:
     for nm,e in BODY.items():
         if nm.startswith(KIT) and not(nm.startswith('Number_Back') and k_ not in('stone','shadow')): ADD[nm]=e
         elif k_=='stone' and nm.startswith('Elbow'):
-            V_=e['V'].astype('f8'); c=(V_.min(0)+V_.max(0))/2; N_=e['N'].astype('f8'); part('In_'+nm,MA['arm'],(V_-c)*[1.02,1.12,1.25]+c+[0,0,30],N_,e['T'].astype('i8'),N_,rest=np.c_[V_[:,:2],282+(V_[:,2]-287)*.8])
+            V_=e['V'].astype('f8'); c=(V_.min(0)+V_.max(0))/2; N_=e['N'].astype('f8'); part('In_'+nm,MA['arm'],(V_-c)*[.96,1.0,1.25]+c+[0,0,30],N_,e['T'].astype('i8'),N_,rest=np.c_[V_[:,:2],282+(V_[:,2]-287)*.8])
         elif k_=='stone' and nm.startswith('Shoulder') and not nm.endswith('Moss'): # boulders wear the rock of his own arm
             V_=e['V'].astype('f8'); N_=e['N'].astype('f8'); part(nm,MA['arm'],V_,N_,e['T'].astype('i8'),N_,rest=np.c_[np.sign(V_[:,0])*(92+(np.abs(V_[:,0])-40)*.69),(V_[:,1]-22)*.8+20,(V_[:,2]-384)*1.02+186])
         elif nm in('Arm_R','Arm_L','Elbow_R','Elbow_L','Chest'): # the arm goes on inside the sleeve
@@ -99,10 +99,18 @@ if O.kit:
 for o in col.objects:
     if o.name.startswith('Neck') and O.k not in('stone','iron'): # nothing of the neck comes out over the collar
         v=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); lo=v[:,2]<(GR-L['col']+16)*U; c=np.array([.03,.07]); q=v[:,:2]-c; rr=np.linalg.norm(q,axis=1); v[lo,:2]=(c+q*np.minimum(1,.25/np.maximum(rr,1e-3))[:,None])[lo]; o.data.vertices.foreach_set('co',v.ravel()); o.data.update()
+if O.k=='stone': # sleeves close round the arm; the biggest and strongest of the ten
+    for o in col.objects:
+        if o.name.startswith(('Shirt','Cuff')):
+            v=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3)
+            for sg in(-1,1):
+                c0=np.array([sg*.92,.24,4.16]); c1=np.array([sg*1.20,.24,3.70]); a=(c1-c0)/np.linalg.norm(c1-c0); q=v-c0; t=q@a; m=(v[:,0]*sg>.70)&(t>-.10); w_=np.clip((t+.10)/.42,0,1)*np.clip((v[:,0]*sg-.70)/.16,0,1); w_=w_*w_*(3-2*w_); ft=c0+t[:,None]*a; v[m]=(ft+(v-ft)*(1-.20*w_)[:,None])[m]
+            o.data.vertices.foreach_set('co',v.ravel()); o.data.update()
 if O.k=='stone': # thighs stay inside the shorts
     for o in col.objects:
         if o.name.startswith('Leg'):
             v=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); zt=(GR-L['sb'])*U; t=np.clip((v[:,2]-zt+.10)/.10,0,1)[:,None]; c=(v[v[:,2]>zt,:2].min(0)+v[v[:,2]>zt,:2].max(0))/2; v[:,:2]=c+(v[:,:2]-c)*(1-.16*t); o.data.vertices.foreach_set('co',v.ravel()); o.data.update()
+for o in col.objects: o.scale=(SIZE,)*3
 if O.blend: bpy.ops.wm.save_as_mainfile(filepath=O.blend)
 lin=lambda c:tuple(((x/255+.055)/1.055)**2.4 for x in c); r=sc.render; r.engine='CYCLES'; sc.cycles.samples=O.spp; sc.cycles.use_denoising=True; sc.view_settings.view_transform='Standard'; w=bpy.data.worlds.new('W'); sc.world=w; w.use_nodes=True; bg=w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[0].default_value=(*lin((205,206,208)),1); bg.inputs[1].default_value=.74
 cam=bpy.data.cameras.new('C'); co=bpy.data.objects.new('C',cam); sc.collection.objects.link(co); sc.camera=co; cam.type='ORTHO'; cam.ortho_scale=O.scale; r.resolution_x,r.resolution_y=O.w,O.h; r.film_transparent=True; r.use_persistent_data=True; key=bpy.data.objects.new('R',None); sc.collection.objects.link(key)
