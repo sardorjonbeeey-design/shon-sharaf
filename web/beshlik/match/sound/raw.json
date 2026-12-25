@@ -1,0 +1,362 @@
+{
+"124996": [
+"fsd50k",
+"clips/dev/124996.wav"
+],
+"161662": [
+"laion",
+"data/test-00097-of-00123.parquet",
+2,
+1
+],
+"164526": [
+"laion",
+"data/train-00070-of-01352.parquet",
+2,
+50
+],
+"164527": [
+"laion",
+"data/test-00009-of-00123.parquet",
+2,
+50
+],
+"164528": [
+"laion",
+"data/test-00122-of-00123.parquet",
+1,
+84
+],
+"164529": [
+"laion",
+"data/train-01322-of-01352.parquet",
+0,
+81
+],
+"164533": [
+"laion",
+"data/train-01252-of-01352.parquet",
+2,
+25
+],
+"177214": [
+"fsd50k",
+"clips/dev/177214.wav"
+],
+"178831": [
+"laion",
+"data/train-00606-of-01352.parquet",
+3,
+19
+],
+"182120": [
+"fsd50k",
+"clips/dev/182120.wav"
+],
+"189223": [
+"fsd50k",
+"clips/dev/189223.wav"
+],
+"189224": [
+"fsd50k",
+"clips/dev/189224.wav"
+],
+"203372": [
+"fsd50k",
+"clips/dev/203372.wav"
+],
+"203374": [
+"fsd50k",
+"clips/dev/203374.wav"
+],
+"214456": [
+"fsd50k",
+"clips/dev/214456.wav"
+],
+"238596": [
+"laion",
+"data/train-00230-of-01352.parquet",
+3,
+1
+],
+"241630": [
+"laion",
+"data/train-00726-of-01352.parquet",
+0,
+33
+],
+"244238": [
+"fsd50k",
+"clips/dev/244238.wav"
+],
+"244983": [
+"laion",
+"data/train-01054-of-01352.parquet",
+2,
+9
+],
+"251759": [
+"fsd50k",
+"clips/dev/251759.wav"
+],
+"262635": [
+"fsd50k",
+"clips/dev/262635.wav"
+],
+"267887": [
+"fsd50k",
+"clips/eval/267887.wav"
+],
+"324890": [
+"fsd50k",
+"clips/dev/324890.wav"
+],
+"326954": [
+"fsd50k",
+"clips/dev/326954.wav"
+],
+"329744": [
+"fsd50k",
+"clips/dev/329744.wav"
+],
+"33941": [
+"fsd50k",
+"clips/dev/33941.wav"
+],
+"346692": [
+"fsd50k",
+"clips/dev/346692.wav"
+],
+"348243": [
+"fsd50k",
+"clips/dev/348243.wav"
+],
+"348244": [
+"fsd50k",
+"clips/dev/348244.wav"
+],
+"349905": [
+"fsd50k",
+"clips/dev/349905.wav"
+],
+"361772": [
+"fsd50k",
+"clips/dev/361772.wav"
+],
+"369081": [
+"fsd50k",
+"clips/dev/369081.wav"
+],
+"369088": [
+"fsd50k",
+"clips/dev/369088.wav"
+],
+"369116": [
+"fsd50k",
+"clips/dev/369116.wav"
+],
+"369419": [
+"fsd50k",
+"clips/eval/369419.wav"
+],
+"371091": [
+"fsd50k",
+"clips/dev/371091.wav"
+],
+"377784": [
+"fsd50k",
+"clips/dev/377784.wav"
+],
+"378174": [
+"fsd50k",
+"clips/dev/378174.wav"
+],
+"386163": [
+"fsd50k",
+"clips/dev/386163.wav"
+],
+"386379": [
+"fsd50k",
+"clips/dev/386379.wav"
+],
+"392008": [
+"laion",
+"data/train-01342-of-01352.parquet",
+1,
+54
+],
+"394583": [
+"laion",
+"data/train-00603-of-01352.parquet",
+1,
+32
+],
+"396240": [
+"fsd50k",
+"clips/dev/396240.wav"
+],
+"396429": [
+"fsd50k",
+"clips/dev/396429.wav"
+],
+"403252": [
+"laion",
+"data/train-00072-of-01352.parquet",
+3,
+26
+],
+"403615": [
+"laion",
+"data/train-00132-of-01352.parquet",
+0,
+51
+],
+"403655": [
+"laion",
+"data/train-00583-of-01352.parquet",
+0,
+4
+],
+"410866": [
+"fsd50k",
+"clips/eval/410866.wav"
+],
+"410868": [
+"fsd50k",
+"clips/eval/410868.wav"
+],
+"413219": [
+"fsd50k",
+"clips/dev/413219.wav"
+],
+"418552": [
+"laion",
+"data/train-00874-of-01352.parquet",
+0,
+59
+],
+"422851": [
+"fsd50k",
+"clips/dev/422851.wav"
+],
+"426761": [
+"fsd50k",
+"clips/eval/426761.wav"
+],
+"432329": [
+"fsd50k",
+"clips/dev/432329.wav"
+],
+"446639": [
+"laion",
+"data/train-00508-of-01352.parquet",
+2,
+58
+],
+"452645": [
+"laion",
+"data/train-00457-of-01352.parquet",
+0,
+14
+],
+"48248": [
+"fsd50k",
+"clips/dev/48248.wav"
+],
+"496736": [
+"laion",
+"data/train-00586-of-01352.parquet",
+0,
+87
+],
+"497972": [
+"laion",
+"data/train-00010-of-01352.parquet",
+1,
+85
+],
+"512471": [
+"laion",
+"data/test-00001-of-00123.parquet",
+3,
+73
+],
+"518048": [
+"laion",
+"data/train-00961-of-01352.parquet",
+0,
+79
+],
+"528799": [
+"laion",
+"data/train-01077-of-01352.parquet",
+3,
+7
+],
+"530467": [
+"laion",
+"data/train-00608-of-01352.parquet",
+0,
+43
+],
+"531378": [
+"laion",
+"data/train-00684-of-01352.parquet",
+1,
+65
+],
+"536341": [
+"laion",
+"data/train-00803-of-01352.parquet",
+0,
+46
+],
+"545523": [
+"laion",
+"data/train-00595-of-01352.parquet",
+3,
+13
+],
+"57587": [
+"fsd50k",
+"clips/eval/57587.wav"
+],
+"581616": [
+"laion",
+"data/train-00680-of-01352.parquet",
+2,
+95
+],
+"588617": [
+"laion",
+"data/train-00202-of-01352.parquet",
+2,
+50
+],
+"591162": [
+"laion",
+"data/train-00318-of-01352.parquet",
+2,
+10
+],
+"619007": [
+"laion",
+"data/train-01133-of-01352.parquet",
+0,
+60
+],
+"619065": [
+"laion",
+"data/test-00102-of-00123.parquet",
+2,
+39
+],
+"74892": [
+"fsd50k",
+"clips/dev/74892.wav"
+],
+"88499": [
+"fsd50k",
+"clips/dev/88499.wav"
+]
+}

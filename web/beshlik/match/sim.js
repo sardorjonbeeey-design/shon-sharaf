@@ -7,7 +7,7 @@ const START={0:[[-2.2,0],[-4.6,4.2],[-13,0]],1:[[3.6,-1.2],[5.4,-3.6],[13,0]]};
 // clips: {hero:{Shot:{hit,toe,n,p0},Pass:{...},Run:{speed,per},sph:{Ready:[frame][x,y,z,r]...}}}
 export class Match{
   constructor(clips,{teams=[['ice','fire','tree'],['lightning','shadow','stone']],level=1,rnd=Math.random}={}){
-    this.c=clips;this.rnd=rnd;this.level=level;this.score=[0,0];this.clock=F.len;this.time=0;this.phase='count';this.pt=3.6;this.ev=[];this.golden=false;this.ice=0;this.kick=0;this.scorers=[];this.armed=0;this.buf=null;this.lt=0;
+    this.c=clips;this.rnd=rnd;this.level=level;this.score=[0,0];this.clock=F.len;this.time=0;this.phase='count';this.pt=3.64;this.ev=[];this.golden=false;this.ice=0;this.kick=0;this.scorers=[];this.armed=0;this.buf=null;this.lt=0;
     this.st=[{shots:0,on:0,saves:0,tackles:0,passes:0,poss:0},{shots:0,on:0,saves:0,tackles:0,passes:0,poss:0}];
     this.p=[];teams.forEach((T,t)=>T.forEach((k,i)=>this.p.push({id:t*3+i,k,team:t,gk:i===2,d:t?-1:1,x:0,y:0,vx:0,vy:0,a:0,st:'free',t:0,ph:0,cd:0,no:0,stam:1,en:t?0:i===0?55:30,goals:0,ast:0,won:0,think:0,go:null,slow:0,side:i?1:-1,rad:k==='stone'?.8:k==='tree'?.6:.45,vmax:3.75+.017*STAT[k][0],shot:STAT[k][1],hold:0,dive:null,seen:0})));
     this.act=this.p[0];this.b={x:0,y:0,z:F.br,vx:0,vy:0,vz:0,own:null,last:null,prev:null,to:null,comet:0,shot:null,goal:0,held:false};this.reset(0)}
