@@ -31,3 +31,4 @@
 - Proposal: vertical, one thumb, no joystick. Time slows when you get the ball, you draw a line to pass or shoot, pick 1 of 3 power cards. Powers change the pitch and mix (Ice + Fire = Meltdown). First to 2 goals, 60-90 s.
 - Pictures `art/wow/`: 1 choose a power, 2 powers mix, 3 goal cinematic. Order: look -> rough test with 10 followers -> paid 3D artist for Ice only -> Unity app -> 12 testers for 14 days (Google rule) -> launch.
 - Hair of single pieces (`models/arena/hair_parts.py`) is an unfinished draft, paused.
+- "What football chess" (user): no turns, no planning pauses. "Think out of box, we have heroes, what is the main thing" -> idea in `art/wow/4_throw_heroes.jpg` (not approved yet): both sides throw heroes with a slingshot at one GIANT ball, non-stop, 90 s; each hero leaves his power where he lands; two heroes on one spot fuse into a giant for 5 s.
