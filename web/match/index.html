@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Raw match 4v4</title>
+<meta name="claude:search" content="A playable raw version of a 4 v 4 football game with elemental heroes made of simple shapes. Pick one of ten heroes and a bot level, then play a 90 second match with a stick and Pass, Shoot and Power buttons, or a keyboard. Also called a prototype, greybox or arcade soccer game.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;900&display=swap');
+:root{color-scheme:light;--ink:#10231a;--us:#1f5bff;--them:#ff4a36;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#3f9b45;color:var(--ink);font:500 16px/1.4 Rubik,system-ui,sans-serif;overscroll-behavior:none;user-select:none;-webkit-user-select:none;touch-action:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:inherit;color:inherit;border:0;cursor:pointer}button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#score{position:absolute;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;font-weight:900;font-size:24px;line-height:44px;color:#fff;border-radius:12px;overflow:hidden}
+#score span{width:48px;text-align:center}#s0{background:var(--us)}#s1{background:var(--them)}#clock{background:#fff;color:var(--ink);width:78px!important;font-variant-numeric:tabular-nums}
+#msg{position:absolute;top:24%;left:0;right:0;text-align:center;font-weight:900;font-size:clamp(32px,8vw,64px);line-height:1.05;color:#fff;text-shadow:0 3px 0 #0006;opacity:0;transition:opacity .2s}#msg small{display:block;font-size:.42em;font-weight:700;margin-top:6px}#msg.on{opacity:1}
+#quit{position:absolute;top:calc(10px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right));width:44px;height:44px;border-radius:12px;background:#0004;color:#fff;font-weight:900;pointer-events:auto}
+.pad{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));pointer-events:none}
+#stick{left:calc(26px + env(safe-area-inset-left));width:124px;height:124px;border-radius:50%;background:#ffffff33;border:3px solid #ffffff88}#knob{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px;border-radius:50%;background:#fff}
+#btns{right:calc(16px + env(safe-area-inset-right));width:196px;height:180px}
+#btns button{position:absolute;border-radius:50%;pointer-events:auto;touch-action:none;font-weight:700;color:#fff;font-size:15px}
+#shoot{right:0;bottom:0;width:100px;height:100px;background:var(--them)}#pass{right:108px;bottom:0;width:78px;height:78px;background:var(--us)}
+#power{right:14px;bottom:106px;width:78px;height:78px;background:conic-gradient(var(--sun) calc(var(--p,0)*1%),#0006 0)}#power b{position:absolute;inset:7px;border-radius:50%;background:#26382d;display:grid;place-items:center;font-size:14px}#power.ready b{background:var(--sun);color:var(--ink)}#btns .down{transform:scale(.92)}
+#keys{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);color:#fff;font-size:14px;white-space:nowrap;background:#0005;padding:6px 12px;border-radius:10px}
+@media(pointer:coarse){#keys{display:none}}
+.sheet{position:fixed;inset:0;overflow:auto;touch-action:pan-y;background:linear-gradient(#0a2f16ee,#0a2f16cc);display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom))}
+.box{width:min(760px,100%);color:#fff}h1{font-weight:900;font-size:clamp(32px,7vw,50px);line-height:1.05;margin:0 0 6px}.box p{margin:0 0 14px;max-width:56ch}
+#heroes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#heroes button{background:#fff;color:var(--ink);border-radius:14px;padding:9px 4px 8px;font-weight:700;font-size:14px;line-height:1.2}#heroes i{display:block;width:30px;height:30px;border-radius:50%;margin:0 auto 5px}#heroes [aria-pressed=true]{background:var(--sun);box-shadow:0 0 0 3px #fff}
+#info{background:#fff;color:var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}#info div{display:flex;align-items:center;gap:8px;font-size:14px}#info span{width:52px}#info u{flex:1;height:8px;border-radius:4px;background:#d8e3da;overflow:hidden}#info u::before{content:'';display:block;height:100%;width:calc(var(--v)*20%);background:var(--us)}#info p{grid-column:1/-1;margin:0 0 4px}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{min-height:48px;padding:0 18px;border-radius:14px;background:#ffffff2e;color:#fff;font-weight:700}.row [aria-pressed=true]{background:#fff;color:var(--ink)}.row .go{background:var(--sun);color:var(--ink);font-weight:900;font-size:19px;flex:1}
+table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:15px}td,th{text-align:left;padding:6px 4px;border-bottom:1px solid #ffffff44}td:not(:first-child),th:not(:first-child){text-align:right}
+@media(max-height:460px){h1{font-size:28px}.box p{margin-bottom:8px}#heroes{grid-template-columns:repeat(10,minmax(0,1fr))}#heroes button{font-size:13px;padding:6px 1px}}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="hud" hidden>
+  <div id="score"><span id="s0">0</span><span id="clock">1:30</span><span id="s1">0</span></div><button id="quit" aria-label="Leave match">✕</button>
+  <div id="msg" role="status"></div>
+  <div id="stick" class="pad"><div id="knob"></div></div>
+  <div id="btns" class="pad"><button id="power"><b>Power</b></button><button id="pass">Pass</button><button id="shoot">Shoot</button></div>
+  <div id="keys">WASD run · J pass · K shoot (hold: chip) · L power</div>
+</div>
+<div id="menu" class="sheet"><div class="box"><h1>Raw match, 4 v 4</h1><p>Simple shapes only: this is to feel the rules. You are one hero, seven bots play with you. 90 seconds.</p>
+  <div id="heroes"></div><div id="info"></div>
+  <div class="row"><button data-l="easy" aria-pressed="true">Easy</button><button data-l="normal">Normal</button><button data-l="hard">Hard</button><button class="go" id="play">Play</button></div></div></div>
+<div id="end" class="sheet" hidden><div class="box"><h1 id="res"></h1><p id="sub"></p><table id="tab"></table><div class="row"><button id="change">Change hero</button><button class="go" id="again">Play again</button></div></div></div>
+<script type="module" src="view.js"></script>
+</body></html>
