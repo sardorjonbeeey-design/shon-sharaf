@@ -158,6 +158,7 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/one/all_ten.jpg` + `<hero>_hero.jpg` — **current 3D look of all ten heroes** (normal Blender models, no projected drawings); made by `../web/beshlik/models/one/` (`face_kit`, `body_kit`, `hair_kit`, `heavy_kit`, `styles`).
 - `../web/beshlik/GAME_RULES.md` — **read first for the game**: it is a separate project, nothing from ZAMIN FK goes into it.
 - `../web/beshlik/models/arena/` — **stadium built in Blender** (`arena.py` detailed stadium with views main/goal/outside/fans/top, `kit.py` building parts, `textures.py` pitch, LED boards, scoreboard, `finish.py` glow; `stadiums_simple.py` = six simple versions the user found too simple).
+- `../web/beshlik/art/arena/sizes_goal_and_heroes.jpg` — goal and all ten heroes to scale (`size_sheet.py`, sums in `balance.py`).
 - 3D stadium page (private): https://claude.ai/artifact/1qrvitn4XxawPY6W7phXk2 (slug 06d27817-1a33-443b-b150-a06357e386a7). Built by `arena.py <scratch> web <file>` + `web_export.py` + `hero_web.py` + `web_viewer.js` + `web_build.sh`; page file `stadium1.html` is not in git.
 - `../web/beshlik/art/arena/stadium1_*.jpg` — real Blender pictures of stadium 1 (inside, goal, outside, stands), waiting for the user. The star ball in these pictures is replaced by our own design in `arena.py`.
 - `../web/beshlik/art/arena/idea_1..3_*.jpg` — three arena ideas for the game (Element Island, Power Core, Titan hands), waiting for the user to choose.
