@@ -44,7 +44,15 @@ r("a=M('ADD',M('MAXIMUM',M('MULTIPLY',sv[a_],sg),0.),.04); ","a=1.; ")
 r("w_=M('MULTIPLY',M('POWER',a,6. if g=='head' else 5.),M('POWER',b,12.))","w_=M('POWER',b,12.)")
 r("a=M('ADD',M('MAXIMUM',up(),0.),.04); ",""); r("M('MULTIPLY',M('POWER',a,6.),M('POWER',b,12.))","M('POWER',b,12.)")
 src=src.split("if A.views:")[0]
-sp=open(PRO+'/hero_split.py').read(); a_="('Arm',~sl&~cu&~hd)"; assert a_ in sp; sp=sp.replace(a_,"('Arm',~hd&(p>L['a0']+7))"); src=src.replace("open(os.path.dirname("+repr(PRO+'/hero_full.py')+")+'/hero_split.py').read()","sp"); assert ",'hero_split.py'" in src and "sp,'hero_split.py'" in src
+sp=open(PRO+'/hero_split.py').read(); a_="('Arm',~sl&~cu&~hd)"; assert a_ in sp; sp=sp.replace(a_,"('Arm',~hd&armcut(c,s,p,L['a0'],wh|bl))"); src=src.replace("open(os.path.dirname("+repr(PRO+'/hero_full.py')+")+'/hero_split.py').read()","sp"); assert ",'hero_split.py'" in src and "sp,'hero_split.py'" in src
+import pickle
+BODY=pickle.load(open(f"{O.S}/{dict(wind='wb').get(O.k,O.k+'_body')}.pkl",'rb'))
+if O.k not in('stone','iron'): # the arm is cut square to its own axis, just inside the sleeve
+    V_=BODY['Arm_R']['V'].astype('f8'); z1,z2=np.percentile(V_[:,2],[45,80]); sl_=lambda z_:(lambda q:np.r_[(q[:,:2].min(0)+q[:,:2].max(0))/2,z_])(V_[np.abs(V_[:,2]-z_)<6]); ACARM,c2=sl_(z1),sl_(z2); AXARM=(c2-ACARM)/np.linalg.norm(c2-ACARM); TCUT=float(np.percentile((BODY['Cuff_R']['V']-ACARM)@AXARM,1))+5
+CUTS={}
+def armcut(c,s,p,a0,kit):
+    if O.k in('stone','iron'): return p>a0+7
+    q=c*[s,1,1]-ACARM; t=q@AXARM; rad=np.linalg.norm(q-t[:,None]*AXARM,axis=1); z=t[kit&(p<a0+16)&(rad<48)]; CUTS[s]=max(min(TCUT,(np.percentile(z,3) if len(z)>50 else TCUT)-11,TCUT-17),TCUT-46); print('CUT',s,round(TCUT,1),round(CUTS[s],1)); return (t<CUTS[s])&((rad<34)|(t<TCUT-40))
 exec(compile(src,'hero_full_fixed.py','exec'))
 import pickle
 OLD_=[o for o in col.objects]
@@ -56,7 +64,7 @@ if O.kit:
     def kmat(k):
         if k in MM: return MM[k]
         m=bpy.data.materials.new('Kit_'+k); m.use_nodes=True; n,l=m.node_tree.nodes,m.node_tree.links; b=next(q for q in n if q.type=='BSDF_PRINCIPLED').inputs; a=n.new('ShaderNodeAttribute'); a.attribute_name='Col'; l.new(a.outputs['Color'],b['Base Color']); b['Roughness'].default_value=dict(cloth=.62,print=.5,boot=.42,apple=.22,bolt=.4).get(k,.5); b['Specular IOR Level'].default_value=dict(cloth=.1,print=.1,boot=.3,apple=.5).get(k,.2); k=='bolt' and (l.new(a.outputs['Color'],b['Emission Color']),setattr(b['Emission Strength'],'default_value',.5)); MM[k]=m; return m
-    BODY=pickle.load(open(f"{O.S}/{dict(wind='wb').get(O.k,O.k+'_body')}.pkl",'rb')); ADD={}; k_=O.k
+    ADD={}; k_=O.k
     drop=lambda *n:[bpy.data.objects.remove(o) for o in list(col.objects) if o.name.startswith(n)]
     paintp=lambda nm,g,e:part(nm,MA[g],e['V'].astype('f8'),e['N'].astype('f8'),e['T'].astype('i8'),e['N'].astype('f8'))
     for nm,e in BODY.items():
@@ -66,7 +74,12 @@ if O.kit:
         elif k_=='stone' and nm.startswith('Shoulder') and not nm.endswith('Moss'): # boulders wear the rock of his own arm
             V_=e['V'].astype('f8'); N_=e['N'].astype('f8'); part(nm,MA['arm'],V_,N_,e['T'].astype('i8'),N_,rest=np.c_[np.sign(V_[:,0])*(92+(np.abs(V_[:,0])-40)*.69),(V_[:,1]-22)*.8+20,(V_[:,2]-384)*1.02+186])
         elif nm in('Arm_R','Arm_L','Elbow_R','Elbow_L','Chest'): # the arm goes on inside the sleeve
-            e=dict(e); z=e['V'][:,2]; t=e['T']; e['T']=t[(z[t]>GR-L['a0']-12).all(1)] if nm!='Chest' else t; ADD['In_'+nm]=e
+            e=dict(e); V_=e['V'].astype('f8'); t=e['T']; m_=np.array([-1. if nm.endswith('_L') else 1.,1,1])
+            if nm=='Chest': pass
+            elif k_=='iron': e['T']=t[(V_[t][:,:,2]>GR-L['a0']-12).all(1)]
+            else: # same skin as his forearm, slimmer inside the sleeve
+                cu_=CUTS[int(m_[0])]; q=V_*m_-ACARM; t_=q@AXARM; ft=t_[:,None]*AXARM; Vn=(ACARM+ft+(q-ft)*(np.interp(t_,[cu_-15,cu_-2,cu_+12],[.70,.83,.95])-.24*np.clip((t_-TCUT+2)/12,0,1))[:,None])*m_; T_=t[(t_[t]>cu_-15).all(1)]; N_=e['N'].astype('f8'); part('In_'+nm,MA['arm'],Vn,N_,T_,N_,rest=(V_*m_-AXARM*(34+TCUT-cu_))*m_); continue
+            ADD['In_'+nm]=e
         elif k_=='stone' and nm.startswith('Shoulder'): ADD[nm]=e
     if k_=='iron':
         drop('Head','Eye','Brow','Mouth','Helmet','Ears','Magnet')
@@ -83,6 +96,9 @@ if O.kit:
             for nm,e in zip(('Apple','Apple_Stem'),E1): e=dict(e); e['V']=(e['V']-c0)*.80+p_; ADD[f'{nm}_{j+1}']=e
     for nm,e in ADD.items():
         T=e['T']; me=bpy.data.meshes.new(nm); me.vertices.add(len(e['V'])); me.vertices.foreach_set('co',(e['V']*U).astype('f4').ravel()); me.loops.add(T.size); me.loops.foreach_set('vertex_index',T.astype('i4').ravel()); me.polygons.add(len(T)); me.polygons.foreach_set('loop_start',np.arange(0,T.size,3,'i4')); me.update(calc_edges=True); me.shade_smooth(); me.materials.append(kmat(e['mat'])); c=me.attributes.new('Col','FLOAT_COLOR','POINT'); c.data.foreach_set('color',np.c_[lin_(np.clip(e['C'],0,1)),np.ones(len(e['C']))].astype('f4').ravel()); col.objects.link(bpy.data.objects.new(nm,me))
+for o in col.objects:
+    if o.name.startswith('Neck') and O.k not in('stone','iron'): # nothing of the neck comes out over the collar
+        v=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); lo=v[:,2]<(GR-L['col']+16)*U; c=np.array([.03,.07]); q=v[:,:2]-c; rr=np.linalg.norm(q,axis=1); v[lo,:2]=(c+q*np.minimum(1,.25/np.maximum(rr,1e-3))[:,None])[lo]; o.data.vertices.foreach_set('co',v.ravel()); o.data.update()
 if O.k=='stone': # thighs stay inside the shorts
     for o in col.objects:
         if o.name.startswith('Leg'):

@@ -108,3 +108,10 @@ Work part by part, but ALWAYS show the FULL character for review, beside the tur
 - Never rebuild a hero to fix him: `pose.py` bends the finished pieces (`fit` = proportions and colours, `pose` = skeleton with leg reach, `HERO` = pose of his picture), `fx.py` adds what flies round him, `stage.py` = dark stage, mist, ring.
 - Build: `pose.py $S <hero>` -> `<hero>_posed.pkl`; picture with `show.py ... --beauty 1 --lens 58 --el -6.5`. Low camera, like the pictures.
 - Always compare in the same pose and camera as the original picture, side by side.
+
+## CURRENT MODELS: `models/fix/` (user, 2026-12-25: "these models were near, just fix these issues, don't make them from zero all the time")
+- The Dec 24 heroes (`models/pro`) are the base for everything. NEVER start a hero from zero again; repair only the part that is wrong.
+- Colour is fixed on the surface: weights come from the surface direction only, never from the camera. This replaces the earlier ban on the drawings: they may colour the skin, face and hair, as long as nothing depends on the camera.
+- Shirt, shorts, number and boots are the clean 3D pieces of `models/one`; Iron's head and magnet, Thunder's bolts, Stone's boulders and Tree's apples are real shapes.
+- `hull2.py` gives the hair a round core plus tips in ten directions (no flat shelves). Sand and Shadow keep the first hair.
+- Check every hero through a full turn (`fix.py <scratch> <id> <out> 0,40,80..`) before showing it.
