@@ -92,3 +92,9 @@ Work part by part, but ALWAYS show the FULL character for review, beside the tur
 - `pro/boot_master.py` is the only boot: Upper, Sole, Studs, Collar, Tongue, Laces, Panel. `fit` only scales it and squeezes the ankle into the opening. Never paint a boot from the sheets again.
 - One plain pale panel on each side: no stripes, no brand look.
 - The hero glow (`halo.js`) is drawn before the hero, so it can never lie over his legs.
+
+## ONE normal model (user, 2026-12-25) — replaces the four-drawing method
+- "3D" never meant: make four sides and combine them. The sheets are only a guide for how he looks. NEVER project drawings onto a hero again, no colour that depends on the camera.
+- New models live in `one/`. Every detail is sculpted as its own closed piece with its own colour fixed on it: face, hair, ears, arms, hands, kit, legs, boots.
+- One detail at a time. A detail is done only after a FULL TURN in 5 degree steps was looked at, not four sides.
+- Order: Wind first (face, hair, scarf, kit, arms and hands, legs), then the other nine.
