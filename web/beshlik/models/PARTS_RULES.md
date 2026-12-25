@@ -116,3 +116,4 @@ Work part by part, but ALWAYS show the FULL character for review, beside the tur
 - `hull2.py` gives the hair a round core plus tips in ten directions (no flat shelves). Sand and Shadow keep the first hair.
 - Check every hero through a full turn (`fix.py <scratch> <id> <out> 0,40,80..`) before showing it.
 - Sizes (user, 2026-12-25): Stone is the biggest and strongest, 1.28; the other nine are a bit shorter, .90 (`SIZE` in `fix.py`). Keep this in every picture, video and in the match.
+- Stone (user, 2026-12-25): not taller but **a bit fatty**: round belly, thick legs, normal shoulders, head clearly visible. `chubby()` in `fix.py` (`--fat 0` shows the old shape); picture `art/fixed/stone_chubby.jpg`.

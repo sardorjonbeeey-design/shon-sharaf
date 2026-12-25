@@ -3,7 +3,7 @@ and the shirt, shorts, number and boots are the clean 3D pieces from models/one.
 fix.py <scratch> <id> <out prefix> az,az.. [--kit 1] [--w 480 --h 640 --spp 8] [--z 350 --scale 7.2] [--blend file]"""
 import sys,os,re
 HERE=os.path.dirname(os.path.abspath(__file__)); PRO=HERE+'/../pro'; sys.path[:0]=[PRO,HERE+'/../one']
-import argparse; Q=argparse.ArgumentParser(); [Q.add_argument(a) for a in('S','k','out','az')]; Q.add_argument('--kit',type=int,default=1); Q.add_argument('--w',type=int,default=480); Q.add_argument('--h',type=int,default=640); Q.add_argument('--spp',type=int,default=8); Q.add_argument('--z',type=float,default=342); Q.add_argument('--scale',type=float,default=7.2); Q.add_argument('--blend'); Q.add_argument('--el',type=float,default=0); O=Q.parse_args()
+import argparse; Q=argparse.ArgumentParser(); [Q.add_argument(a) for a in('S','k','out','az')]; Q.add_argument('--kit',type=int,default=1); Q.add_argument('--fat',type=int,default=1); Q.add_argument('--w',type=int,default=480); Q.add_argument('--h',type=int,default=640); Q.add_argument('--spp',type=int,default=8); Q.add_argument('--z',type=float,default=342); Q.add_argument('--scale',type=float,default=7.2); Q.add_argument('--blend'); Q.add_argument('--el',type=float,default=0); O=Q.parse_args()
 sys.argv=['hero_full.py',O.S,O.k]
 src=open(PRO+'/hero_full.py').read(); src=src.replace('/hull_','/hull2_') if os.path.exists(f'{O.S}/hull2_{O.k}.pkl') else src; src=src.replace('os.path.abspath(__file__)',repr(PRO+'/hero_full.py'))
 def r(a,b):
@@ -110,6 +110,19 @@ if O.k=='stone': # thighs stay inside the shorts
     for o in col.objects:
         if o.name.startswith('Leg'):
             v=np.empty(len(o.data.vertices)*3,'f4'); o.data.vertices.foreach_get('co',v); v=v.reshape(-1,3); zt=(GR-L['sb'])*U; t=np.clip((v[:,2]-zt+.10)/.10,0,1)[:,None]; c=(v[v[:,2]>zt,:2].min(0)+v[v[:,2]>zt,:2].max(0))/2; v[:,:2]=c+(v[:,:2]-c)*(1-.16*t); o.data.vertices.foreach_set('co',v.ravel()); o.data.update()
+def chubby(v):
+    """Stone: round belly, thicker legs, normal shoulders, same height (user, 2026-12-25). One smooth warp of space, so every part stays attached."""
+    x,y,z=v[:,0],v[:,1],v[:,2]; sg,ax=np.sign(x),np.abs(x); ss=lambda a,b,q:(lambda t:t*t*(3-2*t))(np.clip((q-a)/(b-a),0,1)); I=lambda *p:np.interp(z,[q[0] for q in p],[q[1] for q in p])
+    side=I((0,.03),(.9,.05),(1.5,.13),(2.1,.22),(2.7,.29),(3.1,.30),(3.5,.24),(3.9,.10),(4.3,0)); front=I((0,0),(1.2,.05),(2.0,.20),(2.5,.40),(3.0,.50),(3.4,.42),(3.8,.18),(4.2,0)); back=I((0,0),(1.2,.05),(2.0,.16),(2.6,.20),(3.2,.12),(3.8,0)); mid=1-ss(.72,1.15,ax)
+    X=ax+side*np.minimum(ax/.85,1)-.20*ss(.5,1.15,ax)*ss(3.75,4.5,z)+.03*ss(4.2,4.4,z)*np.minimum(ax/.3,1)*(ax<.45); Y=y*(1+np.where(y<0,front,back)*mid)-.03*mid*front; hi=ss(.40,.62,ax); Z=np.where(z>4.2,4.2+(z-4.2)*(1-.30*hi),z); return np.stack([sg*X,Y,Z],1)
+if O.k=='stone' and O.fat:
+    gv=lambda o:(lambda v:(o.data.vertices.foreach_get('co',v),v.reshape(-1,3))[1])(np.empty(len(o.data.vertices)*3,'f4')); BC={o.name:(gv(o).min(0)+gv(o).max(0))/2 for o in col.objects if o.name.startswith('Shoulder') and not o.name.endswith('_Moss')}
+    for o in col.objects:
+        v=gv(o); b=o.name.removesuffix('_Moss')
+        if b in BC: # boulders move as whole rocks; the two upper ones become small, so the shoulders look normal
+            c=BC[b]; up_=b.startswith(('Shoulder_Peak','Shoulder_Top')); sg_=np.sign(c[0]); n_=chubby(c[None])[0]; k_=np.array([.70,.74,.62]) if up_ else np.array([.90,.96,.86]); n_=n_+np.array([sg_*(.10 if b.startswith('Shoulder_Top') else -.02 if up_ else 0),0,-.16 if up_ else .02]); v=n_+(v-c)*k_
+        else: v=chubby(v)
+        o.data.vertices.foreach_set('co',v.astype('f4').ravel()); o.data.update()
 for o in col.objects: o.scale=(SIZE,)*3
 if O.blend: bpy.ops.wm.save_as_mainfile(filepath=O.blend)
 lin=lambda c:tuple(((x/255+.055)/1.055)**2.4 for x in c); r=sc.render; r.engine='CYCLES'; sc.cycles.samples=O.spp; sc.cycles.use_denoising=True; sc.view_settings.view_transform='Standard'; w=bpy.data.worlds.new('W'); sc.world=w; w.use_nodes=True; bg=w.node_tree.nodes.get('Background') or w.node_tree.nodes.new('ShaderNodeBackground'); bg.inputs[0].default_value=(*lin((205,206,208)),1); bg.inputs[1].default_value=.74

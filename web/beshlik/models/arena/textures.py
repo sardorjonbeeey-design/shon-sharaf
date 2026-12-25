@@ -1,7 +1,7 @@
 """Pictures used on the stadium: pitch, LED boards, scoreboard. textures.py <out dir>"""
 import sys,os,numpy as np; from PIL import Image,ImageDraw,ImageFont,ImageFilter
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../..'); F=lambda s:ImageFont.truetype(R+'/ZAMIN_FK/web/city/assets/fonts/Montserrat_900Black.ttf',s)
-def pitch(out,L=30.,W=18.,M=3.,k=80,gw=6.):
+def pitch(out,L=30.,W=18.,M=3.,k=80,gw=4.8):
     """grass colour from above, k pixels per metre, margin M"""
     w,h=int((L+2*M)*k),int((W+2*M)*k); g=np.random.default_rng(2); y,x=np.mgrid[0:h,0:w]/k; x=x-L/2-M; y=y-W/2-M
     n=lambda c:np.asarray(Image.fromarray(g.random((int(h/k*c)+2,int(w/k*c)+2)).astype('f4')).resize((w,h),3)); a=(np.floor((x+L/2)/2.5)%2); base=np.array([58,126,40])+a[...,None]*np.array([26,38,16]); v=.86+.13*n(.5)+.10*n(3)+.08*n(14); c=base*v[...,None]
