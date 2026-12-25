@@ -8,9 +8,10 @@ def mat(k):
     m=bpy.data.materials.new(k); m.use_nodes=True; n,l=m.node_tree.nodes,m.node_tree.links; b=next((q for q in n if q.type=='BSDF_PRINCIPLED')); a=n.new('ShaderNodeAttribute'); a.attribute_name='Col'; i=b.inputs
     if A.clay: i['Base Color'].default_value=(.6,.6,.62,1)
     else: l.new(a.outputs['Color'],i['Base Color'])
-    ro,co,em=dict(skin=(.42,.15,.10),eye=(.38,.22,.10),glint=(.3,0,1.),ink=(.35,.3,0),brow=(.45,.1,.12),teeth=(.18,.7,.08),soft=(.6,0,0),lip=(.4,.2,0),cloth=(.62,0,0),print=(.5,.1,0),air=(.36,.25,.10),boot=(.45,.25,0),hair=(.42,.12,.10)).get(k,(.5,0,0)); i['Roughness'].default_value=ro; i['Coat Weight'].default_value=co; i['Coat Roughness'].default_value=.08
+    ro,co,em=dict(skin=(.42,.15,.10),eye=(.38,.22,.10),glint=(.3,0,1.),ink=(.35,.3,0),brow=(.45,.1,.12),teeth=(.18,.7,.08),soft=(.6,0,0),lip=(.4,.2,0),cloth=(.62,0,0),print=(.5,.1,0),air=(.36,.25,.10),boot=(.45,.25,0),ice=(.16,.6,.10),lava=(.5,.1,.32),water=(.14,.7,.10),fuzz=(.8,0,.03),sand=(.85,0,.02),dark=(.35,.3,.12),wood=(.7,0,0),brow2=(.45,.2,0),glow=(.4,0,2.6),bolt=(.4,.2,1.),foam=(.6,.1,.10),leaf=(.42,.25,.02),apple=(.15,.9,0),metal=(.34,.1,0),rock=(.78,0,0),moss=(.95,0,0),smoke=(.4,.1,.28),hair=(.42,.12,.10)).get(k,(.5,0,0)); i['Roughness'].default_value=ro; i['Coat Weight'].default_value=co; i['Coat Roughness'].default_value=.08
     if not A.clay and em: l.new(a.outputs['Color'],i['Emission Color']); i['Emission Strength'].default_value=em
-    if k in('skin','hair','brow','air'): i['Subsurface Weight'].default_value=.25; i['Subsurface Radius'].default_value=(.02,.05,.06); i['Subsurface Scale'].default_value=1.
+    if k=='metal': i['Metallic'].default_value=.82
+    if k in('skin','hair','brow','air','ice','water','foam','smoke'): i['Subsurface Weight'].default_value=.25; i['Subsurface Radius'].default_value=(.02,.05,.06); i['Subsurface Scale'].default_value=1.
     M[k]=m; return m
 sys.path.insert(0,__file__.rsplit('/',1)[0] if '/' in __file__ else '.'); from wind_face import HIDE; hide=[q for q in A.hide.split(',') if q]+list(HIDE[A.face])
 for f in A.pk.split(','):
