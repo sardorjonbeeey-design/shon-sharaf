@@ -12,16 +12,16 @@ def tongue(O,n,p,nrm,L,w,seed,cols,mat,lean=(-.35,.05,1.),wav=.22,flat=.5):
     r=np.random.default_rng(seed); q=np.linspace(0,1,14); l=A(lean,'f8'); l/=np.linalg.norm(l); s=np.cross(l,nrm); s/=np.linalg.norm(s)+1e-9; ph=r.uniform(0,6); P=[p-nrm*w*.5]; 
     for t in q[1:]: d=nrm*(1-t)**2*.7+l*(.45+t)+s*wav*3*np.sin(ph+t*7)*(.3+t); P.append(P[-1]+d/np.linalg.norm(d)*L/13)
     k=np.sin(np.pi*np.clip(.18+.82*q,0,1))**.75*(1-.25*q)+.012; V,T,u=path(P,[(w*z,w*flat*z) for z in k],nu=110,nv=22,ref=tuple(s)); g=np.clip(u+.10*ST.noise(V,9.,seed%7,2),0,1); C=mix(cols[0],cols[1],st(g,0,.5)); C=mix(C,cols[2],st(g,.45,1.)); add(O,n,V,T,C,mat)
-def arc(O,n,a,b,out,seed,w=1.7,m=8,jag=.36,mat='bolt',col=(255,216,28)):
+def arc(O,n,a,b,out,seed,w=1.7,m=9,jag=.30,mat='bolt',col=(255,216,28)):
     """a spark: a jagged line from a to b that bows outward, with one side branch"""
-    r=np.random.default_rng(seed); L=np.linalg.norm(b-a)+np.linalg.norm(out); t=np.linspace(0,1,m); P=a+(b-a)*t[:,None]+out*np.sin(np.pi*t)[:,None]; P[1:-1]+=r.normal(size=(m-2,3))*L*jag/m*2.0
+    r=np.random.default_rng(seed); L=np.linalg.norm(b-a)+np.linalg.norm(out); t=np.linspace(0,1,m); P=a+(b-a)*t[:,None]+out*np.sin(np.pi*t)[:,None]; tt=np.gradient(P,axis=0); tt/=np.linalg.norm(tt,axis=1,keepdims=True)+1e-9; sd=np.cross(tt,[0,1,.05]); sd/=np.linalg.norm(sd,axis=1,keepdims=True)+1e-9; al=(np.where(np.arange(m)%2,1,-1)*r.uniform(.35,1.,m)*L*.085)[:,None]; P[1:-1]+=(sd*al)[1:-1]+tt[1:-1]*r.uniform(-.03,.03,(m-2,1))*L
     def poly(P,w,nm):
         VV,TT,k=[],[],0
         for i in range(len(P)-1):
             d=P[i+1]-P[i]; l=np.linalg.norm(d)+1e-9; d/=l; x=np.cross(d,[.3,.5,.8]); x/=np.linalg.norm(x); y=np.cross(d,x); f=np.linspace(0,2*np.pi,9)[:-1]; e=lambda j:w*(.25+.75*np.sin(np.pi*np.clip((j+.35)/(len(P)-.3),0,1))**.5); c=[P[i]-d*w*.3,P[i+1]+d*w*.3]; V=np.concatenate([c[z]+e(i+z)*(np.cos(f)[:,None]*x+np.sin(f)[:,None]*y) for z in(0,1)]); T=[(j,(j+1)%8,8+(j+1)%8) for j in range(8)]+[(j,8+(j+1)%8,8+j) for j in range(8)]+[(0,j+1,j) for j in range(1,7)]+[(8,8+j,9+j) for j in range(1,7)]; VV.append(V); TT.append(A(T)+k); k+=16
         add(O,nm,np.concatenate(VV),np.concatenate(TT),hx(*col),mat)
     poly(P,w,n); i=int(r.integers(2,m-3)); d=(P[i]-P[i-1]); Q=[P[i]]; 
-    for _ in range(3): Q.append(Q[-1]+(d/np.linalg.norm(d)*.6+out/(np.linalg.norm(out)+1e-9)*.6+r.normal(size=3)*.6)*L*.10)
+    for _ in range(3): Q.append(Q[-1]+(d/np.linalg.norm(d)*.6+out/(np.linalg.norm(out)+1e-9)*.6+r.normal(size=3)*[.7,.1,.7])*L*.10)
     poly(A(Q),w*.7,n+'b')
 def ribbon(O,n,P,w,cols,mat,thin=.10,nu=420):
     """a flat band that swings round the body, wide in the middle, pointed at the ends"""
@@ -62,8 +62,8 @@ def make(k,D):
     if k=='lightning':
         for j,(rx,n,L) in enumerate((('(Palm|Finger|Thumb).*_R',9,64),('(Palm|Finger|Thumb).*_L',8,58),('Arm_[RL]',8,60),('Leg_R',5,70),('Leg_L',5,70),('Puff',12,84))):
             a=pts(D,rx,900,r); a=a[~((a[:,1]<20)&(np.abs(a[:,0])<95)&(a[:,2]>400))] if 'Puff' in rx else a; a=a[(np.abs(a[:,0])>42)|(a[:,2]>300)][:400]
-            for i in range(n): p=a[i]; d=np.linalg.norm(a[:,:3]-p[:3],axis=1); c=np.flatnonzero((d>L*.75)&(d<L*1.6)&(a[:,3:]@p[3:]>.0)); q=a[c[0]] if len(c) else a[i+n]; o=(p[3:]+q[3:])*.5; arc(O,f'FX_Arc_{j}_{i}',p[:3]+p[3:]*1.2,q[:3]+q[3:]*1.2,o*L*r.uniform(.15,.55),j*40+i,w=r.uniform(.8,1.7))
-        for i,q in enumerate([q for q in pts(D,'Puff.*|Palm_[RL]|Leg_[RL]',60,r) if not(q[1]<20 and abs(q[0])<95 and q[2]>400)][:18]): arc(O,f'FX_Free_{i}',q[:3],q[:3]+q[3:]*r.uniform(40,95)+A([0,0,r.uniform(-20,40)]),r.normal(size=3)*14,900+i,w=1.5)
+            for i in range(n): p=a[i]; d=np.linalg.norm(a[:,:3]-p[:3],axis=1); c=np.flatnonzero((d>L*.95)&(d<L*2.2)&(a[:,3:]@p[3:]>.0)); q=a[c[0]] if len(c) else a[i+n]; o=(p[3:]+q[3:])*.5; arc(O,f'FX_Arc_{j}_{i}',p[:3]+p[3:]*1.2,q[:3]+q[3:]*1.2,o*L*r.uniform(.30,.80),j*40+i,w=r.uniform(1.3,2.5))
+        for i,q in enumerate([q for q in pts(D,'Puff.*|Palm_[RL]|Leg_[RL]',60,r) if not(q[1]<20 and abs(q[0])<95 and q[2]>400)][:18]): arc(O,f'FX_Free_{i}',q[:3],q[:3]+q[3:]*r.uniform(40,95)+A([0,0,r.uniform(-20,40)]),r.normal(size=3)*14,900+i,w=2.)
     if k=='water':
         for i,c in enumerate(around(r,20,x=(110,190),z=(60,520))): grain(O,f'FX_Drop_{i}',c,r.uniform(2.5,8.),i,(hx(40,176,240),hx(150,236,255)),'water',1.25)
     if k=='wind':

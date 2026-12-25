@@ -66,7 +66,7 @@ BALL=dict(UP,rise=13,foot_R=(-94,-66,190,10,0,0),knee_R=(-.35,-1,.25),foot_L=(62
 STAND=dict(UP,rise=0,foot_R=(-84,-22,68,0,0,2),knee_R=(-.3,-1,0),foot_L=(72,16,68,0,0,40),knee_L=(.4,-1,0))
 OPEN=dict(arm_R=(-14,12,0),fore_R=(-52,10,0),hand_R=('dir',(-.62,-.62,-.30),(.35,-.75,.62)))
 SANDY=dict(OPEN,hand_R=('dir',(-.60,-.70,-.10),(.25,-.45,.9))); CLAW=dict(OPEN,hand_R=('dir',(-.45,-.55,-.70),(.5,-.8,.15)))
-HERO=dict(ice=('slim',BALL,'ice'),fire=('slim',BALL,'fire'),tree=('slim',BALL,'std'),sand=('slim',dict(BALL,**SANDY),'std'),shadow=('slim',dict(BALL,**CLAW),'std'),wind=('slim',dict(BALL,**OPEN),'wind'),water=('slim',dict(STAND,**OPEN),None),lightning=('slim',dict(STAND,arm_R=(-40,18,0),fore_R=(-66,0,0),arm_L=(-6,-16,0),fore_L=(-52,8,0)),None),
+HERO=dict(ice=('slim',BALL,'ice'),fire=('slim',BALL,'fire'),tree=('slim',BALL,'std'),sand=('slim',dict(BALL,**SANDY),'std'),shadow=('slim',dict(BALL,**CLAW),'std'),wind=('slim',dict(BALL,**OPEN),'wind'),water=('slim',dict(STAND,**OPEN),None),lightning=('slim',dict(STAND,arm_R=(-26,36,0),fore_R=(-62,6,0),arm_L=(-4,-12,0),fore_L=(-46,2,0)),None),
  stone=('stone',dict(pelvis=(0,-2,24),chest=(4,-3,2),head=('w',(3,-8,13)),arm_R=(-4,-16,0),fore_R=(-12,14,0),arm_L=(6,16,0),fore_L=(-12,-12,0),foot_R=(-90,-24,76,0,0,2),knee_R=(-.3,-1,0),foot_L=(88,18,76,0,0,38),knee_L=(.4,-1,0)),None),
  iron=('iron',dict(pelvis=(0,-2,24),chest=(4,-3,2),head=('w',(3,-8,13)),arm_R=(4,8,0),fore_R=(-44,-18,0),arm_L=(8,-8,0),fore_L=(-30,8,0),foot_R=(-86,-24,76,0,0,2),knee_R=(-.3,-1,0),foot_L=(82,18,76,0,0,38),knee_L=(.4,-1,0)),None))
 def fit(D,k):
@@ -114,7 +114,7 @@ def fit(D,k):
         for n in('Turban_Tail','Turban_Knot'): t=D['Turban_Tail']['V']; p=t[t[:,2].argmax()].copy(); 
         q=Ro.from_euler('y',78,degrees=True); D['Turban_Tail']['V']=q.apply(D['Turban_Tail']['V']-p)*[.72,.8,.8]+p; D['Turban_Tail']['N']=q.apply(D['Turban_Tail']['N'])
     if k=='lightning':
-        for n in('Bolt_R','Bolt_L'): V=D[n]['V']; p=V[V[:,2]<V[:,2].min()+10].mean(0); q=Ro.from_euler('y',-16 if n=='Bolt_R' else 4,degrees=True); D[n]['V']=q.apply(V-p)*[1.25,1.3,1.62]+p+[0,-6,-4]; D[n]['N']=q.apply(D[n]['N'])
+        for n in('Bolt_R','Bolt_L'): V=D[n]['V']; p=V[V[:,2]<V[:,2].min()+10].mean(0); q=Ro.from_euler('y',-16 if n=='Bolt_R' else 4,degrees=True); D[n]['V']=q.apply(V-p)*[1.25,1.3,1.62]+p+[-10 if n=='Bolt_R' else 6,-26,16]; D[n]['N']=q.apply(D[n]['N'])
     if k=='water':
         for n,e in D.items():
             if n in('Wave','Foam'): V=e['V'].copy(); z0=520; V[:,2]=np.where(V[:,2]>z0,z0+(V[:,2]-z0)*.97,V[:,2]); V[:,0]*=1.06; e['V']=V
@@ -142,8 +142,8 @@ def load(S,k):
         if not os.path.exists(f):
             B={}
             for nm,s in(('R',-1),('L',1)):
-                H.bar(B,'Palm_'+nm,(135*s,8,556),(18,19,18),rr=5.,tone=.02); H.bar(B,'Thumb_'+nm,(123*s,-15,558),(10,6.5,12),rr=3.,tone=.10)
-                for j,y in enumerate((-15,-5,5,15)): H.bar(B,f'Finger_{j+1}_{nm}',(136*s,8+y,577),(17.5,4.7,8.5),rr=2.4,tone=.12-.04*(j%2)); H.bar(B,f'Knuckle_{j+1}_{nm}',(116*s,8+y,570),(5,4.6,10),rr=2.2,tone=.06)
+                H.bar(B,'Palm_'+nm,(135*s,8,546),(18,19,20),rr=5.,tone=.02); H.bar(B,'Thumb_'+nm,(123*s,-15,550),(10,6.5,12),rr=3.,tone=.10)
+                for j,y in enumerate((-15,-5,5,15)): H.bar(B,f'Finger_{j+1}_{nm}',(136*s,8+y,569),(17.5,4.7,8.5),rr=2.4,tone=.12-.04*(j%2)); H.bar(B,f'Knuckle_{j+1}_{nm}',(116*s,8+y,562),(5,4.6,10),rr=2.2,tone=.06)
             pickle.dump(B,open(f,'wb'))
         D={n:e for n,e in D.items() if not re.match('^(Palm|Finger|Thumb)',n)}; D.update(pickle.load(open(f,'rb')))
     if k in OPENH:
