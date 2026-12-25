@@ -1,6 +1,8 @@
 """arena.py <scratch> <view> <out.png> [w h spp] : the detailed 3v3 stadium. Views: main, goal, outside, fans, top"""
 import sys,os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from kit import *
-S,view,out=sys.argv[1:4]; W_,H_,SPP=(int(q) for q in (sys.argv[4:7] or (720,480,16))); TEX=S+'/tex/'; reset(); sc=bpy.context.scene; g=np.random.default_rng(11)
+S,view,out=sys.argv[1:4]; W_,H_,SPP=(int(q) for q in (sys.argv[4:7] or (720,480,16))); TEX=S+'/tex/'; WEB=view=='web'
+if WEB: import web_export as WX; from web_export import tubes,box,ball,many
+reset(); sc=bpy.context.scene; g=np.random.default_rng(11)
 L,WD=30.,18.; R=ring(18.6,12.6,5.4,.5); P,N,_=R; n=len(P)
 VW=dict(main=dict(loc=(-18.2,-11.2,10.6),to=(3.8,1.8,2.5),lens=21,exp=-.75),goal=dict(loc=(4.2,-5.0,1.35),to=(12.0,.1,2.15),lens=29,exp=-.75),outside=dict(loc=(-58,-66,21),to=(0,0,7.5),lens=33,exp=.45),fans=dict(loc=(-6.5,-3.0,5.4),to=(-3.5,20,5.0),lens=50,exp=-.7),top=dict(loc=(0,-2,62),to=(0,0,0),lens=30,exp=-.5),heroes=dict(loc=(5.6,-5.6,1.5),to=(11.4,-.8,1.75),lens=34,exp=-.75))
 def nodes(M): return M.node_tree.nodes,M.node_tree.links,next(q for q in M.node_tree.nodes if q.type=='BSDF_PRINCIPLED').inputs
@@ -14,8 +16,8 @@ def grassmat(name,k,r):
 gx,gy=17.8,11.8; mesh('Pitch',[(-gx,-gy,.0),(gx,-gy,.0),(gx,gy,.0),(-gx,gy,.0)],[(0,1,2,3)],grassmat('soil',.62,.95))
 def tile(m,seed):
     q=np.random.default_rng(seed); x,y=q.uniform(-.5,.5,(2,m)); a=q.uniform(0,2*PI,m); h=q.uniform(.028,.05,m); w=q.uniform(.004,.007,m); b=q.uniform(-.018,.018,(2,m)); V=np.stack([np.stack([x-w*np.cos(a),y-w*np.sin(a),0*x],1),np.stack([x+w*np.cos(a),y+w*np.sin(a),0*x],1),np.stack([x+b[0],y+b[1],h],1)],1).reshape(-1,3); o=mesh('Grass',V,np.arange(3*m).reshape(-1,3),grassmat('blades',1.22,.6)); return o
-gt=[tile(9000 if view in('goal','heroes') else 4200,i) for i in range(3)]
-for i,x in enumerate(np.arange(-gx+.5,gx)):
+gt=[] if WEB else [tile(9000 if view in('goal','heroes') else 4200,i) for i in range(3)]
+for i,x in enumerate([] if WEB else np.arange(-gx+.5,gx)):
     for j,y in enumerate(np.arange(-gy+.5,gy)): o=bpy.data.objects.new('Grass',gt[(i*7+j*3)%3].data); o.location=(x,y,0); o.rotation_euler=(0,0,PI/2*((i*5+j*11)%4)); sc.collection.objects.link(o)
 for o in gt: bpy.data.objects.remove(o)
 goal(-L/2,-1,5.,2.9,1.5); goal(L/2,1,5.,2.9,1.5)
@@ -33,6 +35,7 @@ def capsule(a,b,r0,r1,nu=8,cap=2):
     for t in np.linspace(-PI/2,0,cap+1): rows.append((a+d*r0*math.sin(t),max(r0*math.cos(t),1e-3)))
     for t in np.linspace(0,PI/2,cap+1): rows.append((b+d*r1*math.sin(t),max(r1*math.cos(t),1e-3)))
     V=np.concatenate([c+r*(np.cos(A)[:,None]*u+np.sin(A)[:,None]*w) for c,r in rows]); m=len(rows); F=np.array([[i*nu+j,i*nu+(j+1)%nu,(i+1)*nu+(j+1)%nu,(i+1)*nu+j] for i in range(m-1) for j in range(nu)]); return V,F
+if WEB: capsule=WX.capsule
 def person(pose):
     """parts: 0 skin 1 hair 2 shirt 3 trousers 4 shoes 5 scarf"""
     up=pose in('cheer','one','scarf'); z=.0 if not up else .0; X=[]; A=lambda p,q:X.append((p,q)); hip=.47 if not up else .84; sh=hip+.42
@@ -58,6 +61,7 @@ def crowd(T,home):
         t=T[k==i]; V,F,K=PEOPLE[p]; m=len(t)
         if not m: continue
         pal=np.zeros((m,6,3)); c=lambda O:np.array([lin(q) for q in O]); pal[:,0]=c(SK)[g.choice(5,m,p=[.3,.3,.2,.12,.08])]; pal[:,1]=c(HR)[g.integers(0,5,m)]; hm=home(t); A=c([(24,92,226),(20,70,190),(245,247,252),(70,160,255)]); B_=c([(236,52,36),(255,120,24),(250,196,50),(245,247,252)]); pal[:,2]=np.where(hm[:,None],A[g.integers(0,4,m)],B_[g.integers(0,4,m)]); pal[:,3]=c(TR)[g.integers(0,4,m)]; pal[:,4]=c([(236,238,242),(30,30,34)])[g.integers(0,2,m)]; pal[:,5]=np.where(hm[:,None],c([(245,247,252),(24,92,226)])[g.integers(0,2,m)],c([(255,205,50),(236,52,36)])[g.integers(0,2,m)]); pal*=g.uniform(.85,1.1,(m,1,1))
+        if WEB: many('Fans_'+p,V,F,t,mat('fanskin',attr=True,r=.62),None,True); WX.INST[-1].update(part=K,pal=pal); continue
         o=many('Fans_'+p,V,F,t,mat('fanskin',attr=True,r=.62),None,True); a=o.data.attributes.new('Col','FLOAT_COLOR','POINT'); a.data.foreach_set('color',np.concatenate([pal[:,K].reshape(-1,3),np.ones((m*len(K),1))],1).astype('f4').ravel())
 def bucket():
     pr=[(-.23,.415),(-.21,.445),(-.05,.43),(.10,.435),(.175,.475),(.205,.56),(.235,.70),(.255,.80),(.262,.825)]; us=np.linspace(-1,1,7); V=[]
@@ -70,7 +74,7 @@ def bucket():
     for i in range(m-1): F+=[(i*k,(i+1)*k,q+(i+1)*k,q+i*k),(i*k+k-1,q+i*k+k-1,q+(i+1)*k+k-1,(i+1)*k+k-1)]
     for j in range(k-1): F+=[(j,q+j,q+j+1,j+1),((m-1)*k+j,(m-1)*k+j+1,q+(m-1)*k+j+1,q+(m-1)*k+j)]
     return np.array(V),np.array(F)
-SEATV,SEATF=bucket(); LEG=join(bx((.05,.26,.05),(0,.02,.385)),bx((.05,.05,.30),(0,.16,.24)))
+SEATV,SEATF=WX.seat() if WEB else bucket(); LEG=join(bx((.05,.26,.05),(0,.02,.385)),bx((.05,.05,.30),(0,.16,.24)))
 AIS=22; con=mat('concrete',(112,120,140),.78,noise=.12,scale=1.4,bump=.08); steel=mat('steel',(196,202,212),.28,.85); yel=mat('nosing',(255,204,40),.6); white=mat('whitesteel',(232,236,244),.38,.25,coat=.2); VOM=[(i,2) for i in range(AIS//2,n,AIS*2)]
 def tier(off,base,rows,rise,dep,vom=False,ring_off=True):
     pr=[(off,base-1.2 if off>2 else 0),(off,base)]
@@ -163,7 +167,7 @@ for sx in(-1,1): EV+=[(sx*.035,f+.02,3.9+t*(fz-3.9+.9)) for t,f in zip(zz,fo)]
 many('Fin_Light',np.array(EV),np.array([(i,i+1,k+i+1,k+i) for i in range(14)]),FT,mat('finlight',(60,150,255),.3,e=5.)); [box('Gate',(3.4,.5,3.1),pt(i,e2+1.35,1.55),mat('gatewarm',(255,206,140),.5,e=1.6),math.atan2(N[i][1],N[i][0])-PI/2,.05) for i in range(AIS//2,n,AIS)]; [box('Canopy',(4.6,2.6,.2),pt(i,e2+2.5,3.45),white,math.atan2(N[i][1],N[i][0])-PI/2,.05) for i in range(AIS//2,n,AIS)]
 gm=mat('plaza',(120,126,142),.35,noise=.12,scale=.5,coat=.25); mesh('Plaza',[(-160,-160,-.05),(160,-160,-.05),(160,160,-.05),(-160,160,-.05)],[(0,1,2,3)],gm)
 for d in(6.5,10,14): sweep('Paving_Ring',R,[(e2+d,-.045),(e2+d,-.03),(e2+d+.35,-.03),(e2+d+.35,-.045)],mat('paveline',(210,216,228),.4))
-if view=='outside':
+if view in('outside','web'):
     PL=[];q=np.random.default_rng(5)
     for i in range(6,n,14): a=pt(i,e2+11.5,0); PL.append(a); tubes('Lamp_Post',[(a,(a[0],a[1],5.4))],.07,mat('dark'),10); mesh('Lamp_Ball',*ball(.32,(a[0],a[1],5.6),18,12),mat('lampball',(255,226,176),.3,e=14.),True); l=bpy.data.lights.new('P','POINT'); l.energy=420; l.color=(1,.84,.6); l.shadow_soft_size=.3; o=bpy.data.objects.new('P',l); o.location=(a[0],a[1],5.1); sc.collection.objects.link(o)
     crowd([(*pt(q.integers(0,n),e2+q.uniform(3.5,17),0)[:2],-.03,q.uniform(0,6.28),1.) for _ in range(420)],lambda t:t[:,0]<0)
@@ -192,8 +196,11 @@ if view in('goal','heroes'): hero('stone',13.0,.3,-PI/2+.42); hero('ice',7.9,.9,
 
 def ballm(x,y,r=.24):
     v,f=ball(r,(x,y,r+.03),40,24); o=mesh('Ball',v,f,mat('ballwhite',(250,250,252),.22,coat=.6),True); t=(1+5**.5)/2; D=np.array([[0,a,b*t] for a in(-1,1) for b in(-1,1)]+[[a,b*t,0] for a in(-1,1) for b in(-1,1)]+[[b*t,0,a] for a in(-1,1) for b in(-1,1)],'f8'); D/=np.linalg.norm(D,axis=1,keepdims=True)
-    for d in D: u=np.cross(d,[.3,.5,.8]); u/=np.linalg.norm(u); w=np.cross(d,u); A=np.arange(5)*2*PI/5; p=[(d+.40*(math.cos(q)*u+math.sin(q)*w)*s) for s in(1,) for q in A]; g_=[d]; V=np.array(g_+[*(d+.2*(math.cos(q)*u+math.sin(q)*w) for q in A)]+p); V=V/np.linalg.norm(V,axis=1,keepdims=True)*r*1.006+[x,y,r+.03]; mesh('Ball_Patch',V,[(0,1+i,1+(i+1)%5) for i in range(5)]+[(1+i,6+i,6+(i+1)%5,1+(i+1)%5) for i in range(5)],mat('ballblue',(24,84,220),.25,coat=.6),True)
-ballm(*((.15,-3.0) if view=='main' else (8.75,.45)))
+    for d in D: # own design: blue discs with a gold ring
+        u=np.cross(d,[.3,.5,.8]); u/=np.linalg.norm(u); w=np.cross(d,u); A=np.arange(28)*2*PI/28; c_=lambda q:(lambda v:v/np.linalg.norm(v,axis=1,keepdims=True)*r*1.006+[x,y,r+.03])(d+q*(np.cos(A)[:,None]*u+np.sin(A)[:,None]*w))
+        for q0,q1,m_ in((.001,.20,('ballblue',(24,84,220))),(.20,.26,('ballgold',(255,196,40))),(.26,.40,('ballblue',(24,84,220)))): mesh('Ball_Patch',np.r_[c_(q0),c_(q1)],[(k,(k+1)%28,28+(k+1)%28,28+k) for k in range(28)],mat(*m_,.25,coat=.6),True)
+ballm(*((.15,-3.0) if view in('main','web') else (8.75,.45)))
 sky((16,30,92),(214,128,150),.75,(.5,(.70,.80,1),(50,0,-50))) if view=='outside' else sky((6,10,30),(26,38,88),.35)
+if WEB: WX.save(out,S,('stone','ice','fire'),HS); sys.exit()
 V=VW[view]
 shoot(out,w=W_,h=H_,spp=SPP,**V)
