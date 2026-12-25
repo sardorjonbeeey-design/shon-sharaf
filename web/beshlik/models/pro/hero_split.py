@@ -36,15 +36,22 @@ V,N,T=d['parts']['torso']; Np=paintn(N,T); bl,wh,b,p,x,c=seen(V,Np,T); col_=wh&(
 for nm,m in(('Shirt',~col_&~num),('Collar',col_),('Number',num&(b==0)),('Number_Back',num&(b==2))): part(nm,MA['torso'],V,N,T[m],Np)
 V,N,T=d['parts']['shorts']; Np=paintn(N,T); bl,wh,b,p,x,c=seen(V,Np,T); st=bl&(p>L['hem']+2)
 for nm,m in(('Shorts',~st),('Stripe_R',st&(c[:,0]<0)),('Stripe_L',st&(c[:,0]>0))): part(nm,MA['shorts'],V,N,T[m],Np)
-for g in('arm','leg','boot'):
+import boot_master as BM # the same boot for everyone
+bs_,bc_,LEG_=BM.fit(d['parts']['leg'][0],d['parts']['boot'][0]); print('BOOT fit',A.k,round(bs_,3),np.round(bc_,1))
+def bootmat(k):
+    c=np.array([((q/255+.055)/1.055)**2.4 for q in BM.COL[k]]); m=bpy.data.materials.new('Boot_'+k); m.use_nodes=True; n,l=m.node_tree.nodes,m.node_tree.links; B=next(x for x in n if x.type=='BSDF_PRINCIPLED').inputs; a=n.new('ShaderNodeAttribute'); a.attribute_name='ff'; x=n.new('ShaderNodeMix'); x.data_type='RGBA'; x.inputs[6].default_value=(*(c*[.36,.45,.72]),1); x.inputs[7].default_value=(*c,1); l.new(a.outputs['Fac'],x.inputs[0]); l.new(x.outputs[2],B['Base Color']); B['Base Color'].default_value=(*c,1); B['Roughness'].default_value=.5; return m
+for k_,(V0,N0,T0,ao_) in BM.pieces().items():
+    m_=bootmat(k_); V1,N1=BM.place(V0,N0,bs_,bc_)
+    for s,Nm in((1,'R'),(-1,'L')): part(f'Boot_{k_}_{Nm}',m_,V1*[s,1,1],N1*[s,1,1],T0 if s>0 else T0[:,::-1],N1*[s,1,1],ao_)
+for g in('arm','leg'):
     V0,N0,T0=d['parts'][g]
     for s,Nm in((1,'R'),(-1,'L')):
-        V,N,T=V0*[s,1,1],N0*[s,1,1],T0 if s>0 else T0[:,::-1]; Np=paintn(N,T,.3); 
+        V,N,T=V0*[s,1,1],N0*[s,1,1],T0 if s>0 else T0[:,::-1]; Np=paintn(N,T,.3)
         if g=='arm':
             bl,wh,b,p,x,c=seen(V,Np,T); cu=wh&(p>L['a0']-24)&(p<L['a0']+14); sl=(p<L['a0']-2)&~cu&(bl|(p<L['a0']-14)); hd=~cu&~sl&(p>L['a1']-(46 if A.k not in('stone','iron') else 58))
             for nm,m in(('Sleeve',sl),('Cuff',cu),('Arm',~sl&~cu&~hd)): part(f'{nm}_{Nm}',MA[g],V,N,T[m],Np)
             fist(V,N,T,Np,hd,s,Nm)
-        else: part(f'{g.title()}_{Nm}',MA[g],V,N,T,Np)
+        else: V_=LEG_*[s,1,1]; zb=GR-L['bt']+(24 if A.k=='iron' else 9); V=np.c_[V[:,:2],np.abs(V[:,2]-zb)+zb]; part(f'{g.title()}_{Nm}',MA[g],V_,SH.normals(V_,T),T,Np,rest=V)
 V,N,T=d['parts']['head']; Np=paintn(N,T,.5,16); ff=None
 if L.get('ff'):
     ps,hw,lo_=L['ff']; p_=GR-V[:,2]; h_=np.interp(p_,ps,hw,left=0,right=0); s_=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1)); ff=s_((h_*1.02-np.abs(V[:,0]))/7)*(N[:,1]<.45)*s_((ps[-1]+4-p_)/6); ff=ff*(V[:,1]<np.interp(p_,ps,lo_)+62); ff=lap(ff,T,6)

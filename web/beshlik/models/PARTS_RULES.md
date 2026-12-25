@@ -87,3 +87,8 @@ Work part by part, but ALWAYS show the FULL character for review, beside the tur
 - Outside an outline the drawing is continued mirrored, not stretched.
 - Boots get a round toe and heel (`lastshape`); Shadow's hood edge is traced by hand; Wind's open eye is hidden while he winks.
 - Check every hero at angles .6, 1, -1, 2.5 and from above, not only front/side/back.
+
+## One boot for all (user, 2026-12-25: "create one shoes and apply to everyone as duplicate")
+- `pro/boot_master.py` is the only boot: Upper, Sole, Studs, Collar, Tongue, Laces, Panel. `fit` only scales it and squeezes the ankle into the opening. Never paint a boot from the sheets again.
+- One plain pale panel on each side: no stripes, no brand look.
+- The hero glow (`halo.js`) is drawn before the hero, so it can never lie over his legs.
