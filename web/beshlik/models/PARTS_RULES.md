@@ -103,3 +103,8 @@ Work part by part, but ALWAYS show the FULL character for review, beside the tur
 - Folder `one/`: `styles.py` (what a hero is made of: relief and colour on the mesh), `face_kit.py` (shared face, SPEC per hero), `body_kit.py` (shirt, collar, cuffs, number, shorts, arms, legs, fists), `hair_kit.py` (crystals, flames, wave and foam, cloud and bolts, turban, hood, leaves and apples), `heavy_kit.py` (Stone from boulders, Iron from plates), `wind_*.py` (Wind), `show.py` + `stage.py` (pictures).
 - Build: `face_kit.py <dir> <hero>`, `body_kit.py <dir> <hero>`, `hair_kit.py <dir> <hero>` (also writes Shadow's face), `heavy_kit.py <dir> stone iron`; then `show.py <pieces.pkl,...> <out> <angles> --beauty 1`.
 - No hero uses a projected drawing. Colours are fixed on the surface, so nothing doubles when he turns.
+
+## Pose, effects and stage (2026-12-25, user: "improve your current, don't create from zero")
+- Never rebuild a hero to fix him: `pose.py` bends the finished pieces (`fit` = proportions and colours, `pose` = skeleton with leg reach, `HERO` = pose of his picture), `fx.py` adds what flies round him, `stage.py` = dark stage, mist, ring.
+- Build: `pose.py $S <hero>` -> `<hero>_posed.pkl`; picture with `show.py ... --beauty 1 --lens 58 --el -6.5`. Low camera, like the pictures.
+- Always compare in the same pose and camera as the original picture, side by side.
