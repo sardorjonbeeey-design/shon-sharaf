@@ -2,21 +2,50 @@
 import numpy as np,sys,pickle; from scipy import ndimage as nd; import wind_face as F, wind_hair as HR, wind_body as B, styles as ST
 G=812.; cv,st,mix,hexc=F.cv,F.st,F.mix,F.hexc; skull=HR.skull; Vol,smin,smax,add,tube=B.Vol,B.smin,B.smax,B.add,B.tube; P3=lambda q:np.array([q[0],q[1],G-q[2]],'f8')
 # ---------- crystals
-def crystal(base,tip,w,th=.72,out=None,seed=0,wide=.34,n=6,b0=.02):
-    r=np.random.default_rng(seed); a,b=P3(base),P3(tip); L=np.linalg.norm(b-a); t=(b-a)/L; o=(a+b)/2-np.array([0,5.,G-285]) if out is None else np.array(out,'f8'); o=o-(o@t)*t; o/=np.linalg.norm(o); s=np.cross(t,o); an=np.linspace(0,2*np.pi,n,endpoint=False)+r.uniform(-.16,.16,n); R=np.stack([np.sin(an)*w,np.cos(an)*w*th],1)*r.uniform(.92,1.08,(n,1)); wu=wide+r.uniform(-.05,.05,n); rg=[a+(R[i,0]*b0)*s+(R[i,1]*b0)*o for i in range(n)]; mid=[a+t*L*wu[i]+R[i,0]*s+R[i,1]*o for i in range(n)]; hi=[a+t*L*(wu[i]+.30+r.uniform(-.05,.05))+R[i,0]*.70*s+R[i,1]*.74*o for i in range(n)]; Vs,Ts,Ns,Cs=[],[],[],[]; k=0; K=15; g=np.linspace(0,1,K); Ux,Uy=np.meshgrid(g,g,indexing='ij')
-    def patch(p,q,c,d,tone,uv0,uv1):
-        nonlocal k; V=(p*(1-Ux[...,None])*(1-Uy[...,None])+q*Ux[...,None]*(1-Uy[...,None])+c*Ux[...,None]*Uy[...,None]+d*(1-Ux[...,None])*Uy[...,None]).reshape(-1,3); nr=np.cross(q-p+c-d,d-p+c-q); nr/=np.linalg.norm(nr)+1e-9; ce=(p+q+c+d)/4; ax=a+t*((ce-a)@t); nr=nr if nr@(ce-ax)>0 else -nr; i=np.arange(K*K).reshape(K,K); q_=np.stack([i[:-1,:-1],i[1:,:-1],i[1:,1:],i[:-1,1:]],-1).reshape(-1,4); T=np.r_[q_[:,:3],q_[:,[0,2,3]]]; nt=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]])@nr; T=np.where((nt<0)[:,None],T[:,::-1],T); v=uv0+(uv1-uv0)*Uy.ravel(); wd=(np.linalg.norm(q-p)*(1-Uy)+np.linalg.norm(c-d)*Uy).ravel(); ed=np.minimum(Ux,1-Ux).ravel()*wd; ed2=np.minimum(ed,np.where(uv1<.99,(1-Uy).ravel()*np.linalg.norm(d-p),99)); cl=.5+.5*ST.noise(V,11.,3+seed%5,3); C=mix(hexc(20,100,226),hexc(100,190,255),np.clip(tone*1.15+.45*(cl-.5)+.34*v-.04,0,1)); C=mix(C,hexc(170,224,255),.5*st(cl,.66,.96)); C=mix(C,hexc(10,74,200),.45*(1-st(v,0,.3))); vein=np.abs(ST.noise(V,13.,6,2)); C=mix(C,hexc(206,240,255),.45*(1-st(vein,0,.03))); C=mix(C,hexc(234,248,255),.75*(1-st(ed2,.0,.6))+.22*(1-st(ed2,.3,3.4))); Vs.append(V); Ts.append(T+k); Ns.append(np.tile(nr,(K*K,1))); Cs.append(C); k+=K*K
-    tn=r.uniform(.05,.75,(n,2))
-    for i in range(n): j=(i+1)%n; patch(rg[i],rg[j],mid[j],mid[i],tn[i,0]*.8,0,.34); patch(mid[i],mid[j],hi[j],hi[i],tn[i,0],.34,.64); patch(hi[i],hi[j],b,b,tn[i,1],.64,1.)
-    return dict(V=np.concatenate(Vs),T=np.concatenate(Ts),N=np.concatenate(Ns),C=np.concatenate(Cs),mat='ice')
+def gem(tris,seed,c0=None,dark=.0,mat='ice'):
+    """flat cut faces, each with its own tone, clouds inside and a thin light on the edges"""
+    r=np.random.default_rng(seed); K=13; ij=[(a,b) for a in range(K) for b in range(K-a)]; ix={q:n for n,q in enumerate(ij)}; B=np.array([(a,b,K-1-a-b) for a,b in ij],'f8')/(K-1); T0=np.array([(ix[a,b],ix[a+1,b],ix[a,b+1]) for a,b in ij if a+b<K-1]+[(ix[a+1,b],ix[a+1,b+1],ix[a,b+1]) for a,b in ij if a+b<K-2]); P=np.array(tris,'f8'); m=P.reshape(-1,3).mean(0) if c0 is None else c0; Vs=[];Ns=[];Cs=[];Ts=[]
+    for k,t in enumerate(P):
+        nr=np.cross(t[1]-t[0],t[2]-t[0]); L=np.linalg.norm(nr); 
+        if L<1e-6: continue
+        nr/=L; ce=t.mean(0); cc=m if np.ndim(m)==1 else m[k]; f=1 if nr@(ce-cc)>0 else -1; nr*=f; V=B@t; hh=[L/(np.linalg.norm(t[(q+1)%3]-t[(q+2)%3])+1e-9) for q in range(3)]; ed=(B*np.array(hh)).min(1); cl=.5+.5*ST.noise(V,10.,3+seed%5,3); to=r.beta(1.1,1.2); C=mix(hexc(18,104,232),hexc(168,224,255),np.clip(to*.95+.5*(cl-.5)-dark,0,1)); C=mix(C,hexc(222,244,255),.55*st(cl,.64,.95)); C=mix(C,hexc(240,251,255),.7*(1-st(ed,0,.55))+.22*(1-st(ed,.3,3.))); Vs.append(V); Ns.append(np.tile(nr,(len(V),1))); Cs.append(C); Ts.append((T0 if f>0 else T0[:,::-1])+sum(map(len,Vs[:-1])))
+    return dict(V=np.concatenate(Vs),N=np.concatenate(Ns),T=np.concatenate(Ts),C=np.concatenate(Cs),mat=mat)
+def crystal(base,tip,w,th=.72,out=None,seed=0,wide=.34,n=None,b0=.02):
+    """an irregular cut crystal: twisted rings of corners joined by triangles, so no two faces are alike"""
+    r=np.random.default_rng(seed); a,b=P3(base),P3(tip); L=np.linalg.norm(b-a); t=(b-a)/L; o=(a+b)/2-np.array([0,5.,G-285]) if out is None else np.array(out,'f8'); o=o-(o@t)*t; o/=np.linalg.norm(o); s=np.cross(t,o); n=n or int(r.integers(5,8)); R=[]
+    for q,(u,k) in enumerate(((.13,.72),(.40,1.),(.68,.66))): an=(np.arange(n)+.5*(q%2)+r.uniform(-.22,.22,n))*2*np.pi/n; rr=k*r.uniform(.86,1.12,n); uu=u+r.uniform(-.075,.075,n); R.append([a+t*L*uu[i]+s*np.sin(an[i])*w*rr[i]+o*np.cos(an[i])*w*th*rr[i] for i in range(n)])
+    b=b+s*r.uniform(-.05,.05)*L; T=[]
+    for i in range(n): T.append((a,R[0][i],R[0][(i+1)%n])); T.append((b,R[2][i],R[2][(i+1)%n]))
+    for q in(0,1):
+        A,B_=R[q],R[q+1]
+        for i in range(n):
+            j=(i+1)%n
+            if q==0: T+=[(A[i],A[j],B_[i]),(A[j],B_[i],B_[j])]
+            else: T+=[(A[i],A[j],B_[j]),(A[i],B_[i],B_[j])]
+    T=np.array(T); ax=np.array([a+t*((q.mean(0)-a)@t) for q in T]); return gem(T,seed,ax)
+def limb_at(part,u,a,s,h=0.):
+    import body_kit as K
+    p=limbpt(K.ARM if part=='Arm' else K.LEG,K.ARMR if part=='Arm' else K.LEGR,u,a,s,h); q=limbpt(K.ARM if part=='Arm' else K.LEG,K.ARMR if part=='Arm' else K.LEGR,u,a,s,h+10); return p,(q-p)/10
 ICE_C=[((0,-74,286),(0,24,130),36,.62),((0,-20,205),(0,66,150),30,.6),((0,22,215),(0,112,160),33,.6),((0,42,245),(0,142,203),33,.6),((0,48,280),(0,146,252),30,.6),((0,42,315),(0,126,310),25,.6),((0,28,342),(0,86,356),19,.6)]
 ICE_P=[((25,-68,276),(55,20,157),27,.6),((48,-50,272),(107,22,202),26,.6),((62,-28,288),(128,30,255),20,.62),((60,-4,312),(113,30,307),16,.65),((55,4,336),(86,36,346),13,.7),((42,-22,232),(80,58,185),21,.65),((28,20,216),(54,112,182),28,.6),((48,14,240),(98,92,222),26,.6),((26,42,252),(46,140,230),27,.6),((48,28,276),(97,104,272),24,.6),((24,46,292),(40,140,288),24,.6),((46,26,312),(80,102,318),20,.6),((21,36,330),(38,108,338),19,.6),((40,20,338),(62,74,350),15,.65),((61,6,262),(116,62,240),19,.6),((61,6,298),(108,68,296),17,.6),((14,-10,214),(30,86,148),24,.6)]
 def hair_ice():
-    D={}
-    for i,(a,b,w,th) in enumerate(ICE_C): D[f'Crystal_{i+1}']=crystal(a,b,w,th,seed=i+3)
+    D={}; r=np.random.default_rng(12); big=[]
+    for i,(a,b,w,th) in enumerate(ICE_C): D[f'Crystal_{i+1}']=crystal(a,b,w*1.08,th*1.1,seed=i+3); big.append((a,b,w))
     for i,(a,b,w,th) in enumerate(ICE_P):
-        for nm,s in(('R',-1),('L',1)): r=np.random.default_rng(i*2+(s>0)+50); D[f'Crystal_{i+1}_{nm}']=crystal((a[0]*s,a[1],a[2]),(b[0]*s+r.uniform(-4,4),b[1]+r.uniform(-4,4),b[2]+r.uniform(-4,4)),w,th,seed=i*2+(s>0)+20)
-    for nm,s in(('R',-1),('L',1)): D['Ear_'+nm]=crystal((s*58,2,330),(s*70,16,292),13,.5,(s,-.2,0),seed=90+s,b0=.6)
+        for nm,s in(('R',-1),('L',1)): z=r.uniform(.86,1.14); A=np.array(a)*[s,1,1]; B_=A+(np.array(b)*[s,1,1]-A)*z+r.uniform(-5,5,3); D[f'Crystal_{i+1}_{nm}']=crystal(A,B_,w*r.uniform(.95,1.25),th*1.12,seed=i*2+(s>0)+20); big.append((A,B_,w))
+    # smaller shards of every size growing between the big ones
+    k=0
+    for a,b,w in big:
+        a,b=np.array(a,'f8'),np.array(b,'f8'); d=b-a; L=np.linalg.norm(d); d/=L; e=np.cross(d,[0,0,1.]); e/=np.linalg.norm(e)+1e-9; f=np.cross(d,e)
+        for m in range(2):
+            an=r.uniform(0,6.3); sd=e*np.cos(an)+f*np.sin(an); p=a+d*L*r.uniform(.10,.34)+sd*w*.45; l=L*r.uniform(.34,.62); q=p+(d+sd*r.uniform(.35,.8))/1.2*l
+            if q[1]<-52 and q[2]>262 or (p[1]<-40 and p[2]>268): continue
+            k+=1; D[f'Shard_{k}']=crystal(p,q,w*r.uniform(.34,.55),r.uniform(.65,.95),seed=200+k)
+    for nm,s in(('R',-1),('L',1)):
+        D['Ear_'+nm]=crystal((s*56,0,336),(s*76,20,286),15,.55,(s,-.35,0),seed=90+s)
+        for part,L_ in(('Arm',((.42,1.5,20,6.5),(.52,2.2,25,8),(.60,1.2,18,6),(.70,1.9,22,7),(.50,3.2,18,6.5),(.66,2.8,15,5))),('Leg',((.42,1.5,20,8),(.50,2.3,27,9.5),(.58,1.3,22,8),(.64,2.9,20,7.5),(.44,3.3,18,7.5),(.55,.3,13,7)))):
+            for m,(u,a,l,w) in enumerate(L_): p,nn=limb_at(part,u,a,s,-4.); q=p+nn*l*.72+np.array([0,.10*l,.85*l]); D[f'{part}_Crystal_{m+1}_{nm}']=crystal((p[0],p[1],G-p[2]),(q[0],q[1],G-q[2]),w,.8,nn,seed=300+m+10*(s>0)+(50 if part=='Leg' else 0))
+    for i,(x,y,p,l) in enumerate(((-168,-20,196,9),(-150,10,150,6),(150,-14,170,8),(172,6,250,6),(-176,0,300,7),(166,-10,360,8),(-160,-30,420,6.5),(-120,-40,110,5),(118,0,120,6.5),(176,-20,470,5))): q=np.array([.3*np.sin(i*2.),.2,1.]); q=q/np.linalg.norm(q)*l*1.5; D[f'Chip_{i+1}']=crystal((x-q[0],y-q[1],p+q[2]),(x+q[0],y+q[1],p-q[2]),l*.72,.85,(0,-1,.1),seed=400+i,n=5)
     return D
 # ---------- flames: soft tongues that follow a wind over the head
 def flow(root,d,L,sway,ph,lift=5.,curl=.0,n=9,up=0.):
@@ -83,15 +112,26 @@ def blobs(L,k,col,mat,R=1.1,amp=1.2,s=9.):
     for q,r_ in zip(c,L[:,3]): d=np.sqrt(sum((v.P[i]-q[i])**2 for i in range(3)))-r_; g=d if g is None else smin(g,d,k)
     V,T=v.mesh(g,.8); N=F.normals(V,T); n=ST.noise(V,s,4,2); V=V+N*(amp*n)[:,None]; N=F.normals(V,T); return dict(V=V,T=T,N=N,C=col(V,N,n),mat=mat)
 def hair_water():
-    D={}; sty=lambda V,N,T,p:ST.water(V,N,T,'hair'); D['Hair_Core']=cap(sty,'water',7.,hole=lambda x,y:np.where(y<-14,HAIRLINE(x),400)); lk=lambda nm,p,w,sd,**k:D.__setitem__(nm,tongue(p,w,k.pop('th',.55),WATER,seed=sd,mat='water',strands=k.pop('strands',3),**dict(dict(peak=.45,w0=.35,edge=.78),**k)))
-    lk('Curl_Big',[(56,-26,218),(22,-46,194),(-26,-52,182),(-72,-42,184),(-108,-30,204),(-130,-22,236),(-127,-20,266),(-109,-20,278),(-97,-20,266),(-103,-20,254)],34,1,out=(-.1,-.7,.7),th=.62,strands=4); lk('Curl_Mid',[(48,-46,236),(16,-66,226),(-26,-66,226),(-64,-50,240),(-92,-36,264),(-104,-30,292),(-98,-28,304)],22,2,out=(-.2,-.9,.4)); lk('Fringe',[(40,-58,256),(10,-76,246),(-24,-72,250),(-52,-56,268),(-68,-44,290)],14,3,out=(-.1,-.9,.3)); lk('Fringe_L',[(18,-64,240),(40,-62,250),(60,-44,270),(78,-28,292),(98,-18,300)],13,4,out=(.4,-.9,.3)); lk('Crest',[(74,4,226),(56,-6,190),(18,-12,166),(-22,-10,160),(-50,-6,174),(-50,-6,192)],30,5,out=(0,-.5,.9),th=.7); lk('Crest_Back',[(80,40,240),(56,46,206),(14,46,180),(-36,40,176),(-84,28,192),(-112,18,220),(-116,14,244)],33,6,out=(0,.3,1),th=.6,strands=4)
-    r=np.random.default_rng(3)
-    for i,(p,L) in enumerate(((222,1.),(244,1.05),(266,1.1),(288,1.1),(310,1.),(330,.9),(348,.7))):
-        al=np.radians(np.linspace(78,-64-10*L,9)); pts=[tuple(skull(np.array(a),np.array(min(366.,p+10*np.sin((q-2)*.9)+(0 if q<7 else (q-6)*5))),7.+(0 if q<7 else (q-6)*13.))) for q,a in enumerate(al)]; lk(f'Back_{i+1}',pts,21-1.2*i,10+i,th=.5)
+    """one flowing body of water: a wave that sweeps over the head and curls, foam lying on it, splashes and drops"""
+    D={}; q=lambda x,y,p:np.array([x,y,G-p],'f8'); v=Vol((-172,-92,G-352),(136,142,G-112),1.2); X=v.P; g=(np.sqrt((X[0]/75)**2+((X[1]-7)/71)**2+((X[2]-(G-270))/79)**2)-1)*71
+    CH=[([(70,-14,206),(32,-36,188),(-14,-44,178),(-60,-42,178),(-100,-34,190),(-130,-28,216),(-144,-24,248),(-139,-24,277),(-121,-26,290),(-105,-28,281),(-106,-28,266),(-113,-28,262)],[36,41,41,38,33,27,21,15.5,11.5,8.5,6.,3.]),
+     ([(40,30,196),(-6,34,180),(-56,30,182),(-98,20,200),(-120,8,232)],[36,40,38,31,18]),
+     ([(6,-6,178),(-10,-8,156),(-30,-10,142),(-48,-12,140),(-57,-12,149)],[27,17,10,6,2.6]),([(48,-2,176),(40,-4,152),(24,-6,134),(6,-8,127),(-5,-8,134)],[27,18,11,6,2.4]),([(76,8,196),(92,8,176),(96,6,158),(88,4,146)],[24,14,8,2.6]),
+     ([(56,-6,206),(86,2,236),(98,8,270),(98,10,298),(108,8,316),(119,4,312)],[36,30,23,15,8,2.8]),([(70,-22,240),(88,-22,268),(102,-24,284),(112,-26,278)],[17,12,7,2.6]),
+     ([(0,42,236),(0,48,280),(0,40,318)],[50,45,30]),([(-34,34,246),(-52,40,292),(-66,48,322),(-82,58,336),(-98,66,332)],[36,26,15,7.5,1.6]),([(40,36,246),(56,42,292),(70,50,322),(86,60,336),(102,68,331)],[36,26,15,7.5,1.6]),([(-20,58,280),(-34,66,316),(-50,74,340),(-66,82,346)],[30,22,12,1.8]),([(16,60,280),(28,70,318),(40,80,344),(56,90,350)],[30,22,12,1.8]),([(0,62,250),(-2,66,300),(-8,72,338),(-18,80,354)],[40,30,16,2.]),
+     ([(-58,-8,282),(-74,-4,306),(-90,2,322),(-108,8,320)],[15,10,6,1.5]),([(-58,4,314),(-72,12,336),(-88,20,348),(-103,26,343)],[13,8.5,5,1.4]),([(60,6,318),(74,14,338),(90,22,348),(104,28,342)],[13,8.5,5,1.4])]
+    for P,R in CH: g=smin(g,B.chain(X,[q(*p) for p in P],R,6.),8.)
+    V,T=v.mesh(g,.9); N=F.normals(V,T); row=G-V[:,2]; w=V+7*np.stack([ST.noise(V,34.,2),ST.noise(V,34.,3),ST.noise(V,34.,4)],1); right=st(V[:,0],40,92)*st(row,196,236); t=1.*(.55*(G-w[:,2])+.62*w[:,1]-.10*w[:,0])+right*0; rd=np.sin(t*.135+1.6*ST.noise(V,40.,6))*.75+np.sin(t*.33+2.2*ST.noise(V,32.,5))*.35; W=V+N*(1.15*rd)[:,None]; M=F.normals(W,T); C=mix(hexc(0,136,220),hexc(26,198,248),np.clip(.52+.35*rd+.30*N[:,2],0,1)); C=mix(C,hexc(132,240,255),.70*st(rd,.42,.95)); C=mix(C,hexc(0,96,190),.55*st(-rd,.45,1.)); ln=np.abs(np.sin(t*.105+1.9*ST.noise(V,46.,7)+.5*ST.noise(V,14.,8))); C=mix(C,hexc(172,248,255),.62*(1-st(ln,.02,.13))); D['Wave']=dict(V=W,N=M,T=T,C=C,mat='water')
+    # foam: thick at the crest, ends in round fingers
+    fr=lambda s_,k:ST.noise(V,s_,k,1); e=.8*fr(26.,3)+.45*fr(12.,6); a1=(V[:,0]-(26+.30*(row-150)))/22; a1=np.minimum(a1,(300-row)/20)+0; a1=np.minimum(a1,(N[:,2]+.75)/.5); a2=np.minimum((N[:,2]-.42)/.34,(232-row)/22); a2=np.minimum(a2,(40-V[:,1])/22); a2=np.minimum(a2,(134-np.abs(V[:,0]))/10); f=np.maximum(a1,a2)+1.15*e-.25; m=np.clip(f/.8,0,1); lump=ST.noise(V,9.,5,2); th=-1.2+m**.5*(8.5+2.6*lump); W=V+N*th[:,None]; W=W+0*N; k=(m>.004)[T].any(1); T2=T[k]; ui,i=np.unique(T2,return_inverse=True); W,T2=W[ui],i.reshape(-1,3); n_=len(W); from scipy.sparse import coo_matrix; E=np.r_[T2[:,[0,1]],T2[:,[1,2]],T2[:,[2,0]]]; A=coo_matrix((np.ones(len(E)),(E[:,0],E[:,1])),(n_,n_)).tocsr(); A=A+A.T; dg=np.asarray(A.sum(1)).ravel()
+    for _ in range(3): W=.5*W+.5*(A@W)/dg[:,None]
+    N2=F.normals(W,T2); C=mix(hexc(150,214,250),hexc(252,254,255),np.clip(.50+.5*m[ui]+.18*lump[ui]+.15*N2[:,2],0,1)); C=mix(C,hexc(96,200,246),.6*(1-st(m[ui],.0,.35))); D['Foam']=dict(V=W,N=N2,T=T2,C=C,mat='foam')
+    col=lambda V,N,n:mix(hexc(0,150,228),hexc(150,240,255),np.clip(.45+.6*N[:,2]+.2*n,0,1))
+    for i,(x,y,p,l,a) in enumerate(((-150,-30,190,7,.6),(-160,-20,250,4.5,2.),(-146,-26,316,9.5,2.6),(148,-10,190,6,.4),(156,0,262,5,1.2),(140,-14,330,7.5,2.2),(-168,-10,400,5,.3),(158,-20,430,5.5,1.),(-100,-20,136,4.5,1.8),(110,0,134,5,2.9),(-176,-30,480,4,.5),(172,-10,520,4.6,2.))): t=np.linspace(-1,1,6); P=[(x+l*1.5*b_*np.cos(a)+l*.7*b_*b_*np.sin(a),y,p+l*1.5*b_*np.sin(a)-l*.7*b_*b_*np.cos(a),l*(.92-.50*(b_+1)/2)) for b_ in t]; D[f'Chip_{i+1}']=blobs(P,l*.8,col,'water',.55,.0)
+    r=np.random.default_rng(4)
     for nm,s in(('R',-1),('L',1)):
-        for i,(p,y0,l,w,up) in enumerate(((290,4,50,15,-20),(318,2,40,12,-14),(343,8,30,9,-9))): lk(f'Side_{i+1}_{nm}',[(54*s,y0-10,p-12),(66*s,y0+6,p),((67+l*.3)*s,y0+24,p+6),((67+l*.62)*s,y0+38,p+2),((67+l*.82)*s,y0+46,p+up)],w,20+i+4*(s>0),strands=2,out=(s,-.5,.2),th=.45)
-    fo=lambda V,N,n:mix(mix(hexc(176,222,250),hexc(250,253,255),np.clip(.62+.5*N[:,2]+.3*n,0,1)),hexc(120,206,248),.5*st(-N[:,2],.2,.9)); D['Foam_Big']=blobs([(20,-30,176,19),(46,-24,170,23),(74,-10,182,25),(96,0,206,24),(110,6,234,19),(62,-42,200,19),(86,-30,226,17),(47,-56,226,11),(103,-12,262,12),(34,14,166,22),(66,28,180,26),(94,36,216,22),(58,58,196,22),(88,58,236,16),(24,48,174,18),(4,0,166,15),(72,-48,238,10),(112,0,274,8),(76,72,262,10),(36,72,212,12),(16,72,196,13),(100,50,246,12)],15.,fo,'foam',1.1,1.6,9.); fc=np.array([(6,-50,172,12),(-20,-56,166,11),(-46,-55,164,12.5),(-72,-47,169,12),(-98,-37,182,12.5),(-119,-30,201,11),(-133,-26,224,8.5),(-138,-24,240,5)],'f8'); t_=np.linspace(0,1,30); fc=np.stack([np.interp(t_,np.linspace(0,1,8),fc[:,i]) for i in range(4)],1); fc[:,3]*=1+.24*np.sin(np.arange(30)*1.9); fc[:,2]+=2.5*np.sin(np.arange(30)*2.7); D['Foam_Curl']=blobs([tuple(q) for q in fc]+[(-52,-60,182,8),(-88,-50,194,8),(-20,-62,182,7)],9.,fo,'foam',.9,1.,7.)
-    for i,(x,y,p,q) in enumerate(((-128,-30,176,5),(-142,-20,200,3.4),(122,-10,186,5.5),(134,6,206,3.6),(20,-20,138,4.6),(-14,-24,142,3.2),(-148,-20,262,3.4))): D[f'Drop_{i+1}']=blobs([(x,y,p,q)],1.,lambda V,N,n:mix(WATER[1],WATER[3],np.clip(.5+.6*N[:,2],0,1)),'water',.6,.0)
+        for part in('Arm','Leg'):
+            for m in range(5): p,nn=limb_at(part,r.uniform(.4,.86),r.uniform(-1.6,1.9),s,-1.6); R_=r.uniform(2.2,4.4); D[f'{part}_Bubble_{m+1}_{nm}']=blobs([(p[0],p[1],G-p[2],R_)],1.,lambda V,N,n:mix(hexc(40,196,250),hexc(214,250,255),st(N[:,2]-.4*N[:,1],.1,1.)),'water',.45,0.)
     return D
 # ---------- thunder: a storm cloud and two bolts
 PUFF=[(0,6,206,44),(0,58,226,45),(0,74,284,47),(0,54,344,33)]; PUFF2=[(43,-2,220,37),(76,4,250,36),(94,10,288,33),(86,14,326,30),(62,12,352,25),(44,52,244,40),(76,42,268,35),(48,64,298,41),(82,44,316,31),(38,56,336,34),(26,-26,226,28),(54,-26,246,24)]
@@ -128,29 +168,41 @@ def hair_sand():
         for i,u in enumerate((.36,.47,.58,.69,.80)): c=[np.interp(u,np.r_[0,np.cumsum(np.linalg.norm(np.diff(np.array(K.LEG,'f8'),axis=0),axis=1))]/np.linalg.norm(np.diff(np.array(K.LEG,'f8'),axis=0),axis=1).sum(),[q[j] for q in K.LEG]) for j in range(3)]; rr=[np.interp(u,np.linspace(0,1,len(K.LEGR)),[q[j] for q in K.LEGR]) for j in(0,1)]; V,T,q=band((c[0]*s,c[1],c[2]),rr[1]*1.,rr[0]*1.,(5 if i%2 else -4)*s,3,10.5,3.6,i+s,k=.0,nu=200,nv=40,folds=1,wob=.6); cloth(D,f'Leg_Wrap_{i+1}_{nm}',V,T,q)
     return D
 # ---------- tree: a crown of leaves with apples, vines on the limbs
-def leaf(o,d,n,L,W,sd):
-    r=np.random.default_rng(sd); o,d,n=[np.array(q,'f8') for q in(o,d,n)]; d/=np.linalg.norm(d); n-=(n@d)*d; n/=np.linalg.norm(n); s=np.cross(d,n); u=np.linspace(0,1,44)[:,None]; v=np.linspace(-1,1,25)[None]; w=W*np.sin(np.pi*np.clip(u,0,1)**.78)**.82*(1+.05*np.abs(((u*8+.15*np.abs(v))%1)*2-1)*(np.abs(v)>.75)); dr=r.uniform(.10,.24); cup=.22*W*(np.abs(v)**1.5)*np.sin(np.pi*u); V=o+d*(L*(u-.10*u*u+0*v))[...,None]+s*(w*v)[...,None]+n*(-dr*L*u**2*1.3+.12*L*np.sin(np.pi*u)-cup+.9*np.exp(-(v/.07)**2)*np.sin(np.pi*u)**.5-.55*np.exp(-(((u*7-1.4*np.abs(v))%1-.5)/.10)**2)*np.sin(np.pi*u))[...,None]; V1,T1=F.grid_mesh(V); T1=F.orient(V1,T1,lambda m:n+0*m); N1=F.normals(V1,T1); m=len(V1); u_=np.broadcast_to(u,V.shape[:2]).ravel(); v_=np.broadcast_to(v,V.shape[:2]).ravel(); vein=np.maximum(np.exp(-(v_/.055)**2),.7*np.exp(-(((u_*7-1.4*np.abs(v_))%1-.5)/.09)**2)*(np.abs(v_)<.9)); to=r.uniform(-.15,.2); C=mix(hexc(48,146,28),hexc(138,222,52),np.clip(.22+.62*u_+to,0,1)); C=mix(C,hexc(186,242,98),.6*vein); C=mix(C,hexc(150,222,64),.4*st(np.abs(v_),.86,1.)); return dict(V=np.r_[V1,V1-N1*.9],N=np.r_[N1,-N1],T=np.r_[T1,T1[:,::-1]+m],C=np.r_[C,C*.6],mat='leaf')
+def leaf(o,d,n,L,W,sd,tone=0.):
+    """a broad puffy leaf with a soft point, a midrib and side veins"""
+    r=np.random.default_rng(sd); o,d,n=[np.array(q,'f8') for q in(o,d,n)]; d/=np.linalg.norm(d); n-=(n@d)*d; n/=np.linalg.norm(n); s=np.cross(d,n); u=np.linspace(0,1,38)[:,None]; v=np.linspace(-1,1,23)[None]; w=W*(np.sin(np.pi*u**.72)**.62)*(1-.18*u**5); se=np.abs(((u*5.+.1)%1)*2-1); w=w*(1+.055*(se-.5)*(np.abs(v)>.7)*np.sin(np.pi*u)); dr=r.uniform(.10,.30); puff_=.34*W*(1-np.abs(v)**2.2)*np.sin(np.pi*u)**.7; V=o+d*(L*u+0*v)[...,None]+s*(w*v)[...,None]+n*(puff_-dr*L*u**2-1.3*np.exp(-(v/.085)**2)*np.sin(np.pi*u)**.4-.6*np.exp(-(((u*5-1.1*np.abs(v))%1-.5)/.11)**2)*np.sin(np.pi*u))[...,None]; V1,T1=F.grid_mesh(V); T1=F.orient(V1,T1,lambda m:n+0*m); N1=F.normals(V1,T1); m=len(V1); u_=np.broadcast_to(u,V.shape[:2]).ravel(); v_=np.broadcast_to(v,V.shape[:2]).ravel(); C=mix(hexc(30,116,34),hexc(126,212,58),np.clip(.12+.78*u_+tone+r.uniform(-.10,.12),0,1)); C=mix(C,hexc(186,242,110),.42*np.exp(-(v_/.07)**2)*(1-u_*.4)+.55*st(np.abs(v_),.84,1.)*st(u_,.2,.6)+.5*st(u_,.86,1.)); return dict(V=np.r_[V1,V1-N1*1.],N=np.r_[N1,-N1],T=np.r_[T1,T1[:,::-1]+m],C=np.r_[C,C*.55],mat='leaf')
+def sprout(D,nm,p,d,n,L): D[nm]=leaf(p,d,n,L,L*.42,int(abs(p[0])*7)%97,.15)
 def hair_tree():
+    """a wide crown built from puffy clumps, each a rosette of broad leaves; apples sit between them"""
     import body_kit as K
-    D={}; ce=np.array([0,12.,G-252]); ra=np.array([112.,98.,108.]); t=np.linspace(0,np.pi,90); f=np.linspace(0,2*np.pi,161); q=np.stack([np.sin(t)[:,None]*np.cos(f),np.sin(t)[:,None]*np.sin(f),np.cos(t)[:,None]+0*f],-1); V,T=F.grid_mesh(ce+q*ra*.80); op=lambda V:(V[:,1]<-8)&(np.abs(V[:,0])<66)&(G-V[:,2]>250); T=T[~op(V)[T].any(1)]; ui,i=np.unique(T,return_inverse=True); V,T=V[ui],i.reshape(-1,3); T=F.orient(V,T,lambda m:m-ce); add(D,'Crown_Core',V,T,np.tile(hexc(22,78,20),(len(V),1)),'leaf'); r=np.random.default_rng(5); n=300; k=0
-    for i in range(n):
-        z=1-2*(i+.5)/n; a=i*2.39996; s=np.sqrt(1-z*z); m=np.array([s*np.cos(a),s*np.sin(a),z]); p=ce+m*ra*(.80 if i%2 else .90); row=G-p[2]
-        if row>352: continue
-        dn=np.array([m[0]*.55,m[1]*.55-.06,-1.]) if z<.93 else np.array([np.cos(a),np.sin(a),-.1]); d=dn-(dn@m)*m; d/=np.linalg.norm(d)+1e-9; d=d+m*r.uniform(.42,.85)+np.cross(m,d)*r.uniform(-.35,.35); L=r.uniform(50,66)*(1. if i%2 else .92); W=L*r.uniform(.30,.36); e=p+d/np.linalg.norm(d)*L
-        if p[1]<10 and abs(e[0])<66 and G-e[2]>280: continue
-        if p[1]<0 and abs(p[0])<62 and row>262: continue
-        k+=1; D[f'Leaf_{k}']=leaf(p-m*4,d,m+.15*r.normal(size=3),L,W,i)
-    ap=lambda x,y,row:np.array([x,y,G-row],'f8')
-    for i,(x,y,p) in enumerate(((-88,-52,232),(74,-62,198),(-116,-8,300),(112,-14,292),(86,70,226),(-72,78,206),(-80,78,306),(30,108,262))):
-        c=ap(x,y,p); m=(c-ce)/ra; c=ce+m/np.linalg.norm(m)*ra*1.08; R=18.; t=np.linspace(0,np.pi,70); f=np.linspace(0,2*np.pi,121); th=t[:,None]; rad=R*(1+.05*np.cos(5*f)*np.sin(th/2+.9)**6*0+.0*f)*(1-.30*np.exp(-(th/.42)**2)-.14*np.exp(-((np.pi-th)/.40)**2)); V,T=F.grid_mesh(np.stack([c[0]+rad*np.sin(th)*np.cos(f)*1.05,c[1]+rad*np.sin(th)*np.sin(f)*1.05,c[2]+rad*np.cos(th)],-1)); T=F.orient(V,T,lambda q:q-c); g=ST.noise(V*[1,1,.2],4.,i,2); C=mix(hexc(206,22,24),hexc(238,56,40),np.clip(.5+.5*g,0,1)); C=mix(C,hexc(250,170,70),.6*st((V[:,2]-c[2])/R,.62,.86)); add(D,f'Apple_{i+1}',V,T,C,'apple'); V,T,_,_,_=tube([c+[0,0,R*.55],c+[.6,0,R*.95],c+[3.,-.5,R*1.38]],[(1.7,1.7),(1.5,1.5),(2.1,2.1)],nu=30,nv=20); add(D,f'Apple_Stem_{i+1}',V,T,np.tile(hexc(92,58,26),(len(V),1)),'wood')
+    D={}; r=np.random.default_rng(8); ce=np.array([0,12.,G-240]); k=0; CL=[(0,-40,170,46),(-46,-46,186,45),(46,-46,186,45),(-86,-26,214,47),(86,-26,214,47),(-104,-14,262,45),(104,-14,262,45),(-94,-4,310,41),(94,-4,310,41),(-24,-62,214,34),(26,-62,214,34),(-60,-50,232,33),(62,-50,232,33),(-34,8,152,46),(36,8,152,46),(-78,20,176,46),(78,20,176,46),(-104,36,226,47),(104,36,226,47),(-100,40,284,46),(100,40,284,46),(0,52,154,48),(-52,66,178,48),(54,66,178,48),(-60,86,232,49),(60,86,232,49),(0,96,204,49),(0,102,262,50),(-54,82,292,46),(54,82,292,46),(0,86,316,44),(-76,50,330,38),(76,50,330,38),(-34,66,346,34),(34,66,346,34)]
+    for ci,(x,y,p,R) in enumerate(CL):
+        c=np.array([x,y,G-p],'f8'); o=(c-ce)/[1,1,1.05]; o/=np.linalg.norm(o); o=o+[0,-.12,.18]; o/=np.linalg.norm(o); a=np.cross(o,[.13,.2,1.]); a/=np.linalg.norm(a); b=np.cross(o,a); V,T=F.grid_mesh(c+np.stack([(np.sin(t)*np.cos(f)*a[i]+np.sin(t)*np.sin(f)*b[i]+np.cos(t)*o[i])*R*.60 for i in range(3)],-1)) if False else (None,None)
+        t=np.linspace(0,np.pi,26)[:,None]; f=np.linspace(0,2*np.pi,49)[None]; V,T=F.grid_mesh(c-o*R*.18+(R*.66)*(np.sin(t)*np.cos(f))[...,None]*a+(R*.66)*(np.sin(t)*np.sin(f))[...,None]*b+(R*.66)*(np.cos(t)+0*f)[...,None]*o); add(D,f'Clump_{ci+1}',V,F.orient(V,T,lambda m:m-c),np.tile(hexc(24,92,28),(len(V),1)),'leaf')
+        for ring,(ph,m,ln) in enumerate(((.10,4,.80),(.52,7,.86),(.98,10,.92),(1.42,12,.92))):
+            for q in range(m):
+                an=(q+.5*(ring%2)+r.uniform(-.18,.18))*2*np.pi/m; ph_=ph+r.uniform(-.08,.08); mm=o*np.cos(ph_)+(a*np.cos(an)+b*np.sin(an))*np.sin(ph_); d=-o*np.sin(ph_)+(a*np.cos(an)+b*np.sin(an))*np.cos(ph_); L=R*ln*r.uniform(.9,1.12); base=c+mm*R*(.62+.02*ring); d=d+mm*(r.uniform(.05,.30)+.24*(ring>1)); d/=np.linalg.norm(d); e=base+d*L; er=G-e[2]; br=G-base[2]; lim=258+.32*max(0,abs(e[0])-20)
+                if (e[1]<6 and abs(e[0])<67 and er>lim) or (base[1]<0 and abs(base[0])<60 and br>250): continue
+                if er>372: continue
+                k+=1; D[f'Leaf_{k}']=leaf(base-d*L*.12,d,mm,L,L*r.uniform(.40,.50),ci*50+q+ring*13,.10*(1-ring/3)+.10*o[2])
+    for i,(x,y,p) in enumerate(((-92,-72,226),(74,-82,200),(-124,-46,296),(122,-46,288),(-10,-6,122),(112,84,222),(-104,92,204),(-96,104,300),(36,142,250),(104,92,312))):
+        c=np.array([x,y,G-p],'f8'); R=19.; t=np.linspace(0,np.pi,80)[:,None]; f=np.linspace(0,2*np.pi,141); rad=R*(1-.34*np.exp(-(t/.40)**2)-.18*np.exp(-((np.pi-t)/.38)**2)+.035*np.cos(5*f)*st(t[:,0],1.9,2.9)[:,None]); V,T=F.grid_mesh(np.stack([c[0]+rad*np.sin(t)*np.cos(f)*1.06,c[1]+rad*np.sin(t)*np.sin(f)*1.06,c[2]+rad*np.cos(t)],-1)); T=F.orient(V,T,lambda q:q-c); g=ST.noise(V*[1,1,.18],4.,i,2); C=mix(hexc(200,20,22),hexc(240,62,44),np.clip(.5+.55*g+.2*(V[:,2]-c[2])/R,0,1)); C=mix(C,hexc(248,186,84),.55*st((V[:,2]-c[2])/R,.60,.84)); add(D,f'Apple_{i+1}',V,T,C,'apple'); V,T,_,_,_=tube([c+[0,0,R*.5],c+[.6,0,R*.95],c+[3.4,-.5,R*1.42]],[(1.8,1.8),(1.5,1.5),(2.3,2.3)],nu=30,nv=20); add(D,f'Apple_Stem_{i+1}',V,T,np.tile(hexc(96,60,26),(len(V),1)),'wood'); sprout(D,f'Apple_Leaf_{i+1}',c+[1.5,0,R*1.0],(1,-.2,.45),(-.3,-.5,1),17.)
     for nm,s in(('R',-1),('L',1)):
-        for part,L_,R_,u0,u1,w,ph in(('Arm',K.ARM,K.ARMR,.42,.86,2.1,.4),('Arm2',K.ARM,K.ARMR,.80,.44,2.2,2.6),('Leg',K.LEG,K.LEGR,.34,.62,1.6,.8),('Leg2',K.LEG,K.LEGR,.66,.42,1.4,3.),('Leg3',K.LEG,K.LEGR,.70,.86,1.5,0.)): x=np.linspace(0,1,40); V,T,_,_,_=tube([limbpt(L_,R_,u0+(u1-u0)*q,ph+w*2*np.pi*q,s,1.6) for q in x],[(3.3*e,3.3*e) for e in np.minimum(1,np.sin(np.pi*np.clip(x,.03,.97))*3.)**.6],nu=240,nv=28); n_=ST.noise(V,6.,2,2); add(D,f'Vine_{part}_{nm}',V,T,mix(hexc(70,142,24),hexc(140,204,48),np.clip(.5+.7*n_,0,1)),'leaf')
-        V,T,u,a,_=tube([(s*60,6,G-318),(s*72,14,G-312),(s*84,24,G-300),(s*92,32,G-288)],[(13,5),(12,4.5),(7,3),(.6,.5)],nu=60,nv=50,ref=(0,-.6,.8)); V,N,C=ST.bark(V,F.normals(V,T),T,'hand'); D['Ear_'+nm]=dict(V=V,N=N,T=T,C=C,mat='wood')
+        for part,L_,R_,u0,u1,w,ph,th in(('Arm',K.ARM,K.ARMR,.46,.80,1.25,.2,4.6),('Arm2',K.ARM,K.ARMR,.84,.54,1.0,3.4,4.),('Leg',K.LEG,K.LEGR,.36,.60,1.2,.5,5.2),('Leg2',K.LEG,K.LEGR,.78,.58,1.05,3.,4.6)):
+            x=np.linspace(0,1,40); en=np.minimum(1,np.sin(np.pi*np.clip(x,.02,.98))*4.)**.6; V,T,_,_,_=tube([limbpt(L_,R_,u0+(u1-u0)*q+.012*np.sin(q*17),ph+w*2*np.pi*q,s,2.2) for q in x],[(th*e,th*e) for e in en],nu=240,nv=30); n_=ST.noise(V,7.,2,2); add(D,f'Vine_{part}_{nm}',V,T,mix(hexc(70,120,26),hexc(146,190,56),np.clip(.5+.6*n_+.25*F.normals(V,T)[:,2],0,1)),'leaf')
+            for m,q in enumerate((.12,.55,.93)): p=limbpt(L_,R_,u0+(u1-u0)*q,ph+w*2*np.pi*q,s,4.); p2=limbpt(L_,R_,u0+(u1-u0)*q,ph+w*2*np.pi*q,s,14.); nn=(p2-p)/10; sprout(D,f'Vine_{part}_Leaf_{m+1}_{nm}',p,nn*.8+np.array([0,0,.8 if m%2 else .5]),nn*.4+np.array([0,-.8,.3]),17+4*(m==1))
+        V,T,u,a,_=tube([(s*58,4,G-326),(s*72,12,G-318),(s*88,22,G-304),(s*102,30,G-288)],[(15,6),(14,5.5),(8.5,3.6),(.6,.5)],nu=80,nv=60,ref=(0,-.6,.8)); V,N,C=ST.bark(V,F.normals(V,T),T,'head'); D['Ear_'+nm]=dict(V=V,N=N,T=T,C=C,mat='wood')
+    for i,(x,y,p,a) in enumerate(((-172,-20,236,.4),(168,-10,206,2.4),(-168,-30,420,1.),(166,-20,404,2.8),(-160,-10,540,.2),(160,-30,560,2.))): D[f'Chip_{i+1}']=leaf((x,y,G-p),(np.cos(a),-.2,np.sin(a)),(-.4*np.sin(a),-1,.4),26,9.5,i,.2)
     return D
-def hair(k): return globals()['hair_'+k]()
+def headfit(D):
+    """the head as big as in the pictures and close to the collar"""
+    for n,e in D.items():
+        if not n.startswith(('Arm','Leg','Vine','Chip')): e['V']=(e['V']-[0,8,G-372])*1.13+[0,8,G-379]
+    return D
+def hair(k): return headfit(globals()['hair_'+k]())
 if __name__=='__main__':
     import time
     for k in sys.argv[2:]:
         t=time.time(); D=hair(k)
-        if k=='shadow': E=face_shadow(); E.pop('_skin'); pickle.dump(E,open(f'{sys.argv[1]}/shadow_face.pkl','wb'))
+        if k=='shadow': E=headfit({a:b for a,b in face_shadow().items() if a!='_skin'}); pickle.dump(E,open(f'{sys.argv[1]}/shadow_face.pkl','wb'))
         pickle.dump(D,open(f'{sys.argv[1]}/{k}_hair.pkl','wb')); print(k,round(time.time()-t),'s',len(D),sum(len(e['T']) for e in D.values()))

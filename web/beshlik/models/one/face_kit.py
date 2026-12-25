@@ -57,4 +57,4 @@ def build(k):
     s=dict(SPEC[k]); return face(k,ST.STYLE[k],ST.MAT[k],**s)
 if __name__=='__main__':
     import sys,pickle,time
-    for k in sys.argv[2:]: t=time.time(); D=build(k); D.pop('_skin'); pickle.dump(D,open(f'{sys.argv[1]}/{k}_face.pkl','wb')); print(k,round(time.time()-t),'s',len(D))
+    for k in sys.argv[2:]: t=time.time(); D=build(k); D.pop('_skin'); import hair_kit; hair_kit.headfit(D); pickle.dump(D,open(f'{sys.argv[1]}/{k}_face.pkl','wb')); print(k,round(time.time()-t),'s',len(D))
