@@ -10,7 +10,7 @@ def cut(f,out,red=False,h=900):
 P={'stand':'Stand00'}
 if '--img' in sys.argv:
     for k in 'ice stone fire lightning water wind sand shadow tree iron'.split(): cut(U+f'{k}_Stand00.png',k+'_stand',h=1000)
-    for k in('lightning','shadow','tree'): cut(U+f'{k}_Stand00.png',k+'_red_stand',True,h=800)
+    for k in('lightning','shadow','tree','stone'): cut(U+f'{k}_Stand00.png',k+'_red_stand',True,h=800)
     cut(U+'ice_Celebrate13.png','ice_joy'); cut(U+'sand_Celebrate13.png','sand_joy'); cut(U+'fire_Run04.png','fire_run')
     for f in glob.glob(U+'bg_*.jpg'): a=Image.open(f).convert('RGB'); a=a.filter(ImageFilter.GaussianBlur(9)) if 'bg_home' in f else a; a.thumbnail((900,1704),3); a.save(D+'img/'+os.path.basename(f)[:-4]+'.webp',quality=84,method=5)
     A=dict(ice='01_muz',fire='02_olov',stone='03_tosh',lightning='04_chaqmoq',water='05_suv',wind='06_shamol',sand='07_qum',shadow='08_soya',tree='09_daraxt',iron='10_temir')
