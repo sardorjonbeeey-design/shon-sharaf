@@ -1,0 +1,5 @@
+html,body{margin:0;height:100%;background:#061B66;color:#fff;font:600 15px/1.4 R,"Rubik",system-ui,sans-serif}
+#m{min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:40px;box-sizing:border-box}
+#f{position:relative;overflow:hidden;flex:none}#v{width:393px;height:852px;transform-origin:0 0}#v .s{page-break-after:auto}
+#a{display:none;width:300px}#a h1{font:italic 900 26px/1.1 R,sans-serif;margin:0 0 14px}#a div{display:grid;grid-template-columns:1fr 1fr;gap:6px}#a button{font:700 13px/1.2 R,sans-serif;color:#CFE0FF;background:#0C36B4;border:0;border-radius:10px;padding:9px 10px;text-align:left;cursor:pointer}#a button.on{background:#FFD21E;color:#061B66}#a button:focus-visible{outline:3px solid #fff}
+@media(min-width:820px){#a{display:block}#f{border-radius:36px}#m{padding:24px}}

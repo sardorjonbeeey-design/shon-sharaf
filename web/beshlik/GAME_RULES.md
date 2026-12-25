@@ -10,3 +10,9 @@
 - All ten repaired heroes have one shared skeleton layout (30 bones: root, hips, spine, chest, neck, head, shoulder, upper arm, forearm, hand, 4 fingers, thumb, thigh, shin, foot). `models/fix/skeleton.py`, called by `fix.py`.
 - Moves live in ONE place, `models/fix/moves.py`: Stand, Run, Shot, Ready, Dive_L, Dive_R, Celebrate. Every hero has his own tempo and bounce (`STYLE`). Blender (`pose_sheet.py`) and the web match (`arena/hero_web.py` -> `web_viewer.js`) both use it.
 - Not done yet: face movement on the repaired models, open hands for keepers, Pass, Tackle, powers.
+
+## Game screens (UI/UX, 2026-12-25)
+- Source `web/beshlik/ui/`: `screens.js` (26 screens, EN + RU in one place), `ui.css` (look), `app.js` (clickable prototype), `build.py`, `pdf.js` (Canva pages), `shots.js` (pictures + text-fit check), `sheet.py`. Built `app.html` is not in git.
+- Look: royal blue, yellow main button, white second button, red rivals, Rubik Black Italic. Portrait phone 393 × 852.
+- Match: stick left; Shoot, Pass, Run and the power ring right. In defence Shoot becomes Tackle and Pass becomes Switch.
+- "ELEMENT 3v3", player names, prices, levels and hero numbers are placeholders until the user decides.

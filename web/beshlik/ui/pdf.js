@@ -1,0 +1,2 @@
+// pdf.js <board.html> <out.pdf> <lang> : every screen as one page, text stays text
+const{chromium}=require('playwright');(async()=>{const[,,f,o,l]=process.argv;const b=await chromium.launch();const p=await b.newPage();await p.goto(`file://${f}?pdf=1&l=${l}`);await p.waitForTimeout(1200);await p.evaluate(()=>document.fonts.ready);await p.pdf({path:o,width:'393px',height:'852px',printBackground:true,margin:{top:0,right:0,bottom:0,left:0}});await b.close()})()

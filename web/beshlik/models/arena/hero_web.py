@@ -13,6 +13,8 @@ for q in P: # lighten first
     t=len(q.data.polygons)
     fine=q.name.split('_')[0] in('Number','Eye','Brow','Mouth','Teeth','Shirt','Pupil','Iris'); print(q.name,t) if fine else 0
     if t>600: d=q.modifiers.new('d','DECIMATE'); d.ratio=min(1,max(TR/n,300/t)*(4 if fine else .8))
+for q in P: # which points belong to the kit, so a rival team can wear another colour
+    a=q.data.attributes.new('Kit','FLOAT','POINT'); a.data.foreach_set('value',np.full(len(q.data.vertices),float(q.name.split('_')[0] in('Shirt','Shorts','Stripe','Sleeve','Cuff','Collar')),'f4'))
 bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
 for q in P:
     if q.modifiers: me=bpy.data.meshes.new_from_object(q.evaluated_get(dg)); q.modifiers.clear(); q.data=me
@@ -28,4 +30,4 @@ for i,vt in enumerate(me.vertices):
 I=np.argsort(-w,1)[:,:4]; W=np.take_along_axis(w,I,1); print('no weight',int((W.sum(1)<.01).sum())); W/=W.sum(1,keepdims=True)+1e-9
 X=MV.sample(k,J,MV.outline(names,J,par,V/size,I,W),names,par); ex={}
 for n,m in X.items(): ex['q_'+n]=np.round(m['q']*32767).astype('i2'); ex['p_'+n]=(m['p']*size).astype('f4'); print(n,len(m['q']),{a:b for a,b in m.items() if a not in('q','p')})
-np.savez(f'{S}/hb/{k}_web.npz',V=V,F=F,C=C,I=I.astype('u1'),W=np.round(W*255).astype('u1'),J=np.array([J[n] for n in names])*size,meta=json.dumps(dict(names=names,par=[names.index(par[n]) if par[n] else -1 for n in names],moves={n:{a:(b if not isinstance(b,list) else [round(v*size,4) for v in b]) if a!='speed' else b*size for a,b in m.items() if a not in('q','p')} for n,m in X.items()})),**ex)
+kt=np.zeros(len(V),'f4'); me.attributes['Kit'].data.foreach_get('value',kt); print('kit',kt.mean()); np.savez(f'{S}/hb/{k}_web.npz',K=np.round(kt*255).astype('u1'),V=V,F=F,C=C,I=I.astype('u1'),W=np.round(W*255).astype('u1'),J=np.array([J[n] for n in names])*size,meta=json.dumps(dict(names=names,par=[names.index(par[n]) if par[n] else -1 for n in names],moves={n:{a:(b if not isinstance(b,list) else [round(v*size,4) for v in b]) if a!='speed' else b*size for a,b in m.items() if a not in('q','p')} for n,m in X.items()})),**ex)
