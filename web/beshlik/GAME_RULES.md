@@ -30,5 +30,14 @@
 - After playing the joystick match on a phone: "not playable as good", "not even looks like game", "I want something wauw", real app planned for Play Market.
 - Proposal: vertical, one thumb, no joystick. Time slows when you get the ball, you draw a line to pass or shoot, pick 1 of 3 power cards. Powers change the pitch and mix (Ice + Fire = Meltdown). First to 2 goals, 60-90 s.
 - Pictures `art/wow/`: 1 choose a power, 2 powers mix, 3 goal cinematic. Order: look -> rough test with 10 followers -> paid 3D artist for Ice only -> Unity app -> 12 testers for 14 days (Google rule) -> launch.
-- Hair of single pieces (`models/arena/hair_parts.py`) is an unfinished draft, paused.
 - "What football chess" (user): no turns, no planning pauses. "Think out of box, we have heroes, what is the main thing" -> idea in `art/wow/4_throw_heroes.jpg` (not approved yet): both sides throw heroes with a slingshot at one GIANT ball, non-stop, 90 s; each hero leaves his power where he lands; two heroes on one spot fuse into a giant for 5 s.
+- **DECIDED (user, 2026-12-25): the heroes play REAL FOOTBALL**, non-stop, running, passing, shooting, professional look, powerful element moves. Slingshot / giant ball and turn-based "football chess" are rejected.
+
+# Match, second version (2026-12-25): real football, one thumb
+- Vertical, no joystick, no buttons on the pitch. Drag = run, quick swipe = shot (at the goal), pass (at a team-mate) or tackle, curved swipe bends the ball, tap = other hero when defending. Swipes made just before the ball arrives are kept (0.55 s). A swipe can end a run, or a second finger can do it.
+- Two hero cards in the bottom corners: Ice Glass Pitch at any time, Fire Comet Shot = our next shot burns. 90 s, energy 1.8 x faster in the last 20 s.
+- Rivals have powers: Thunder jumps forward past a tackle; Shadow sinks and steals from below after 0.95 s ("PASS IT!"). Stone and Tree have none yet.
+- One rival presses, the others keep 3.6 m away. You change hero only on a pass, when the ball is lost, or by a tap.
+- Slow motion (`slo`) on our shots, saves and powers. Night light and the coloured glow of each hero are set in `match/game.js`; the edge light is in `arena/stage.js`.
+- Hair = single named pieces, `arena/hair_parts.py`: Ice 54 crystals, Fire 66 flames, Tree 99 leaves, Thunder 48 puffs, Shadow 53 wisps + hood (each also has a hidden cap). Replaces `hair_round.py`.
+

@@ -20,7 +20,7 @@ def crystal(p,ax,sd,L,W,g,tone):
     """cut crystal: five long sides, three cuts, every face with its own blue and a bright edge"""
     th=W*.34; up=np.cross(ax,sd); up=up if up@ax<.99 else up; sec=A([[-.5,0],[-.17,1.],[.20,.92],[.5,0],[0,-.55]]); st=[(-.10,.50),(.40,1.),(.70,.74),(1.,.0)]; R=[[p+ax*L*s+sd*(x*W*k+W*.04*g.normal())+up*(y*th*k) for x,y in sec] for s,k in st]; V=[];F=[];C=[]
     def face(P,c,e):
-        P=A(P); m=P.mean(0); q=m+(P-m)*.86; n=len(V); k=len(P); V.extend(P); V.extend(q); C.extend([e]*k); C.extend(c if len(c)==k else [c]*k)
+        P=A(P); m=P.mean(0); q=m+(P-m)*.90; n=len(V); k=len(P); V.extend(P); V.extend(q); C.extend([e]*k); C.extend(c if len(c)==k else [c]*k)
         for i in range(k): j=(i+1)%k; F.extend([(n+i,n+j,n+k+j),(n+i,n+k+j,n+k+i)])
         for i in range(1,k-1): F.append((n+k,n+k+i,n+k+i+1))
     deep,mid,lite,edge=A([.012,.13,.62]),A([.035,.30,.92]),A([.20,.58,1.]),A([.62,.90,1.])
@@ -74,11 +74,11 @@ def ice():
        (0,72,1.02,.50,.52),(60,66,1.06,.46,.52),(98,48,1.06,.46,.52),(110,26,1.0,.44,.52),(116,3,.86,.39,.50),(120,-20,.66,.32,.48),(124,-40,.46,.25,.42),
        (180,66,1.04,.52,.40),(132,58,1.04,.46,.44),(140,32,1.05,.46,.42),(146,8,.90,.42,.40),(150,-15,.70,.35,.38),(152,-37,.48,.27,.34),(180,34,1.22,.60,.24),(180,-6,.92,.50,.26),(166,-30,.58,.34,.30),(180,-48,.40,.26,.26)]
     for i,((az,el,L,W,lift),m) in enumerate(pairs(P)):
-        az+=g.normal()*2.2*(az not in(0,180)); el+=g.normal()*2; p,n=K.at(az,el); t,_=flow(p,n,4.35,.95,.30); ax=nz(t+n*(lift+.05*g.normal())); sd=nz(np.cross(n,ax)); O.append((f'Crystal_{i+1:02d}',crystal(p-n*.05,ax,sd,L*.92,W,g,.46+.12*g.normal())))
+        az+=g.normal()*2.2*(az not in(0,180)); el+=g.normal()*2; p,n=K.at(az,el); t,_=flow(p,n,4.35,.95,.30); ax=nz(t+n*(lift+.16+.05*g.normal())); sd=nz(np.cross(n,ax)); O.append((f'Crystal_{i+1:02d}',crystal(p-n*.05,ax,sd,L*.98,W*1.08,g,.46+.12*g.normal())))
     return O
 def flames(kind):
     fire=kind=='fire'; g=np.random.default_rng(3 if fire else 9); O=[]
-    if fire: K=Skull((0,.26,4.90),(.72,.80,.88)); c0=lambda V:mixv([.62,.045,.004],[.95,.17,.010],ss(4.1,5.7,V[:,2])); O.append(('Cap',cap(K,c0)))
+    if fire: K=Skull((0,.24,4.88),(.80,.80,.86)); c0=lambda V:mixv([.62,.045,.004],[.95,.17,.010],ss(4.1,5.7,V[:,2])); O.append(('Cap',cap(K,c0)))
     else: K=Skull((0,.26,4.74),(.80,.84,.92)); c0=lambda V:mixv([.012,.004,.075],[.05,.016,.26],ss(4.0,5.7,V[:,2])); O.append(('Cap',cap(K,c0)))
     # root middle, tip middle, root rim, tip rim
     A1=[A(q) for q in(((.80,.060,.004),(1.,.30,.015),(1.,.36,.018),(1.,.70,.10)) if fire else ((.040,.012,.23),(.16,.048,.62),(.17,.055,.66),(.42,.22,1.)))]; A2=[A(q) for q in(((1.,.24,.010),(1.,.62,.07),(1.,.55,.05),(1.,.80,.22)) if fire else ((.13,.042,.55),(.32,.14,.92),(.28,.11,.85),(.55,.34,1.)))]
@@ -89,11 +89,11 @@ def flames(kind):
        (180,46,1.08,.48,.22),(158,54,.96,.42,.30),(160,16,.98,.42,.22),(180,10,.98,.46,.18),(166,-12,.76,.36,.20),(180,-24,.66,.36,.18),(166,-40,.46,.27,.20)]
     if not fire: P=[(a,e,L*1.10,W*1.22,h) for a,e,L,W,h in P if not(e in(30,10,2,54,-40) and a>0)]
     for i,((az,el,L,W,lift),m) in enumerate(pairs(P)):
-        az+=g.normal()*4*(az not in(0,180)); el+=g.normal()*3; p,n=K.at(az,el); t,_=flow(p,n,4.25,.72,.55); ax=nz(t+n*(lift+.05*g.normal())); sd=nz(np.cross(n,ax))*(-1 if m>0 else 1); lite=g.random()<(.42 if fire else .34); O.append((f"{'Flame' if fire else 'Wisp'}_{i+1:02d}",tongue(p-n*.09,ax,sd,L*g.uniform(.94,1.1),W*(.78 if lite else 1.),g,A2 if lite else A1,hook=(1 if g.random()<.7 else -1)*(.55 if fire else .95),wave=.55 if fire else .75)))
+        az+=g.normal()*4*(az not in(0,180)); el+=g.normal()*3; p,n=K.at(az,el); t,_=flow(p,n,4.25,.72,.55); ax=nz(t+n*(lift+(.34 if fire else .30)+.08*g.normal())); sd=nz(np.cross(n,ax))*(-1 if m>0 else 1); lite=g.random()<(.42 if fire else .34); O.append((f"{'Flame' if fire else 'Wisp'}_{i+1:02d}",tongue(p-n*.09,ax,sd,L*g.uniform(1.0,1.28),W*(.74 if lite else .92),g,A2 if lite else A1,hook=(1 if g.random()<.7 else -1)*(.55 if fire else .95),wave=.55 if fire else .75)))
     if not fire: # the hood: a soft rim round the dark face, pointed on top
-        Q=A([[0,5.16],[.20,5.02],[.42,4.80],[.60,4.52],[.67,4.24],[.62,4.00],[.46,3.84],[.22,3.76],[0,3.74]]); Q=np.r_[Q,(Q[1:-1]*[-1,1])[::-1]]; N=len(Q); u=np.linspace(0,N,72,endpoint=False); i=u.astype(int); f=(u-i)[:,None]; g4=lambda k:Q[(i+k)%N]; c=.5*((2*g4(0))+(-g4(-1)+g4(1))*f+(2*g4(-1)-5*g4(0)+4*g4(1)-g4(2))*f**2+(-g4(-1)+3*g4(0)-3*g4(1)+g4(2))*f**3); y=-.66+.52*(np.abs(c[:,0])/.70)**2.2+.10*ss(4.2,3.75,c[:,1]); R=np.c_[c[:,0],y,c[:,1]]; T=nz(np.roll(R,-1,0)-np.roll(R,1,0)); m=10; V=[];C=[];F=[]
+        Q=A([[0,5.16],[.20,5.02],[.42,4.80],[.60,4.52],[.67,4.24],[.62,4.00],[.46,3.84],[.22,3.76],[0,3.74]]); Q=np.r_[Q,(Q[1:-1]*[-1,1])[::-1]]; N=len(Q); u=np.linspace(0,N,72,endpoint=False); i=u.astype(int); f=(u-i)[:,None]; g4=lambda k:Q[(i+k)%N]; c=.5*((2*g4(0))+(-g4(-1)+g4(1))*f+(2*g4(-1)-5*g4(0)+4*g4(1)-g4(2))*f**2+(-g4(-1)+3*g4(0)-3*g4(1)+g4(2))*f**3); y=-.40+.40*(np.abs(c[:,0])/.70)**2.2+.10*ss(4.2,3.75,c[:,1]); R=np.c_[c[:,0],y,c[:,1]]; T=nz(np.roll(R,-1,0)-np.roll(R,1,0)); m=10; V=[];C=[];F=[]
         for a in range(len(R)):
-            o=nz(A([R[a,0],.0,R[a,2]-4.4])); o=nz(o-T[a]*(o@T[a])); b=np.cross(T[a],o); r=.155+.05*ss(4.4,5.1,R[a,2])
+            o=nz(A([R[a,0],.0,R[a,2]-4.4])); o=nz(o-T[a]*(o@T[a])); b=np.cross(T[a],o); r=.13+.04*ss(4.4,5.1,R[a,2])
             for j in range(m): w=2*pi*j/m; d=o*np.cos(w)+b*np.sin(w); V.append(R[a]+A([0,.06,0])+o*.09+d*r*A([1,1.25,1])); C.append(mixv([.05,.016,.28],[.24,.085,.80],np.clip(.5+.5*np.cos(w),0,1)))
         for a in range(len(R)):
             for j in range(m): p0,p1,p2,p3=a*m+j,a*m+(j+1)%m,((a+1)%len(R))*m+(j+1)%m,((a+1)%len(R))*m+j; F+=[(p0,p1,p2),(p0,p2,p3)]
