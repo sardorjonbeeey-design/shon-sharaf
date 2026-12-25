@@ -1,6 +1,6 @@
 """show.py <pieces.pkl[,more.pkl]> <out prefix> az,az.. --hide a,b --z 505 --scale 170 --size 600 --spp 20 : renders pieces with their own colours"""
 import bpy,sys,pickle,argparse,math,numpy as np; from mathutils import Vector
-P=argparse.ArgumentParser(); P.add_argument('pk'); P.add_argument('out'); P.add_argument('az'); P.add_argument('--hide',default=''); P.add_argument('--z',type=float,default=517); P.add_argument('--scale',type=float,default=180); P.add_argument('--size',type=int,default=600); P.add_argument('--spp',type=int,default=20); P.add_argument('--el',type=float,default=0); P.add_argument('--clay',type=int,default=0); A=P.parse_args()
+P=argparse.ArgumentParser(); P.add_argument('pk'); P.add_argument('out'); P.add_argument('az'); P.add_argument('--hide',default=''); P.add_argument('--z',type=float,default=517); P.add_argument('--scale',type=float,default=180); P.add_argument('--size',type=int,default=600); P.add_argument('--spp',type=int,default=20); P.add_argument('--el',type=float,default=0); P.add_argument('--clay',type=int,default=0); P.add_argument('--face',default='normal'); A=P.parse_args()
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; lin=lambda c:np.where(np.asarray(c)<=.04045,np.asarray(c)/12.92,((np.asarray(c)+.055)/1.055)**2.4)
 M={}
 def mat(k):
@@ -12,7 +12,7 @@ def mat(k):
     if not A.clay and em: l.new(a.outputs['Color'],i['Emission Color']); i['Emission Strength'].default_value=em
     if k in('skin','hair','brow'): i['Subsurface Weight'].default_value=.25; i['Subsurface Radius'].default_value=(.02,.05,.06); i['Subsurface Scale'].default_value=1.
     M[k]=m; return m
-hide=[q for q in A.hide.split(',') if q]
+sys.path.insert(0,__file__.rsplit('/',1)[0] if '/' in __file__ else '.'); from wind_face import HIDE; hide=[q for q in A.hide.split(',') if q]+list(HIDE[A.face])
 for f in A.pk.split(','):
     for nm,e in pickle.load(open(f,'rb')).items():
         if any(nm.startswith(q) for q in hide): continue

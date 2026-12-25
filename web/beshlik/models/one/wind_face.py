@@ -13,8 +13,11 @@ def dense(pts,n=200,closed=False):
 # drawn features, middle of the face = 0 (right eye on the left, as we look at him)
 LID_UP=[(-47.5,290),(-46,284.5),(-41,281.3),(-34,280.6),(-26,282),(-18,286.5),(-12,292.5),(-8.5,299),(-7.5,304)]
 LID_LO=[(-47.5,290),(-46.8,297),(-43,304),(-36.5,309.3),(-28,311.6),(-19,311.2),(-12,309.3),(-8.6,307),(-7.5,304)]
+BU=[(-47,262),(-38.5,257.8),(-29,257.6),(-19.5,261.8),(-10.5,270)]; BL=[(-47,262),(-38.5,263.6),(-30,264.2),(-21,267.2),(-10.5,270)]
+# what is hidden: both eyes open is his normal face, the wink is an expression
+HIDE=dict(normal=('Lid_','Lash_Closed_','Brow_Wink_L'),wink=('Lid_R','Lash_Closed_R','Brow_L','Lash_L','Lash_Side_L','Eye_White_L','Iris_L','Pupil_L','Glint_1_L','Glint_2_L'))
 def loop(up,lo,n=160): return np.r_[dense(up,n),dense(lo,n)[-2:0:-1]]
-EYE=loop(LID_UP,LID_LO); MU=[(-31,321.5),(-22,325.6),(-10,329),(3,331.4),(16,332.4),(25,331.3),(31.5,328.3)]; ML=[(-31,321.5),(-27.5,328),(-20,335),(-9,340.8),(3,343),(14,341.6),(24,336.4),(31.5,328.3)]; MOUTH=loop(MU,ML)
+EYE=loop(LID_UP,LID_LO); MU=[(-31,323.5),(-22,327.4),(-11,330.2),(0,331.2),(11,330.2),(22,327.4),(31,323.5)]; ML=[(-31,323.5),(-27,330),(-19.5,336.8),(-10,341.3),(0,342.8),(10,341.3),(19.5,336.8),(27,330),(31,323.5)]; MOUTH=loop(MU,ML)
 def sdist(poly,P):
     """signed distance to a closed outline, inside positive"""
     q=np.roll(poly,-1,0); b=np.full(len(P),1e9)
@@ -36,7 +39,9 @@ def bumps():
 def grid_mesh(P):
     n,m=P.shape[:2]; i=np.arange(n*m).reshape(n,m); a,b,c,d=i[:-1,:-1].ravel(),i[1:,:-1].ravel(),i[1:,1:].ravel(),i[:-1,1:].ravel(); return P.reshape(-1,3),np.r_[np.c_[a,b,c],np.c_[a,c,d]]
 def normals(V,T):
-    n=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]); N=np.zeros_like(V); [np.add.at(N,T[:,k],n) for k in range(3)]; return N/(np.linalg.norm(N,axis=1,keepdims=True)+1e-12)
+    n=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]); N=np.zeros_like(V); [np.add.at(N,T[:,k],n) for k in range(3)]
+    if len(V)<60000: _,i=np.unique(np.round(V,4),axis=0,return_inverse=True); i=i.ravel(); M=np.zeros((i.max()+1,3)); np.add.at(M,i,N); N=M[i] # points on a seam share one normal
+    return N/(np.linalg.norm(N,axis=1,keepdims=True)+1e-12)
 class Skin:
     """the smooth front of the face: puts drawn points (x,row) on it, lifted by h along its normal"""
     def __init__(s,ys): 
@@ -79,13 +84,13 @@ def pieces():
         KU=[(-47,293.5),(-41.5,298.3),(-36,298.2),(-30,297.6),(-23,299),(-15.5,303.6),(-8,312.5)]; KL=[(-47,293.5),(-44.5,302.5),(-39,306.6),(-32,305.6),(-24,305.4),(-16,308),(-8,312.5)]; KU=[(a-1.5,b) for a,b in KU]; KL=[(a-1.5,b) for a,b in KL]
         sl=Skin(np.where(True,sk.y,0)); V,T=stroke(sk,m(KU),m(KL),2.4,base=2.2,sink=3.2); D['Lash_Closed_'+nm]=dict(V=V,T=T,mat='ink')
     # brows: raised strokes in his own pale colour. The open eye frowns a little, the wink pulls the other one down
-    V,T=stroke(sk,[(-41,259.5),(-33,259),(-24,261.5),(-14.5,268),(-5.5,279)],[(-41,259.5),(-33,264.6),(-25,268.4),(-16,273.6),(-5.5,279)],2.6); D['Brow_R']=dict(V=V,T=T,mat='brow')
-    V,T=stroke(sk,[(49,276),(41,271.6),(32,270.4),(21.5,274),(11,284)],[(49,276),(42,277.6),(33,277.6),(22.5,280.6),(11,284)],2.6); D['Brow_L']=dict(V=V,T=T,mat='brow')
+    V,T=stroke(sk,BU,BL,2.6); D['Brow_R']=dict(V=V,T=T,mat='brow'); V,T=stroke(sk,flip(BU),flip(BL),2.6); D['Brow_L']=dict(V=V,T=T,mat='brow')
+    V,T=stroke(sk,[(49,276),(41,271.6),(32,270.4),(21.5,274),(11,284)],[(49,276),(42,277.6),(33,277.6),(22.5,280.6),(11,284)],2.6); D['Brow_Wink_L']=dict(V=V,T=T,mat='brow')
     # mouth: dark inside, two rows of teeth, thin lip lines
     V,T,q,d=sheet(sk,MOUTH,-6.,3.); D['Mouth_Inside']=dict(V=V,T=T,C=mix(hexc(24,120,138),hexc(10,70,92),st(d,0,6)),mat='soft'); um,lm=dense(MU,300),dense(ML,300); U=lambda v:np.interp(v,um[:,0],um[:,1]); L=lambda v:np.interp(v,lm[:,0],lm[:,1])
     def teeth(a,b,xa,xb,h,nm):
         xs=np.linspace(xa,xb,150); vs=np.linspace(0,1,24); e=np.minimum(1,np.minimum(xs-xa,xb-xs)/6)**.5; q=np.stack([np.repeat(xs[:,None],24,1),a(xs)[:,None]*(1-vs)+b(xs)[:,None]*vs],-1); hh=h-1.8*(np.abs(2*vs-1)**4)[None]-1.6*(1-e)[:,None]; P=sk.at(q,hh); V,T=grid_mesh(P); T=orient(V,T,toward); ed=np.tile(vs,150); sx=np.repeat(e,24); D[nm]=dict(V=V,T=T,C=mix(hexc(250,253,255),hexc(176,206,222),.9*np.maximum(1-sx,np.abs(2*ed-1)**6*.9)),mat='teeth')
-    split=lambda v:U(v)+(L(v)-U(v))*.60; teeth(lambda v:U(v)-2.5,lambda v:split(v)-.15,-30.3,28.6,-1.5,'Teeth_Up'); teeth(lambda v:split(v)+.35,lambda v:L(v)+2.5,-27,26.5,-2.1,'Teeth_Low')
+    split=lambda v:U(v)+(L(v)-U(v))*.60; teeth(lambda v:U(v)-2.5,lambda v:split(v)-.15,-29.8,29.8,-1.5,'Teeth_Up'); teeth(lambda v:split(v)+.35,lambda v:L(v)+2.5,-26.6,26.6,-2.1,'Teeth_Low')
     of=lambda pts,a:(lambda q:np.stack([q[:,0],q[:,1]+a*np.sin(np.linspace(0,np.pi,len(q)))**.6],1))(dense(pts,40)); V,T=stroke(sk,of(MU,-.8),of(MU,.6),.9); D['Lip_Up']=dict(V=V,T=T,mat='lip'); V,T=stroke(sk,of(ML,-.4),of(ML,.5),.6); D['Lip_Low']=dict(V=V,T=T,mat='lip')
     # ears
     for nm,s in(('R',-1),('L',1)):
