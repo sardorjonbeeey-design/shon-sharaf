@@ -31,11 +31,11 @@ const big = (a, b = '') => { const e = $('big'); e.textContent = a; if (b) { con
 // ---------- one attack. Screen right is -x, because the camera looks along +z.
 const R0 = .17, KEEP = GZ - .9;
 function attack(first) {
-  ice.stop(); G = { s: 'intro', t: 0, first, face: 0, sp: 0, kx: 0, used: false, stepN: 0, dive: null, touch: 0, len: first ? 6.4 : 1.7, kv: 0, kf: 0, lean: 0 }; aim = null; for (const k in order) delete order[k]; A.g.position.set(.6, 0, 6.5); A.g.rotation.y = 0; B.g.position.set(0, 0, KEEP); B.g.rotation.y = Math.PI; A.play('Idle', 0); B.play('Ready', 0); A.g.rotation.z = 0; B.face.hold = A.face.hold = 0; B.face.mood('watch'); A.face.mood('smirk'); ball.position.set(.6, R0, 7.35); bv.set(0, 0, 0); st.cheer = .12; big(''); $('power').classList.remove('used'); document.body.classList.add('film'); $('tally').textContent = `Goals ${tally[0]} of ${tally[1]}`; slowmo = 1; if (first) { setTimeout(() => G.s === 'intro' && big('Ice v Stone'), 200); B.face.mood('angry'); }
+  ice.stop(); G = { s: 'intro', t: 0, first, face: 0, sp: 0, kx: 0, used: false, stepN: 0, dive: null, touch: 0, len: first ? 6.4 : 1.7, kv: 0, kf: 0, lean: 0 }; aim = null; for (const k in order) delete order[k]; A.g.position.set(.6, 0, 6.5); A.g.rotation.y = 0; B.g.position.set(0, 0, KEEP); B.g.rotation.y = Math.PI; A.play('Idle', 0); B.play('Ready', 0); A.g.rotation.z = 0; B.face.mood('neutral'); A.face.mood('neutral'); ball.position.set(.6, R0, 7.35); bv.set(0, 0, 0); st.cheer = .12; big(''); $('power').classList.remove('used'); document.body.classList.add('film'); $('tally').textContent = `Goals ${tally[0]} of ${tally[1]}`; slowmo = 1; if (first) { setTimeout(() => G.s === 'intro' && big('Ice v Stone'), 200); }
 }
 const toWorld = (v, h) => v.applyAxisAngle(V(0, 1, 0), h.g.rotation.y).add(h.g.position);
 function strike([sx, sy]) { // sx, sy: where in the goal, as seen on screen
-  const tx = -sx, g = G, p = A.g.position; g.s = 'shot'; g.t = 0; g.tx = tx; g.ty = sy; g.a0 = A.hit - .42; g.rate = 1.25; g.from = p.clone(); const yaw = Math.atan2(tx - p.x, GZ - p.z); g.yaw0 = A.g.rotation.y; g.yaw = yaw; const t0 = A.travel('Shot', g.a0), t1 = A.travel('Shot', A.hit); g.tr0 = t0; A.play('Shot', .12, g.a0, g.rate); A.g.rotation.z = 0; A.face.mood('effort'); B.face.mood('watch'); const toe = A.toe('Shot', A.hit).add(V(t1[0] - t0[0], 0, t1[1] - t0[1])).applyAxisAngle(V(0, 1, 0), yaw).add(p); g.at = V(toe.x, R0, toe.z).add(V(Math.sin(yaw), 0, Math.cos(yaw)).multiplyScalar(.10)); g.b0 = ball.position.clone(); g.hitT = .42 / g.rate; st.cheer = .3; snd.play.slow();
+  const tx = -sx, g = G, p = A.g.position; g.s = 'shot'; g.t = 0; g.tx = tx; g.ty = sy; g.a0 = A.hit - .42; g.rate = 1.25; g.from = p.clone(); const yaw = Math.atan2(tx - p.x, GZ - p.z); g.yaw0 = A.g.rotation.y; g.yaw = yaw; const t0 = A.travel('Shot', g.a0), t1 = A.travel('Shot', A.hit); g.tr0 = t0; A.play('Shot', .12, g.a0, g.rate); A.g.rotation.z = 0; const toe = A.toe('Shot', A.hit).add(V(t1[0] - t0[0], 0, t1[1] - t0[1])).applyAxisAngle(V(0, 1, 0), yaw).add(p); g.at = V(toe.x, R0, toe.z).add(V(Math.sin(yaw), 0, Math.cos(yaw)).multiplyScalar(.10)); g.b0 = ball.position.clone(); g.hitT = .42 / g.rate; st.cheer = .3; snd.play.slow();
 }
 function launch() { // the ball leaves the boot; Stone reacts
   const g = G; g.gone = true; g.bt = 0; const d = V(g.tx - ball.position.x, 0, GZ - ball.position.z), far = Math.hypot(d.x, d.z), sp = 21, T_ = far / sp; bv.set(d.x / T_, (g.ty - ball.position.y + 4.9 * T_ * T_) / T_, d.z / T_); spin.set(bv.z, 0, -bv.x).normalize(); snd.play.kick(); g.blur = 1;
@@ -43,19 +43,19 @@ function launch() { // the ball leaves the boot; Stone reacts
   // how far his hands get in the time he has (metres sideways)
   const reach = .55 + 2.35 * ss(0, .62, tk - react), inside = Math.abs(g.tx) < GW - .05 && g.ty < GH - .12; g.inside = inside; g.save = inside && by < 2.05 && (ad < (slip ? .95 : .62) || (!slip && ad < reach && by < 1.95)); g.dive = { t: -react, side, slip: slip && ad >= .95, mid: ad < (slip ? .95 : .62), go: clamp(ad - .95, .15, 1.55) * (g.save ? 1 : Math.min(1, reach / Math.max(ad, .1)) + .1), x0: B.g.position.x, bx, by };
 }
-function result(k) { const g = G; if (g.res) return; g.res = k; const good = k === 'goal'; A.face.mood(good ? 'joy' : 'shock', good ? 0 : .7); B.face.mood(good ? 'shock' : k === 'save' || k === 'smother' ? 'effort' : 'watch', .5); g.after = good ? 'angry' : 'proud'; tally[1]++; if (k === 'goal') { tally[0]++; snd.play.net(); snd.play.goal(); st.cheer = 1; } else { snd.play.miss(); st.cheer = .1; } g.rt = 0; $('tally').textContent = `Goals ${tally[0]} of ${tally[1]}`; }
+function result(k) { const g = G; if (g.res) return; g.res = k; const good = k === 'goal'; A.face.mood(good ? 'win' : 'lose'); B.face.mood(good ? 'lose' : 'win'); tally[1]++; if (k === 'goal') { tally[0]++; snd.play.net(); snd.play.goal(); st.cheer = 1; } else { snd.play.miss(); st.cheer = .1; } g.rt = 0; $('tally').textContent = `Goals ${tally[0]} of ${tally[1]}`; }
 
 function game(dt, real) {
   const g = G, a = A.g.position, k = B.g.position; g.t += dt; g.real = (g.real || 0) + real;
   if (g.s === 'intro') { if (g.t > g.len) { g.s = 'play'; g.t = 0; big(''); document.body.classList.remove('film'); snd.play.whistle(); st.cheer = .2; if (tally[1] === 0) tip(coarse ? 'Left thumb runs. Freeze, then hold Shoot and drag to aim.' : 'W A S D to run · F to freeze · hold Space and steer to aim, let go to shoot'); } }
   if (g.s === 'play') {
     const [x, y] = aim && aim.id === 'k' ? [0, .55] : dir();
-    if (g.pow) { g.pow += dt; g.sp = damp(g.sp, 0, 9, dt); if (g.pow > .78 && !g.froze) { g.froze = true; const fz = a.z + .2; ice.start(clamp(a.x * .4, -1.5, 1.5), fz, GZ + .9 - fz); snd.play.ice(); g.shake = 1; g.flash = .5; st.cheer = .55; B.face.mood('shock', 1.6); } if (g.pow > 1.42) { g.pow = 0; A.play('Run', .2); } }
+    if (g.pow) { g.pow += dt; g.sp = damp(g.sp, 0, 9, dt); if (g.pow > .78 && !g.froze) { g.froze = true; const fz = a.z + .2; ice.start(clamp(a.x * .4, -1.5, 1.5), fz, GZ + .9 - fz); snd.play.ice(); g.shake = 1; g.flash = .5; st.cheer = .55; } if (g.pow > 1.42) { g.pow = 0; A.play('Run', .2); } }
     else {
-      if (order.power && !g.used) { g.used = true; g.pow = .001; $('power').classList.add('used'); A.play('Power', .1); A.g.rotation.z = 0; A.face.mood('shout', 1.5); snd.play.leap(); tip(''); }
+      if (order.power && !g.used) { g.used = true; g.pow = .001; $('power').classList.add('used'); A.play('Power', .1); A.g.rotation.z = 0; snd.play.leap(); tip(''); }
       else if (order.shoot) { tip(''); strike(order.shoot); }
       const wish = Math.hypot(x, y), top = 4.55, sp = wish > .12 ? top * Math.min(1, wish + .1) : 0; g.sp = damp(g.sp, sp, 5, dt); if (wish > .12) { const w = Math.atan2(-x, y); let d = w - g.face; d = Math.atan2(Math.sin(d), Math.cos(d)); g.face += clamp(d, -5 * dt, 5 * dt); g.lw = clamp(d * 3, -1, 1); } else g.lw = 0; g.lean = damp(g.lean, -(g.lw || 0) * .20 * g.sp / top, 7, dt); A.g.rotation.z = g.lean;
-      a.x = clamp(a.x + Math.sin(g.face) * g.sp * dt, -10, 10); a.z = clamp(a.z + Math.cos(g.face) * g.sp * dt, 1, GZ - 3.4); if (g.s === 'play' && !g.pow) { A.g.rotation.y = g.face; const c = g.sp > .5 ? 'Run' : 'Idle'; if (A.c !== c) A.play(c, .22); A.rate = c === 'Run' ? Math.max(.62, g.sp / A.run) : 1; A.face.mood(aim ? 'focus' : c === 'Run' ? 'run' : 'smirk'); }
+      a.x = clamp(a.x + Math.sin(g.face) * g.sp * dt, -10, 10); a.z = clamp(a.z + Math.cos(g.face) * g.sp * dt, 1, GZ - 3.4); if (g.s === 'play' && !g.pow) { A.g.rotation.y = g.face; const c = g.sp > .5 ? 'Run' : 'Idle'; if (A.c !== c) A.play(c, .22); A.rate = c === 'Run' ? Math.max(.62, g.sp / A.run) : 1; }
     }
     for (const q in order) if (q !== 'shoot' || g.s === 'play') delete order[q];
     // the ball: a touch with every second step, it rolls ahead and slows down
@@ -71,7 +71,7 @@ function game(dt, real) {
     if (A.c === 'Shot') { const tr = A.travel('Shot', A.t), d = V(tr[0] - g.tr0[0], 0, tr[1] - g.tr0[1]).applyAxisAngle(V(0, 1, 0), A.g.rotation.y); a.set(g.from.x + d.x, 0, g.from.z + d.z); }
     if (g.gone) flight(dt);
     if (g.dive) dive(dt);
-    if (g.res) { g.rt += dt; if (g.rt > .7) { A.face.mood(g.res === 'goal' ? 'joy' : 'sad'); B.face.mood(g.dive?.slip ? (g.res === 'goal' ? 'sad' : 'proud') : g.after); } if (g.res !== 'goal' && A.c === 'Shot' && g.rt > .5) A.play('Sad', .4); if (g.res === 'goal' && A.c === 'Shot' && g.rt > .5) { g.party = true; A.play('Slide', 0, .12); A.g.rotation.y = 0; g.pz = a.z; g.s = 'end'; g.t = 0; } if (g.res !== 'goal' && g.s !== 'end' && g.rt > .9) { g.s = 'end'; g.t = 0; } }
+    if (g.res) { g.rt += dt; if (g.res !== 'goal' && A.c === 'Shot' && g.rt > .5) A.play('Sad', .4); if (g.res === 'goal' && A.c === 'Shot' && g.rt > .5) { g.party = true; A.play('Slide', 0, .12); A.g.rotation.y = 0; g.pz = a.z; g.s = 'end'; g.t = 0; } if (g.res !== 'goal' && g.s !== 'end' && g.rt > .9) { g.s = 'end'; g.t = 0; } }
     if (g.s === 'end') { if (g.party) { a.z = g.pz + 2.6 * (1 - Math.exp(-1.9 * g.t)); if (g.t > .25 && !g.said) { g.said = true; document.body.classList.add('film'); big('Goal!', 'Ice'); } } else if (!g.said) { g.said = true; big({ smother: 'Stone takes it', save: 'Saved!', post: 'Off the post!', wide: 'Wide' }[g.res], ''); } if (g.t > 2.9 && !g.cut2) { g.cut2 = true; big(''); } if (g.t > 1.8) tip(coarse ? 'Tap to attack again' : 'Space or click to attack again'); if (g.next || g.t > 8) { tip(''); attack(false); } }
   }
 }
@@ -93,7 +93,7 @@ function flight(dt) {
 }
 function dive(dt) {
   const d = G.dive, k = B.g.position; d.t += dt; if (d.t < 0) return; const S_ = d.side > 0 ? '_R' : '_L';   // he faces -z, so +x is his right
-  if (!d.on) { d.on = true; if (d.slip) { B.play('Slip', .08, 0, 1.25); } else if (d.mid) { B.play('Block', .06, .08, 1.5); } else { B.play('Low' + S_, .07, .10, 1.55); B.blend('High' + S_, ss(.5, 1.7, d.by ?? .4)); } B.face.mood(d.slip ? 'shock' : 'effort', .8); }
+  if (!d.on) { d.on = true; if (d.slip) { B.play('Slip', .08, 0, 1.25); } else if (d.mid) { B.play('Block', .06, .08, 1.5); } else { B.play('Low' + S_, .07, .10, 1.55); B.blend('High' + S_, ss(.5, 1.7, d.by ?? .4)); } }
   if (B.over && !d.slip && G.res) { // gets up: roars after a save, beats the ground after a goal
     if (/^(Low|High)/.test(B.c)) { if (G.res === 'goal') B.play('Rage' + S_, .12); else B.play('Up' + S_, .12, 0, 1.45); } else if (/^(Up|Block)/.test(B.c)) B.play(G.res === 'goal' ? 'Ready' : 'Roar', .15); else if (B.c === 'Roar') B.play('Ready', .3); }
   const c = B.t; if (d.mid || !/^(Low|High|Slip)/.test(B.c)) return; if (d.slip) { if (c > .6 && !d.b) { d.b = true; snd.play.bump(); G.shake = Math.max(G.shake || 0, .4); } k.x = d.x0 + d.side * .5 * ss(0, .7, c); k.z += .5 * dt * (1 - ss(.5, 1.2, c)); return; }
@@ -106,7 +106,7 @@ function camera(dt) {
   const g = G, a = A.g.position, b = ball.position, tall = cam.aspect < 1, w = tall ? 1.35 : 1; let p, l, f = tall ? 60 : 44, kp = 6, kl = 9;
   if (g.s === 'intro') {
     if (g.first && g.t < 2.4) { const u = g.t / 2.4; p = V(1.5 - .9 * u, .95 + .2 * u, KEEP - 2.5 + .35 * u); l = V(0, 1.22, KEEP); f = tall ? 50 : 38; if (g.t < .05) cut = true; kp = kl = 30; }
-    else if (g.first && g.t < 4.1) { const u = (g.t - 2.4) / 1.7; if (!g.c1) { g.c1 = cut = true; big(''); A.face.mood('focus'); } if (u > .55) A.face.mood('smirk'); p = V(a.x - .75 + .3 * u, 1.25, a.z + 2.1 - .35 * u); l = V(a.x, 1.42, a.z); f = tall ? 46 : 34; kp = kl = 30; }
+    else if (g.first && g.t < 4.1) { const u = (g.t - 2.4) / 1.7; if (!g.c1) { g.c1 = cut = true; big(''); } p = V(a.x - .75 + .3 * u, 1.25, a.z + 2.1 - .35 * u); l = V(a.x, 1.42, a.z); f = tall ? 46 : 34; kp = kl = 30; }
     else { const t0 = g.first ? 4.1 : 0, u = ss(t0, g.len, g.t); if (!g.c2) { g.c2 = cut = true; big(''); } const an = (g.first ? 2.75 : 1.2) * (1 - u); p = V(a.x + Math.sin(Math.PI + an) * 3.4 * w, .95 + .55 * u, a.z + Math.cos(Math.PI + an) * 3.4 * w); l = V(a.x * (1 - .5 * u), 1.35 - .1 * u, a.z + 8 * u * u); kp = kl = 14; f = (tall ? 58 : 40) + 4 * u; }
   } else if (g.s === 'play') { const s = Math.sin(g.face * .55), c = Math.cos(g.face * .55), D = (g.pow ? 4.6 : aim ? 3.3 : 3.7) * w, sd = aim ? (tall ? .75 : 1.6) : tall ? .1 : .45; p = V(a.x - s * D + c * sd, (g.pow ? .95 : aim ? 2.0 : 1.55) * (tall ? 1.15 : 1), a.z - c * D); l = V(a.x * .45 + s * 3, g.pow ? 1.35 : 1.2, a.z + 7.5); if (aim) { l.set(a.x * .25, 1.15, GZ); f -= 7; } if (g.pow && g.pow < .75) l.set(a.x, 1.25, a.z + 1.6); kp = 5.5; }
   else if (g.s === 'shot') {

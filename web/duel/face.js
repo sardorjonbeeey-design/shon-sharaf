@@ -2,13 +2,14 @@
 import * as T from './vendor/three.js';
 //            brow: 1 angry .. -1 worried · raise · eye open · lower lid up · happy closed eyes · smile · mouth open · mouth width · teeth together · pupil size
 const M = (b, r, e, q, h, s, o, w, t, p) => ({ b, r, e, q, h, s, o, w, t, p });
-const MOOD = { // kept small on purpose: each mood is a light change of the hero's own face
-  smirk: M(.85, 0, .92, .05, 0, .8, .06, .62, 0, 1), focus: M(.95, 0, .86, .12, 0, .1, .04, .5, 0, .96), run: M(.85, 0, .92, .05, 0, .3, .06, .52, 0, 1), effort: M(1, -.05, .8, .22, 0, 0, .26, .55, 1, .95), shout: M(1, 0, .95, .05, 0, .35, .48, .62, 0, .95),
-  joy: M(.4, .25, .9, .22, 0, 1, .4, .72, 0, 1), sad: M(-.25, .05, .8, .05, 0, -.5, .05, .5, 0, 1), shock: M(.15, .4, 1.04, 0, 0, -.1, .28, .36, 0, .88), angry: M(.95, -.05, .78, .18, 0, -.55, .06, .7, 0, .95), proud: M(.55, .15, .82, .15, 0, .65, .06, .75, 0, 1), calm: M(.5, 0, .7, .05, 0, -.4, 0, .75, 0, 1), watch: M(.5, .2, .85, 0, 0, -.35, 0, .72, 0, .96),
+const MOOD = { // three faces only; the big expression lives on the character card
+  neutral: M(.45, .05, .9, .05, 0, .5, 0, .55, 0, 1),   // calm, a little smile
+  win: M(.85, 0, .9, .2, 0, 1, .34, .72, 1, 1),         // scored or saved: happy, a little angry
+  lose: M(.22, -.12, .66, .08, 0, -.95, 0, .5, 0, 1),   // not scored or not saved: sad, a little angry
 };
 const mix = (a, b, u) => a + (b - a) * u, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 export class Face {
-  constructor(kind, skin, parts, size) { this.kind = kind; this.skin = skin; this.parts = parts; this.N = size; const c = this.c = document.createElement('canvas'); c.width = c.height = size; this.g = c.getContext('2d'); this.v = { ...MOOD[kind === 'ice' ? 'smirk' : 'calm'] }; this.to = MOOD[kind === 'ice' ? 'smirk' : 'calm']; this.lx = this.ly = this.tx = this.ty = 0; this.t = 0; this.blink = 2; this.B = 0; this.tex = new T.CanvasTexture(c); this.tex.colorSpace = T.SRGBColorSpace; this.tex.anisotropy = 4; this.last = ''; this.draw(); }
+  constructor(kind, skin, parts, size) { this.kind = kind; this.skin = skin; this.parts = parts; this.N = size; const c = this.c = document.createElement('canvas'); c.width = c.height = size; this.g = c.getContext('2d'); this.v = { ...MOOD.neutral }; this.to = MOOD.neutral; this.lx = this.ly = this.tx = this.ty = 0; this.t = 0; this.blink = 2; this.B = 0; this.tex = new T.CanvasTexture(c); this.tex.colorSpace = T.SRGBColorSpace; this.tex.anisotropy = 4; this.last = ''; this.draw(); }
   mood(n, hold = 0) { if (this.hold > 0 && !hold) return; this.name = n; this.to = MOOD[n]; this.hold = hold; }
   update(dt) {
     this.t += dt; if (this.hold > 0) this.hold -= dt; const k = 1 - Math.exp(-6 * dt); for (const i in this.v) this.v[i] = mix(this.v[i], this.to[i], k); this.lx = mix(this.lx, this.tx, 1 - Math.exp(-9 * dt)); this.ly = mix(this.ly, this.ty, 1 - Math.exp(-9 * dt));
