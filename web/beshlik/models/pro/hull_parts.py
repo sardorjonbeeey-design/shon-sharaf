@@ -56,6 +56,12 @@ def solid(F,Sd,e,cap,it=12,blur=.7,also=None,lvl=0.):
     f=nd.gaussian_filter(np.pad(np.clip(f,-6,6),3,constant_values=-6.),blur); V,T=SH.mesh(f,lvl); V=np.stack([V[:,1]-3+x0-CX,V[:,2]-3+y0-CX,GR-(V[:,0]-3+p0)],1); n=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]])
     if (V[T].mean(1)*n).sum()<0: T=T[:,::-1]
     V=SH.smooth(V,T,it); return V,SH.normals(V,T),T
+def lastshape(V,N,T):
+    """round toe and heel seen from above, like the top drawing; front and side outlines stay"""
+    V=V.copy(); y0,y1=V[:,1].min(),V[:,1].max(); L=y1-y0; b=V[V[:,2]<V[:,2].min()+14]; x0,x1=b[:,0].min(),b[:,0].max(); c,w=(x0+x1)/2,(x1-x0)/2
+    for y_,l,sg,cx,ww in((y0,.40*L,1,c-.04*w,w*1.01),(y1,.26*L,-1,c+.16*w,w*1.10)):
+        r=np.clip(np.abs(V[:,0]-cx)/ww,0,1); s=l*(1-(1-r**2.25)**(1/2.25)); d=(V[:,1]-y_)*sg; R=2.1*l; q=d<R; V[q,1]=y_+sg*(s[q]+d[q]*(1-s[q]/R))
+    V=SH.smooth(V,T,5); return V,SH.normals(V,T),T
 def rowsm(a,b): return ((np.arange(H)>=a)&(np.arange(H)<=b))[:,None]
 XX=(np.arange(W)-CX)[None]; PP=np.arange(H)[:,None]
 def sm2(e,a=2.): return np.stack([G1(e[:,0],a),G1(e[:,1],a)],1)
@@ -125,13 +131,16 @@ def build(k):
     SH.MS=9.; V,N,T=solid(h0['torso'],h1['torso'],2.3,60); V[:,2]=np.maximum(V[:,2],GR-hm-2.); out['torso']=(V,N,T); out['shorts']=solid(h0['shorts'],h1['shorts'],2.4,60)
     SH.MS=4.; out['arm']=solid(big(h0['arm']&R_),h1['arm'],2.05,34 if k not in('stone','iron') else 60)
     f=big(h0['leg']&R_); u=ext(f,s.sb+12); d=ext(f,s.bt-3); X0=np.arange(W); f[s.sb-26:s.sb+12]=(X0>=u[0]+1)&(X0<=u[1]-1); f[s.bt-3:s.bt+34]=(X0>=d[0]+1)&(X0<=d[1]-1); out['leg']=solid(f,h1['leg'],2.05,40)
-    out['boot']=solid(big(h0['boot']&R_),big(h1['boot']),2.7,26,it=6,blur=.6); also=[]; f,z=neck(h0['head'],s),neck(h1['head'],s,1)
+    out['boot']=solid(big(h0['boot']&R_),big(h1['boot']),2.7,26,it=6,blur=.6); out['boot']=lastshape(*out['boot']); also=[]; f,z=neck(h0['head'],s),neck(h1['head'],s,1)
     if k=='sand': tf,ts=f&(XX<-92-np.clip(306-PP,0,40)*.5)&(PP>284),z&(XX>96+np.clip(296-PP,0,60)*.35)&(PP>258); tf,ts=big(nd.binary_opening(tf,iterations=2)),big(nd.binary_opening(ts,iterations=2)); s.tail=(tf,ts); f=f&~((XX<-100-np.clip(316-PP,0,40)*.5)&(PP>278)); z=z&~((XX>104+np.clip(300-PP,0,40)*.5)&(PP>256)); f,z=big(nd.binary_opening(f,iterations=2)),big(nd.binary_opening(z,iterations=2))
     if s.p['face']:
         a,b,m,w0,w1,w2=s.p['face']; ps=np.arange(a-14,b+1); hw=np.interp(ps,[a-14,a,m,(m+b)/2,b-8,b],[3,w0,w1,w1*.9,w2*1.35,w2*.7]); hw=G1(hw,4); also=[(band(ps,CX-hw,CX+hw)&f,z,1.5,60)]; s.ff=(ps,hw)
     out['head']=solid(f,z,s.p['hair'],70,it=26,blur=.8,also=also)
     if s.ff: # the face is one clean surface that follows his own profile
-        V,N,T=out['head']; lo=table(z,ps)[:,0]-CX; lo=G1(nd.median_filter(lo,3),1.6); s.ff=(ps,hw,lo); s.erase=70 if k=='shadow' else 50; p_=GR-V[:,2]; h_=np.interp(p_,ps,hw,left=0,right=0); l_=np.interp(p_,ps,lo); u=np.clip(np.abs(V[:,0])/np.maximum(h_,1),0,1); fy=l_+.72*hw.max()*(1-(1-u**1.55)**(1/1.55)); sst=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1)); w=sst((h_*1.0-np.abs(V[:,0]))/12)*sst((p_-ps[0]-10)/16)*sst((ps[-1]-p_)/8)*(N[:,1]<.5)*(V[:,1]-fy<26)*(V[:,1]-fy>-70); rw=sst((p_-ps[0]-4)/24)*sst((ps[-1]-p_)/14); D_=.72*hw.max(); lim=l_+D_*.62; beyond=(h_>0)&(np.abs(V[:,0])>h_*.86)&(N[:,1]<.6)&(V[:,1]<lim); V=V.copy(); V[beyond,1]+=((lim-V[:,1])*rw*sst((np.abs(V[:,0])-h_*.86)/(h_*.14+1e-3)))[beyond]; V[:,1]=V[:,1]*(1-w)+fy*w; V=SH.smooth(V,T,6); out['head']=(V,SH.normals(V,T),T)
+        V,N,T=out['head']; lo=table(z,ps)[:,0]-CX; lo=G1(nd.median_filter(lo,3),1.6); s.ff=(ps,hw,lo); s.erase=70 if k=='shadow' else 50; p_=GR-V[:,2]; h_=np.interp(p_,ps,hw,left=0,right=0); l_=np.interp(p_,ps,lo); u=np.clip(np.abs(V[:,0])/np.maximum(h_,1),0,1); fy=l_+.72*hw.max()*(1-(1-u**1.55)**(1/1.55)); sst=lambda x:(lambda t:t*t*(3-2*t))(np.clip(x,0,1)); w=sst((h_*1.0-np.abs(V[:,0]))/12)*sst((p_-ps[0]-10)/16)*sst((ps[-1]-p_)/8)*(N[:,1]<.5)*(V[:,1]-fy<26)*(V[:,1]-fy>-70); rw=sst((p_-ps[0]-4)/24)*sst((ps[-1]-p_)/14); D_=.72*hw.max(); lim=l_+D_*.62; beyond=(h_>0)&(np.abs(V[:,0])>h_*.86)&(N[:,1]<.6)&(V[:,1]<lim); V=V.copy(); V[beyond,1]+=((lim-V[:,1])*rw*sst((np.abs(V[:,0])-h_*.86)/(h_*.14+1e-3)))[beyond]; V[:,1]=V[:,1]*(1-w)+fy*w; V=SH.smooth(V,T,6)
+        if k=='shadow': # hood edge traced by hand: half width in the front drawing, depth in the side drawing; the surface goes through both
+            q=np.arange(280,381,10); rw_=np.interp(p_,q,[9,27,46,62,74,82,86,85,78,61,35]); re=np.interp(p_,q,[-52,-34,-20,-12,-5,3,9,11,6,-6,-24]); l_=np.interp(p_,ps,lo); u=np.abs(V[:,0])/rw_; ty=np.where(u<1,l_+(re-l_)*np.clip(u,0,1)**2.1,re+(np.abs(V[:,0])-rw_)*1.1); w=sst((p_-274)/14)*sst((392-p_)/12)*(V[:,1]<ty+26)*(N[:,1]<.75); V[:,1]=V[:,1]*(1-w)+np.maximum(ty,np.where(u<1,-99,V[:,1]))*w; V=SH.smooth(V,T,8)
+        out['head']=(V,SH.normals(V,T),T)
     if k=='sand':
         tf,ts=s.tail; a_,b_=np.flatnonzero(tf.any(1))[[0,-1]]; c_,d_=np.flatnonzero(ts.any(1))[[0,-1]]; out['tail']=solid(tf,ts,2.1,24,it=8,blur=.6); V,N,T=out['tail']; top=V[V[:,2]>V[:,2].max()-26]; a_=top.mean(0); hv=out['head'][0]; q=hv[np.abs(hv[:,2]-a_[2]-6)<4]; dr=a_[:2]/np.linalg.norm(a_[:2]); b_=q[np.argmax(q[:,:2]@dr-.6*np.abs(q[:,0]*dr[1]-q[:,1]*dr[0]))]*[.86,.86,1]; print('KNOT',a_.round(),b_.round())
         lo_=np.minimum(a_,b_)-24; g=np.stack(np.meshgrid(*[np.arange(lo_[i],max(a_[i],b_[i])+24) for i in range(3)],indexing='ij'),-1); u=np.clip(((g-a_)@(b_-a_))/((b_-a_)@(b_-a_)),0,1); f_=(12+7*u+1.6*np.sin(u*9))-np.linalg.norm(g-(a_+u[...,None]*(b_-a_)),axis=-1); V,T=SH.mesh(np.clip(f_,-6,6),0.); V=V+lo_; n=np.cross(V[T[:,1]]-V[T[:,0]],V[T[:,2]]-V[T[:,0]]); T=T[:,::-1] if ((V[T].mean(1)-V.mean(0))*n).sum()<0 else T; V=SH.smooth(V,T,4); out['knot']=(V,SH.normals(V,T),T); TL=[(XX<-94)&(PP>290),(XX>100)&(PP>266),(XX>92)&(PP>290),(XX<-100)&(PP>266)]; s.keep=[dict(q,tail=q['head']&TL[j],knot=q['head'],head=q['head']&~TL[j]) for j,q in enumerate(s.keep)]

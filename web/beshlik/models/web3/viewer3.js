@@ -44,14 +44,15 @@ async function load(){const u=Uint8Array.from(atob(window.HERO),c=>c.charCodeAt(
     const m=new T.MeshStandardMaterial({roughness:metal?.36:kit?.85:/^Boot/.test(e.name)?.5:.55,metalness:0,envMapIntensity:metal?1.3:.6,emissive:0xffffff,emissiveIntensity:e.col?0:.40,side:gr&&!/^(Shorts|Shirt|Sleeve)/.test(e.name)?0:2});if(e.col)m.color.setRGB(...e.col);if(e.img){m.map=TX[e.img].a;m.color.setScalar(.88);m.map.flipY=false;const uv=g.attributes.uv;for(let i=0;i<n;i++)uv.setY(i,1-uv.getY(i))}
     const k=new T.SkinnedMesh(g,m),hair=/^(Crystals|Flames|Cloud|Waves|Hair|Turban|Smoke|Leaves)$/.test(e.name),wv=SW&&hair;k.name=e.name;k.frustumCulled=false;k.castShadow=!/^(Lid|Lash|Lip|BrowSkin|Iris|Eye|EyeSkin|Wink)/.test(e.name);k.receiveShadow=!/^(Eye|Iris|Lid|Lash|Lip|Brow|Mouth|Tongue)/.test(e.name);const off={value:new T.Vector3()};g.computeBoundingBox();k.userData={c:g.boundingBox.getCenter(new T.Vector3()),off,mo};
     const uni=q=>{q.uniforms.uS=SLOSH;q.uniforms.uT=time;q.uniforms.uX=off;q.uniforms.uF=FLARE},vert=a=>wv?a.replace('#include <begin_vertex>','#include <begin_vertex>\n'+(CH.id==='water'?WATER:wave)):a;vert.key=wv?1:0;
-    if(gr)painted(m,CH.id,gr,TX[e.mat],uni,vert);else plain(m,uni,vert);
+    if(gr)painted(m,CH.id,gr,TX[e.mat],uni,vert,CH.id==='stone'&&gr==='torso'?TX.Painted_head.c:null);else plain(m,uni,vert);
     if(wv){const w=new T.MeshBasicMaterial({color:0xffffff,side:2,fog:false});plain(w,uni,vert);w.onBeforeCompile=q=>{uni(q);q.vertexShader=vert(q.vertexShader.replace('#include <common>','#include <common>\nuniform float uT,uF;uniform vec3 uX,uS;').replace('#include <project_vertex>','transformed+=uX;\n#include <project_vertex>'))};w.customProgramCacheKey=()=>'mask3'+CH.id;k.userData.mask=w}
     root.add(k);k.bind(skel,new T.Matrix4());if(mo.length)MORPH.push(k);PARTS.push(k)}
   for(const f of AFTER)await f();document.getElementById('load').remove();window.READY=true}
 // the face: named shapes, moved softly towards what the moment asks for
 const LOOK={neutral:{},picture:{},run:{Lips_Close:CH.id==='sand'||CH.id==='stone'?0:.0,Brow_Angry:.3},kick:{Jaw_Open:.55,Brow_Angry:.7},power:{Jaw_Open:.75,Brow_Angry:.8}};
 function faces(t,snap){const w={...(LOOK[pose]||{})};if(pose==='power'&&OWN.face)Object.assign(w,OWN.face(tp));const b=(t+1.3)%3.7,k=b<.18?Math.sin(b/.18*PI):0;w.Blink=Math.max(w.Blink||0,window.NOBLINK?0:k);w.BlinkMid=4*w.Blink*(1-w.Blink);if(w.Open)w.OpenMid=4*w.Open*(1-w.Open);for(const n of new Set([...Object.keys(FACEW),...Object.keys(w)])){const a=FACEW[n]||0,g=w[n]||0;FACEW[n]=snap||/Blink|Mid/.test(n)?g:a+(g-a)*.25}
-  for(const m of MORPH)m.userData.mo.forEach((n,i)=>m.morphTargetInfluences[i]=FACEW[n]||0)}let tp=0;
+  for(const m of MORPH)m.userData.mo.forEach((n,i)=>m.morphTargetInfluences[i]=FACEW[n]||0);
+  if(CH.id==='wind')for(const k of PARTS)if(/^(Iris_L|Eye_White_L|Lash_Open_L|EyeSkin_L|LidLine_L)$/.test(k.name))k.visible=(FACEW.Open||0)>.04}let tp=0; // the open eye stays away while he winks
 // Water's hair is a real wave: swells run over the crown towards the curl, the curl keeps rolling in and out, and the whole mass sloshes behind the head
 const SLOSH={value:new T.Vector3()},WATER=`{vec3 c=position-vec3(0.,5.05,-.1);float r=length(c),k=smoothstep(.95,1.75,r)*smoothstep(4.45,5.25,position.y),th=atan(position.x,position.y-4.6);vec3 n=c/max(r,.01);
  float sw=sin(th*4.2+uT*2.6+position.z*1.3)+.45*sin(th*9.+uT*4.4-position.z*2.6)+.30*sin(position.z*6.+uT*3.2+th*3.);transformed+=n*k*.060*sw;transformed.x-=k*.035*sin(uT*1.3+position.y*1.5);

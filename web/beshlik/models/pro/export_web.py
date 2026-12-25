@@ -61,6 +61,7 @@ for g,r in R.items(): # four views in a 2x2 sheet: each is the same crop of the 
     r=np.array(r); lo,hi=r[:,:3].min(0)*100,r[:,3:].max(0)*100; m=5; hw=int(min(CX,np.ceil(max(abs(lo[0]),abs(hi[0]),abs(lo[2]),abs(hi[2])))+m)); p0=int(max(0,np.floor(GR-hi[1])-m)); p1=int(min(H,np.ceil(GR-lo[1])+m)); a=image(bpy.data.images['Atlas_'+g]); s=a.shape[1]//(4*W)
     def sheet(a): q=[a[p0*s:p1*s,(i*W+CX-hw)*s:(i*W+CX+hw)*s] for i in range(4)]; return np.concatenate([np.concatenate(q[:2],1),np.concatenate(q[2:],1)],0)
     Image.fromarray(sheet(a)).save(f'{out}/{g}.webp',quality=90,method=5); tex['Painted_'+g]=dict(file=g+'.webp',hw=hw,p0=p0,p1=p1,size=sheet(a).shape[:2])
+    if g=='head': Image.fromarray(image(bpy.data.images['Atlas_head_top'])).save(f'{out}/headtop.webp',quality=90,method=5); tex['Painted_head']['file3']='headtop.webp'
     b=dict(head='Atlas_head_side',shorts='Atlas_shorts_plain').get(g)
     if b: Image.fromarray(sheet(image(bpy.data.images[b]))).save(f'{out}/{g}2.webp',quality=88,method=5); tex['Painted_'+g]['file2']=g+'2.webp'
 top=max(np.frombuffer(buf_,'f4',e['n']*3,e['pos']).reshape(-1,3)[:,1].max() for e in parts); B['_']=dict(top=round(float(top),3),end={},sole=0)

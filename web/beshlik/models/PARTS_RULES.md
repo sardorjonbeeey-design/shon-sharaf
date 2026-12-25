@@ -78,5 +78,12 @@ Work part by part, but ALWAYS show the FULL character for review, beside the tur
 - Trace eyes, brows and mouth by hand on a grid; colour detection fails on half of the heroes.
 - Control bones: 0.3 units of travel = full movement. Wind winks by default, `Open_L=1` opens the eye.
 - Fingers are separate since 2026-12-24: `Palm`, `Finger_1..4`, `Thumb` per side, one bone each.
-- Top view has no drawing on the sheet, so it looks streaky.
+- The fifth drawing on the sheet (from above) paints the head from above (`paint.top`).
 - Still joined: Thunder's teeth and tongue are one piece with his mouth.
+
+## Turned views (user, 2026-12-25: "glassy effects, joint parts")
+- The surface decides which drawing it gets (viewer exponent 6 head / 5 body, normal exponent 12). A high viewer exponent stretches the front drawing over the sides.
+- In the side drawings only eye, brow and mouth are painted over (`FACE` in `pro/paint.py`), never the whole face.
+- Outside an outline the drawing is continued mirrored, not stretched.
+- Boots get a round toe and heel (`lastshape`); Shadow's hood edge is traced by hand; Wind's open eye is hidden while he winks.
+- Check every hero at angles .6, 1, -1, 2.5 and from above, not only front/side/back.

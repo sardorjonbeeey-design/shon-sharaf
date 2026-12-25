@@ -13,5 +13,5 @@ for(const e of J.parts){const pos=F(e.pos,e.n*3),idx=U(e.idx,e.t*3);const face=/
  const ji=U(e.ji,e.n*4),jw=take(e.jw,4),jb=new Uint8Array(n*8);for(let i=0;i<n;i++){let s=0;for(let c=0;c<4;c++){const w=Math.round(jw[i*4+c]*255);jb[i*8+c]=w?ji[o2[i]*4+c]:0;jb[i*8+4+c]=w;s+=w}jb[i*8+4]+=255-s}A.j=[vb(jb,n,8)];
  if(e.uv!=null){const q=q16(take(e.uv,2),n,2);A.u=[vb(q.r,n,8),q.lo,q.k]}const M={};for(const m in e.morph){const q=q16(take(e.morph[m],3),n,3);M[m]=[vb(q.r,n,8),q.lo,q.k]}
  const i=push(EN.encodeIndexBuffer(new Uint8Array(ix.buffer),ix.length,4));tri+=ix.length/3;vert+=n;P.push({name:e.name,mat:e.mat,img:e.img,col:e.col,n,c:ix.length,i,A,M})}
-const X={};for(const t in J.tex){const a=J.tex[t];X[t]={...a,file:push(fs.readFileSync(D+'/'+a.file))};if(a.file2)X[t].file2=push(fs.readFileSync(D+'/'+a.file2))}
+const X={};for(const t in J.tex){const a=J.tex[t];X[t]={...a,file:push(fs.readFileSync(D+'/'+a.file))};if(a.file3)X[t].file3=push(fs.readFileSync(D+'/'+a.file3));if(a.file2)X[t].file2=push(fs.readFileSync(D+'/'+a.file2))}
 const h=Buffer.from(JSON.stringify({id:J.id,bones:J.bones,names:J.names,morphs:J.morphs,parts:P,tex:X})),hp=Buffer.concat([h,Buffer.alloc((4-h.length%4)%4,32)]),l=Buffer.alloc(4);l.writeUInt32LE(hp.length);fs.writeFileSync(OUT,Buffer.concat([l,hp,...blobs]));console.log(J.id,'tri',tri,'vert',vert,(off/1e6).toFixed(2)+' MB');
