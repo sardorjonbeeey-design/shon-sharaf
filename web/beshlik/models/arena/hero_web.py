@@ -1,4 +1,4 @@
-"""hero_web.py <scratch> <id> [tris] : light copy of a finished hero for the web stadium, colours fixed to the points -> <scratch>/hb/<id>_web.npz"""
+"""hero_web.py <scratch> <id> [tris] : light copy of a finished hero for the web stadium, every part keeps its own name and points, colours fixed to the points -> <scratch>/hb/<id>_web.npz"""
 import bpy,sys,os,json,numpy as np; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../fix')); import moves as MV
 S,k=sys.argv[1:3]; TR=int((sys.argv[3:] or [42000])[0]); bpy.ops.wm.open_mainfile(filepath=f'{S}/hb/{k}.blend'); sc=bpy.context.scene; A=next(o for o in bpy.data.objects if o.type=='ARMATURE'); names=[b.name for b in A.data.bones]; par={b.name:(b.parent.name if b.parent else None) for b in A.data.bones}; size=A.scale[0]; J={a:np.array(b) for a,b in json.loads(A['joints']).items()}; sc.render.engine='CYCLES'; sc.cycles.samples=1; dg=bpy.context.evaluated_depsgraph_get()
 O=[o for o in sc.objects if o.type=='MESH' and not o.hide_render]; print(len(O)); P=[]
@@ -15,6 +15,8 @@ for q in P: # lighten first
     if t>600: d=q.modifiers.new('d','DECIMATE'); d.ratio=min(1,max(TR/n,300/t)*(4 if fine else .8))
 for q in P: # which points belong to the kit, so a rival team can wear another colour
     a=q.data.attributes.new('Kit','FLOAT','POINT'); a.data.foreach_set('value',np.full(len(q.data.vertices),float(q.name.split('_')[0] in('Shirt','Shorts','Stripe','Sleeve','Cuff','Collar')),'f4'))
+NM=[q.name[:-2] for q in P]
+for i,q in enumerate(P): a=q.data.attributes.new('Part','INT','POINT'); a.data.foreach_set('value',np.full(len(q.data.vertices),i,'i4'))
 bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
 for q in P:
     if q.modifiers: me=bpy.data.meshes.new_from_object(q.evaluated_get(dg)); q.modifiers.clear(); q.data=me
@@ -30,4 +32,4 @@ for i,vt in enumerate(me.vertices):
 I=np.argsort(-w,1)[:,:4]; W=np.take_along_axis(w,I,1); print('no weight',int((W.sum(1)<.01).sum())); W/=W.sum(1,keepdims=True)+1e-9
 X=MV.sample(k,J,MV.outline(names,J,par,V/size,I,W),names,par); ex={}
 for n,m in X.items(): ex['q_'+n]=np.round(m['q']*32767).astype('i2'); ex['p_'+n]=(m['p']*size).astype('f4'); print(n,len(m['q']),{a:b for a,b in m.items() if a not in('q','p')})
-kt=np.zeros(len(V),'f4'); me.attributes['Kit'].data.foreach_get('value',kt); print('kit',kt.mean()); np.savez(f'{S}/hb/{k}_web.npz',K=np.round(kt*255).astype('u1'),V=V,F=F,C=C,I=I.astype('u1'),W=np.round(W*255).astype('u1'),J=np.array([J[n] for n in names])*size,meta=json.dumps(dict(names=names,par=[names.index(par[n]) if par[n] else -1 for n in names],moves={n:{a:(b if not isinstance(b,list) else [round(v*size,4) for v in b]) if a!='speed' else b*size for a,b in m.items() if a not in('q','p')} for n,m in X.items()})),**ex)
+kt=np.zeros(len(V),'f4'); me.attributes['Kit'].data.foreach_get('value',kt); print('kit',kt.mean()); pt=np.zeros(len(V),'i4'); me.attributes['Part'].data.foreach_get('value',pt); print('parts',len(NM)); np.savez(f'{S}/hb/{k}_web.npz',PT=pt.astype('u1'),K=np.round(kt*255).astype('u1'),V=V,F=F,C=C,I=I.astype('u1'),W=np.round(W*255).astype('u1'),J=np.array([J[n] for n in names])*size,meta=json.dumps(dict(parts=NM,names=names,par=[names.index(par[n]) if par[n] else -1 for n in names],moves={n:{a:(b if not isinstance(b,list) else [round(v*size,4) for v in b]) if a!='speed' else b*size for a,b in m.items() if a not in('q','p')} for n,m in X.items()})),**ex)

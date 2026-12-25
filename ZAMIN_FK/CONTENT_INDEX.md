@@ -166,3 +166,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/one/four_vs_original.jpg` (Stone, Water, Tree, Ice: original above, 3D below) + `four_all_sides.jpg` (front, sides, back) — rebuilt after user feedback 2026-12-25, awaiting approval.
 - `../web/beshlik/art/moves/` — `match_test.mp4` (Ice shoots, Stone saves, then a goal; captured from the 3D stadium page), `ten_heroes_moving.jpg` (all ten on their skeletons).
 - `../web/beshlik/ui/` — game UI/UX: 26 screens in English and Russian, clickable prototype, Canva pages (links in `../web/beshlik/GAME_RULES.md`); overview `../web/beshlik/art/ui/all_screens_{en,ru}.jpg` (separate game project)
+- `../web/beshlik/match/` — first playable 3 v 3 match of the element game (rules, controls, sounds, test); see `../web/beshlik/GAME_RULES.md`

@@ -40,11 +40,17 @@ def save(out,S,heroes,scale):
         F=tri(q['F']); M=bpy.data.materials[q['mat']]; matd(M); d=dict(name=q['name'],m=q['mat'],sm=q['smooth'],i=put(F.astype('u2')),T=put(q['T']),n=len(q['T']),**quant(q['V'])); ti+=len(F)*len(q['T'])
         if 'part' in q: d['part']=put(q['part'].astype('u1')); d['pal']=put((np.clip(q['pal'],0,1)**(1/2.2)*255).round().astype('u1'))
         H['inst'].append(d)
+    PARTS=dict(Hair='Crystals Flames Cloud Smoke Leaves Waves Hair Turban Crown Helmet',Extra='Apple Bolt Magnet',Face='Head Eye Brow Mouth Neck',Arms='Arm Palm Finger Thumb In_Arm',Legs='Leg',Shirt='Shirt Collar In_Chest Cuff Number',Shorts='Shorts Stripe',Boots='Boot',Rock='Shoulder In_Elbow')
+    def layers(z,parts): # triangles sorted by part: [layer, part name, first, count]
+        g=lambda n:next((l for l,w in PARTS.items() if any(n==q or n.startswith(q+'_') for q in w.split())),'Face'); L=[g(n) for n in parts]; o=sorted(range(len(parts)),key=lambda i:(list(PARTS).index(L[i]),i)); t=z['PT'][z['F'][:,0]]; F=[];a=0;T=[]
+        for i in o:
+            f=z['F'][t==i]; F.append(f); T.append([L[i],parts[i],a*3,len(f)*3]); a+=len(f)
+        assert a==len(z['F']); return np.concatenate(F),T
     def spheres(z,names): # one ball per bone: what a football can hit
         V,I,W=z['V']*scale,z['I'],z['W']/255.; o=[]
         for i,n in enumerate(names):
             v=V[((W*(I==i)).sum(1)>.55)]
             if len(v)>20: c=(np.percentile(v,3,0)+np.percentile(v,97,0))/2; o.append([i,*(c-z['J'][i]*scale).round(3).tolist(),round(float(np.percentile(np.linalg.norm(v-c,axis=1),70)),3)])
         return o
-    for k in heroes: z=np.load(f'{S}/hb/{k}_web.npz'); mt=json.loads(str(z['meta'])); mv={n:dict(m,q=put(z['q_'+n]),p=[[round(float(a)*scale,4) for a in r] for r in z['p_'+n]],speed=m.get('speed',0)*scale,toe=[v*scale for v in m.get('toe',[])]) for n,m in mt['moves'].items()}; H['heroes'].append(dict(k=k,sph=spheres(z,mt['names']),names=mt['names'],par=mt['par'],J=(z['J']*scale).round(5).tolist(),mv=mv,kt=put(z['K']),si=put(z['I']),sw=put(z['W']),i=put(z['F'].astype('u4' if len(z['V'])>65535 else 'u2')),c=put((np.clip(z['C'],0,1)**(1/2.2)*255).round().astype('u1')),**quant(z['V']*scale))); ti+=len(z['F'])
+    for k in heroes: z=np.load(f'{S}/hb/{k}_web.npz'); mt=json.loads(str(z['meta'])); mv={n:dict(m,q=put(z['q_'+n]),p=[[round(float(a)*scale,4) for a in r] for r in z['p_'+n]],speed=m.get('speed',0)*scale,toe=[v*scale for v in m.get('toe',[])]) for n,m in mt['moves'].items()}; F,pt=layers(z,mt['parts']); H['heroes'].append(dict(k=k,pt=pt,sph=spheres(z,mt['names']),names=mt['names'],par=mt['par'],J=(z['J']*scale).round(5).tolist(),mv=mv,kt=put(z['K']),si=put(z['I']),sw=put(z['W']),i=put(F.astype('u4' if len(z['V'])>65535 else 'u2')),c=put((np.clip(z['C'],0,1)**(1/2.2)*255).round().astype('u1')),**quant(z['V']*scale))); ti+=len(z['F'])
     j=json.dumps(H,separators=(',',':')).encode(); j+=b' '*((-len(j))%4); raw=np.array([len(j)],'<u4').tobytes()+j+b''.join(B); z=gzip.compress(raw,9); open(out,'wb').write(z); print('static tris',tr,'repeated',ti,'raw MB',len(raw)/1e6,'gz MB',len(z)/1e6); [print(q['name'],q['n'],q['i'][1]//3) for q in H['inst']]

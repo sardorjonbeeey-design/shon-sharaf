@@ -32,6 +32,8 @@ export class Match{
     if(b.own&&b.own.team===0&&!b.own.gk&&b.own!==this.act){this.act=b.own;this.say('switch')}
     this.input(inp,dt);
     for(const p of this.p){p.t+=dt;p.cd=Math.max(0,p.cd-dt);p.no=Math.max(0,p.no-dt);p.slow=Math.max(0,p.slow-dt);let w=null;if(p===this.act&&!inp.auto)w=this.user(p,inp);else if(p.gk)w=this.keep(p,dt);else w=this.brain(p,dt);this.move(p,w,dt)}
+    // a ball that lies where nobody can reach it goes to the nearest keeper
+    this.lost=!b.own&&hy(b.vx,b.vy)<1.2&&(Math.abs(b.x)>F.gx?Math.abs(b.y)<3.6:false)?(this.lost||0)+dt:!b.own&&hy(b.vx,b.vy)<.3?(this.lost||0)+dt*.25:0;if(this.lost>.8){this.lost=0;const k=this.keeper(b.x<0?0:1);if(k.st==='free')this.hold(k)}
     this.bump();if(b.own)this.carry(dt);else{this.fly(dt);if(this.phase==='play')this.touch()}}
   finish(){this.phase='end';this.pt=2.5;const w=this.score[0]===this.score[1]?-1:this.score[0]>this.score[1]?0:1;this.win=w;for(const p of this.p){this.set(p,w<0?'free':p.team===w?'joy':'sad')}this.say('end',{w})}
   // ------------------------------------------------------------ the person's buttons

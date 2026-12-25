@@ -17,3 +17,11 @@
 - Match: stick left; Shoot, Pass, Run and the power ring right. In defence Shoot becomes Tackle and Pass becomes Switch.
 - "ELEMENT 3v3", player names, prices, levels and hero numbers are placeholders until the user decides.
 - Canva (editable texts, 26 pages each): English https://www.canva.com/d/LGAfcykJqmgehSw (`DAHev97eqPw`), Russian https://www.canva.com/d/nzEPuK_iGYV-WWk (`DAHevybjrA8`). Each page = a text-free picture (`layers.js`) + texts from `canva.py`; font Rubik. Buttons and heroes are part of the picture. Clickable prototype: https://claude.ai/artifact/TZhHzTErjhLWrm97bLm7sa (private).
+
+# First playable match (2026-12-25)
+- "Each detail should be separately, not joined, even hair" (user, repeated many times). Blender heroes: 52-76 named parts each. The match copy keeps them too: `arena/hero_web.py` stores the part of every point, `web_export.py` sorts the triangles, `arena/stage.js` builds one mesh per layer (Hair, Extra, Face, Arms, Legs, Shirt, Shorts, Boots, Rock) and `HERO[k].part[name]` gives the range of each part. Never join a hero again.
+- Hair seen from behind (the match camera) is reshaped by `arena/hair_round.py` on the hair part alone: cut ice, rows of flames, smoke. Fire, Shadow, Thunder and Tree hair moves.
+- Source `web/beshlik/match/`: `sim.js` rules (no pictures), `game.js` drawing + touch + camera, `hud.js` + `match.css` screens (look of `ui/`), `fx.js`, `sfx.js` (all sounds made in code), `build.py`, `test.mjs` (the computer plays hundreds of matches: `node test.mjs <match.bin.gz> 80 1 user`).
+- 3 v 3, 2 minutes, golden goal on a draw. You: Ice, Fire, Tree (keeper). Computer: Thunder, Shadow, Stone (keeper). You control the hero with the ball. The ball bounces off the boards; over them it is out and the keeper gets it.
+- Powers so far: Ice Glass Pitch, Fire Comet Shot. The others have none in the match yet.
+- New moves in `fix/moves.py`: Pass, Tackle, Fall, Side, Sad.
