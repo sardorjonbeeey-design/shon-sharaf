@@ -40,4 +40,4 @@
 - One rival presses, the others keep 3.6 m away. You change hero only on a pass, when the ball is lost, or by a tap.
 - Slow motion (`slo`) on our shots, saves and powers. Night light and the coloured glow of each hero are set in `match/game.js`; the edge light is in `arena/stage.js`.
 - Hair = single named pieces, `arena/hair_parts.py`: Ice 54 crystals, Fire 66 flames, Tree 99 leaves, Thunder 48 puffs, Shadow 53 wisps + hood (each also has a hidden cap). Replaces `hair_round.py`.
-
+- **Controls (user after playing the swipe version: "No no no, first ideas was better but need some improvement"):** the stick and buttons are back. Left thumb = stick that appears under the finger; right thumb = SHOOT (hold = power, stick = corner; turns into TACKLE), PASS (turns into SWITCH) and two round hero powers. No RUN button: heroes always sprint. Swipe code stays only in `sim.js` (`flick`), not used on the page. Camera higher and further, so the action is above the thumbs.

@@ -40,12 +40,12 @@ export class Match{
   finish(){this.phase='end';this.pt=2.5;const w=this.score[0]===this.score[1]?-1:this.score[0]>this.score[1]?0:1;this.win=w;for(const p of this.p){this.set(p,w<0?'free':p.team===w?'joy':'sad')}this.say('end',{w})}
   // ------------------------------------------------------------ the person's buttons
   input(i,dt){const p=this.act,b=this.b,mine=b.own===p;if(i.auto)return;
-    if(mine&&i.shoot&&p.st==='free')p.charge=(p.charge||0)+dt/.75;
+    if(mine&&i.shoot&&p.st==='free')p.charge=(p.charge||0)+dt/.62;
     if(mine&&p.st==='free'&&p.charge&&(!i.shoot||p.charge>1.35)){const L=hy(i.x,i.y),k=this.keeper(1),ty=L>.3?cl(i.y*2.6,-1,1)*(F.gw-.42):(k.y>0?-1:1)*(F.gw-.55);this.shoot(p,ty,cl(p.charge-.1,0,1.3),0);p.charge=0;i.shoot=false}
     if(!mine)p.charge=0;
     if(i.flick){this.buf={f:i.flick,t:.55};i.flick=null}if(this.buf){this.buf.t-=dt;if(this.buf.t<=0)this.buf=null;else if(mine&&p.st==='free'){const f=this.buf.f;this.buf=null;this.flick(p,f)}else if(!mine&&b.to!==p&&!(b.own&&b.own.team===0)&&p.st==='free'){const f=this.buf.f;this.buf=null;this.tackle(p,f)}}
     if(i.tap){i.tap=false;if(!mine&&!(b.own&&b.own.team===0)){const m=this.mates(p).find(q=>!q.gk);if(m){this.act=m;this.say('switch')}}}
-    if(i.pass){i.pass=false;if(mine&&p.st==='free')this.pass(p,this.pick(p,i));else if(!mine&&!(b.own&&b.own.team===0)){const m=this.mates(p).find(q=>!q.gk);if(m){this.act=m;this.say('switch')}}}
+    if(i.pass&&!(b.to===p&&!mine)){i.pass=false;if(mine&&p.st==='free')this.pass(p,this.pick(p,i));else if(!mine&&!(b.own&&b.own.team===0)){const m=this.mates(p).find(q=>!q.gk);if(m){this.act=m;this.say('switch')}}}
     if(i.tackle){i.tackle=false;if(!mine&&p.st==='free'&&!(b.own&&b.own.team===0))this.tackle(p,i)}
     if(i.power){const q=this.p[i.power-1];i.power=0;this.power(q)}}
   // a swipe with the ball: at the goal it is a shot, at a team-mate a pass
