@@ -25,3 +25,9 @@
 - 3 v 3, 2 minutes, golden goal on a draw. You: Ice, Fire, Tree (keeper). Computer: Thunder, Shadow, Stone (keeper). You control the hero with the ball. The ball bounces off the boards; over them it is out and the keeper gets it.
 - Powers so far: Ice Glass Pitch, Fire Comet Shot. The others have none in the match yet.
 - New moves in `fix/moves.py`: Pass, Tackle, Fall, Side, Sad.
+
+# New direction (2026-12-25, look not approved yet)
+- After playing the joystick match on a phone: "not playable as good", "not even looks like game", "I want something wauw", real app planned for Play Market.
+- Proposal: vertical, one thumb, no joystick. Time slows when you get the ball, you draw a line to pass or shoot, pick 1 of 3 power cards. Powers change the pitch and mix (Ice + Fire = Meltdown). First to 2 goals, 60-90 s.
+- Pictures `art/wow/`: 1 choose a power, 2 powers mix, 3 goal cinematic. Order: look -> rough test with 10 followers -> paid 3D artist for Ice only -> Unity app -> 12 testers for 14 days (Google rule) -> launch.
+- Hair of single pieces (`models/arena/hair_parts.py`) is an unfinished draft, paused.
