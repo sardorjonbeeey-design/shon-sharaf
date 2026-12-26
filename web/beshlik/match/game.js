@@ -1,18 +1,22 @@
 // The playable match: draws sim.js with the stadium and heroes of stage.js, reads the thumbs, plays the sounds.
-import {glow,ghost,T,PI,still,R,S,C,Z,tick,SKY,sun,led,led2,fans,HERO,qa,va,cl,sm,mixA,clip,T1,T2,BR,ball,load} from '../models/arena/stage.js';
+import {MAKE,glow,ghost,T,PI,still,R,S,C,Z,tick,SKY,sun,led,led2,fans,HERO,qa,va,cl,sm,mixA,clip,T1,T2,BR,ball,load} from '../models/arena/stage.js';
 import {Match,readClips,F} from './sim.js';import {sfx} from './sfx.js';import * as fx from './fx.js';import * as H from './hud.js';
 const {U,t,NAME,POW,VP}=H,side=()=>VP.wide&&U.view===0,$=q=>document.querySelector(q),W=(x,y,z)=>new T.Vector3(x,z,-y),hy=Math.hypot;
 let clips,m=null,mode='home',level=1,paused=false,dpr=Math.min(devicePixelRatio||1,2);R.setPixelRatio(dpr);
 const inp={x:0,y:0,shoot:false,pass:false,tackle:false,flick:null,tap:false,power:0};
 // night: cool light from above, so the heroes and their powers are the brightest things on the screen
 sun.color.set(0xdfe9ff);sun.intensity=1.45;R.toneMappingExposure=.98;S.traverse(o=>{if(o.isHemisphereLight){o.color.set(0x9db6ff);o.groundColor.set(0x16285e);o.intensity=.78}});
-const EL={ice:0x3fb4ff,fire:0xff6a10,tree:0x58d040,lightning:0xffd21e,shadow:0x8a3cff,stone:0xffa53a,sand:0xffc04a,iron:0xaebcd6};
+const EL={ice:0x3fb4ff,fire:0xff6a10,tree:0x58d040,lightning:0xffd21e,shadow:0x8a3cff,stone:0xffa53a,sand:0xffc04a,iron:0xaebcd6,water:0x22a8ff,wind:0x8ff5e0};
 // ---------------------------------------------------------------- heroes on their skeletons
 const ringG=r=>new T.RingGeometry(r,r+.11,40),V={};
-function dress(){for(const k in HERO)V[k]=wear(HERO[k])}
+const body=k=>V[k]||(MAKE[k](),V[k]=wear(HERO[k]));function dress(){for(const[k]of LINE)body(k)}
 function wear(h){const k=h.k,big=k==='stone';h.red.value=['lightning','shadow','iron','stone'].includes(k)?1:0;h.rg.geometry.dispose();h.rg.geometry=ringG(big?.84:.56);h.from=h.B.map(()=>new T.Quaternion());h.cur=h.B.map(()=>new T.Quaternion());h.fo=[0,0,0];h.off=[0,0,0];h.key='';h.bt=1;h.bd=.2;h.clock=Math.random()*3;h.gl=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:glow,color:EL[k],blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:.55}));h.gl.position.z=.04;h.gl.renderOrder=1;Z.add(h.gl);return h}
 // every player gets his own body: the first one is the hero himself, a second one of the same hero is a twin in the colour of his team
-let teams;const fit=m=>{const n={};for(const k in V)V[k].G.visible=V[k].rg.visible=V[k].gl.visible=false;for(const p of m.p){n[p.k]=(n[p.k]||0)+1;p.v_=p.k+(n[p.k]>1?n[p.k]:'');const h=V[p.v_]||(V[p.v_]=wear(HERO[p.k].twin()));h.red.value=p.team}};
+let teams;const fit=m=>{const n={};for(const k in V)V[k].G.visible=V[k].rg.visible=V[k].gl.visible=false;for(const p of m.p){n[p.k]=(n[p.k]||0)+1;p.v_=p.k+(n[p.k]>1?n[p.k]:'');body(p.k);const h=V[p.v_]||(V[p.v_]=wear(HERO[p.k].twin()));h.red.value=p.team}for(const k in V)if(!n[V[k].k]&&!LINE.some(l=>l[0]===k))V[k].free()};
+// bodies of the next match are built while the VS picture is on the screen, one at a time
+let wait=[];const painted=()=>wait.every(k=>V[k]&&V[k].painted());
+function ready(T){const L=[...new Set(T.flat())].filter(k=>!V[k]);wait=T.flat();const go=()=>{if(L.length){const h=body(L.shift());h.G.visible=true;h.gl.visible=h.rg.visible=false;R.compile(S,C);h.G.visible=false;setTimeout(go,30)}};setTimeout(go,window.SHOT?0:450)}
+const TEAMS=[['ice','fire','sand','tree'],['lightning','shadow','iron','stone']];
 function draw(h,name,time,o={}){ // time in seconds of the move; o.amp mixes with standing, o.xy uses the body's own travel
   if(h.key!==name){for(let i=0;i<h.n;i++)h.from[i].copy(h.cur[i]);h.fo=o.jump?[0,0,h.off[2]]:[...h.off];h.key=name;h.bt=0;h.bd=o.blend||.16}
   const p=clip(h,name,time,T1);let q=[0,0,p[2]];if(o.amp!=null&&o.amp<1){const s=clip(h,'Stand',h.clock,T2);for(let i=0;i<h.n;i++)T1[i].copy(T2[i].slerp(T1[i],o.amp));q[2]=s[2]+(p[2]-s[2])*o.amp}
@@ -50,7 +54,7 @@ function follow(dt){const b=m.b,a=m.act,def=(b.own&&b.own.team===1)||(!b.own&&b.
 const shot={k:'',t:0};
 function scene(name,dt){if(shot.k!==name){shot.k=name;shot.t=0;cam.on=0}shot.t+=dt;return shot.t}
 // line-up on the pitch for the first page and the result
-function line(list,st,dt,wide){for(const k in V){V[k].G.visible=V[k].rg.visible=V[k].gl.visible=false}hole.visible=false;list.forEach(([k,x,y,a],i)=>{const h=V[k];h.red.value=0;h.clock+=dt;h.lx=h.ly=0;draw(h,st,h.clock+i*.27,{x,y,a,dt,blend:.3});h.rg.visible=false});ball.visible=st==='Stand';ball.position.set(1.95,-.63,BR);arrow.visible=aim.visible=false;fx.comet(false)}
+function line(list,st,dt,wide){for(const k in V){V[k].G.visible=V[k].rg.visible=V[k].gl.visible=false}hole.visible=false;list.forEach(([k,x,y,a],i)=>{const h=body(k);h.red.value=0;h.clock+=dt;h.lx=h.ly=0;draw(h,st,h.clock+i*.27,{x,y,a,dt,blend:.3});h.rg.visible=false});ball.visible=st==='Stand';ball.position.set(1.95,-.63,BR);arrow.visible=aim.visible=false;fx.comet(false)}
 const LINE=[['ice',3.0,.30,-PI/2],['fire',4.1,1.47,-PI/2-.18],['sand',4.1,-.88,-PI/2+.12],['tree',5.2,2.65,-PI/2-.25]];
 // ---------------------------------------------------------------- what happened -> sound, sparks, words
 let sl=1,slT=0;const slo=(k,t)=>{if(slT<=0||k<sl){sl=k;slT=t}};
@@ -98,7 +102,7 @@ function far1(q,i){if(m.phase==='end'||m.phase==='goal')return H.far(i,null);va.
 // ---------------------------------------------------------------- pages
 function fade(f){$('#fade').classList.add('on');setTimeout(()=>{f();$('#fade').classList.remove('on')},window.SHOT?0:170)}
 function home(){mode='home';ghost.value=0;paused=false;m=null;H.hud(false);H.msg('');H.home();shot.k='';cam.on=0;fx.clear();sfx.slow(1);sfx.crowd(0);sfx.music(true)}
-function start(){sfx.start();mode='versus';H.hud(false);H.msg('');H.versus();sfx.slow(1);sfx.music(false);sfx.play('horn');sfx.crowd(.6);shot.k='';fx.clear();vsT=2.3}
+function start(){sfx.start();mode='versus';H.hud(false);H.msg('');H.versus();sfx.slow(1);sfx.music(false);sfx.play('horn');ready(teams||TEAMS);sfx.crowd(.6);shot.k='';fx.clear();vsT=2.3}
 let vsT=0;
 function kickoff(){mode='match';paused=false;H.page('');m=new Match(clips,{level:U.level,...(teams?{teams}:{})});fit(m);lb=null;reset();H.hud(true);shot.k='';cam.on=0;cam.back=0;for(const k in V){V[k].key='';V[k].bt=9}}
 function result(){mode='result';H.msg('');ghost.value=0;H.hud(false);H.result(m);sfx.slow(1);sfx.crowd(m.win===0?.8:.1);sfx.play(m.win===0?'win':'lose');if(m.win===0)sfx.play('goal',.8);setTimeout(()=>{if(mode==='result'){sfx.crowd(.05);sfx.music(true)}},window.SHOT?0:4200);shot.k='';cam.on=0;fx.clear();if(m.win===0)for(let i=0;i<3;i++)setTimeout(()=>mode==='result'&&fx.confetti(3,(i-1)*1.6,3),i*420)}
@@ -125,9 +129,9 @@ let last=0,slow=0,fr=0,sum=0;window.STAT={};
 function frame(ms){const dt=Math.min(.05,Math.max(.001,(ms-last)/1000));last=ms;if(!paused)tick.value+=dt;if(!still){led.offset.x=-tick.value*.006;led2.offset.x=tick.value*.008}
   if(mode==='match'){if(!paused)play(dt)}
   else if(mode==='result'){const s=scene('res',dt),w=m.win;line(LINE,w===0?'Celebrate':w===1?'Sad':'Stand',dt);if(w!==0)ball.visible=false;look(W(-2.55,Math.sin(s*.25)*.42,1.6),W(3.5,tall()?-.05:-1.30,tall()?.30:.97),tall()?58:40,dt,3)}
-  else{const s=scene('home',dt);line(LINE,'Stand',dt);look(W(-2.63,Math.sin(s*.22)*.59,1.47),W(3.5,tall()?-.05:-1.30,tall()?.46:.97),tall()?58:40,dt,3);if(mode==='versus'){vsT-=dt;if(vsT<=0)fade(kickoff),mode='wait'}}
+  else{const s=scene('home',dt);line(LINE,'Stand',dt);look(W(-2.63,Math.sin(s*.22)*.59,1.47),W(3.5,tall()?-.05:-1.30,tall()?.46:.97),tall()?58:40,dt,3);if(mode==='versus'){vsT-=dt;if(vsT<=0&&(window.SHOT||painted()||vsT<-6))fade(kickoff),mode='wait'}}
   if(!paused)fx.step(dt,m&&mode==='match'?m.ice:0,slT>0&&mode==='match'?sl:1);SKY.position.copy(C.position);fx.scale.value=VP.h*dpr/2/Math.tan(C.fov*PI/360);window.CAMHOOK&&window.CAMHOOK(C,W,m);if(!window.NODRAW)R.render(S,C);
   sum+=dt;if(++fr===45){const f=sum/45;STAT.fps=1/f;fr=sum=0;if(!window.SHOT&&!document.hidden&&f>1/33&&slow<5){slow++;if(slow<3){dpr=Math.max(.9,dpr*.78);R.setPixelRatio(dpr);size()}else if(slow===3)fans.forEach(o=>o.count=Math.ceil(o.userData.n*.6));else{sun.shadow.mapSize.set(1024,1024);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;fans.forEach(o=>o.count=Math.ceil(o.userData.n*.4))}}}
   if(!window.SHOT)requestAnimationFrame(frame)}
-(async()=>{try{const D=await load();clips=readClips(D.HH,D.get);dress();Z.add(ball,arrow,aim,hole);fx.addFx();H.view();H.init();sfx.set(!!U.snd);document.documentElement.lang=U.L?'ru':'en';size();home();for(const k in V){V[k].G.visible=true}R.compile(S,C);frame(16);$('#load').remove();
-  window.G={act,sfx,set teams(v){teams=v},get m(){return m},get mode(){return mode},inp,V,go(n,d=1/60,quiet=0){for(let i=0;i<n;i++){window.NODRAW=quiet||i<n-1;frame(last+d*1000)}},cam,STAT,lineup(a=PI/2+.35){const K=Object.keys(V);K.forEach((k,i)=>{const h=V[k];h.G.visible=true;h.rg.visible=false;h.key='';h.bt=9;draw(h,'Stand',0,{x:0,y:4-1.6*i,a,dt:9})});ball.visible=false;C.position.copy(W(-9,0,5.2));C.fov=30;C.updateProjectionMatrix();C.lookAt(W(0,0,1.5));R.render(S,C)}};window.READY=1;if(!window.SHOT)requestAnimationFrame(x=>{last=x;frame(x)})}catch(e){console.error(e);const q=$('#load');if(q)q.innerHTML='<p>This phone could not open the 3D match.<br>Телефон не смог открыть 3D-матч.</p><p style="font-size:13px">'+e.message+'</p>'}})();
+(async()=>{try{const D=await load();clips=readClips(D.HH,D.get);dress();Z.add(ball,arrow,aim,hole);fx.addFx();H.view();H.init();sfx.set(!!U.snd);document.documentElement.lang=U.L?'ru':'en';size();home();for(const k in V){V[k].G.visible=true}R.compile(S,C);for(let i=0;i<200&&!LINE.every(l=>V[l[0]].painted());i++)await new Promise(r=>setTimeout(r,20));frame(16);$('#load').remove();
+  window.G={act,sfx,set teams(v){teams=v},get m(){return m},get mode(){return mode},inp,V,go(n,d=1/60,quiet=0){for(let i=0;i<n;i++){window.NODRAW=quiet||i<n-1;frame(last+d*1000)}},cam,STAT,lineup(a=PI/2+.35){Object.keys(MAKE).forEach(body);const K=Object.keys(V);K.forEach((k,i)=>{const h=V[k];h.G.visible=true;h.rg.visible=false;h.key='';h.bt=9;draw(h,'Stand',0,{x:0,y:4-1.6*i,a,dt:9})});ball.visible=false;C.position.copy(W(-9,0,5.2));C.fov=30;C.updateProjectionMatrix();C.lookAt(W(0,0,1.5));R.render(S,C)}};window.READY=1;if(!window.SHOT)requestAnimationFrame(x=>{last=x;frame(x)})}catch(e){console.error(e);const q=$('#load');if(q)q.innerHTML='<p>This phone could not open the 3D match.<br>Телефон не смог открыть 3D-матч.</p><p style="font-size:13px">'+e.message+'</p>'}})();

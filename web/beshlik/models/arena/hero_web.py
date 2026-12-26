@@ -1,7 +1,7 @@
 """hero_web.py <scratch> <id> [tris] : light copy of a finished hero for the web stadium, every part keeps its own name and points, colours fixed to the points -> <scratch>/hb/<id>_web.npz"""
 import bpy,sys,os,json,numpy as np; sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../fix')); import moves as MV
 S,k=sys.argv[1:3]; TR=int((sys.argv[3:] or [42000])[0]); bpy.ops.wm.open_mainfile(filepath=f'{S}/hb/{k}.blend'); sc=bpy.context.scene; A=next(o for o in bpy.data.objects if o.type=='ARMATURE'); names=[b.name for b in A.data.bones]; par={b.name:(b.parent.name if b.parent else None) for b in A.data.bones}; size=A.scale[0]; J={a:np.array(b) for a,b in json.loads(A['joints']).items()}; sc.render.engine='CYCLES'; sc.cycles.samples=1; dg=bpy.context.evaluated_depsgraph_get()
-OLDHAIR=('Crystals','Flames','Cloud','Smoke','Leaves','Turban') # made of single pieces by hair_parts.py
+OLDHAIR=('Crystals','Flames','Cloud','Smoke','Leaves','Turban','Waves','Hair') # made of single pieces by hair_parts.py
 O=[o for o in sc.objects if o.type=='MESH' and not o.hide_render and o.name not in OLDHAIR]; print(len(O)); P=[]
 for o in O:
     me=bpy.data.meshes.new_from_object(o.evaluated_get(dg)); 

@@ -1,7 +1,7 @@
 """hero_paint.py <scratch> <id> [px] : the APPROVED hero (hb/<id>.blend) for the match, wearing his own paint as a picture instead of rough colour dots. Shapes are never redesigned, only thinned.
 Reads hb/<id>_flat.npz (hero_web.py), adds his own one-piece hair, writes hb/<id>_web.npz (with UV) and two pictures: hb/<id>_t0.png (hair, face) and hb/<id>_t1.png (arms, legs, rocks). UV 0,0 = not painted: kit, boots, bolts, apples keep plain colours."""
 import bpy,sys,os,json,shutil,numpy as np
-S,k=sys.argv[1:3]; PX=int((sys.argv[3:] or [2048])[0]); HAIR=dict(ice='Crystals',fire='Flames',lightning='Cloud',shadow='Smoke',tree='Leaves',sand='Turban').get(k); TR=18000
+S,k=sys.argv[1:3]; PX=int((sys.argv[3:] or [2048])[0]); HAIR=dict(ice='Crystals',fire='Flames',lightning='Cloud',shadow='Smoke',tree='Leaves',sand='Turban',water='Waves',wind='Hair').get(k); TR=18000
 bpy.ops.wm.open_mainfile(filepath=f'{S}/hb/{k}.blend'); sc=bpy.context.scene; dg=bpy.context.evaluated_depsgraph_get(); O={o.name:o for o in bpy.data.objects if o.type=='MESH'}; grp={n:(0 if o.data.materials[0].name=='Painted_head' else 1) for n,o in O.items() if len(o.data.materials) and o.data.materials[0].name.startswith('Painted')}
 f=f'{S}/hb/{k}_flat.npz'; os.path.exists(f) or shutil.copy(f'{S}/hb/{k}_web.npz',f); z=dict(np.load(f)); mt=json.loads(str(z['meta'])); P=mt['parts']; hd=mt['names'].index('head')
 def new(name,V,F): me=bpy.data.meshes.new(name); me.vertices.add(len(V)); me.vertices.foreach_set('co',V.astype('f4').ravel()); me.loops.add(F.size); me.loops.foreach_set('vertex_index',F.astype('i4').ravel()); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start',np.arange(0,F.size,3,'i4')); me.update(calc_edges=True); me.shade_smooth(); q=bpy.data.objects.new(name,me); sc.collection.objects.link(q); return q
@@ -15,7 +15,7 @@ if HAIR and HAIR not in P:
 for o in O.values(): o.hide_render=True; o.hide_set(True)
 # ---- same look, fewer triangles: flat or tiny parts carry their detail in the picture now, and what sits under the hair is never seen
 from scipy.spatial import cKDTree; from mathutils.bvhtree import BVHTree; from mathutils import Vector
-GOAL=dict(Turban=9000,Head=5000,Number=900,Eye=800,Brow=450,Mouth=1000,Shirt=6000,Collar=500,Cuff=400,Neck=400,In=300)
+GOAL=dict(Turban=9000,Scarf=6000,Head=5000,Number=900,Eye=800,Brow=450,Mouth=1000,Shirt=6000,Collar=500,Cuff=400,Neck=400,In=300)
 def swap(i,V,Fn): # part i gets a new mesh; bones, kit and colour come from the nearest old point
     o=np.unique(z['F'][z['PT'][z['F'][:,0]]==i]); j=o[cKDTree(z['V'][o]).query(V)[1]]; n=len(z['V']); z['F']=np.r_[z['F'][z['PT'][z['F'][:,0]]!=i],Fn.astype(z['F'].dtype)+n]
     for c in('PT','K','C','I','W'): z[c]=np.concatenate([z[c],z[c][j]])

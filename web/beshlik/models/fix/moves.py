@@ -112,6 +112,12 @@ OWN_=dict(ice={},
   DR=dict(hips=[.10,.1,0],chest=[.22,0,0],head=[-.25,0,0],legR=[-1.1,0,-.05],shinR=[.9,0,0],legL=[.15,0,.1],shinL=[1.2,0,0]),SL=dict(hips=[.02,.15,0],chest=[.30,-.10,0],head=[-.30,0,0],legR=[-1.42,0,-.05],shinR=[.92,0,0],bootR=[.42,0,0],legL=[.12,0,.12],shinL=[1.62,0,0],bootL=[.9,0,0],armR=[-.5,0,-.7],foreR=[-1.3,0,0],armL=[.4,0,.7],foreL=[-1.3,0,0]),SLh=[.06,.12,0],
   ST=dict(hips=[-.12,.08,0],chest=[.16,-.05,0],head=[-.05,0,0],legR=[-.65,0,-.14],shinR=[.75,0,0],legL=[-.45,0,.16],shinL=[.80,0,0],armR=[-.4,0,-.6],foreR=[-1.4,0,0],armL=[-.4,0,.6],foreL=[-1.4,0,0]),
   U1=dict(hips=[.30,.1,.03],chest=[.22,-.1,0],head=[-.35,0,0],armR=[-.8,0,-.8],armL=[.5,0,.9],legL=[.55,0,.05]),U2=dict(hips=[.38,-.1,-.03],chest=[.28,.1,0],head=[-.45,0,0],legL=[-1.05,0,.12],shinL=[1.0,0,0],armR=[.4,0,-.8],armL=[-.8,0,.6])),
+ # flowing: rolls through the hips like a wave, soft knees, the kick swings up in one curve
+ water=dict(per=.60,lean=(.16,.12,-.24),twist=(.34,.62),sway=-.12,step=(1.04,1.60),arms=(1.05,.26,-1.05),lift=.15,
+  BK=dict(hips=[-.10,.65,.10],chest=[-.30,.62,0],armR=[.9,0,-1.2],armL=[-1.1,0,1.45]),TH=dict(hips=[-.24,-.60,.14],chest=[.26,-.70,0],legR=[-1.85,0,.36],shinR=[.18,0,0],armR=[-1.1,0,-1.1],armL=[1.2,0,1.1],lift=.20),SL=dict(armR=[-1.2,0,-1.3],armL=[.7,0,1.0]),ST=dict(hips=[-.30,.40,.05],chest=[.06,-.45,0],shinR=[.55,0,0],shinL=[1.25,0,0])),
+ # light: long floating jumps, arms open like wings, hardly touches the grass
+ wind=dict(quick=1.12,per=.58,lean=(.18,.10,-.24),twist=(.22,.44),sway=-.05,step=(1.18,1.62),arms=(.80,.62,-.55),lift=.36,
+  BK=dict(chest=[-.28,.55,0],armR=[.7,0,-1.5],foreR=[-.2,0,0],armL=[-.8,0,1.7]),TH=dict(legR=[-1.90,0,.24],legL=[.45,0,.08],shinL=[.60,0,0],armR=[-.8,0,-1.6],foreR=[-.2,0,0],armL=[.8,0,1.6],foreL=[-.2,0,0],lift=.55),LD=dict(armR=[-.2,0,-.9],armL=[.2,0,.9]),SL=dict(armR=[-1.0,0,-1.6],foreR=[-.1,0,0]),ST=dict(hips=[-.26,.25,0],armR=[-.3,0,-1.5],foreR=[-.2,0,0],armL=[-.1,0,1.5],foreL=[-.2,0,0]),U2=dict(armR=[.4,0,-1.6],armL=[-1.0,0,1.2])),
  # solid: wide sure steps, sways like a tree in the wind
  tree=dict(per=.68,lean=(.12,.12,-.20),twist=(.16,.36),sway=-.13,step=(.88,1.15),arms=(.80,.32,-1.05),lift=.06,wide=.07,TH=dict(legR=[-1.15,0,.14],lift=0.),ST=dict(hips=[-.20,.15,0],chest=[.20,-.1,0])),
  # heavy: rolls from side to side, long arms, the ground feels him

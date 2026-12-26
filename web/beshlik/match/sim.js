@@ -2,7 +2,7 @@
 // Metres and seconds. x goes from our goal (-15) to theirs (+15), z is up. Angle a: 0 looks to -y, so forward is (sin a, -cos a).
 export const F={gx:15,gw:2.05,gh:2.4,br:.205,deep:1.35,hx:17.6,hy:11.6,r:4.4,wall:1.05,g:11.5,len:90,extra:45};
 const Q=.84; // body size: everything that depends on arms, legs and reach
-export const STAT={ice:[78,84,52,80],fire:[84,93,40,66],stone:[38,62,96,58],lightning:[96,76,44,70],shadow:[88,80,56,62],tree:[46,58,92,76],sand:[80,74,58,82],iron:[70,86,82,60]};
+export const STAT={ice:[78,84,52,80],fire:[84,93,40,66],stone:[38,62,96,58],lightning:[96,76,44,70],shadow:[88,80,56,62],tree:[46,58,92,76],sand:[80,74,58,82],iron:[70,86,82,60],water:[82,78,60,90],wind:[92,82,44,78]};
 const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,hy=Math.hypot,ang=(x,y)=>Math.atan2(x,-y),wrap=a=>Math.atan2(Math.sin(a),Math.cos(a)),toward=(a,b,s)=>{const d=wrap(b-a);return Math.abs(d)<s?b:a+Math.sign(d)*s};
 const N=4,START={0:[[-2.2,0],[-4.4,4.4],[-5.6,-4.2],[-13,0]],1:[[3.6,-1.0],[5.0,-4.4],[6.0,4.2],[13,0]]}; // the last of each team is the keeper
 // clips: {hero:{Shot:{hit,toe,n,p0},Pass:{...},Run:{speed,per},sph:{Ready:[frame][x,y,z,r]...}}}

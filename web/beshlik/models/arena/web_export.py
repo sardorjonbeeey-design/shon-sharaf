@@ -44,7 +44,7 @@ def save(out,S,heroes,scale):
         F=tri(q['F']); M=bpy.data.materials[q['mat']]; matd(M); d=dict(name=q['name'],m=q['mat'],sm=q['smooth'],i=put(F.astype('u2')),T=put(q['T']),n=len(q['T']),**quant(q['V'])); ti+=len(F)*len(q['T'])
         if 'part' in q: d['part']=put(q['part'].astype('u1')); d['pal']=put((np.clip(q['pal'],0,1)**(1/2.2)*255).round().astype('u1'))
         H['inst'].append(d)
-    PARTS=dict(Hair='Cap Hood Crystal Flame Wisp Leaf Puff Crystals Flames Cloud Smoke Leaves Waves Hair Turban Crown Helmet',Extra='Apple Bolt Magnet',Face='Head Eye Brow Mouth Neck',Arms='Arm Palm Finger Thumb In_Arm',Legs='Leg',Shirt='Shirt Collar In_Chest Cuff Number',Shorts='Shorts Stripe',Boots='Boot',Rock='Shoulder In_Elbow')
+    PARTS=dict(Hair='Cap Hood Crystal Flame Wisp Leaf Puff Crystals Flames Cloud Smoke Leaves Waves Hair Turban Crown Helmet',Extra='Apple Bolt Magnet',Face='Head Eye Brow Mouth Neck',Arms='Arm Palm Finger Thumb In_Arm Scarf',Legs='Leg',Shirt='Shirt Collar In_Chest Cuff Number',Shorts='Shorts Stripe',Boots='Boot',Rock='Shoulder In_Elbow')
     def layers(z,parts): # triangles sorted by part: [layer, part name, first, count]
         g=lambda n:next((l for l,w in PARTS.items() if any(n==q or n.startswith(q+'_') for q in w.split())),'Face'); L=[g(n) for n in parts]; o=sorted(range(len(parts)),key=lambda i:(list(PARTS).index(L[i]),i)); t=z['PT'][z['F'][:,0]]; F=[];a=0;T=[]
         for i in o:
