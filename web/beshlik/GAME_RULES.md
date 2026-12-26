@@ -75,3 +75,6 @@
 - **Practice (2026-12-26):** a new player gets five short tasks on the real pitch (`train.js`: move, score, pass, win the ball, use the power), can skip, and can repeat it from Settings, How to play, Practice. It replaces the page of text.
 - **Heroes page (2026-12-26):** all ten in 3D with numbers, power, weakness and the power move. Heroes and Practice open from the first page.
 - **Test link (2026-12-26):** `test/` serves the match to the first players (10 places, opened, closed and enlarged from the private statistics page) and keeps anonymous play data: phone type, app, language, matches, results, speed. No names or IP addresses. Never write the statistics address into this repository.
+- **App version (user, 2026-12-26):** a real home screen (menu: Play, Heroes, Cup, Profile), the Element Cup, a profile and an icon on the phone. Everything on it works; no screen for a feature that does not exist (shop, friends, league come later).
+- **Element Cup:** three matches in a row (`cup.js`, six rival teams with their own style). First match one level easier than chosen, final one level harder. Win = next round, draw = the same match again, loss or leaving = the cup starts again. Three wins = golden trophy.
+- Language is a button at the top right and in Settings. PLAY starts a match at once; the team is changed with its own button.
