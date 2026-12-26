@@ -1,0 +1,23 @@
+UI/UX RECOMMENDATIONS (sent by the user 2026-12-26): what is done and what is not
+A checklist, not decisions.
+
+DONE IN THE PLAYABLE MATCH
+- Landscape first; vertical is an option in Settings (sections 5, 22)
+- Colours keep one meaning: yellow main action, red rival or danger, orange PRESS (2)
+- Choose your team: role, strengths, power, its weak side; keeper shown separately; a hero cannot be taken twice (7, 8)
+- One power button for the controlled hero; warnings before a rival's power (9, 10)
+- Pause: Continue, Settings, Restart, Leave; the last two ask first (11)
+- Settings: music, sounds, vibration, calm camera, joystick side, screen, language, How to play again (11, 18, 20)
+- Result: shots, on target, passes, possession, best player, one tip, records (12, 13G)
+- First page: matches, wins, best streak, most goals (13H)
+- English and Russian checked on these screens for overlaps (19)
+
+NOT DONE
+- First match that teaches by playing (6)
+- Comparing two heroes (7)
+- Graphics quality choice; the game lowers quality by itself when it is slow (11, 21)
+- Shapes besides colour for the two teams (20)
+- Element Cup, hero mastery, challenges, events (13)
+- The other concept screens are still drawn vertically (5)
+- Shop, friends, accounts, notifications, analytics: they need a server and later decisions (14 to 16, 24)
+- Test with five real people and on real phones (23, 27)

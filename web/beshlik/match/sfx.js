@@ -10,8 +10,8 @@ const decode=(c,k)=>new Promise((y,n)=>{const p=c.decodeAudioData(bytes(window.S
 let work=null;const loadAll=c=>work=work||Promise.all(Object.keys(window.SND||{}).map(k=>decode(c,k))).then(()=>{ready=true;if(A)beds()});
 try{const O=window.OfflineAudioContext;if(O&&window.SND)setTimeout(()=>loadAll(new O(1,1,44100)),60)}catch(e){}
 const gain=(v,to)=>{const g=A.createGain();g.gain.value=v;g.connect(to);return g};
-function graph(){N.out=gain(on?VOL:0,A.destination);const c=A.createDynamicsCompressor();c.threshold.value=-9;c.knee.value=8;c.ratio.value=8;c.attack.value=.003;c.release.value=.16;c.connect(N.out);
-  N.mix=gain(.86,c);N.world=gain(1,N.mix);N.ui=gain(1,N.mix);N.music=gain(0,N.mix);N.duck=gain(1,N.mix);N.lp=A.createBiquadFilter();N.lp.type='lowpass';N.lp.frequency.value=16000;N.lp.connect(N.duck);N.calm=gain(0,N.lp);N.hot=gain(0,N.lp);N.voices=gain(1,N.lp)}
+let VM=1,VF=1;function graph(){N.out=gain(on?VOL:0,A.destination);const c=A.createDynamicsCompressor();c.threshold.value=-9;c.knee.value=8;c.ratio.value=8;c.attack.value=.003;c.release.value=.16;c.connect(N.out);
+  N.mix=gain(.86,c);N.fxg=gain(VF,N.mix);N.musg=gain(VM,N.mix);N.world=gain(1,N.fxg);N.ui=gain(1,N.fxg);N.music=gain(0,N.musg);N.duck=gain(1,N.fxg);N.lp=A.createBiquadFilter();N.lp.type='lowpass';N.lp.frequency.value=16000;N.lp.connect(N.duck);N.calm=gain(0,N.lp);N.hot=gain(0,N.lp);N.voices=gain(1,N.lp)}
 function bed(k,to){const q=B[k];if(!q)return null;const s=A.createBufferSource();s.buffer=q.b;s.loop=true;s.loopStart=PAD;s.loopEnd=PAD+LOOP[k];s.connect(to);s.start(0,PAD+Math.random()*(k==='music'?0:8));return s}
 function beds(){if(N.b1)return;N.b1=bed('crowd',N.calm);N.b2=bed('crowdhot',N.hot);level();music()}
 function level(){if(!N.b1)return;const t=A.currentTime,x=cl(want,0,2);N.calm.gain.setTargetAtTime(want<=0?0:.55+.55*Math.min(x,1),t,.5);N.hot.gain.setTargetAtTime(x<.12?0:.08+.75*Math.min(x,1)+.35*Math.max(0,x-1),t,x>1?.12:.7)}
@@ -31,4 +31,5 @@ crowd(x){if(Math.abs(x-want)<.02&&x!==0)return;want=x;if(A)level()},
 // slow motion: everything on the pitch drops in pitch, the crowd goes far away
 slow(k){const s=k<.99?.62+.38*k:1;if(s===slowk)return;slowk=s;if(A&&N.lp){const t=A.currentTime;N.lp.frequency.setTargetAtTime(k<.99?620:16000,t,k<.99?.03:.16)}},
 music(v){if(mus===!!v)return;mus=!!v;music()},
+vol(m,f){VM=m*m;VF=f*f;if(A){N.musg.gain.setTargetAtTime(VM,A.currentTime,.05);N.fxg.gain.setTargetAtTime(VF,A.currentTime,.05)}},
 set(v){on=v;if(A)N.out.gain.setTargetAtTime(v?VOL:0,A.currentTime,.03)},get on(){return on},hush(h){if(A)h?A.suspend():A.resume()},get info(){return{ready,state:A&&A.state,sounds:Object.keys(B).length,playing:live.size,beds:!!N.b1,music:!!N.b3,want}},get ctx(){return A},nodes:N};

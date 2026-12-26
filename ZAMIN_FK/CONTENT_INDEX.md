@@ -182,3 +182,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/fixed/one_power_button.jpg` — one power button for the controlled hero (2026-12-26).
 - `../web/beshlik/art/fixed/eight_powers.jpg` — the eight new hero powers in the match (2026-12-26).
 - `../web/beshlik/art/fixed/{power_moves,rival_powers}.jpg` — own body move per hero, rivals using powers (2026-12-26).
+- `../web/beshlik/art/fixed/ui_pass.jpg`, `../web/beshlik/reports/UI_UX_CHECKLIST.txt` — new team, settings, pause and result screens; what is done and open from the UI/UX document (2026-12-26).
