@@ -181,3 +181,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/fixed/press_button.jpg` — buttons with and without the ball (2026-12-26).
 - `../web/beshlik/art/fixed/one_power_button.jpg` — one power button for the controlled hero (2026-12-26).
 - `../web/beshlik/art/fixed/eight_powers.jpg` — the eight new hero powers in the match (2026-12-26).
+- `../web/beshlik/art/fixed/{power_moves,rival_powers}.jpg` — own body move per hero, rivals using powers (2026-12-26).
