@@ -18,7 +18,7 @@ export function fit(){const W=VP.wide?760:393,k=Math.min(VP.w/W,VP.h/(VP.wide?37
 export function page(h){$('#page').hidden=!h;stage.innerHTML=h||''}
 // the menu of the app: a rail on the left when horizontal, a bar at the bottom when upright
 const nav=on=>`<nav class="ab mnu">${[['home','soccer-ball','Play','Играть'],['heroes','users-three','Heroes','Герои'],['cup','trophy','Cup','Кубок'],['profile','user-circle','Profile','Профиль']].map(([k,i,a,b])=>`<button data-a="${k}" aria-current="${k===on?'page':'false'}" class="${k===on?'on':''}">${I(i,25)}<span>${t(a,b)}</span></button>`).join('')}</nav>`;
-const tools=()=>`<div class="ab tools"><button data-a="lang:${1-U.L}" aria-label="${t('Русский','English')}">${t('RU','EN')}</button><button data-a="settings" aria-label="${t('Settings','Настройки')}">${I('gear-six',23)}</button></div>`;
+const tools=()=>`<div class="ab tools"><button data-a="turn" aria-label="${U.view?t('Play horizontal','Играть горизонтально'):t('Play vertical','Играть вертикально')}">${I('device-rotate',23)}</button><button data-a="lang:${1-U.L}" aria-label="${t('Русский','English')}">${t('RU','EN')}</button><button data-a="settings" aria-label="${t('Settings','Настройки')}">${I('gear-six',23)}</button></div>`;
 export const STAGE=()=>[t('Quarter-final','Четвертьфинал'),t('Semi-final','Полуфинал'),t('Final','Финал')];
 const inst=()=>window.INSTALL&&INSTALL.can()?`<button class="pill" data-a="install">${I('download-simple',17)}${t('Add to phone','На экран')}</button>`:'';
 // settings: everything here really works. Opened from the first page and from the pause
