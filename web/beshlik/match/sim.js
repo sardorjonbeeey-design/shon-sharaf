@@ -67,7 +67,7 @@ export class Match{
     if(i.tap){i.tap=false;if(!mine&&!(b.own&&b.own.team===0)){const m=this.near(p);if(m){this.act=m;this.say('switch')}}}
     if(i.pass&&!(b.to===p&&!mine)){const kind=i.pass;i.pass=false;if(mine&&p.st==='free'){const k=kind===true?'feet':kind;this.pass(p,this.pick(p,i,k),k,i)}else if(!mine&&!(b.own&&b.own.team===0)){const m=this.near(p);if(m){this.act=m;this.say('switch')}}}
     if(i.tackle){i.tackle=false;if(!mine&&p.st==='free'&&!(b.own&&b.own.team===0))this.tackle(p,i)}
-    if(i.power){const k=i.power;i.power=0;if(k===p.k||k===true)this.power(p,i)}}
+    if(i.power){const k=i.power;i.power=0;if(k===p.k||k===true){const e=p.en;this.power(p,i);if(p.en<e)this.used=(this.used||0)+1}}}
   // a swipe with the ball: at the goal it is a shot, at a team-mate a pass
   flick(p,f){const L=hy(f.x,f.y)||1,x=f.x/L,y=f.y/L,c=q=>((q.x+q.vx*.3-p.x)*x+(q.y+q.vy*.3-p.y)*y)/(hy(q.x+q.vx*.3-p.x,q.y+q.vy*.3-p.y)||1),M=this.mates(p).map(q=>({q,c:c(q)-(q.gk?.12:0)})).sort((a,b)=>b.c-a.c)[0],Y=x>.18?p.y+y/x*(F.gx-p.x):99,far=F.gx-p.x,goal=far<19&&Math.abs(Y)<F.gw+1.7+far*.14;
     if(goal&&!(M.c>(p.x>5?.992:.965)&&!M.q.gk&&M.q.x>p.x))return this.shoot(p,cl(Y,-F.gw+.36,F.gw-.36),.12+.86*f.pow,0,f.bend||0);this.pass(p,M.c>.3?M.q:this.best(p).q)}
