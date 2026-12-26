@@ -1,0 +1,945 @@
+ELEMENT 3v3
+COMPLETE GAME DEVELOPMENT RECOMMENDATIONS
+A consolidated product, gameplay, retention, UX, technical and launch plan
+
+Document purpose
+This is the complete recommendation document for ELEMENT 3v3. It is intended to cover the whole player experience and development direction, not only match AI. It consolidates the previous technical audit recommendations and adds the missing product areas: onboarding, reasons to return, progression, rewards, competitive structure, content cadence, monetisation boundaries, accessibility, launch readiness and live operations.
+
+The project is an independent mobile-first 3D arcade football game. It is not Zamin FK. The current concept has ten elemental heroes, three outfield players plus an AI goalkeeper per team, short real-time matches, distinct hero attributes and powers, joystick/buttons, and a browser-based playable implementation. Android is the first planned platform, with iOS later.
+
+IMPORTANT EVIDENCE LABELS
+- CURRENT / AUDITED: A feature or behaviour observed in the reviewed source files or project notes.
+- RECOMMENDATION: A proposed improvement, not a claim that it already exists.
+- VALIDATION NEEDED: A point that must be tested in a running build or on real devices.
+- DESIGN OPTION: A possible product choice that should be tested before committing.
+
+The previous review covered core match files and project notes, including GAME_RULES.md, GAME_STATUS.txt, GAME_ANSWERS.txt, match/sim.js, match/test.mjs, match/game.js, match/hud.js, match/fx.js, match/sfx.js, match/match.css and selected stadium/build files. It was a source-code review, not an exhaustive audit of every model, animation, asset or device. No claim is made here that the proposed features are implemented, proven in user testing, or guaranteed to increase retention. Retention hypotheses need cohort testing with real players.
+
+======================================================================
+1. PRODUCT DIRECTION: WHAT SHOULD MAKE ELEMENT 3v3 WORTH PLAYING?
+======================================================================
+
+RECOMMENDATION
+Build the game around three connected reasons to play:
+1. Immediate fun: a short match feels responsive, understandable and satisfying.
+2. Mastery: players feel they are getting better at football decisions and learning each hero.
+3. Long-term goals: players have worthwhile things to unlock, complete, compete in and return for.
+
+WHY
+A reward calendar cannot rescue weak gameplay. Equally, good gameplay alone may not give casual players a clear reason to return after they have tried all heroes and match types. Retention usually depends on a combination of a satisfying core loop, progression, social/competitive goals, fresh content and a frictionless return experience. These are product principles, not a guarantee; measure actual player behaviour.
+
+CORE LOOP
+Open game -> understand today's goal -> choose a team -> play a short match -> receive clear feedback/reward -> see a next meaningful goal -> play again or leave with progress saved.
+
+The loop should not force a player to play many matches in one sitting. A short session should still feel complete and rewarding.
+
+PRODUCT PROMISE
+"Fast, readable, skill-based elemental 3v3 football."
+Do not let powers become more important than football. The player should win because of positioning, timing, passing, shooting, team choices and good use of powers—not because a random effect decides the match.
+
+DO NOT
+- Add a large number of systems before the basic match is consistently fun.
+- Add progression that requires endless grinding.
+- make the game dependent on daily logins or manipulative streak loss.
+- copy every feature from large football games; a small arcade game needs a focused identity.
+- promise multiplayer, live events or online rankings until the required backend and anti-cheat systems exist.
+
+======================================================================
+2. CORE FOOTBALL GAMEPLAY
+======================================================================
+
+CURRENT / AUDITED
+The project has a separate simulation and rendering structure, passing, shooting, tackling, sprint/stamina, recovery, pass types, goalkeeper logic, short matches and arcade board rules. Existing automated tests check match completion and invalid/stuck numerical states. This is useful, but does not by itself prove that matches feel intelligent or balanced.
+
+2.1 Match readability and control
+RECOMMENDATION
+- Preserve the horizontal layout and current joystick-plus-buttons model unless testing identifies a concrete issue.
+- Make the current player, ball carrier, selected receiver, pass target and landing point visually unambiguous.
+- Give clear feedback for pass success/failure, tackle timing, shot power, stamina depletion and power activation.
+- Make button states and cooldown/energy states understandable without covering the pitch.
+- Provide a brief control reminder during the first match, then allow players to dismiss or revisit it.
+
+WHY
+In a fast game, unclear feedback is often experienced as unfairness. Players need to understand why an action happened so they can improve. This is a usability principle; validate it through observed playtests and mis-input rates.
+
+2.2 Passing
+RECOMMENDATION
+- Keep distinct pass-to-feet, pass-into-space and high-pass behaviours.
+- Improve receiver selection using distance, passing lane, defender position, receiver movement, pressure and the player's attributes.
+- Avoid selecting a teammate who is tightly marked if another safe option exists.
+- Avoid passing into space when the receiver cannot realistically reach it.
+- Make pass-and-move / one-two combinations a later improvement after basic support movement works.
+- Show enough target feedback that players can learn the difference between the pass types.
+
+WHY
+The existing project notes report different arrival rates for the three pass types in one test setup (to feet 76%, into space 70%, high ball 49%). These are scenario-specific figures, not universal success rates. They suggest that pass types have different reliability and should be tested by situation, not simply tuned to identical percentages. Passing decisions should reward reading space rather than random selection.
+
+2.3 Shooting
+RECOMMENDATION
+- Make shot outcome depend on angle, distance, pressure, body orientation, power, hero shooting attributes and goalkeeper position.
+- Preserve a real trade-off between power and accuracy.
+- Give readable feedback when a shot is rushed, blocked, poorly angled or overpowered.
+- Ensure a good chance can still be missed sometimes, but avoid outcomes that feel arbitrary.
+- Test shooting with every hero, including weaker shooters, so each remains usable.
+
+WHY
+A meaningful shooting system creates skill expression. If power alone determines success, players will hold shoot and ignore positioning. If accuracy is random, players cannot learn.
+
+2.4 Tackling and defending
+RECOMMENDATION
+- Preserve timing and approach-angle importance.
+- Make tackle attempts from behind less reliable than well-positioned challenges.
+- Make missed tackles create a readable recovery window.
+- Ensure sprinting with the ball has a risk/reward trade-off.
+- Improve defenders' ability to block lanes and protect dangerous central areas, not merely chase the ball.
+- Test tackle outcomes at different speeds, angles, stamina levels and hero attributes.
+
+WHY
+Defence should be a decision, not a button-mashing contest. The existing design already includes tackle timing, angle, recovery and a sprint-related steal risk. The next step is consistency and feedback, not adding more defensive buttons.
+
+2.5 Match length and rules
+CURRENT / AUDITED
+The current match is 90 seconds with a golden-goal extension up to 45 seconds; otherwise a draw. The game uses arcade board rebounds and simplified restarts, with no offside, fouls, corners or throw-ins.
+
+RECOMMENDATION
+- Keep short matches as the default; they fit mobile sessions.
+- Do not add complex full-football rules unless playtesting shows they improve the game.
+- Consider optional match formats later (for example, a shorter quick match or a challenge match with a special condition), but do not fragment the player base at launch.
+- Make draws and golden-goal endings feel intentional and clearly explained.
+
+WHY
+The simplified rules help keep the match fast. Adding realistic rules has a cost in code, UI, learning and match interruptions. Only add them if they improve the core experience.
+
+======================================================================
+3. TEAM BRAIN: MAKE TEAMMATES FEEL INTELLIGENT
+======================================================================
+
+PRIORITY: VERY HIGH
+
+CURRENT / AUDITED
+The existing AI uses positional/rule-based support and defensive behaviour. In attack, one teammate may run ahead or wide while another offers a safer option. In defence, one player pressures while others mark or protect routes. The support logic considers ball-carrier position, direction and spacing, but does not perform a full defensive-line analysis for intelligent runs behind defenders. Rival outfield players share a broadly similar brain.
+
+RECOMMENDATION
+Build on the existing logic. Do not replace it with a complete AI rewrite.
+
+3.1 Team roles
+Use temporary, context-sensitive roles:
+- Ball carrier: controls the ball and chooses dribble, pass or shot.
+- Short support: offers a safe nearby pass.
+- Runner: attacks space behind or beside the defensive line.
+- Defensive cover: stays available to prevent a counterattack.
+- Presser: pressures the opponent with the ball.
+- Marker: tracks a dangerous rival or closes a passing lane.
+
+Roles should change as the ball moves. They are not permanent positions.
+
+3.2 Intelligent runs
+- Trigger runs when there is usable space and a plausible pass.
+- Consider the defenders' line, orientation, speed and distance.
+- Avoid sending two teammates into the same lane.
+- Avoid runs that leave the team with no safe passing option.
+- Stop or redirect a run when the ball carrier is under immediate pressure or has a better shot.
+- Use hero speed and stamina when deciding who should make the run.
+
+3.3 Spacing and support
+- Maintain useful passing distances.
+- Avoid teammates clustering around the ball.
+- Offer a safe backward/sideways option when forward lanes are blocked.
+- Let support players move into a new lane after a pass.
+- Keep defensive cover behind the ball when the attack is risky.
+
+3.4 Pass decisions
+Score candidate actions using understandable factors: passing lane, receiver pressure, space, distance, goal threat, player attributes, opponent positions and risk of losing possession. Use deterministic or seeded tests where possible. Avoid a pile of arbitrary exceptions that cannot be tuned.
+
+WHY
+Team intelligence affects almost every possession. If teammates stand still, crowd the carrier or run into defenders, the player feels they are fighting their own team. Better support increases the number of meaningful choices without needing more controls.
+
+3.5 One-two combinations
+DESIGN OPTION / LATER
+After basic roles and spacing work, add a simple pass-and-move behaviour: the passer moves into a new useful space after releasing the ball. Do not add complicated combination logic before ordinary passing and runs are reliable.
+
+======================================================================
+4. OPPONENT AI AND DIFFICULTY
+======================================================================
+
+PRIORITY: HIGH
+
+CURRENT / AUDITED
+The current rival AI is broadly shared across outfield players. Difficulty levels exist, but current test results are not sufficient to establish fair balance.
+
+RECOMMENDATION: DISTINCT TACTICAL STYLES
+Create a small set of opponent styles that change decisions and positioning:
+- Balanced: mixes pressing, support and cautious defence.
+- High press: closes down early and accepts space behind.
+- Counterattack: defends more compactly and attacks quickly after winning the ball.
+- Possession: offers short passes and avoids risky forward balls.
+- Defensive: protects central areas and limits space near goal.
+
+Styles must change behaviour, not secretly grant speed, accuracy or perfect information.
+
+DIFFICULTY SHOULD BE SEPARATE FROM STYLE
+- Easy: more time for the player, slower reactions, more forgiving mistakes and simpler decisions.
+- Normal: balanced reaction and decision quality.
+- Hard: better positioning, faster but fair reactions, fewer unnecessary mistakes and smarter passing.
+Do not make Hard unfair by silently boosting rival stats or making AI know hidden player inputs.
+
+WHY
+Different tactical styles create variety without requiring new stadiums or new hero models. Separating style from difficulty lets a player face a high-press opponent at a manageable difficulty, or a defensive opponent at a harder difficulty.
+
+VALIDATION
+Run fixed-seed batches with team and side rotation. As a proposed minimum, test at least 100 matches per difficulty and style combination before drawing balance conclusions. Track win/draw/loss, goals, shots, shot quality, possession, tackles, turnovers and pass outcomes. This is a proposed test size, not an existing project result. Also test with humans; bot-versus-bot results cannot fully predict human experience.
+
+======================================================================
+5. HERO IDENTITY, ATTRIBUTES AND POWERS
+======================================================================
+
+CURRENT / AUDITED
+There are ten elemental heroes with different attributes and unique power concepts. The current integrated match powers include Ice Glass Pitch, Fire Comet Shot, Thunder's rival-only jump past a defender, and Shadow's rival-only appearance beside the ball carrier and steal. Other powers are paused. The project notes say attributes affect execution, but do not fully shape AI decisions.
+
+5.1 Make every hero useful
+RECOMMENDATION
+- Make hero attributes affect both execution and decisions.
+- Fast heroes should be more likely to make runs into space.
+- Strong shooters should consider shots from suitable positions more often.
+- Strong passers should attempt more difficult passes when the risk is justified.
+- Strong defenders should be better at holding position, challenging and protecting lanes.
+- Stamina should influence how often a hero sprints or makes repeated runs.
+- Avoid making one attribute so dominant that it decides every match.
+
+WHY
+If attributes only change hidden numerical outcomes, heroes may feel similar. If attributes change behaviour, players can recognise a hero's identity through play. However, the difference must be visible and balanced.
+
+5.2 Powers should support football
+RECOMMENDATION
+- Keep powers readable, limited and counterable.
+- A power should create an opportunity, not guarantee a goal or possession.
+- Make activation, duration, range, cooldown/energy cost and counterplay clear.
+- Avoid excessive screen effects that hide the ball or players.
+- Introduce and balance one power at a time.
+- Test powers against every other power and against ordinary football actions.
+- Keep goalkeeper powers separate and limited until core keeper behaviour is reliable.
+
+WHY
+The unique elemental identity is a major differentiator, but powers can overwhelm football if they decide too much. Readability and counterplay preserve player agency.
+
+5.3 Hero mastery and collection
+RECOMMENDATION
+Give each hero:
+- A short role description in plain language.
+- A clear attribute profile.
+- A short demonstration of its power.
+- A few hero-specific mastery goals (for example, successful passes, saves, tackles or goals).
+- Cosmetic customisation that does not increase competitive power.
+
+Avoid making a hero usable only after long grinding. The player should be able to try all ten heroes early, ideally from the start or through a short introductory sequence.
+
+WHY
+Players need to understand why they might choose one hero over another. Mastery goals provide personal objectives and make different heroes worth revisiting.
+
+======================================================================
+6. GOALKEEPERS
+======================================================================
+
+CURRENT / AUDITED
+The goalkeeper predicts shot trajectory and interception, uses attributes and reaction, chooses left/right dives, checks body/hands against the ball and may catch or parry.
+
+RECOMMENDATION
+Improve in this order:
+1. Positioning relative to ball, shooter, goal centre and likely shot angle.
+2. Save variety and clear catch/parry outcomes.
+3. Conditional coming off the line to intercept a reachable through-ball.
+4. Quick, sensible distribution after a save.
+5. Distinct keeper tendencies only if they are understandable and balanced.
+
+WHY
+A goalkeeper that only reacts to shots misses important parts of the game. Positioning and distribution make the keeper feel like part of the team. Coming off the line must be conditional; an over-aggressive keeper creates cheap goals.
+
+Do not implement player-favourite-corner learning or hidden adaptive behaviour until there is evidence it is needed. It is speculative and may feel unfair.
+
+======================================================================
+7. PLAYER RETENTION: WHY SHOULD SOMEONE RETURN TOMORROW?
+======================================================================
+
+PRIORITY: HIGH AFTER CORE MATCH QUALITY
+
+This section was missing from the earlier document. It is essential to the complete game plan.
+
+The goal is not to make players log in out of obligation. The goal is to give them a clear, enjoyable next objective while respecting their time.
+
+7.1 Daily challenges
+RECOMMENDATION
+Offer a small number of rotating daily objectives, for example:
+- Score two goals with a specific hero.
+- Complete a match with a minimum number of successful passes.
+- Win using a defensive tactical style.
+- Make a set number of successful tackles.
+- Save a penalty or stop a close-range shot, if that situation exists in the game.
+- Play one match using a hero the player has not mastered.
+
+Rules:
+- Challenges should be achievable in a few matches.
+- Offer different challenge types, not only "win three matches".
+- Avoid objectives that depend heavily on luck or an opponent making a particular mistake.
+- Allow progress across matches.
+- Give a clear reward and show progress during the match or after it.
+- Do not require a player to use a hero they do not own or cannot access.
+
+WHY
+Daily challenges create a specific reason to return and encourage players to explore different parts of the game. They should not feel like chores. Measure challenge completion and whether players return after completing one.
+
+7.2 Weekly goals
+RECOMMENDATION
+Use longer goals that encourage variety:
+- Win a set number of matches.
+- Play with several different heroes.
+- Complete a mix of attacking and defensive challenges.
+- Improve a personal record.
+- Complete a small themed event.
+
+WHY
+Weekly goals give players who do not play every day a reason to return without punishing them for missing a day.
+
+7.3 Login rewards and streaks
+RECOMMENDATION
+- Use a modest daily reward if the economy needs it.
+- Prefer a weekly reward track over a harsh consecutive-day streak.
+- Do not remove earned rewards when someone misses a day.
+- Do not make the best gameplay content depend on daily attendance.
+- Avoid reward pop-ups that interrupt the player every time they open the game.
+
+WHY
+A harsh streak system can create pressure and resentment. A forgiving return system is healthier for a casual mobile game and does not punish people for work, family or time away.
+
+7.4 Player progression
+RECOMMENDATION
+Use a few clear progression tracks:
+- Account level: reflects overall play and unlocks cosmetic or convenience rewards.
+- Hero mastery: reflects use and skill with each hero.
+- Competitive rank: reflects performance in ranked play, if ranked play is launched.
+- Challenge progress: short- and medium-term goals.
+
+Do not create many currencies or overlapping XP bars. Every progress bar must have a clear purpose.
+
+WHY
+Progression helps players see that matches contribute to a longer-term goal. Too many currencies make the game confusing and can make rewards feel meaningless.
+
+7.5 Hero mastery rewards
+RECOMMENDATION
+Reward mastery with:
+- Alternative colours or visual effects.
+- Goal celebrations.
+- Player cards, badges or titles.
+- Stadium entrance/intro cosmetics.
+- Profile decorations.
+
+Do not reward mastery with large permanent stat increases in competitive modes. If a veteran's hero is always numerically stronger, new players may feel they cannot catch up.
+
+WHY
+Cosmetic rewards let players express attachment to a hero without turning time played into a competitive advantage.
+
+7.6 Personal statistics and records
+RECOMMENDATION
+Show useful stats:
+- Goals, assists, saves, successful passes, tackles and match wins.
+- Accuracy and conversion rates with enough context to avoid misleading small samples.
+- Favourite heroes and most-used tactical style.
+- Personal bests and recent improvement.
+- Match history with simple summaries.
+
+Do not flood the player with dozens of numbers. Highlight a few useful insights and let advanced players open more detail.
+
+WHY
+Personal records create self-directed goals. Players may return to beat their own record even when they are not interested in ranked competition.
+
+7.7 Rotating events
+RECOMMENDATION
+Run limited-time events only when the game has enough content and the operational tools to support them. Possible event formats:
+- Element spotlight: one hero or element is featured.
+- Tactical challenge: beat a high-press or defensive rival.
+- Special match condition: altered energy, limited power use or another readable rule.
+- Tournament weekend: a short bracket or points challenge.
+- Community target: players collectively complete a non-competitive objective.
+
+Events should rotate and reuse existing assets intelligently rather than requiring a new stadium, hero and power every time.
+
+WHY
+Events create freshness and shared moments. But events create production and support costs; a small team should begin with simple variations, not a complex live-service schedule.
+
+7.8 Comeback experience
+RECOMMENDATION
+When a player returns after several days:
+- Show a concise "while you were away" panel.
+- Preserve their progress.
+- Offer one current challenge and one suggested next match.
+- Do not dump multiple pop-ups or make them claim many expired rewards.
+- Do not shame the player for absence.
+
+WHY
+The return moment is a critical usability point. Players should quickly remember what they were doing and know what to do next.
+
+7.9 Retention metrics
+Track:
+- D1, D7 and D30 retention.
+- Sessions per active player.
+- Matches per session.
+- Percentage of players completing first match.
+- Percentage returning after first match.
+- Challenge start and completion rates.
+- Hero selection diversity.
+- Where players quit onboarding or leave a match.
+- Return rate after events.
+
+Use cohorts, not only total downloads or total matches. Compare new-player cohorts by version and acquisition source. Do not assume a feature works because a few players say they like it.
+
+WHY
+Retention is a measured behaviour, not a feeling. These metrics help distinguish a feature that attracts initial clicks from one that creates repeated play.
+
+======================================================================
+8. COMPETITIVE MODES AND SOCIAL FEATURES
+======================================================================
+
+RECOMMENDATION: PHASED
+
+8.1 Local / solo modes first
+- Quick Match against AI.
+- Challenge Match with a specific objective.
+- Tournament or cup against AI once match balance is stable.
+- Training/practice area for controls, passing, shooting and powers.
+
+WHY
+These modes reuse the core match system and do not require a real-time network infrastructure. They provide variety while the game is still establishing its gameplay.
+
+8.2 Ranked play
+DESIGN OPTION / LATER
+Add ranked competition only when:
+- Matchmaking has enough active players.
+- Match outcomes are stable and fair.
+- Disconnections and cheating are handled.
+- Rank changes are transparent.
+- There is a plan for seasons and rewards.
+
+Use skill-based matchmaking where feasible. Avoid ranking purely by number of matches played.
+
+WHY
+Ranked modes can create strong long-term goals, but a poorly populated or unfair ranked queue damages trust. Do not launch it just because it is a familiar feature in other games.
+
+8.3 Online multiplayer
+LATER, NOT A FIRST PRIORITY
+Before adding real-time multiplayer, plan:
+- Authoritative server or robust validation model.
+- Latency compensation and reconnection.
+- Matchmaking and region selection.
+- Anti-cheat and abuse reporting.
+- Server cost and capacity.
+- Privacy and account security.
+- Handling of abandoned matches.
+
+WHY
+Real-time multiplayer is a major engineering and operating commitment. The current browser-based solo game should first prove its match quality and retention.
+
+8.4 Friends and social features
+LATER
+Potential features:
+- Friend list and invite.
+- Private matches.
+- Shareable match results.
+- Player profile and hero showcase.
+- Clubs/teams only if there is enough active population.
+
+Do not add chat at launch unless there is moderation, reporting and safety support. Use preset reactions or safe quick messages first if communication is needed.
+
+WHY
+Social features can improve return behaviour, but they introduce moderation, privacy and operational responsibilities.
+
+======================================================================
+9. ONBOARDING: GET A NEW PLAYER INTO A GOOD MATCH FAST
+======================================================================
+
+PRIORITY: HIGH
+
+RECOMMENDATION
+- Let the player reach a playable match quickly.
+- Explain only the controls needed for the first possession.
+- Teach pass, shoot, tackle and switch through short interactive prompts.
+- Explain hero powers when relevant, not all ten powers in one long tutorial.
+- Give the player a forgiving first opponent.
+- After the first match, show a short result and one next action.
+- Allow players to replay or revisit the tutorial from settings.
+- Do not require account creation before the player understands the game, unless platform or save requirements make it necessary.
+
+WHY
+Long tutorials and account walls can cause early abandonment. A short guided first match teaches through action. Measure tutorial completion, first-match completion and first-session return.
+
+RECOMMENDATION
+Use a clear first-session path:
+1. Main menu.
+2. Choose or receive a recommended hero team.
+3. One short interactive match.
+4. Result screen explaining key moments.
+5. First reward or mastery progress.
+6. Offer a second match or a challenge.
+
+Do not expose every menu, mode and currency at once.
+
+======================================================================
+10. UI, UX AND ACCESSIBILITY
+======================================================================
+
+CURRENT / AUDITED
+The project has a defined visual direction and multiple UI screens, but some menu designs are prototypes and the full mobile experience still requires validation. The match control model needs real-thumb testing.
+
+RECOMMENDATION
+- Keep important match information readable on small screens.
+- Ensure buttons are large enough and spaced to avoid accidental presses.
+- Test left- and right-handed control options.
+- Allow sound, music, vibration and graphics settings independently.
+- Include language selection for the planned English and Russian versions.
+- Use consistent icons and terms.
+- Make loading, matchmaking, reward and error states explicit.
+- Provide clear pause/resume and exit behaviour.
+- Respect device safe areas and different aspect ratios.
+- Avoid tiny text and colour-only meaning.
+- Provide a reduced-effects option for players sensitive to visual clutter or lower-end devices.
+
+WHY
+Mobile UX must work with thumbs, interruptions and many screen sizes. A control that looks good in a mock-up may be uncomfortable in a real match. Accessibility settings widen usability and can improve performance.
+
+TEST
+- Small and large phones.
+- Different aspect ratios.
+- Left-handed and right-handed players.
+- Bright outdoor conditions.
+- Low volume / muted play.
+- Reduced motion/effects.
+- Long sessions and device heating.
+
+======================================================================
+11. REWARDS, ECONOMY AND MONETISATION
+======================================================================
+
+PRIORITY: DESIGN EARLY, IMPLEMENT LATER
+
+RECOMMENDATION
+Keep the economy simple. Prefer one primary earnable currency at first. Add a premium currency only if there is a real need and the value is clear.
+
+Potential reward sources:
+- Match completion.
+- Daily/weekly challenges.
+- Hero mastery.
+- Tournament milestones.
+- Events.
+- First-time achievements.
+
+Potential sinks:
+- Cosmetic skins.
+- Goal celebrations.
+- Profile frames and titles.
+- Stadium cosmetics.
+- Non-competitive visual customisation.
+
+DO NOT
+- Sell stronger competitive stats.
+- Make paid items necessary to access core gameplay.
+- Use confusing bundles or misleading countdowns.
+- Make rewards so slow that players feel forced to pay.
+- add random paid loot boxes without careful legal, platform and player-protection review.
+- place ads in the middle of a live match.
+- use forced ads after every match.
+
+WHY
+A fair game builds trust. Pay-to-win systems can undermine competitive integrity. Cosmetic monetisation is generally easier to keep separate from skill, although it still needs honest pricing and clear disclosure.
+
+ADVERTISING
+DESIGN OPTION
+If using rewarded ads, make them optional and clearly labelled—for example, a voluntary cosmetic reward or a modest non-essential bonus. Do not make an ad required to continue playing. Test whether ads damage session length, return rate or reviews.
+
+MONETISATION TIMING
+Do not prioritise monetisation before the game demonstrates:
+- Players finish the first match.
+- Players return.
+- The core game is balanced enough.
+- There is enough cosmetic content to offer.
+- The store can explain prices and purchases clearly.
+
+======================================================================
+12. CONTENT STRATEGY AND UPDATE CADENCE
+======================================================================
+
+RECOMMENDATION
+Build a repeatable content system rather than promising constant large updates.
+
+A sensible content order:
+1. Balance and polish existing ten heroes.
+2. Add a small set of cosmetic variations.
+3. Add challenge rotations using existing assets.
+4. Add simple AI tournaments or event rules.
+5. Add new stadiums or presentation improvements when performance permits.
+6. Add new heroes/powers only when the existing roster is balanced and players understand it.
+
+WHY
+New heroes and stadiums are expensive content. Rotating objectives and challenge rules can create variety at lower production cost. However, content rotation must not become repetitive; track which challenges players actually complete and enjoy.
+
+CONTENT QUALITY RULE
+Do not release a new hero simply to increase the hero count. Each hero must have a clear role, readable power, fair counterplay and a reason to be selected.
+
+======================================================================
+13. MOBILE PERFORMANCE AND TECHNICAL QUALITY
+======================================================================
+
+CURRENT / AUDITED
+Some optimisations already exist in the reviewed project:
+- Stadium/crowd instancing.
+- Shared particle buffer.
+- Reuse of hero geometry/textures for opposing-team twins.
+- Lazy construction of hero models.
+- Renderer quality fallback.
+- Compressed match data.
+
+These are positive engineering choices, but they do not prove real-world performance.
+
+VALIDATION NEEDED
+Profile:
+- Pixel ratio and resolution scaling.
+- Shadow map cost.
+- Skinned hero meshes and draw calls.
+- Crowd/stadium rendering.
+- Texture memory and loading.
+- Particle effects.
+- Shader compilation and first-match load.
+- Cleanup between matches.
+- Battery use and device temperature.
+- Frame-time spikes, not only average FPS.
+
+RECOMMENDATION
+- Set realistic performance targets for low-, mid- and high-range phones.
+- Profile on actual devices, not only desktop browser tools.
+- Add graphics quality options where useful.
+- Reduce effects and shadow quality dynamically only when necessary and visibly gracefully.
+- Keep loading progress and failure handling clear.
+- Ensure assets are compressed appropriately for the target platform.
+- Test repeated matches to catch memory leaks and resource accumulation.
+- Measure cold start, first match load and match-to-match load separately.
+
+WHY
+A game can appear smooth on a developer's device and fail on common phones. Frame-time spikes, heat and long loading can make players quit even when the game logic is good.
+
+ENGINE MIGRATION
+Do not migrate to Unity or another engine simply because the game is 3D. Consider migration only if measured limitations in the current architecture block required features, performance or deployment. A migration has substantial rewrite and maintenance costs.
+
+======================================================================
+14. TESTING AND BALANCING FRAMEWORK
+======================================================================
+
+PRIORITY: VERY HIGH
+
+CURRENT / AUDITED
+The existing test suite checks useful simulation properties and has been used for many computer matches. It does not fully measure football intelligence, fairness, fun or mobile performance.
+
+RECOMMENDATION: AUTOMATED TEST SCENARIOS
+Create focused tests for:
+- Pass selection under pressure.
+- Choosing a free receiver.
+- Running behind defenders.
+- Avoiding duplicate teammate runs.
+- Maintaining defensive cover.
+- Counterattacks after possession changes.
+- Shooting from good and bad angles.
+- Goalkeeper positioning and saves.
+- Tackling from different angles.
+- Power activation, duration and counterplay.
+- Match end, golden goal and restart.
+- No stuck players, invalid values or unbounded state.
+
+RECOMMENDATION: BALANCE TESTS
+Use repeatable seeds and rotate:
+- Team combinations.
+- Keeper choices.
+- Starting sides.
+- Difficulty.
+- Opponent style.
+- Hero matchups.
+
+Track:
+- Win/draw/loss.
+- Goals per match.
+- Shots and shots on target.
+- Shot conversion.
+- Possession.
+- Pass success by pass type.
+- Turnovers.
+- Tackles and successful tackles.
+- Keeper saves and errors.
+- Power usage and effect.
+- Match duration and stuck-state rate.
+
+Do not use win rate alone. A team might win because its keeper is overpowered while the match itself feels poor.
+
+RECOMMENDATION: HUMAN PLAYTESTS
+Observe new and experienced players. Do not only ask "Did you like it?" Watch:
+- Can they understand the controls without help?
+- Do they know why they lost possession?
+- Do they notice hero differences?
+- Do they use passing or only sprint?
+- Do they understand opponent styles?
+- Do they want another match?
+- Where do they hesitate or quit?
+
+WHY
+Automated tests detect correctness and repeatability. Human playtests reveal confusion, frustration, boredom and fun. Both are required.
+
+======================================================================
+15. ANALYTICS AND PRODUCT DECISIONS
+======================================================================
+
+RECOMMENDATION
+Add privacy-conscious analytics before making major retention or monetisation decisions. Collect only what is needed and disclose it appropriately.
+
+Useful events:
+- App opened / session started.
+- Tutorial started/completed.
+- Match started/completed/abandoned.
+- Hero selected.
+- Pass, shot, tackle and power actions at an aggregate level.
+- Result screen shown.
+- Challenge viewed/started/completed.
+- Reward claimed.
+- Return after 1, 7 and 30 days.
+- Crash, load failure and performance warning.
+
+Do not collect unnecessary personal data. Provide clear privacy information and follow relevant platform and legal requirements.
+
+WHY
+Without analytics, development decisions become guesses. Analytics should answer specific questions, not become a reason to track everything.
+
+EXAMPLE DECISION RULES
+- If many players open the game but do not finish the first match, investigate onboarding, controls, match length and performance.
+- If players finish a match but rarely start a second, inspect result screen, reward clarity and the next-match path.
+- If challenge views are high but completion is low, objectives may be too difficult, unclear or luck-dependent.
+- If players return but stop after a few sessions, the core loop or longer-term goals may lack depth.
+These are diagnostic hypotheses, not automatic conclusions.
+
+======================================================================
+16. ACCOUNT, SAVE DATA, PRIVACY AND RELIABILITY
+======================================================================
+
+RECOMMENDATION
+Before adding accounts or cloud saves, decide what progress must persist and how it can be recovered.
+
+Minimum requirements when accounts/cloud save are introduced:
+- Clear sign-in and sign-out.
+- Secure account recovery.
+- Cloud save conflict handling.
+- Privacy policy and data deletion process.
+- Safe purchase restoration if monetisation exists.
+- No loss of progress after an app update.
+- Clear offline/online expectations.
+
+If the game can launch with local progress first, keep the initial system simple but plan migration so players do not lose progress when accounts are added.
+
+WHY
+Progression and retention depend on trust. Losing a player's heroes, rewards or records can destroy that trust.
+
+======================================================================
+17. STORE LAUNCH AND FIRST IMPRESSION
+======================================================================
+
+RECOMMENDATION
+Prepare the store listing only after the game has a stable build and real gameplay capture.
+
+Store materials should accurately show:
+- Actual match gameplay.
+- Ten elemental heroes and their differences.
+- Short match format.
+- Powers in action.
+- Controls and the core football loop.
+- Supported devices/languages.
+- Honest feature availability.
+
+Do not advertise multiplayer, tournaments, online rankings, offline mode or features that are not implemented and available.
+
+Launch readiness checklist:
+- Stable install/update process.
+- No critical crashes.
+- No progression loss.
+- Good first-match completion.
+- Acceptable performance on target devices.
+- Tested touch controls.
+- Clear privacy and support information.
+- Localised store text and in-game text.
+- Crash reporting and a process to fix critical issues.
+- A way to receive and classify player feedback.
+
+WHY
+The store page creates expectations. If it promises features that are not in the game, early reviews and trust suffer.
+
+======================================================================
+18. WHAT NOT TO BUILD YET
+======================================================================
+
+Do not prioritise these until the core game and early retention are validated:
+- Real-time online multiplayer.
+- Large club/guild systems.
+- Chat and social moderation.
+- Complex ranked seasons.
+- Many currencies.
+- Paid stat boosts or pay-to-win mechanics.
+- A large cosmetic store before there is demand.
+- A large number of new heroes and powers.
+- Complex live events requiring frequent new assets.
+- A complete engine migration without measured need.
+- Elaborate story/campaign content before the match loop is strong.
+
+WHY
+Each system creates code, UI, testing, support and maintenance costs. Adding many systems at once makes it harder to identify what actually improves the game.
+
+======================================================================
+19. RECOMMENDED DEVELOPMENT ORDER
+======================================================================
+
+PHASE 1 — MAKE THE MATCH FEEL GOOD
+1. Improve Team Brain roles and spacing.
+2. Improve pass and run decisions.
+3. Improve defensive positioning.
+4. Improve goalkeeper positioning and distribution.
+5. Make hero attributes affect decisions.
+6. Test opponent styles and fair difficulty.
+7. Fix control clarity and match feedback.
+
+Reason: every other system depends on players enjoying the match.
+
+PHASE 2 — MAKE THE FIRST SESSION WORK
+1. Fast onboarding.
+2. Interactive control tutorial.
+3. Clear first-match result.
+4. One obvious next action.
+5. Test first-session completion and second-match starts.
+
+Reason: players must understand and finish the game before long-term progression can help.
+
+PHASE 3 — GIVE PLAYERS REASONS TO RETURN
+1. Daily and weekly challenges.
+2. Forgiving reward track.
+3. Hero mastery.
+4. Personal statistics and records.
+5. A small set of cosmetic rewards.
+6. A simple AI tournament or challenge mode.
+
+Reason: these features create short-, medium- and long-term goals without requiring online multiplayer.
+
+PHASE 4 — STABILISE MOBILE RELEASE
+1. Real-device performance profiling.
+2. Memory, heat and battery checks.
+3. Device-size and touch testing.
+4. Save reliability.
+5. Crash and loading fixes.
+6. Store listing and support preparation.
+
+Reason: a good game must also install, load and run reliably on the devices players own.
+
+PHASE 5 — EXPAND ONLY WHEN METRICS SUPPORT IT
+1. Rotating events.
+2. More cosmetics and stadiums.
+3. Ranked mode.
+4. Friends/private matches.
+5. Online multiplayer, if the audience and technical budget justify it.
+
+Reason: expansion should respond to player behaviour and technical readiness, not assumptions.
+
+======================================================================
+20. ACCEPTANCE CRITERIA: HOW TO KNOW A FEATURE IS READY
+======================================================================
+
+A feature is not complete just because it works once.
+
+TEAM AI
+- Teammates do not constantly crowd the ball.
+- A safe passing option usually exists.
+- Runs are triggered by useful space, not randomly.
+- Two teammates do not repeatedly make the same run.
+- Defensive cover remains when appropriate.
+- Human testers can identify useful teammate behaviour.
+
+OPPONENT AI
+- Styles are visibly different.
+- Difficulty changes decision quality fairly.
+- Hard does not rely on hidden stat boosts or impossible knowledge.
+- Results are measured across repeated matchups.
+
+HEROES AND POWERS
+- Each hero has a recognisable role.
+- Every power has visible activation and counterplay.
+- No power consistently removes meaningful player choice.
+- No hero is mandatory to win.
+
+RETENTION
+- A new player can identify a next goal after the first match.
+- Challenges are understandable and achievable.
+- Missing a day does not destroy progress.
+- Progression has a clear purpose.
+- D1/D7/D30 cohorts are measured after release.
+
+MOBILE
+- Target devices maintain acceptable frame times.
+- No major heat or memory accumulation during repeated matches.
+- Controls work across screen sizes and hand preferences.
+- Loading and errors are understandable.
+
+MONETISATION
+- Core competitive power is not sold.
+- Prices and purchase contents are clear.
+- Ads are optional or placed without interrupting active play.
+- Purchases restore correctly.
+
+======================================================================
+21. RISKS AND TRADE-OFFS
+======================================================================
+
+1. Too much AI complexity
+Risk: unpredictable bugs and hard-to-tune behaviour.
+Response: build simple, measurable decision layers; add one behaviour at a time.
+
+2. Too many retention systems
+Risk: the game feels like chores and menus rather than football.
+Response: start with a small daily challenge, weekly goal and hero mastery. Measure use before expanding.
+
+3. Power creep
+Risk: new heroes make old heroes irrelevant.
+Response: balance by role and counterplay; avoid permanent stat escalation.
+
+4. Pay-to-win monetisation
+Risk: competitive trust and player retention decline.
+Response: keep purchases cosmetic or convenience-based without competitive advantage.
+
+5. Online multiplayer too early
+Risk: latency, cheating, matchmaking and operating costs distract from gameplay.
+Response: prove the solo game and audience first.
+
+6. Performance assumptions
+Risk: desktop performance is mistaken for phone performance.
+Response: profile real devices early and repeatedly.
+
+7. Misleading analytics
+Risk: downloads and session counts are mistaken for satisfaction.
+Response: use cohorts, completion, return and qualitative observation together.
+
+======================================================================
+22. FINAL RECOMMENDATION
+======================================================================
+
+The next development cycle should not attempt to build every feature in this document at once.
+
+The best order is:
+
+FIRST: make the match intelligent and fair.
+SECOND: make the first match easy to understand and satisfying.
+THIRD: add a lightweight but meaningful return loop: challenges, hero mastery, personal records and rewards.
+FOURTH: prove mobile performance and save reliability.
+FIFTH: expand into events, ranked competition and multiplayer only when real player behaviour and technical capacity justify it.
+
+The most important retention principle:
+Players should return because they want another match, want to master a hero, want to beat a personal record or want to complete an interesting challenge—not because the game threatens to take away a streak or withholds basic progress.
+
+The most important development principle:
+Build, test and measure one system at a time. Keep a clear separation between what is already implemented, what is recommended and what still needs proof.
+
+END OF DOCUMENT
