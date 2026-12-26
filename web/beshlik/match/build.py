@@ -9,9 +9,9 @@ def pic(n,h,crop=None):
     a=Image.open(f'{D}../ui/img/{n}.webp'); a=a.convert('RGBA' if crop is None else 'RGB')
     if crop: a=a.crop([round(c*a.width) for c in crop])
     a.thumbnail((9999,h),3); o=io.BytesIO(); a.save(o,'WEBP',quality=84,method=5); return 'data:image/webp;base64,'+b(o.getvalue())
-IM={k+c:pic(k+c,560) for k in 'ice fire sand tree lightning shadow iron stone water wind'.split() for c in('_stand','_red_stand')}; IM.update({'card_'+k:pic('card_'+k,280) for k in 'ice fire sand tree lightning shadow iron stone water wind'.split()})
-P=S+'ico/node_modules/@phosphor-icons/core/assets/'; ic=lambda n:re.search(r'<svg[^>]*>(.*)</svg>',open(P+(f'bold/{n}-bold.svg' if n in('arrows-left-right','arrows-out-cardinal') else f'fill/{n}-fill.svg')).read(),re.S)[1]
-IC={n:ic(n) for n in 'pause soccer-ball shield arrows-left-right user-switch sneaker-move lightning arrows-out-cardinal speaker-high speaker-slash hand-palm caret-left gear-six device-rotate question trophy house user-circle users-three play download-simple lock check'.split()}
+IM={k+c:pic(k+c,560) for k in 'ice fire sand tree lightning shadow iron stone water wind'.split() for c in('_stand','_red_stand')}; IM.update({'card_'+k:pic('card_'+k,420) for k in 'ice fire sand tree lightning shadow iron stone water wind'.split()})
+P=S+'ico/node_modules/@phosphor-icons/core/assets/'; ic=lambda n:re.search(r'<svg[^>]*>(.*)</svg>',open(P+(f'bold/{n}-bold.svg' if n in('arrows-left-right','arrows-out-cardinal','check') else f'fill/{n}-fill.svg')).read(),re.S)[1]
+IC={n:ic(n) for n in 'pause soccer-ball shield arrows-left-right user-switch sneaker-move lightning arrows-out-cardinal speaker-high speaker-slash hand-palm caret-left gear-six device-rotate question trophy house user-circle users-three play download-simple lock check star arrow-fat-up caret-right cards confetti number-circle-one'.split()}
 F=S+'ico/node_modules/@fontsource/rubik/files/rubik-'; UR=dict(cyrillic='U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116',latin='U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122')
 fc=''.join(f"@font-face{{font-family:R;font-weight:{w};font-style:{s};src:url(data:font/woff2;base64,{b(open(f'{F}{c}-{w}-{s}.woff2','rb').read())}) format('woff2');unicode-range:{u}}}" for w,s in((600,'normal'),(700,'normal'),(800,'normal'),(900,'italic')) for c,u in UR.items())
 def tex(p,q,w): a=Image.open(p).convert('RGB').resize((w,w),3); o=io.BytesIO(); a.save(o,'WEBP',quality=q,method=6); return 'data:image/webp;base64,'+b(o.getvalue())
