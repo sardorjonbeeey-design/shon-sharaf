@@ -15,7 +15,7 @@ export const RIVAL=[0,3,6],FORM0=[0,-.6,-.8],FORM=[1.2,1.6,.8];
 export const mean=T=>T.reduce((s,a)=>s+steps(a),0)/T.length/TOP*10; // average step 0..10 of our heroes
 export const foe=(l,u)=>MAX.map(m=>Math.min(m,Math.round(RIVAL[l]+.30*u)));
 export const rivals=(T,l,u=0)=>kit(T,()=>foe(l,u));
-export const foeLevel=(l,u,f)=>Math.min(50,level(foe(l,u))+Math.round(f*9)); // the number on the VS screen
+export const foeLevel=(l,u,f)=>Math.max(1,Math.min(50,level(foe(l,u))+Math.round(f*9))); // the number on the VS screen
 // diff: goals we won by; row: losses in a row, this one included
 export const form=(f,l,win,diff,row)=>Math.max(FORM0[l],Math.min(FORM[l],f+(win===0?(diff>=3?.13:.09):win===1?(row>=2?-.18:-.11):0)));
 // points after a match for each hero of the team

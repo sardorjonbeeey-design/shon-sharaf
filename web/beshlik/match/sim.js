@@ -23,9 +23,9 @@ const OUR=.3;const N=4,START={0:[[-2.2,0],[-4.4,4.4],[-5.6,-4.2],[-13,0]],1:[[3.
 const mix=(a,q)=>{const i=Math.min(a.length-2,Math.floor(q)),u=q-i;return a[i]+(a[i+1]-a[i])*u};
 const blend=(l,q)=>{const L={...LV[l]};for(const k of['sp','lag','wait','tk','win','safe','sh','err','slow','kr','en'])L[k]=mix(LV.map(x=>x[k]),q);L.run=q>=.5?1:0;return L};
 export class Match{
-  constructor(clips,{teams=[['ice','fire','sand','tree'],['lightning','shadow','iron','stone']],level=1,style='',rnd=Math.random,up=null,form=0}={}){this.style=style; // how the rivals play: '' balanced, 'press' high press, 'block' defence and counter
+  constructor(clips,{teams=[['ice','fire','sand','tree'],['lightning','shadow','iron','stone']],level=1,style='',rnd=Math.random,up=null,form=0,rule=null}={}){this.rl=rule||{};/* modes.js */this.style=style; // how the rivals play: '' balanced, 'press' high press, 'block' defence and counter
     
-    this.c=clips;this.rnd=rnd;this.level=level;this.q=level+form;this.L=form?blend(level,this.q):LV[level];this.score=[0,0];this.clock=F.len;this.time=0;this.phase='count';this.pt=3.64;this.ev=[];this.golden=false;this.ice=0;this.iceT=0;this.armT=0;this.aiNext=0;this.kick=0;this.scorers=[];this.armed=0;this.pw=[];this.ctr=0;this.tr=[];this.buf=null;this.lt=0;
+    this.c=clips;this.rnd=rnd;this.level=level;this.q=level+form;this.L=form?blend(level,this.q):LV[level];this.score=[0,0];this.clock=this.rl.len||F.len;this.time=0;this.phase='count';this.pt=3.64;this.ev=[];this.golden=false;this.ice=0;this.iceT=0;this.armT=0;this.aiNext=0;this.kick=0;this.scorers=[];this.armed=0;this.pw=[];this.ctr=0;this.tr=[];this.buf=null;this.lt=0;
     this.st=[{shots:0,on:0,saves:0,tackles:0,passes:0,poss:0},{shots:0,on:0,saves:0,tackles:0,passes:0,poss:0}];
     for(const T of teams)if(new Set(T).size<T.length)throw Error('One team cannot have the same hero twice'); // user's rule, 2026-12-26: all four of a team are different, goalkeeper included; both teams may have the same hero
     this.p=[];teams.forEach((T,t)=>T.forEach((k,i)=>this.p.push({id:t*N+i,k,team:t,gk:i===N-1,d:t?-1:1,x:0,y:0,vx:0,vy:0,a:0,st:'free',t:0,ph:0,cd:0,no:0,stam:1,en:t?0:i===0?55:30,goals:0,ast:0,won:0,think:0,go:null,slow:0,side:i===1?1:i===2?-1:(t?1:-1),rad:Q*(k==='stone'?.8:k==='tree'?.6:k==='iron'?.5:.45),cut:0,tired:0,burst:0,go:0,sp:null,call:false,s:up?up[t][i].s:STAT[k],f:up?up[t][i].f:1,vmax:4.18+.0115*STAT[k][0]+(up?.022*(up[t][i].s[0]-STAT[k][0]):0),shot:up?STAT[k][1]+1.6*(up[t][i].s[1]-STAT[k][1]):STAT[k][1],hold:0,dive:null,seen:0})));
@@ -46,14 +46,14 @@ export class Match{
     if(this.phase==='end'){this.pt-=dt;const s=Math.pow(.9,dt*60);for(const p of this.p){p.vx*=s;p.vy*=s;p.t+=dt}if(!b.own)this.fly(dt);return}
     if(this.phase==='count'){const n=Math.ceil(this.pt-.6);this.pt-=dt;const m=Math.ceil(this.pt-.6);if(m!==n&&m>0)this.say('tick',{n:m});for(const p of this.p)p.t+=dt;if(this.pt<=.6&&!this.go){this.go=1}if(this.pt<=.6){this.phase='play';this.say('whistle')}return}
     if(this.phase==='goal'||this.phase==='out'){this.pt-=dt;const s=Math.pow(.93,dt*60);for(const p of this.p){p.t+=dt;p.vx*=s;p.vy*=s;p.x+=p.vx*dt;p.y+=p.vy*dt;if(p.st==='shot'||p.st==='pass'||p.st==='tackle'){if(p.t>.8)this.set(p,this.phase==='goal'?(p.team===this.goalTeam?'joy':'sad'):'free')}}if(this.phase==='out'&&this.pt<.9)this.bring();else this.fly(dt);
-      if(this.pt<=0){if(this.phase==='goal'){if(this.golden||(this.clock<=0))return this.finish();this.reset(1-this.goalTeam);this.phase='play';this.say('whistle',{short:1})}else{const k=this.keeper(this.outTeam);b.own=k;b.held=true;b.goal=0;b.out=0;b.from=null;b.last=k;b.vx=b.vy=b.vz=0;k.hold=0;this.set(k,'free');this.phase='play'}}return}
+      if(this.pt<=0){if(this.phase==='goal'){if(this.golden||this.clock<=0||this.score[this.goalTeam]>=(this.rl.to||99))return this.finish();this.reset(1-this.goalTeam);this.phase='play';this.say('whistle',{short:1})}else{const k=this.keeper(this.outTeam);b.own=k;b.held=true;b.goal=0;b.out=0;b.from=null;b.last=k;b.vx=b.vy=b.vz=0;k.hold=0;this.set(k,'free');this.phase='play'}}return}
     this.calm=Math.max(0,this.calm-dt);if(b.own!==this.p[this.kick*N]||hy(b.x,b.y)>2.2)this.calm=0;this.clock-=dt;if(this.clock<=0&&!this.golden){if(b.own||!b.shot){if(this.score[0]===this.score[1]){this.golden=true;this.clock=F.extra;this.say('golden')}else return this.finish()}else if(this.clock<-1.5)return this.score[0]===this.score[1]?(this.golden=true,this.clock=F.extra,this.say('golden')):this.finish()}
     if(this.golden&&this.clock<=0)return this.finish();
     if(this.clock<10.02&&!this.golden&&Math.ceil(this.clock)!==Math.ceil(this.clock+dt))this.say('tock');
     if(this.ice>0){this.ice-=dt;if(this.ice<=0)this.say('iceEnd')}
     if(b.own)this.st[b.own.team].poss+=dt;
     // powers fill up
-    for(const p of this.p)if(!p.gk)p.en=Math.min(100,p.en+dt*(p.team?this.L.en*.45:this.L.me*.42)*(FILL[p.k]||1)*p.f*(this.clock<20||this.golden?1.8:1));this.armed=Math.max(0,this.armed-dt);this.b.read=Math.max(0,(this.b.read||0)-dt);
+    for(const p of this.p)if(!p.gk)p.en=Math.min(100,p.en+dt*(p.team?this.L.en*.45:this.L.me*.42)*(FILL[p.k]||1)*p.f*(this.clock<20||this.golden?1.8:1)*(this.rl.charge||1));if(this.rl.nopow)for(const p of this.p)p.en=0;if(this.rl.run)for(const p of this.p)p.stam=1;this.armed=Math.max(0,this.armed-dt);this.b.read=Math.max(0,(this.b.read||0)-dt);
     // the ball is lost: once, the nearest of us takes over. After that only a tap changes the hero
     if(b.own&&b.own.team!==this.lt){this.lt=b.own.team;this.ctr=this.time+4;for(const q of this.p)q.sp=null;if(this.lt===1&&!inp.auto){const n=this.p.filter(q=>q.team===0&&!q.gk).sort((a,c)=>hy(a.x-b.x,a.y-b.y)-hy(c.x-b.x,c.y-b.y))[0];if(n!==this.act){this.act=n;this.say('switch')}}}
     if(b.own&&b.own.team===0&&!b.own.gk&&b.own!==this.act){this.act=b.own;this.say('switch')}
@@ -192,7 +192,7 @@ export class Match{
   // ------------------------------------------------------------ ball in flight
   fly(dt){const b=this.b;b.age=(b.age||0)+dt;const n=Math.max(1,Math.ceil(hy(b.vx,b.vy,b.vz)*dt/.14)),h=dt/n;if(b.shot)b.shot.t+=dt;for(let i=0;i<n&&!b.own;i++){const px=b.x,py=b.y,pz=b.z;if(b.shot&&b.ay)b.vy+=b.ay*h;b.vz-=F.g*h*(b.comet?.5:1);b.x+=b.vx*h;b.y+=b.vy*h;b.z+=b.vz*h;
       if(b.z<F.br){b.z=F.br;if(b.vz<-1.1){this.say('bounce',{v:-b.vz});b.vz*=-.56;b.vx*=.93;b.vy*=.93}else b.vz=0}
-      if(b.z<=F.br+.01){const v=hy(b.vx,b.vy),s=Math.max(0,v-(b.soft&&v>3?b.soft:1.5+v*.42)*h)/(v||1);b.vx*=s;b.vy*=s}else{const s=1-.06*h;b.vx*=s;b.vy*=s}
+      if(b.z<=F.br+.01){const v=hy(b.vx,b.vy),s=Math.max(0,v-(b.soft&&v>3?b.soft:1.5+v*.42)*(this.rl.slick?.72:1)*h)/(v||1);b.vx*=s;b.vy*=s}else{const s=1-.06*h;b.vx*=s;b.vy*=s}
       if(this.phase==='play'||this.phase==='out')this.saveTest(px,py);if(b.own)return;this.frame(px,py,pz);if(!b.goal)this.wall();}
     if(b.shot&&(hy(b.vx,b.vy)<5||b.shot.t>2.2))b.shot=null}
   frame(px,py,pz){const b=this.b,s=Math.sign(b.x)||1,ax=Math.abs(b.x),R=F.br+.075;
@@ -224,7 +224,7 @@ export class Match{
   // near his place he keeps his eyes on the ball: sideways and backwards steps, slower than running
   brain(p,dt){const w=this.mind(p,dt),b=this.b;if(!w||w.run||b.own===p||b.to===p||!b.own||p.st!=='free'||w.face!=null)return w;const L=hy(w.x,w.y),d=hy(b.x-p.x,b.y-p.y),foe=b.own.team!==p.team;if(L<.05||d>(foe?10:14)||(!foe&&L>.75))return w;const f=this.aimAt(p,b.x,b.y),c=Math.cos(wrap(f-ang(w.x,w.y)));if(c>.75)return w;return{...w,face:f,k:(w.k||1)*(c<-.4?.74:.84)}}
   mind(p,dt){const b=this.b,o=b.own,G=F.gx*p.d,lead=this.score[p.team]-this.score[1-p.team],lv=p.team===1?cl(this.L.sp-.035*lead,this.L.sp-.10,this.L.sp+(this.L.help===1?0:.07)):1,go=(x,y,run,k=1)=>{const q=hy(x-p.x,y-p.y);if(q<.3)return{x:0,y:0,face:this.aimAt(p,b.x,b.y),k};const s=Math.min(1,q/1.1)*(run?1:cl(.42+q*.11,.42,1));return{x:(x-p.x)/q*s,y:(y-p.y)/q*s,run,k}};
-    if(p.team===1&&p.en>=100&&p.st==='free'&&this.phase==='play'&&!this.calm&&this.time>this.aiNext&&rivalPower(this,p))this.aiNext=this.time+mix([12,7,4],this.q);if(p.st!=='free'&&p.st!=='shot'&&p.st!=='pass')return{x:p.wx||0,y:p.wy||0};
+    if(p.team===1&&p.en>=100&&p.st==='free'&&this.phase==='play'&&!this.calm&&this.time>this.aiNext&&rivalPower(this,p))this.aiNext=this.time+mix([12,7,4],this.q)/(this.rl.charge||1);if(p.st!=='free'&&p.st!=='shot'&&p.st!=='pass')return{x:p.wx||0,y:p.wy||0};
     if(o===p){p.think-=dt;const K=this.keeper(1-p.team),dg=hy(G-p.x,p.y),near=this.opp(p).filter(q=>!q.gk&&q.st!=='fall').map(q=>({q,d:hy(q.x-p.x,q.y-p.y)})).sort((a,c)=>a.d-c.d)[0]||{d:9},B=this.best(p),m=B&&B.q;
       if(p.st==='free'&&p.think<=0){p.think=.16+.12*this.rnd()+(p.team?this.L.slow*(.7+.6*this.rnd()):0);const press=near.d<2.1,side=[1,-1].filter(c=>!this.block(p,{x:G,y:c*(F.gw-.6)},p,.72)),lane=side.length,face=Math.cos(wrap(p.a-ang(G-p.x,-p.y)));
         if(dg<11&&face>.1&&(dg<5||this.time-(p.got||0)>.8)&&this.rnd()<((dg<5.5?.8:dg<7.5?.55:.28)+(press?.12:0))*(lane?1:.12)*cl(1+(p.s[1]-78)*.02,.55,1.35)*(p.team?this.L.sh*(this.L.help&&lead>0?.7:1):1)){let c=this.rnd()<.8?(K.y>0?-1:1):(K.y>0?1:-1);if(lane===1)c=side[0];this.shoot(p,c*(F.gw-.38-.5*this.rnd()),this.rnd()<.6?.12+.3*this.rnd():.6+.42*this.rnd(),0);return{x:0,y:0}}
