@@ -79,3 +79,13 @@ Everything else (drums, brass, chimes, menu music, buttons, whooshes) is made in
 | 619065 | soccer crowds. | 1 |
 | 74892 | lightning strike.wav | parnellij |
 | 88499 | ball tap catch basketball.wav | shakaharu |
+
+## Candidates, waiting for the user's choice (2026-12-26; none is in the game yet)
+Music, all CC0 on OpenGameArt (copy: Hugging Face `nyuuzyou/OpenGameArt-CC0`):
+- Fever Stadium + its "climax" version, MintoDog — https://opengameart.org/content/fever-stadium
+- Bouncer, Of Far Different Nature — https://opengameart.org/content/bouncer-0
+- City Loop, wipics — https://opengameart.org/content/city-loop-0
+- Funked Up, Joth — https://opengameart.org/content/funked-up
+
+Commentator: Qwen3-TTS-12Hz-1.7B-CustomVoice (Apache 2.0), run here on the CPU; voices Aiden (clear in English and Russian) and Ryan.
+`voice_say.py <lines.json> <out dir>` makes the lines, `voice_check.py <lines.json> <out dir>` reads them back with Whisper to catch wrong words. Run in a folder with the models in `m/` and `w/`.
