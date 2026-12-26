@@ -195,3 +195,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/ios/` — Rival Ball iPhone app (offline), built on GitHub's Mac by `.github/workflows/rival-ball-ios.yml`; `add_game.py` puts the game in
 - `../web/beshlik/models/arena/mocap.py`, `MOCAP.md`, `mocap/` — Rival Ball: recorded human movement on the heroes' skeletons. `../web/beshlik/match/logic.mjs` — the football logic in numbers. `../web/beshlik/art/move/move_before_now.mp4` — before/now video
 - `../web/beshlik/match/shots.mjs` — Rival Ball: goals, saves and misses by shooting distance
+- `../web/beshlik/match/ball.mjs`, `foot_check.js` — Rival Ball: checks of the ball's movement and of the foot at every touch
