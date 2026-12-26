@@ -5,7 +5,7 @@ Run after acting.py, then mb.sh. To undo: delete the p pictures and copy <id>_be
 import bpy,sys,os,json,shutil,numpy as np
 from PIL import Image
 from scipy import ndimage
-S=sys.argv[1]+'/hb/'; PX=2048
+S=sys.argv[1]+'/hb/'; PX=2048; HAIR=('Crystals','Flames','Cloud','Smoke','Leaves','Turban','Waves','Hair')
 def cover(F,U): # which pixels belong to a piece
     m=np.zeros((PX,PX),bool)
     for a,b,c in U[F]*PX-.5:
@@ -14,7 +14,7 @@ def cover(F,U): # which pixels belong to a piece
         X,Y=np.meshgrid(np.arange(x0,x1+1),np.arange(y0,y1+1)); w=((X-a[0])*(c[1]-a[1])-(c[0]-a[0])*(Y-a[1]))/d; v=((b[0]-a[0])*(Y-a[1])-(X-a[0])*(b[1]-a[1]))/d; k=(w>=-1e-3)&(v>=-1e-3)&(w+v<=1.001); m[Y[k],X[k]]=True
     return m
 def paint(k,z,P):
-    pt=z['PT'][z['F'][:,0]]; hd=[i for i,n in enumerate(P) if n.split('_')[0] in('Head','Neck','Eye','Brow','Mouth','Crown','Crystals','Flames','Cloud','Smoke','Leaves','Turban','Waves','Hair','Face')]; on=z['UV'][z['F']].min((1,2))>0
+    pt=z['PT'][z['F'][:,0]]; hd=[i for i,n in enumerate(P) if not n.startswith(('Arm','Palm','Finger','Thumb','In_Arm','Scarf','Leg','Shoulder','In_Elbow'))]; on=z['UV'][z['F']].min((1,2))>0
     for g in(0,1):
         f=z['F'][on&(np.isin(pt,hd)==(g==0))]; m=cover(f,z['UV'])[::-1]; a=np.array(Image.open(f'{S}{k}_t{g}.png').convert('RGB')); i=ndimage.distance_transform_edt(~m,return_distances=False,return_indices=True); a=a[i[0],i[1]]; Image.fromarray(a).save(f'{S}{k}_t{g}p.png'); print(k,'paint',g,round(m.mean(),2),flush=True)
 def crumbs(k,z,P): # splinter triangles own a piece of paint smaller than a few pixels, which turns into a pale dash. They take the paint of the big neighbour at the same point
@@ -39,12 +39,12 @@ def smooth(k,z,P): # thin splinter triangles had a normal that points anywhere: 
     V,F=z['V'].astype(float),z['F']; pt=z['PT']; key=np.c_[np.round(V*2000),pt]; _,w=np.unique(key,axis=0,return_inverse=True); w=w.ravel(); n=w.max()+1; f=w[F]; e1,e2=V[F[:,1]]-V[F[:,0]],V[F[:,2]]-V[F[:,0]]; c=np.cross(e1,e2); N=np.zeros((n,3)); [np.add.at(N,f[:,i],c) for i in range(3)]; N/=np.linalg.norm(N,axis=1,keepdims=True)+1e-12; E=np.r_[f[:,[0,1]],f[:,[1,2]],f[:,[2,0]]]; E=np.r_[E,E[:,::-1]]; E=E[E[:,0]!=E[:,1]]; tot=0
     for _ in range(4):
         M=np.zeros((n,3)); np.add.at(M,E[:,0],N[E[:,1]]); M/=np.linalg.norm(M,axis=1,keepdims=True)+1e-12; bad=(N*M).sum(1)<.55; tot=max(tot,bad.sum()); N[bad]=M[bad]
-    hr=np.zeros(n,bool); hr[w]=np.isin(pt,[i for i,q in enumerate(P) if q=='Crystals'])
-    for _ in range(5): M=np.zeros((n,3)); np.add.at(M,E[:,0],N[E[:,1]]); M/=np.linalg.norm(M,axis=1,keepdims=True)+1e-12; M=N*.4+M*.6; M/=np.linalg.norm(M,axis=1,keepdims=True)+1e-12; N[hr]=M[hr] # the hair is built of thin steps, the light should not show them
+    hr=np.zeros(n,bool); hr[w]=np.isin(pt,[i for i,q in enumerate(P) if q in HAIR])
+    for _ in range(30 if 'Crystals' in P else 5): M=np.zeros((n,3)); np.add.at(M,E[:,0],N[E[:,1]]); M/=np.linalg.norm(M,axis=1,keepdims=True)+1e-12; M=N*.4+M*.6; M/=np.linalg.norm(M,axis=1,keepdims=True)+1e-12; N[hr]=M[hr] # the hair is built of thin steps, the light should not show them
     # folded thin edges where finger parts and hair layers lie on each other: the light takes the main direction of the whole place, weighted by area
     from scipy.spatial import cKDTree
     p3=np.zeros((n,3)); p3[w]=V; ar=np.zeros(n); [np.add.at(ar,f[:,i],np.linalg.norm(c,axis=1)) for i in range(3)]; one=np.zeros(n,int); one[w]=pt; nm=[P[i].split('_')[0] for i in one]
-    for g,r in((('Arm','Palm','Finger','Thumb'),.13),(('Crystals',),.16)):
+    for g,r in((('Arm','Palm','Finger','Thumb'),.13),(HAIR,.30 if 'Crystals' in P else .16)):
         i=np.flatnonzero(np.isin(nm,g)); 
         if not len(i): continue
         L=cKDTree(p3[i]).query_ball_point(p3[i],r); m=np.array([(N[i[l]]*ar[i[l]][:,None]).sum(0) for l in L]); m/=np.linalg.norm(m,axis=1,keepdims=True)+1e-12; d=(m*N[i]).sum(1); t=np.clip((.93-d)/.25,0,1)[:,None]; q=N[i]*(1-t)+m*t; N[i]=q/(np.linalg.norm(q,axis=1,keepdims=True)+1e-12)

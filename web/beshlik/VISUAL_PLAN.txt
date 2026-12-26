@@ -59,3 +59,9 @@ Measured: 265 -> 264 draw calls, 763k -> 765k triangles, 152 -> 149-152 MB pictu
 Honest: clear gain in close pictures (home, goal, replay); small gain at the wide match camera, where a hero is about 60 points high.
 Not measured: phone speed, heat, graphics chip time.
 Next, only after the user looked at it on the phone: the other nine, each with own LOOK line.
+
+MATCH HEROES - ALL TEN (2026-12-26, user: "Go ahead with other nine")
+Each hero has his own line in LOOK (match/look.js): Fire glows from inside, Iron is metal, Stone is dull, Water and Ice mirror the lamps, Thunder and Shadow have a violet edge, Wind is light, Sand and Tree stay matt.
+Pale dashes on the fists gone. Contact points for the rules are the old ones (checked: no difference in clips.json).
+Measured against the version before Ice: 265 -> 264 draw calls, 763k -> 764k triangles, 152 -> 149 MB pictures, software drawing time ratio 1.02, page 25.5 -> 24.6 MB. 199 checks passed.
+Weak: the back of Ice's hair still shows soft level stripes up close; that is the shape of the light model. Small gain at the wide match camera. Phone speed not measured.
