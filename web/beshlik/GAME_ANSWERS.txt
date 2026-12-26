@@ -1,0 +1,157 @@
+ELEMENT 3v3 - ANSWERS ABOUT THE GAME
+26 December 2026
+
+NOW   = already works in the playable match
+PLAN  = agreed or planned, not in the match yet
+IDEA  = a recommendation, the owner still decides
+
+
+1. CORE GAMEPLAY
+
+Is the game real-time 3D football?
+NOW: Yes. Real-time 3D, non-stop, in a 3D stadium. It runs in the phone browser. The screen is horizontal (vertical is also possible).
+
+Is each match 3 heroes + 1 goalkeeper against the same?
+NOW: Yes, 4 against 4. No hero can be twice in one team, goalkeeper included. Both teams may have the same hero.
+
+Does each player control one hero while the other teammates are AI?
+NOW: Yes. You control one hero at a time. The other two and the goalkeeper are AI.
+
+Can players switch between their three heroes?
+NOW: Yes. With the ball, you always control the hero who has it, and a pass moves control to the receiver. Without the ball, SWITCH selects the teammate nearest to the ball.
+
+Is the goalkeeper always AI-controlled?
+NOW: Yes. The player chooses who the goalkeeper is, but does not control him.
+
+
+2. CONTROLS AND FOOTBALL MECHANICS
+
+How does movement work: virtual joystick?
+NOW: Yes. The joystick appears under the left thumb. A separate SPRINT button makes the hero faster but uses energy.
+
+Do you have separate buttons for passing, shooting and tackling?
+NOW: Two main buttons that change with the situation.
+- With the ball: PASS and SHOOT
+- Without the ball: SWITCH and TACKLE
+There is also SPRINT, and a power button for each hero in your team who has one.
+PASS has three uses: tap = to feet, hold = into space, slide up = high ball.
+
+Is shooting manual or automatic?
+NOW: Half manual. The player holds SHOOT for power and picks the corner with the joystick. Without the joystick, the game aims at the corner farther from the goalkeeper. Too much power sends the ball over the bar.
+
+Can players dribble, steal the ball and intercept passes?
+NOW: Yes, all three. A sharp turn just before a tackle can dodge it. A tackle depends on timing, on the angle (weak from behind) and on the numbers of both heroes.
+
+Should teammates automatically find good positions?
+NOW, basic: One teammate goes forward and the other stays behind as a safe pass. In defence, they mark rivals.
+PLAN: Real attacking runs and one-two passes. This is the next step.
+
+Can players perform combinations, such as pass + special ability + shot?
+NOW: Yes, simple ones. Example: activate Fire's power, pass, and the next shot of any teammate becomes a burning comet. Or freeze the pitch with Ice, then attack while rivals slip.
+
+
+3. HERO ABILITIES
+
+How many heroes have you designed?
+10: Ice, Fire, Stone, Thunder, Water, Wind, Sand, Shadow, Tree and Iron. All ten can be chosen in the match.
+
+Does every hero have one unique power or multiple powers?
+One unique power each. All ten are designed and animated. Four are in the match so far:
+- Ice, Glass Pitch: rivals slip and slide (player button)
+- Fire, Comet Shot: goalkeepers cannot hold the shot (player button)
+- Thunder: jumps past a defender (only when he is a rival)
+- Shadow: comes out beside the player with the ball and steals it (only when he is a rival)
+Still to be added to the match:
+- Water, Tidal Ride: a wave carries him and the ball forward
+- Wind, Paper Ball: steers the ball in the air after the shot
+- Sand, Quicksand: pulls rivals and the ball to the centre
+- Stone, Mountain: a rock wall blocks one shot
+- Tree, Living Net: catches the ball and returns it to a teammate
+- Iron, Polarity: pulls the ball, then pushes everyone away
+The other powers are paused on purpose until the football itself feels right.
+
+Are powers activated by buttons?
+NOW: Yes. A round button with the hero's picture glows when the power is ready.
+
+Can powers affect opponents, teammates, the ball, or all three?
+All three. Ice affects opponents, Fire affects the ball and helps the whole team, and Shadow affects one opponent.
+
+Should powers have cooldowns?
+NOW: They use energy instead of a fixed cooldown. Energy fills with time (about 28 seconds from empty), faster after a won tackle or a goal, and faster in the last 20 seconds.
+
+Can two or three heroes combine their powers?
+NOW: Two powers can be active at the same time, but they do not mix into a new effect.
+PLAN: Pair powers. Fire + Wind = fire tornado, Ice + Water = frozen wave, Stone + Tree = moving fortress, Thunder + Iron = charged ball, Sand + Shadow = everyone disappears.
+IDEA: Pairs only. Three together would be hard to understand on a phone.
+
+Can goalkeepers have special powers too?
+PLAN: Yes. Stone (rock wall) and Tree (living net) are designed for this. Not in the match yet.
+
+
+4. MATCH RULES
+
+How long should a match last?
+NOW: 90 seconds, about 2 minutes with goals and breaks.
+
+Is there a goal limit or only a time limit?
+NOW: Only a time limit.
+
+What happens after a draw?
+NOW: Golden goal. Up to 45 extra seconds, and the next goal wins. If nobody scores, it is a draw.
+
+Do you want traditional football rules or simplified arcade rules?
+NOW: Simplified arcade rules. The ball bounces off the boards, there is no offside, and there are no fouls, corners or throw-ins. If the ball flies out, a goalkeeper restarts.
+
+Can heroes be temporarily stunned, frozen or knocked down?
+NOW: Yes. They slip and fall on the ice, stumble after losing the ball, and lose time after a missed tackle. Nobody is frozen solid.
+IDEA: Keep it under 2 seconds, so a player never feels helpless.
+
+Can players use abilities while defending and attacking?
+NOW: Yes, at any time during play when the energy is full.
+
+
+5. GAME INTELLIGENCE
+
+How should AI teammates behave when attacking?
+NOW: One runs ahead and wide, one stays behind for a safe pass, and they keep space between them.
+PLAN: Run behind defenders, ask for the ball, play one-two passes.
+
+How should they behave when defending?
+NOW: One puts pressure on the ball and waits for the right moment to tackle. The others mark rivals and protect the way to goal.
+PLAN: Better teamwork, and rival teams with their own style.
+
+Should AI goalkeepers have different intelligence levels?
+NOW: Yes. Reaction depends on the hero's goalkeeping number (Stone 95, Tree 92, Fire 42). Rival goalkeepers also react a little faster on Hard.
+IDEA: A goalkeeper who learns the player's favourite corner.
+
+Should hero attributes influence AI decisions and performance?
+NOW, performance: Yes. Speed, shot, tackle, pass and goalkeeping all change the match. In one test on Normal, the same team won 34 of 40 matches with Tree in goal and 24 of 40 with Wind in goal.
+PLAN, decisions: Not yet. Fast heroes should run behind more, and strong shooters should shoot more often.
+
+
+6. CURRENT DEVELOPMENT
+
+Are the screenshots actual implemented screens or designs?
+The screenshots of the match, "Choose your team", VS and result screens are real and playable. Older pictures of the shop, the powers and the storyboards are designs only.
+
+Which mechanics are already working?
+Running, sprint with energy, three kinds of pass, shooting with power and aim, tackling, dodging, stealing, intercepting, switching heroes, goalkeeper saves, four powers, golden goal, three difficulty levels, choosing a team from ten heroes, sounds, English and Russian.
+
+Which part is giving you the biggest difficulty right now?
+1. Making the match feel like a professional game: clever teammates, rivals who do not all play the same way, and a good balance between easy and hard.
+2. Keeping detailed 3D heroes smooth on a phone. The file is already about 19.5 MB.
+Not done yet: play against real people, a cup or progress system, accounts, and the Android and iPhone apps. The game has not been tested on many different phones.
+
+
+32. THE PERFECT MATCH, FROM KICK-OFF TO A GOAL
+(A draft based on our decisions. The owner should change it into their own words.)
+
+Before the match I look at the rivals and choose my four heroes, because each team needs a different plan.
+
+The whistle blows and Ice has the ball. Thunder runs at me. I wait, turn sharply, and he slides past. The crowd shouts. I hold PASS, and the ball rolls into the space where Fire is already running.
+
+Iron closes the way to goal, so I do not shoot. I send a high ball over him to Sand on the other side. The rivals run back, but Ice's circle is glowing. I press it, the whole pitch turns to ice, and two defenders slip.
+
+Now there is space. Sand passes back to Fire. I press his power, the ball starts to burn, and I hold SHOOT and choose the corner. Stone dives the right way and touches it, but he cannot hold it. The net shakes, the game slows down for a moment, and Fire celebrates in his own way.
+
+It took about 15 seconds. I scored because I made good choices, not because I pressed a button faster. And I already want to play again.
