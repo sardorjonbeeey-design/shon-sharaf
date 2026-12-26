@@ -39,7 +39,7 @@ function build(buf){
     g.computeVertexNormals();const o=new T.Mesh(g,matOf(d.m,d.sm));o.receiveShadow=d.m==='soil';o.castShadow=/^(goal|goalbar|pole|flagred|ballwhite)/.test(d.m);Z.add(o);if(d.m.startsWith('glass')||d.m==='roofglass')o.renderOrder=3}
   const mt=new T.Matrix4(),q=new T.Quaternion(),up=new T.Vector3(0,0,1);
   for(const d of H.inst){const t=get(d.T),people=!!d.part,pal=people&&get(d.pal),sec={};
-    for(let i=0;i<d.n;i++){const a=d.n<60?0:Math.floor((Math.atan2(t[5*i+1],t[5*i])/PI+1)*5)%10;(sec[a]=sec[a]||[]).push(i)}
+    for(let i=0;i<d.n;i++){const a=d.n<60||!people&&(d.t||0)*d.n<9000?0:Math.floor((Math.atan2(t[5*i+1],t[5*i])/PI+1)*5)%10;(sec[a]=sec[a]||[]).push(i)}
     const few=people?geo(d):null,fx=people&&less(few.index.array,few,.36,.08);for(const L of Object.values(sec)){const g=geo(d);if(fx)g.setIndex(new T.BufferAttribute(fx,1));let m;
       if(people){g.setAttribute('part',new T.BufferAttribute(new Float32Array(get(d.part)),1));const x=new Uint8Array(L.length*24);L.forEach((i,j)=>{for(let p=0;p<6;p++){for(let c=0;c<3;c++)x[(j*6+p)*4+c]=pal[(i*6+p)*3+c];x[(j*6+p)*4+3]=255}});const pt=new T.DataTexture(x,6,L.length);pt.needsUpdate=true;pt.magFilter=pt.minFilter=T.NearestFilter;const jump=/cheer|one|scarf/.test(d.name)?1:/clap/.test(d.name)?.35:.12;
         m=new T.MeshLambertMaterial(); m.onBeforeCompile=s=>{s.uniforms.pal={value:pt};s.uniforms.tick=tick;s.uniforms.jump={value:still?0:jump};s.vertexShader='attribute float part;uniform sampler2D pal;uniform float tick,jump;varying vec3 vC;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
