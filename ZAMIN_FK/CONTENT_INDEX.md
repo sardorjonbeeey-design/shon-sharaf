@@ -178,3 +178,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/GAME_STATUS.txt` — full status of the element game: done, have, remaining, links (2026-12-26); `GAME_ANSWERS.txt` — answers about gameplay.
 - `../web/beshlik/reports/Arcade football game design.md` — research for the element game: difficulty, mechanics, psychology, marketing (2026-12-26); notes in `../web/beshlik/research_notes/`.
 - `../web/beshlik/art/fixed/team_brain.jpg` — a free team-mate asks for the ball (2026-12-26); `../web/beshlik/reports/RECOMMENDATIONS_CHECKLIST.txt` — the user's game checklist.
+- `../web/beshlik/art/fixed/press_button.jpg` — buttons with and without the ball (2026-12-26).
