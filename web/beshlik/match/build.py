@@ -2,6 +2,8 @@
 import sys,os,io,re,json,base64,subprocess; from PIL import Image
 S=sys.argv[1]+'/'; D=os.path.dirname(os.path.abspath(__file__))+'/'; OUT=(sys.argv[2:] or [S+'ar/match.html'])[0]; b=lambda x:base64.b64encode(x).decode()
 N=S+'b3/node_modules'; subprocess.run([N+'/.bin/esbuild',D+'game.js','--bundle','--minify','--format=iife','--outfile='+S+'b3/match.js','--log-level=error'],check=True,env=dict(os.environ,NODE_PATH=N))
+# the light bodies of the heroes are worked out here, never on the phone
+subprocess.run([N+'/.bin/esbuild',D+'../models/arena/lod_bake.mjs','--bundle','--platform=node','--format=esm','--outfile='+S+'b3/lod_bake.mjs','--log-level=error'],check=True,env=dict(os.environ,NODE_PATH=N)); subprocess.run(['node',S+'b3/lod_bake.mjs',S+'ar/match.bin.gz'],check=True)
 def jpg(f,w,q): a=Image.open(f'{S}tex/{f}.png').convert('RGB'); a=a.resize((w,round(a.height*w/a.width)),3); o=io.BytesIO(); a.save(o,'JPEG',quality=q); return 'data:image/jpeg;base64,'+b(o.getvalue())
 def pic(n,h,crop=None):
     a=Image.open(f'{D}../ui/img/{n}.webp'); a=a.convert('RGBA' if crop is None else 'RGB')

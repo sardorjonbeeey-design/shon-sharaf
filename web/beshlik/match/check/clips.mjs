@@ -1,0 +1,5 @@
+// clips.mjs <match.bin.gz> : writes check/clips.json.gz, the few numbers of the heroes' moves the rules need. So the tests run without the big hero file. Again after a change of a hero's moves
+import fs from 'fs';import zlib from 'zlib';import {readClips} from '../sim.js';
+export function fromBin(f){const raw=zlib.gunzipSync(fs.readFileSync(f)),n=raw.readUInt32LE(0),H=JSON.parse(raw.subarray(4,4+n)),B=4+n,get=([o,k])=>new Uint8Array(raw.buffer.slice(raw.byteOffset+B+o,raw.byteOffset+B+o+k)),un=(b,n,c)=>{const N=n*c,r=new Int16Array(N);for(let k=0;k<c;k++){let v=0;for(let i=0;i<n;i++){const j=k*n+i,z=b[j]+256*b[N+j];v+=z&1?-(z+1)/2:z/2;r[i*c+k]=v}}return r};
+  for(const h of H.heroes)for(const m of Object.values(h.mv))m.q=un(get(m.q),m.p.length,h.names.length*4);return readClips(H.heroes,get)}
+if(process.argv[1].endsWith('clips.mjs')){const j=JSON.stringify(fromBin(process.argv[2]),(k,v)=>typeof v==='number'?+v.toFixed(4):v),z=zlib.gzipSync(j,{level:9});fs.writeFileSync(new URL('clips.json.gz',import.meta.url),z);console.log((z.length/1e3).toFixed(0)+' KB')}

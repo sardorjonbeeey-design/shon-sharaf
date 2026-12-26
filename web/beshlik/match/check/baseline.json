@@ -1,0 +1,1061 @@
+{
+ "note": "before = commit 0889f92, before the audit fixes of 2026-12-26",
+ "before": {
+  "errors": 0,
+  "m120": {
+   "N": 14,
+   "goals": [
+    18,
+    20
+   ],
+   "stuck": 0,
+   "bad": 0,
+   "jumps": 0,
+   "jumpMax": 0,
+   "passes": 847,
+   "shots": 106,
+   "saves": 56,
+   "tackles": 82,
+   "duels": 75,
+   "heavy": 0,
+   "recvLoss5": 0.27,
+   "recv": 909,
+   "poss": 0,
+   "len": 109.9
+  },
+  "matches1": {
+   "N": 40,
+   "goals": [
+    74,
+    65
+   ],
+   "stuck": 0,
+   "bad": 0,
+   "jumps": 2,
+   "jumpMax": 11.3,
+   "passes": 2413,
+   "shots": 320,
+   "saves": 140,
+   "tackles": 275,
+   "duels": 242,
+   "heavy": 0,
+   "recvLoss5": 0.31,
+   "recv": 2578,
+   "poss": 0,
+   "len": 113.4,
+   "passesPer": 60.3,
+   "shotsPer": 8,
+   "duelsPer": 6,
+   "savesPer": 3.5,
+   "goalsPer": 3.5
+  },
+  "matches0": {
+   "N": 40,
+   "goals": [
+    74,
+    38
+   ],
+   "stuck": 0,
+   "bad": 0,
+   "jumps": 1,
+   "jumpMax": 2,
+   "passes": 2504,
+   "shots": 326,
+   "saves": 169,
+   "tackles": 302,
+   "duels": 265,
+   "heavy": 0,
+   "recvLoss5": 0.33,
+   "recv": 2708,
+   "poss": 0,
+   "len": 115
+  },
+  "matches2": {
+   "N": 40,
+   "goals": [
+    51,
+    75
+   ],
+   "stuck": 0,
+   "bad": 0,
+   "jumps": 0,
+   "jumpMax": 0,
+   "passes": 2524,
+   "shots": 317,
+   "saves": 154,
+   "tackles": 275,
+   "duels": 240,
+   "heavy": 0,
+   "recvLoss5": 0.32,
+   "recv": 2702,
+   "poss": 0,
+   "len": 113.8
+  },
+  "reception": {
+   "hz60": {
+    "cases": 400,
+    "missed": 0,
+    "maxFrameLoss": 13.24,
+    "medFrameLoss": 5.4,
+    "bySpeed": {
+     "6": 2.65,
+     "9": 5.53,
+     "12": 5.4,
+     "16": 10.07
+    },
+    "settle90": 0.42,
+    "far95": 0.76,
+    "insideBody": 0
+   },
+   "hz30": {
+    "cases": 400,
+    "missed": 0,
+    "maxFrameLoss": 13.66,
+    "medFrameLoss": 6.15,
+    "bySpeed": {
+     "6": 3.21,
+     "9": 6.07,
+     "12": 6.83,
+     "16": 10.9
+    },
+    "settle90": 0.43,
+    "far95": 0.74,
+    "insideBody": 0
+   }
+  },
+  "m30": {
+   "N": 24,
+   "goals": [
+    66,
+    41
+   ],
+   "stuck": 0,
+   "bad": 0,
+   "jumps": 0,
+   "jumpMax": 0,
+   "passes": 1380,
+   "shots": 211,
+   "saves": 104,
+   "tackles": 167,
+   "duels": 150,
+   "heavy": 0,
+   "recvLoss5": 0.43,
+   "recv": 1473,
+   "poss": 0,
+   "len": 118
+  },
+  "turns": {
+   "run90": {
+    "med": 0.18,
+    "max": 0.18,
+    "never": 0,
+    "lost": 0
+   },
+   "run180": {
+    "med": 0.25,
+    "max": 0.25,
+    "never": 0,
+    "lost": 0
+   },
+   "sprint90": {
+    "med": 0.32,
+    "max": 0.33,
+    "never": 0,
+    "lost": 0
+   },
+   "sprint180": {
+    "med": 0.42,
+    "max": 0.42,
+    "never": 0,
+    "lost": 0
+   },
+   "stop": {
+    "med": 0.18,
+    "max": 0.18
+   },
+   "start": {
+    "med": 0.17,
+    "max": 0.18
+   }
+  },
+  "clocks": {
+   "wait": {
+    "30": 0.2,
+    "60": 0.4,
+    "120": 0.333
+   },
+   "ago": {
+    "30": 0.6,
+    "60": 0.3,
+    "120": 0.15
+   },
+   "end": {
+    "30": 2.66,
+    "60": 1.41,
+    "120": 0.4
+   }
+  },
+  "distance": {
+   "walk": {
+    "p5": 0.53,
+    "med": 0.54,
+    "p95": 0.68,
+    "max": 0.7,
+    "behind": 0
+   },
+   "run": {
+    "p5": 0.6,
+    "med": 0.62,
+    "p95": 0.72,
+    "max": 0.76,
+    "behind": 0
+   },
+   "sprint": {
+    "p5": 0.64,
+    "med": 0.75,
+    "p95": 0.87,
+    "max": 0.99,
+    "behind": 0
+   }
+  },
+  "turnsEasy": {
+   "run90": {
+    "med": 0.18,
+    "max": 0.18,
+    "never": 0,
+    "lost": 0
+   },
+   "run180": {
+    "med": 0.25,
+    "max": 0.25,
+    "never": 0,
+    "lost": 0
+   },
+   "sprint90": {
+    "med": 0.32,
+    "max": 0.33,
+    "never": 0,
+    "lost": 0
+   },
+   "sprint180": {
+    "med": 0.42,
+    "max": 0.42,
+    "never": 0,
+    "lost": 0
+   },
+   "stop": {
+    "med": 0.18,
+    "max": 0.18
+   },
+   "start": {
+    "med": 0.17,
+    "max": 0.18
+   }
+  },
+  "duels": {
+   "a0": [
+    0.37,
+    0.63
+   ],
+   "a45": [
+    0.47,
+    0.53
+   ],
+   "a90": [
+    0.23,
+    0.3
+   ],
+   "a135": [
+    0.08,
+    0.13
+   ],
+   "a180": [
+    0,
+    0
+   ],
+   "sprint": [
+    0.54,
+    0.46
+   ],
+   "waterFire": [
+    0.35,
+    0.65
+   ],
+   "thunderTree": [
+    0.6,
+    0.4
+   ],
+   "gapMax": 0.64,
+   "leadMin": 0
+  },
+  "feet": {
+   "water": {
+    "walk": [
+     1.28,
+     1.88,
+     51
+    ],
+    "run": [
+     2.7,
+     3.91,
+     29
+    ],
+    "sprint": [
+     3.99,
+     5.48,
+     47
+    ],
+    "curve": [
+     3.09,
+     4.29,
+     31
+    ]
+   },
+   "wind": {
+    "walk": [
+     1.2,
+     2.22,
+     39
+    ],
+    "run": [
+     3.01,
+     4.36,
+     28
+    ],
+    "sprint": [
+     4.32,
+     5.93,
+     46
+    ],
+    "curve": [
+     2.41,
+     4.64,
+     31
+    ]
+   },
+   "stone": {
+    "walk": [
+     0.76,
+     1.9,
+     49
+    ],
+    "run": [
+     1.36,
+     1.82,
+     33
+    ],
+    "sprint": [
+     4.16,
+     6.41,
+     50
+    ],
+    "curve": [
+     1.66,
+     2.85,
+     32
+    ]
+   },
+   "tree": {
+    "walk": [
+     1.11,
+     2.02,
+     43
+    ],
+    "run": [
+     2.34,
+     3.26,
+     29
+    ],
+    "sprint": [
+     3.64,
+     5,
+     44
+    ],
+    "curve": [
+     2.83,
+     5.59,
+     30
+    ]
+   },
+   "lightning": {
+    "walk": [
+     1.35,
+     2.3,
+     49
+    ],
+    "run": [
+     3.33,
+     4.24,
+     24
+    ],
+    "sprint": [
+     4.41,
+     5.94,
+     45
+    ],
+    "curve": [
+     4.07,
+     6.57,
+     30
+    ]
+   },
+   "shadow": {
+    "walk": [
+     1.26,
+     2.09,
+     46
+    ],
+    "run": [
+     2.7,
+     3.93,
+     27
+    ],
+    "sprint": [
+     4.4,
+     6.47,
+     63
+    ],
+    "curve": [
+     3.11,
+     5.43,
+     30
+    ]
+   },
+   "iron": {
+    "walk": [
+     1.21,
+     2.21,
+     57
+    ],
+    "run": [
+     2.57,
+     3.69,
+     29
+    ],
+    "sprint": [
+     3.9,
+     5.26,
+     43
+    ],
+    "curve": [
+     3.22,
+     5.65,
+     28
+    ]
+   },
+   "ice": {
+    "walk": [
+     1.08,
+     2.19,
+     47
+    ],
+    "run": [
+     2.43,
+     3.53,
+     27
+    ],
+    "sprint": [
+     3.74,
+     5.52,
+     53
+    ],
+    "curve": [
+     2.65,
+     5.38,
+     29
+    ]
+   },
+   "fire": {
+    "walk": [
+     1.26,
+     1.84,
+     38
+    ],
+    "run": [
+     3.08,
+     3.75,
+     28
+    ],
+    "sprint": [
+     4.16,
+     5.47,
+     47
+    ],
+    "curve": [
+     3.46,
+     4.62,
+     33
+    ]
+   },
+   "sand": {
+    "walk": [
+     1.25,
+     1.99,
+     52
+    ],
+    "run": [
+     3.08,
+     3.58,
+     26
+    ],
+    "sprint": [
+     3.93,
+     5.65,
+     51
+    ],
+    "curve": [
+     3.34,
+     4,
+     31
+    ]
+   }
+  },
+  "frames": {
+   "vsLongest": 111,
+   "playMed": 0.3,
+   "play99": 1.2,
+   "playMax": 7.3,
+   "lodMade": null,
+   "errors": 0
+  },
+  "poke": {
+   "n": 31,
+   "touch": 0.58,
+   "stumble": 0
+  }
+ },
+ "good": {
+  "errors": 0,
+  "m120": {
+   "N": 14,
+   "goals": [
+    26,
+    15
+   ],
+   "stuck": 0,
+   "bad": 0,
+   "jumps": 0,
+   "jumpMax": 0,
+   "passes": 865,
+   "shots": 101,
+   "saves": 45,
+   "tackles": 83,
+   "duels": 78,
+   "heavy": 0,
+   "recvLoss5": 0,
+   "recv": 915,
+   "poss": 0,
+   "len": 107.9
+  },
+  "matches0": {
+   "N": 40,
+   "goals": [
+    92,
+    38
+   ],
+   "stuck": 0,
+   "bad": 0,
+   "jumps": 0,
+   "jumpMax": 0,
+   "passes": 2456,
+   "shots": 321,
+   "saves": 147,
+   "tackles": 238,
+   "duels": 219,
+   "heavy": 0,
+   "recvLoss5": 0,
+   "recv": 2627,
+   "poss": 0,
+   "len": 114.6
+  },
+  "matches1": {
+   "N": 40,
+   "goals": [
+    74,
+    54
+   ],
+   "stuck": 0,
+   "bad": 0,
+   "jumps": 0,
+   "jumpMax": 0,
+   "passes": 2460,
+   "shots": 337,
+   "saves": 155,
+   "tackles": 280,
+   "duels": 257,
+   "heavy": 1,
+   "recvLoss5": 0,
+   "recv": 2644,
+   "poss": 0,
+   "len": 114.5,
+   "passesPer": 61.5,
+   "shotsPer": 8.4,
+   "duelsPer": 6.4,
+   "savesPer": 3.9,
+   "goalsPer": 3.2
+  },
+  "matches2": {
+   "N": 40,
+   "goals": [
+    63,
+    49
+   ],
+   "stuck": 0,
+   "bad": 0,
+   "jumps": 0,
+   "jumpMax": 0,
+   "passes": 2587,
+   "shots": 319,
+   "saves": 161,
+   "tackles": 224,
+   "duels": 199,
+   "heavy": 1,
+   "recvLoss5": 0,
+   "recv": 2770,
+   "poss": 0,
+   "len": 113.7
+  },
+  "reception": {
+   "hz60": {
+    "cases": 400,
+    "missed": 0,
+    "maxFrameLoss": 5.6,
+    "medFrameLoss": 1.69,
+    "bySpeed": {
+     "6": 1.16,
+     "9": 1.29,
+     "12": 2.41,
+     "16": 4.07
+    },
+    "settle90": 0.47,
+    "far95": 0.77,
+    "insideBody": 0
+   },
+   "hz30": {
+    "cases": 400,
+    "missed": 0,
+    "maxFrameLoss": 12.37,
+    "medFrameLoss": 2.99,
+    "bySpeed": {
+     "6": 2.81,
+     "9": 2.82,
+     "12": 5.01,
+     "16": 3.28
+    },
+    "settle90": 0.5,
+    "far95": 0.88,
+    "insideBody": 0
+   }
+  },
+  "m30": {
+   "N": 24,
+   "goals": [
+    58,
+    38
+   ],
+   "stuck": 0,
+   "bad": 0,
+   "jumps": 0,
+   "jumpMax": 0,
+   "passes": 1460,
+   "shots": 200,
+   "saves": 105,
+   "tackles": 155,
+   "duels": 139,
+   "heavy": 0,
+   "recvLoss5": 0.07,
+   "recv": 1556,
+   "poss": 0,
+   "len": 119.5
+  },
+  "distance": {
+   "walk": {
+    "p5": 0.53,
+    "med": 0.54,
+    "p95": 0.68,
+    "max": 0.7,
+    "behind": 0
+   },
+   "run": {
+    "p5": 0.6,
+    "med": 0.62,
+    "p95": 0.72,
+    "max": 0.76,
+    "behind": 0
+   },
+   "sprint": {
+    "p5": 0.66,
+    "med": 0.89,
+    "p95": 1.17,
+    "max": 1.34,
+    "behind": 0
+   }
+  },
+  "turns": {
+   "run90": {
+    "med": 0.18,
+    "max": 0.18,
+    "never": 0,
+    "lost": 0
+   },
+   "run180": {
+    "med": 0.25,
+    "max": 0.25,
+    "never": 0,
+    "lost": 0
+   },
+   "sprint90": {
+    "med": 0.32,
+    "max": 0.67,
+    "never": 0,
+    "lost": 0.1
+   },
+   "sprint180": {
+    "med": 0.42,
+    "max": 0.93,
+    "never": 8,
+    "lost": 0.13
+   },
+   "stop": {
+    "med": 0.18,
+    "max": 0.18
+   },
+   "start": {
+    "med": 0.17,
+    "max": 0.18
+   }
+  },
+  "clocks": {
+   "wait": {
+    "30": 0.4,
+    "60": 0.4,
+    "120": 0.4
+   },
+   "ago": {
+    "30": 0.3,
+    "60": 0.3,
+    "120": 0.3
+   },
+   "end": {
+    "30": 1.41,
+    "60": 1.41,
+    "120": 1.41
+   }
+  },
+  "turnsEasy": {
+   "run90": {
+    "med": 0.18,
+    "max": 0.18,
+    "never": 0,
+    "lost": 0
+   },
+   "run180": {
+    "med": 0.25,
+    "max": 0.25,
+    "never": 0,
+    "lost": 0
+   },
+   "sprint90": {
+    "med": 0.32,
+    "max": 0.67,
+    "never": 0,
+    "lost": 0.06
+   },
+   "sprint180": {
+    "med": 0.42,
+    "max": 0.97,
+    "never": 2,
+    "lost": 0.06
+   },
+   "stop": {
+    "med": 0.18,
+    "max": 0.18
+   },
+   "start": {
+    "med": 0.17,
+    "max": 0.18
+   }
+  },
+  "duels": {
+   "a0": [
+    0.37,
+    0.63
+   ],
+   "a45": [
+    0.47,
+    0.53
+   ],
+   "a90": [
+    0.25,
+    0.31
+   ],
+   "a135": [
+    0.12,
+    0.17
+   ],
+   "a180": [
+    0,
+    0
+   ],
+   "sprint": [
+    0.53,
+    0.47
+   ],
+   "waterFire": [
+    0.35,
+    0.65
+   ],
+   "thunderTree": [
+    0.62,
+    0.38
+   ],
+   "gapMax": 0.66,
+   "leadMin": 0.1
+  },
+  "feet": {
+   "water": {
+    "walk": [
+     0,
+     0,
+     42
+    ],
+    "run": [
+     0,
+     0,
+     25
+    ],
+    "sprint": [
+     0,
+     5.36,
+     41
+    ],
+    "curve": [
+     0,
+     0,
+     29
+    ]
+   },
+   "wind": {
+    "walk": [
+     0,
+     0,
+     39
+    ],
+    "run": [
+     0,
+     0,
+     31
+    ],
+    "sprint": [
+     0,
+     5.6,
+     41
+    ],
+    "curve": [
+     0,
+     0,
+     31
+    ]
+   },
+   "stone": {
+    "walk": [
+     0,
+     0,
+     39
+    ],
+    "run": [
+     0,
+     0,
+     28
+    ],
+    "sprint": [
+     0,
+     0,
+     33
+    ],
+    "curve": [
+     0,
+     0,
+     25
+    ]
+   },
+   "lightning": {
+    "walk": [
+     0,
+     0,
+     40
+    ],
+    "run": [
+     0,
+     0,
+     30
+    ],
+    "sprint": [
+     0,
+     5.67,
+     40
+    ],
+    "curve": [
+     0,
+     4.76,
+     28
+    ]
+   },
+   "shadow": {
+    "walk": [
+     0,
+     0,
+     46
+    ],
+    "run": [
+     0,
+     0,
+     35
+    ],
+    "sprint": [
+     0,
+     6.36,
+     38
+    ],
+    "curve": [
+     0,
+     0,
+     32
+    ]
+   },
+   "iron": {
+    "walk": [
+     0,
+     0,
+     48
+    ],
+    "run": [
+     0,
+     0,
+     27
+    ],
+    "sprint": [
+     0,
+     5.27,
+     38
+    ],
+    "curve": [
+     0,
+     0,
+     27
+    ]
+   },
+   "ice": {
+    "walk": [
+     0,
+     0,
+     41
+    ],
+    "run": [
+     0,
+     0,
+     26
+    ],
+    "sprint": [
+     0,
+     6.08,
+     37
+    ],
+    "curve": [
+     0,
+     0,
+     26
+    ]
+   },
+   "fire": {
+    "walk": [
+     0,
+     0,
+     38
+    ],
+    "run": [
+     0,
+     0,
+     24
+    ],
+    "sprint": [
+     0,
+     5.9,
+     38
+    ],
+    "curve": [
+     0,
+     0,
+     33
+    ]
+   },
+   "sand": {
+    "walk": [
+     0,
+     0,
+     43
+    ],
+    "run": [
+     0,
+     0,
+     32
+    ],
+    "sprint": [
+     0,
+     5.67,
+     39
+    ],
+    "curve": [
+     0,
+     0,
+     33
+    ]
+   },
+   "tree": {
+    "walk": [
+     0,
+     0,
+     39
+    ],
+    "run": [
+     0,
+     0,
+     29
+    ],
+    "sprint": [
+     0,
+     5.19,
+     37
+    ],
+    "curve": [
+     0,
+     0,
+     29
+    ]
+   }
+  },
+  "frames": {
+   "vsLongest": 2,
+   "playMed": 0.3,
+   "play99": 1.5,
+   "playMax": 9,
+   "lodMade": 0,
+   "errors": 0
+  },
+  "quality": {
+   "fastStays": 0,
+   "dipLowest": 4,
+   "dipRecovers": 1,
+   "lowPowerEnd": 0,
+   "lowPowerKnown": true,
+   "slowPhoneEnd": 5,
+   "flipsIn4min": 9,
+   "verySlowEnd": 5
+  },
+  "poke": {
+   "n": 33,
+   "touch": 1,
+   "stumble": 1
+  }
+ }
+}
