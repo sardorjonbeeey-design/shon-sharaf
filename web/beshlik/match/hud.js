@@ -2,7 +2,7 @@
 import {STAT} from './sim.js';
 const $=q=>document.querySelector(q);
 export const NAME={ice:['Ice','Лёд'],fire:['Fire','Огонь'],tree:['Tree','Дерево'],sand:['Sand','Песок'],iron:['Iron','Железо'],water:['Water','Вода'],wind:['Wind','Ветер'],lightning:['Thunder','Гром'],shadow:['Shadow','Тень'],stone:['Stone','Камень']},POW={ice:['Glass Pitch','Зеркало','Rivals slip and slide','Соперники падают и скользят'],fire:['Comet Shot','Комета','Goalkeepers cannot hold it','Вратарю её не удержать']};
-export const U={L:0,level:1,view:0,snd:1};try{const s=JSON.parse(localStorage.getItem('e3v3')||'{}');U.L=s.L??(/^ru/i.test(navigator.language||'')?1:0);U.level=s.level??1;U.view=s.view??0;U.seen=s.seen;U.snd=s.snd??1;U.team=s.team}catch(e){}
+export const U={L:0,level:1,view:0,snd:1};try{const s=JSON.parse(localStorage.getItem('e3v3')||'{}');U.L=s.L??(/^ru/i.test(navigator.language||'')?1:0);U.level=s.level??0;U.view=s.view??0;U.seen=s.seen;U.snd=s.snd??1;U.team=s.team}catch(e){}
 export const ALL=['ice','fire','lightning','water','wind','sand','shadow','iron','tree','stone'];if(!Array.isArray(U.team)||new Set(U.team).size!==4||!U.team.every(k=>ALL.includes(k)))U.team=['ice','fire','sand','tree'];
 export const save=()=>{try{localStorage.setItem('e3v3',JSON.stringify({L:U.L,level:U.level,view:U.view,seen:U.seen,snd:U.snd,team:U.team}))}catch(e){}};
 export const t=(e,r)=>U.L?r:e;

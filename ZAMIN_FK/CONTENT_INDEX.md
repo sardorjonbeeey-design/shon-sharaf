@@ -176,3 +176,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/fixed/choose_team.jpg` — the Choose your team screen (2026-12-26).
 - `../web/beshlik/art/fixed/new_controls.jpg` — pass into space, high ball and sprint in the match (2026-12-26).
 - `../web/beshlik/GAME_STATUS.txt` — full status of the element game: done, have, remaining, links (2026-12-26); `GAME_ANSWERS.txt` — answers about gameplay.
+- `../web/beshlik/reports/Arcade football game design.md` — research for the element game: difficulty, mechanics, psychology, marketing (2026-12-26); notes in `../web/beshlik/research_notes/`.
