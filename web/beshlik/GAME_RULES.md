@@ -90,3 +90,4 @@
 - **Automatic change of hero (user, 2026-12-26):** without the ball the hero who is clearly nearer is taken over by itself (`autoSwitch` in sim.js). The SWITCH button stays; a change by hand is respected for 2 seconds.
 - **Goalkeeper (user, 2026-12-26): never controlled by the player. His strength comes from the three team-mates.** Not built yet; proposal in `reports/Love return and share.md`, together with the first ten matches, sharing and the plan outside the game.
 - **PENDING:** the user will send a screen recording of a match; go through it moment by moment before anything else.
+- **DECIDED (user, 2026-12-26): rivals get random team names** (`match/names.js`, 40 names, English and Russian, none repeated within ten matches), never "Computer" and never invented people or guests. Help says once: "Rival teams are played by the game".
