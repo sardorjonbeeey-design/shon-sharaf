@@ -121,26 +121,35 @@ export class Match{
   // DRIBBLING (user, 2026-12-26: "start with the ball"). The ball is not tied to the foot: a touch sends it ahead, it rolls, slows down and he runs after it.
   // Walking: short touches. Running: longer. Sprinting: long ones, so he is fast but the ball is open and he cannot turn at once. Good passers keep it closer.
   dribble(p,dt){const b=this.b,v=hy(p.vx,p.vy),me=p===this.act&&!this.auto,ctl=1.32-.0068*STAT[p.k][3],help=me?1-.3*this.L.help:p.team?.85:1;b.tc=(b.tc||0)-dt;
-    b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=(F.br-b.z)*(1-Math.exp(-16*dt));b.vz=0;{const w=hy(b.vx,b.vy),k=Math.max(0,w-(b.dec||4)*dt)/(w||1);b.vx*=k;b.vy*=k}
-    let dx=b.x-p.x,dy=b.y-p.y,d=hy(dx,dy)||.01;const wd=me&&p.wd!=null,hx=wd?Math.cos(p.wd):v>.9?p.vx/v:Math.sin(p.a),hy_=wd?Math.sin(p.wd):v>.9?p.vy/v:-Math.cos(p.a),f=dx*hx+dy*hy_,bw=hy(b.vx,b.vy),turn=bw>.8?Math.abs(wrap(ang(hx,hy_)-ang(b.vx,b.vy))):0,rest=(p.k==='stone'?.54:.42),reach=rest+.20;
-    if(v<.9){ // standing: the sole stops it in front of him
-      if(d<1.0){const k=1-Math.exp(-9*dt),tx=p.x+Math.sin(p.a)*rest-Math.cos(p.a)*.07,ty=p.y-Math.cos(p.a)*rest-Math.sin(p.a)*.07;b.vx=(tx-b.x)*k/dt;b.vy=(ty-b.y)*k/dt;b.dec=0;b.ft=0}}
-    else if(wd&&d<1.9&&(b.cut_=(turn>.55&&bw>1||f<.5*d)?.16:Math.max(0,(b.cut_||0)-dt))>0){ // he turns: the foot takes the ball round with him, in front of the new way. The faster he was, the wider it swings
-      const X=p.x+hx*(rest+.16)-b.x,Y=p.y+hy_*(rest+.16)-b.y,g=(p.run?9:13)*(1.12-.12*ctl),vx=p.vx+X*g,vy=p.vy+Y*g,z=hy(vx,vy)||1,c=Math.min(1,9.5/z),k=1-Math.exp(-24*dt);b.vx+=(vx*c-b.vx)*k;b.vy+=(vy*c-b.vy)*k;b.dec=1;b.tc=.05;b.ft=1}
-    else if(d<reach+(b.ft?.06:turn>.5?.10:0)&&(b.tc<=0||b.ft)&&(b.ft||f<rest+.09||turn>.5||bw<v*.55)){const nd=Math.min(9,...this.opp(p).map(q=>q.gk||q.st==='fall'?9:hy(q.x-p.x,q.y-p.y))),tight=nd<2.6?(me&&p.run?.62:.35):1,run=p.run&&v>p.vmax*1.02&&(tight===1||me),far=tight*(p.charge?.05:run?.80:v>3?.24:.10)*ctl*help*(.85+.3*this.rnd())+(b.ft?Math.min(.5,bw*.05)*ctl*help:0),R=this.c[p.k].Run,cyc=R.per/Math.min(1.42,Math.max(.5,v/(R.speed*(p.amp||1))));
-      let T=run?.62:v>3?.42:.34;{const h=cyc/2,at=((R.foot-p.ph)%.5+.5)%.5*cyc;let n=at;while(n<T-.06)n+=h;if(n<T+.24)T=n} // the next touch falls on a step
-      const sd=(this.rnd()-.5)*.16*ctl,X=p.x+hx*(v*T+rest)-hy_*sd-b.x,Y=p.y+hy_*(v*T+rest)+hx*sd-b.y,D=hy(X,Y)||1;b.dec=8*far/(T*T);const u=D/T+b.dec*T/2;b.vx=X/D*u;b.vy=Y/D*u;b.tc=.16;b.ft=0;this.say('dribble',{p,run:run?1:0,x:b.x,y:b.y})}
-    if(d<.34&&v>.9){const k=.34/d;b.x=p.x+dx*k;b.y=p.y+dy*k}
+    // THE BALL AT THE FOOT (user, 2026-12-26: "like resin, going far and coming back"). It rolls in front of him on a calm curve: every touch sends it a little ahead, he catches up on the next step.
+    // Turning: it goes round him with the foot, never through him and never on a spring. Sprint: it rolls longer ahead, so a rival can reach it.
+    const ox=b.x,oy=b.y,same=b.dp===p&&hy(p.x-b.px,p.y-b.py)<.5;if(same){b.x+=p.x-b.px;b.y+=p.y-b.py}b.px=p.x;b.py=p.y;const dx0=b.x-p.x,dy0=b.y-p.y,d0=hy(dx0,dy0)||.01,rest=(p.k==='stone'?.54:.42),reach=rest+.20;b.z+=(F.br-b.z)*(1-Math.exp(-16*dt));b.vz=0;
+    if(!same){b.dp=p;b.tu=9;b.tT=1;b.A=0} // just got it
+    const want=p.wd!=null&&v>.3?ang(Math.cos(p.wd),Math.sin(p.wd)):p.a,run=p.run&&v>p.vmax*1.02,near=Math.min(9,...this.opp(p).map(q=>q.gk||q.st==='fall'?9:hy(q.x-p.x,q.y-p.y))),tight=near<2.6?(me&&p.run?.75:.5):1;
+    let A=ang(dx0,dy0),e=wrap(want-A);b.tu+=dt/b.tT;
+    if(b.tu>=1&&v>.9&&d0<reach+.30){const R=this.c[p.k].Run,cyc=R.per/Math.min(1.42,Math.max(.5,v/(R.speed*(p.amp||1))));let T=run?.80:v>3?.44:.36;{const h=cyc/2,at=((R.foot-p.ph)%.5+.5)%.5*cyc;let n=at;while(n<T-.06)n+=h;if(n<T+.26)T=n}
+      b.tT=T;b.tu=0;b.A=Math.min(run?.26:.10,.36*T*T)*(p.charge?.4:1)*ctl*help*tight*(.85+.3*this.rnd());this.say('dribble',{p,run:run?1:0,x:b.x,y:b.y})}
+    const u=Math.min(1,b.tu),goal=rest+(v>.9?.05+.02*Math.min(v,6)*tight:.02)+(run?.07*tight:0)+b.A*4*u*(1-u)*(1-.6*Math.min(1,Math.abs(e))),w=(run?8.5:11)*(1-.25*(1-Math.min(1,.45/d0)));
+    A+=Math.sign(e)*Math.min(Math.abs(e)*(1-Math.exp(-w*dt)),7.5*dt);let D=d0+(goal-d0)*(1-Math.exp(-(d0>goal+.25?5:9)*dt));if(D<.36)D=Math.min(.36,d0+2.4*dt);
+    b.x=p.x+Math.sin(A)*D;b.y=p.y-Math.cos(A)*D;b.vx=(b.x-ox)/dt;b.vy=(b.y-oy)/dt;
+    const dx=b.x-p.x,dy=b.y-p.y,d=hy(dx,dy)||.01,hx=Math.sin(want),hy_=-Math.cos(want);
     // beside the goal the ball can roll where no foot gets: it stops at the line. And nobody waits for ever
     if(Math.abs(b.y)<F.gw+1&&Math.abs(b.x)>F.gx-.12&&!this.box(b)){b.x=Math.sign(b.x)*(F.gx-.12);b.vx=0}
     p.far=d>reach+.02?(p.far||0)+dt:0;if(p.far>1.2){const g=this.keeper(p.team);if(g.st==='free'&&Math.abs(b.x)>11&&hy(b.x-g.x,b.y-g.y)<1.1){p.far=0;p.no=.5;this.hold(g);this.say('catch',{p:g});return} // his own keeper stands in the way: he takes it
       const k=1-Math.exp(-6*dt);b.x+=(p.x+hx*rest-b.x)*k;b.y+=(p.y+hy_*rest-b.y)*k;b.ft=1}
     // too far from the foot: whoever is nearer may have it
-    if(d>.98&&this.time-(p.got||0)>(me?.7+.4*this.L.help:.8))for(const q of this.opp(p)){if(q.gk||q.no>0||(q.st!=='free'&&q.st!=='cast')||this.onIce(q))continue;const e=hy(b.x-q.x,b.y-q.y);if(e<(q===this.act&&!this.auto?.62:q.team?[.40,.47,.50][this.level]:.34)&&e<d-.42&&Math.cos(wrap(q.a-ang(b.x-q.x,b.y-q.y)))>.2&&(dx*(b.x-q.x)+dy*(b.y-q.y))/(d*(e||1))<.25){b.prev=null;b.own=q;b.last=q;b.ft=1;b.tc=0;q.got=this.time;q.think=.3;p.no=.45;q.won++;this.st[q.team].tackles++;this.say('nick',{p:q,v:p});return}}
+    // FACE TO FACE (user, 2026-12-26: "crossing each other but not able to take the ball"): who runs with the ball into a rival standing in his way risks it, no tackle needed. One try for each meeting:
+    // a good defender against good control decides, a turn just before (cut) beats him, running straight at him in a sprint does not. The beaten one is slow for a moment.
+    if(this.time-(p.got||0)>.45)for(const q of this.opp(p)){if(q.gk||q.no>0||q.st!=='free'||(q.du||0)>this.time||this.onIce(q))continue;const e=hy(b.x-q.x,b.y-q.y),qx=q.x-p.x,qy=q.y-p.y,l=hy(qx,qy)||1;
+      if(e>q.rad+.24||l>1.25||(qx*hx+qy*hy_)/l<.5||Math.cos(wrap(q.a-ang(b.x-q.x,b.y-q.y)))<.1)continue;q.du=this.time+1.3;const mine=q===this.act&&!this.auto;
+      let c=(mine?[.80,.72,.66]:q.team?[.54,.58,.64]:[.50,.46,.42])[this.level]+(STAT[q.k][2]-STAT[p.k][3])*.0045+(p.run&&v>4.6?.12:0);if(p.cut>0)c*=.35;
+      if(this.rnd()<cl(c,.06,.9)){b.prev=null;b.own=q;b.last=q;b.dp=null;b.ft=1;b.tc=0;q.got=this.time;q.think=.35;p.no=.6;p.slow=.42;q.won++;q.en=Math.min(100,q.en+8);this.st[q.team].tackles++;this.say('nick',{p:q,v:p,duel:1});return}
+      q.slow=Math.max(q.slow,.38);q.no=.4;this.say('past',{p,q})}
+    if(d>(run?.72:.80)&&this.time-(p.got||0)>(me?.7+.4*this.L.help:.8))for(const q of this.opp(p)){if(q.gk||q.no>0||(q.st!=='free'&&q.st!=='cast')||this.onIce(q))continue;const e=hy(b.x-q.x,b.y-q.y);if(e<(q===this.act&&!this.auto?.62:q.team?[.40,.47,.50][this.level]:.34)&&e<d-.42&&Math.cos(wrap(q.a-ang(b.x-q.x,b.y-q.y)))>.2&&(dx*(b.x-q.x)+dy*(b.y-q.y))/(d*(e||1))<.25){b.prev=null;b.own=q;b.last=q;b.ft=1;b.tc=0;q.got=this.time;q.think=.3;p.no=.45;q.won++;this.st[q.team].tackles++;this.say('nick',{p:q,v:p});return}}
     if(d>2.3){this.loose(p,b.vx,b.vy);p.no=0;this.say('heavy',{p});return}
     this.edge(p)}
   box(b){return Math.abs(b.x)>F.gx&&Math.abs(b.y)<F.gw+.1}
-  loose(p,vx,vy,vz=0){const b=this.b;b.prev=b.last;b.last=p;b.own=null;b.held=false;b.vx=vx;b.vy=vy;b.vz=vz;b.shot=null;b.to=null;b.comet=0;b.soft=0;b.age=9;b.lift=false}
+  loose(p,vx,vy,vz=0){const b=this.b;b.dp=null;b.prev=b.last;b.last=p;b.own=null;b.held=false;b.vx=vx;b.vy=vy;b.vz=vz;b.shot=null;b.to=null;b.comet=0;b.soft=0;b.age=9;b.lift=false}
   hold(k){const b=this.b;b.own=k;b.held=true;b.shot=null;b.to=null;b.comet=0;k.hold=0;b.last=k;b.soft=0;b.spot=null}
   aimAt(p,x,y){return ang(x-p.x,y-p.y)}
   shoot(p,ty,ch,comet,bend=0){if(p.team===this.armT&&this.armed>0){this.armed=0;comet=1;this.say('comet',{p})}const c=this.c[p.k].Shot;p.aim=this.aimAt(p,F.gx*p.d,ty);p.done=0;p.at=.25;p.from=c.hit/30-.25;p.end=.25+.50;p.kick={ty,ch,comet,bend};this.set(p,'shot')}
