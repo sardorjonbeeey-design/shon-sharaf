@@ -7,6 +7,8 @@ const path = require("path");
 const fs = require("fs");
 
 const BOT_TOKEN = process.env.BOT_TOKEN || "";
+// A bad request inside an async route must never take the whole server (and bot) down.
+process.on("unhandledRejection", e => console.error("unhandled", e));
 const MINIAPP_URL = process.env.MINIAPP_URL || "";          // e.g. https://t.me/<bot>/<app> — shown to web visitors
 const PAGE = path.join(__dirname, "..", "stadium", "dist", "index.html");
 const DIST = path.dirname(PAGE);
@@ -90,7 +92,7 @@ function memUpsert(list, row) {
 
 // --- Telegram initData check (https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app)
 function checkInitData(initData) {
-  if (!BOT_TOKEN || !initData) return null;
+  if (!BOT_TOKEN || typeof initData !== "string" || !initData) return null;
   const params = new URLSearchParams(initData);
   const hash = params.get("hash");
   if (!hash) return null;
@@ -98,7 +100,8 @@ function checkInitData(initData) {
   const dataCheck = [...params.entries()].map(([k, v]) => `${k}=${v}`).sort().join("\n");
   const secret = crypto.createHmac("sha256", "WebAppData").update(BOT_TOKEN).digest();
   const calc = crypto.createHmac("sha256", secret).update(dataCheck).digest("hex");
-  if (calc.length !== hash.length || !crypto.timingSafeEqual(Buffer.from(calc), Buffer.from(hash))) return null;
+  const a = Buffer.from(calc), b = Buffer.from(hash);              // compare byte lengths: timingSafeEqual throws otherwise
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) return null;
   const authDate = Number(params.get("auth_date") || 0);
   if (Date.now() / 1000 - authDate > 86400) return null;            // older than a day
   try { return JSON.parse(params.get("user") || "null"); } catch { return null; }
@@ -209,7 +212,7 @@ app.post("/api/seat", async (req, res) => {
 
 app.get("/healthz", (req, res) => res.send("ok"));
 app.get("/debug", (req, res) => res.json({
-  frontend: { file: PAGE, exists: pageExists, dist: DIST },
+  frontend: { exists: pageExists },
   models: fs.existsSync(path.join(DIST, "models")),
   vendor: fs.existsSync(path.join(DIST, "vendor")),
   map: fs.existsSync(path.join(DIST, "map"))

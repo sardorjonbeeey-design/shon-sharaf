@@ -1203,7 +1203,7 @@ function init({ app, db, auth, bot, nickOf, ready: base }) {
   // identically in Render and GitHub repository Actions secrets; no user/admin auth is reused.
   app.post("/api/internal/squad/refresh", async (req,res)=>{
     const expected=String(process.env.CRON_SECRET||"");
-    const supplied=String(req.get("authorization")||"").replace(/^Bearer\\s+/i,"");
+    const supplied=String(req.get("authorization")||"").replace(/^Bearer\s+/i,"");
     if(!expected)return res.status(503).json({error:"cron_not_configured"});
     const a=Buffer.from(supplied),b=Buffer.from(expected);
     if(a.length!==b.length||!crypto.timingSafeEqual(a,b))return res.status(401).json({error:"unauthorized"});
