@@ -1,0 +1,22 @@
+name: Rival Ball iPhone app
+on:
+  push:
+    branches: [claude/serene-bohr-idrp9z]
+    paths: ['web/beshlik/ios/**', '.github/workflows/rival-ball-ios.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "web/beshlik/ios\nweb/beshlik/match\nweb/beshlik/brand", fetch-depth: 1 }
+      - run: xcodebuild -version && sh web/beshlik/ios/build.sh iphoneos "$RUNNER_TEMP/dev"
+      - uses: actions/upload-artifact@v4
+        with: { name: RivalBall-iPhone, path: "${{ runner.temp }}/dev/RivalBall-iPhone.ipa", compression-level: 0, retention-days: 7 }
+      - name: Try it on a simulated iPhone 16
+        run: sh web/beshlik/ios/try.sh "$RUNNER_TEMP/sim" "$RUNNER_TEMP/shots"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: shots, path: "${{ runner.temp }}/shots", retention-days: 7 }
