@@ -170,3 +170,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/match/sound/` — all match sounds, one function each (`make.py`), CC0 sources in `SOURCES.md`, listening page `board.py`
 - `../web/beshlik/art/wow/` — 3 pictures of the new vertical one-thumb game idea (power cards, powers mixing, goal scene)
 - `../web/beshlik/art/fixed/match_heroes_now.jpg` — approved heroes beside the match heroes (`models/arena/hero_paint.py` copies them); `art/ice_versions.jpg` = older versions of Ice
+- `../web/beshlik/art/moves/ice_before_now.mp4` — Ice's old and new movement side by side: run, turn, stop, shot, tackle, losing the ball; normal speed, then slow (2026-12-26). Match is now 3 v 3 plus a goalkeeper each side.

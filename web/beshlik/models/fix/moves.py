@@ -66,7 +66,33 @@ def moves(k):
     def side(t): a=2*pi*t/(.52/T); return ready(0)|dict(legR=[-.80,-.12,-.30-.26*s(a)],legL=[-.80,.12,.30-.26*s(a)],bootR=[-.36,0,.28+.2*s(a)],bootL=[-.36,0,-.28+.2*s(a)],shinR=[.95+.35*max(0,c(a)),0,0],shinL=[.95+.35*max(0,-c(a)),0,0],hips=[.26,0,.05*s(a)],lift=.05*(.5-.5*c(2*a)))
     def sad(t): a=2*pi*t/(3.2/T); b=s(a); return sym(hips=[.05,0,0],chest=[.34+.03*b,.04*s(a),0],head=[.42+.03*b,.12*s(a),0],arm=[-.18+.02*b,0,-.02-w],fore=[-.15,0,0],leg=[-.12,-.06,-.07],shin=[.18,0,0],boot=[-.10,0,.07])
     tk=.70/T**.5; sc=T**.5
-    return {'Stand':(stand,2.4/T,True,{}),'Run':(run,.64/T,True,dict(speed=1)),'Shot':(lambda t:shot(t*sc),1.6/sc,False,dict(plant=(.40/sc,1.2/sc,'L'),hit=tk)),'Ready':(ready,1.1/T,True,{}),'Dive_L':(dive,2.6,False,dict(flat=1)),'Dive_R':(lambda t:mirror(dive(t)),2.6,False,dict(flat=1)),'Celebrate':(joy,1.6,True,{}),'Pass':(lambda t:pas(t*sc),.95/sc,False,dict(plant=(.22/sc,.62/sc,'L'),hit=.36/sc)),'Tackle':(tac,1.1,False,{}),'Fall':(fal,1.8,False,{}),'Side':(side,.52/T,True,{}),'Sad':(sad,3.2/T,True,{})}
+    out={'Stand':(stand,2.4/T,True,{}),'Run':(run,.64/T,True,dict(speed=1)),'Shot':(lambda t:shot(t*sc),1.6/sc,False,dict(plant=(.40/sc,1.2/sc,'L'),hit=tk)),'Ready':(ready,1.1/T,True,{}),'Dive_L':(dive,2.6,False,dict(flat=1)),'Dive_R':(lambda t:mirror(dive(t)),2.6,False,dict(flat=1)),'Celebrate':(joy,1.6,True,{}),'Pass':(lambda t:pas(t*sc),.95/sc,False,dict(plant=(.22/sc,.62/sc,'L'),hit=.36/sc)),'Tackle':(tac,1.1,False,{}),'Fall':(fal,1.8,False,{}),'Side':(side,.52/T,True,{}),'Sad':(sad,3.2/T,True,{})}
+    if k in OWN: out.update(OWN[k](REST,A,Bp,HIT))
+    return out
+# ---- second pass, hero by hero (user, 2026-12-26: movement, Ice first). Ice = smooth and quick: long strides, deep back-swing, low slide
+def ice(REST,A,Bp,HIT):
+    def run(t):
+        a=2*pi*t/.56; o=dict(hips=[.19,.24*s(a),.05*c(a)],chest=[.15,-.55*s(a),-.04*c(a)],head=[-.30,.30*s(a),0],lift=.17*(.5+.5*c(2*a+pi*.35)))
+        for N,q,g in(('R',0,-1),('L',pi,1)):
+            u=s(a+q); o['leg'+N]=[-1.08*u-.24,0,0]; o['shin'+N]=[.16+1.72*max(0,c(a+q-.30))**1.2+.22*max(0,-u),0,0]; o['boot'+N]=[-.12+.62*max(0,-u),0,0]; o['arm'+N]=[1.15*u,0,g*.14]; o['fore'+N]=[-1.50-.30*u,0,0]; o['hand'+N]=[-.1,0,0]
+        return o
+    BK=dict(hips=[-.04,.55,.08],chest=[-.24,.60,0],head=[.16,-.80,0],legR=[1.15,0,-.24],shinR=[1.75,0,0],bootR=[.7,0,0],legL=[-.52,0,.14],shinL=[.56,0,0],bootL=[.02,0,0],armR=[1.0,0,-.95],foreR=[-.5,0,0],armL=[-1.15,0,1.30],foreL=[-.15,0,0])
+    HT=dict(HIT,hips=[-.04,-.10,.10],chest=[.26,-.12,0],armR=[-.45,0,-.9],armL=[.5,0,1.05])
+    TH=dict(hips=[-.22,-.50,.12],chest=[.32,-.60,0],head=[-.05,.65,0],legR=[-1.80,0,.26],shinR=[.06,0,0],bootR=[.85,0,0],legL=[.30,0,.08],shinL=[.30,0,0],bootL=[.55,0,0],armR=[-1.25,0,-.8],foreR=[-.45,0,0],armL=[1.25,0,.75],foreL=[-.3,0,0],lift=.24)
+    LD=dict(hips=[.16,-.25,0],chest=[.22,-.2,0],head=[-.25,.2,0],legR=[-.75,0,0],shinR=[.85,0,0],bootR=[-.1,0,0],legL=[-.15,0,.06],shinL=[.60,0,0],bootL=[-.35,0,0],armR=[-.3,0,-.5],foreR=[-.8,0,0],armL=[.4,0,.5],foreL=[-.8,0,0],lift=0.)
+    shot=line([(0,A,'ss'),(.22,Bp,'ss'),(.48,BK,'ss'),(.66,HT,'inn'),(.86,TH,'out'),(1.14,LD,'ss'),(1.5,REST,'ss')])
+    DR=dict(hips=[-.55,.2,.05],chest=[.40,-.1,0],head=[.10,0,0],legR=[-.95,0,-.06],shinR=[.55,0,0],bootR=[-.2,0,0],legL=[-.85,.6,.25],shinL=[1.75,0,0],bootL=[.2,0,0],armR=[-.7,0,-.8],foreR=[-.6,0,0],armL=[.9,0,.7],foreL=[-.3,0,0])
+    SL=dict(hips=[-1.36,.32,.10],chest=[.58,-.25,.06],head=[.66,-.10,0],legR=[-.20,0,-.06],shinR=[.02,0,0],bootR=[-.05,0,0],legL=[-1.10,1.2,.25],shinL=[1.90,0,0],bootL=[.4,0,0],armR=[-.85,0,-1.15],foreR=[-.4,0,0],armL=[.75,0,.80],foreL=[-.10,0,0]) # hip on the grass
+    KN=dict(hips=[.30,.1,0],chest=[.34,-.1,0],head=[-.42,0,0],legR=[-1.50,0,-.10],shinR=[1.45,0,0],bootR=[-.1,0,0],legL=[.20,0,.10],shinL=[1.60,0,0],bootL=[.75,0,0],armR=[-.9,0,-.3],foreR=[-.8,0,0],armL=[-.2,0,.6],foreL=[-.4,0,0])
+    tac=line([(0,A,'ss'),(.13,DR,'ss'),(.24,SL,'out'),(.60,dict(SL,hips=[-1.30,.26,.08],armR=[-1.0,0,-1.3]),'ss'),(.80,KN,'ss'),(1.02,LD,'ss'),(1.1,REST,'ss')])
+    ST=dict(hips=[-.36,.30,0],chest=[.10,-.25,0],head=[.12,-.05,0],legR=[-.92,0,-.16],shinR=[.40,0,0],bootR=[.0,0,0],legL=[-.38,0,.26],shinL=[1.10,0,0],bootL=[-.25,0,0],armR=[-.6,0,-1.05],foreR=[-.5,0,0],armL=[.35,0,1.1],foreL=[-.5,0,0])
+    stop=line([(0,mix(A,ST,.35),'ss'),(.11,ST,'out'),(.26,dict(ST,hips=[-.24,.25,0],shinR=[.62,0,0],shinL=[1.25,0,0]),'ss'),(.60,REST,'ss')])
+    U1=dict(hips=[.48,.20,.05],chest=[.36,-.25,0],head=[-.50,0,0],legR=[-.95,0,-.05],shinR=[.65,0,0],bootR=[.1,0,0],legL=[.85,0,.05],shinL=[.60,0,0],bootL=[.45,0,0],armR=[-1.4,0,-1.2],foreR=[-.3,0,0],armL=[.9,0,1.4],foreL=[-.3,0,0])
+    U2=dict(hips=[.80,-.20,-.05],chest=[.48,.25,0],head=[-.75,0,0],legR=[.35,0,-.12],shinR=[1.05,0,0],bootR=[.55,0,0],legL=[-1.65,0,.14],shinL=[1.30,0,0],bootL=[-.1,0,0],armR=[.7,0,-1.3],foreR=[-.3,0,0],armL=[-1.5,0,.45],foreL=[-.1,0,0])
+    U3=dict(hips=[.35,.1,0],chest=[.25,0,0],head=[-.45,0,0],legR=[-1.05,0,-.05],shinR=[.95,0,0],bootR=[-.1,0,0],legL=[.40,0,.05],shinL=[.75,0,0],bootL=[.4,0,0],armR=[-.5,0,-.8],foreR=[-.8,0,0],armL=[.5,0,.8],foreL=[-.8,0,0])
+    stu=line([(0,A,'ss'),(.13,U1,'out'),(.33,U2,'ss'),(.55,U3,'ss'),(.75,REST,'ss')])
+    return {'Run':(run,.56,True,dict(speed=1)),'Shot':(shot,1.5,False,dict(plant=(.38,.80,'L'),hit=.66)),'Tackle':(tac,1.1,False,{}),'Stop':(stop,.6,False,{}),'Stumble':(stu,.75,False,{})}
+OWN=dict(ice=ice)
 BN=dict(armR='upper_R',armL='upper_L',foreR='fore_R',foreL='fore_L',handR='hand_R',handL='hand_L',legR='thigh_R',legL='thigh_L',shinR='shin_R',shinL='shin_L',bootR='foot_R',bootL='foot_L',hips='hips',chest='chest',head='head')
 def fk(J,names,par,Q,p): # Q (bones,4) in Blender axes -> rotation and position of every bone
     G={}; 

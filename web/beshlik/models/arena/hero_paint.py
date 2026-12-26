@@ -15,7 +15,7 @@ if HAIR and HAIR not in P:
 for o in O.values(): o.hide_render=True; o.hide_set(True)
 # ---- same look, fewer triangles: flat or tiny parts carry their detail in the picture now, and what sits under the hair is never seen
 from scipy.spatial import cKDTree; from mathutils.bvhtree import BVHTree; from mathutils import Vector
-GOAL=dict(Turban=3000,Head=5000,Number=900,Eye=800,Brow=450,Mouth=1000,Shirt=6000,Collar=500,Cuff=400,Neck=400,In=300)
+GOAL=dict(Turban=9000,Head=5000,Number=900,Eye=800,Brow=450,Mouth=1000,Shirt=6000,Collar=500,Cuff=400,Neck=400,In=300)
 def swap(i,V,Fn): # part i gets a new mesh; bones, kit and colour come from the nearest old point
     o=np.unique(z['F'][z['PT'][z['F'][:,0]]==i]); j=o[cKDTree(z['V'][o]).query(V)[1]]; n=len(z['V']); z['F']=np.r_[z['F'][z['PT'][z['F'][:,0]]!=i],Fn.astype(z['F'].dtype)+n]
     for c in('PT','K','C','I','W'): z[c]=np.concatenate([z[c],z[c][j]])
