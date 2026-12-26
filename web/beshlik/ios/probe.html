@@ -1,0 +1,12 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><style>body{margin:0;background:#061B66;color:#fff;font:700 15px/1.45 system-ui;padding:14px 80px}b{color:#FFD21E}</style></head><body><div id="o"></div><script>
+// stands in for the game on GitHub's Mac: checks what the game needs from the iPhone app
+const o=document.getElementById('o'),say=(k,v)=>{o.innerHTML+=k+': <b>'+v+'</b><br>'};
+(async()=>{const n=+(localStorage.n||0)+1;localStorage.n=n;say('starts remembered',n);say('address',location.href);
+const c=document.createElement('canvas'),g=c.getContext('webgl2');say('WebGL2',g?'yes, textures '+g.getParameter(g.MAX_TEXTURE_SIZE):'NO');
+try{const s=new Blob(['ok']).stream().pipeThrough(new CompressionStream('gzip')).pipeThrough(new DecompressionStream('gzip'));say('unpacking',await new Response(s).text())}catch(e){say('unpacking','NO '+e)}
+try{const r=await fetch('data:text/plain,ok');say('data address',await r.text())}catch(e){say('data address','NO '+e)}
+try{const i=new Image();i.src=URL.createObjectURL(new Blob(['<svg xmlns="http://www.w3.org/2000/svg" width="4" height="4"/>'],{type:'image/svg+xml'}));await i.decode();say('blob picture','ok')}catch(e){say('blob picture','NO '+e)}
+try{const a=new AudioContext();await Promise.race([a.resume(),new Promise(r=>setTimeout(r,800))]);say('sound',a.state)}catch(e){say('sound','NO '+e)}
+try{say('vibrate',navigator.vibrate(10))}catch(e){say('vibrate','NO '+e)}
+const z=()=>{const d=document.createElement('div');d.style.cssText='position:fixed;visibility:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)';document.body.append(d);const s=getComputedStyle(d).padding;d.remove();return innerWidth+' x '+innerHeight+', edges '+s};say('screen',z());
+if(n===1)setTimeout(()=>{APP.turn(1);setTimeout(()=>{say('turned',z());setTimeout(()=>{APP.turn(0);setTimeout(()=>say('back',z()),4000)},22000)},4000)},25000)})().catch(e=>say('error',e));</script></body></html>
