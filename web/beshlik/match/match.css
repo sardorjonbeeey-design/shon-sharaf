@@ -55,3 +55,4 @@ body:not(.wide) .tp{left:0;width:auto;top:auto;border-radius:28px 28px 0 0;paddi
 
 .sty{left:50%;bottom:calc(14px + var(--sb));transform:translateX(-50%);z-index:4;background:#061B66;color:#fff;border-radius:18px;padding:9px 20px 11px;width:max-content;max-width:88%;animation:pop .35s .4s both}.sty b{display:block;font:italic 900 21px/1.15 R,sans-serif;color:#FFD21E}.sty span{font-size:14.5px;font-weight:700}
 #ba>svg{opacity:0}#ba.prs>svg{opacity:1}#st2{stroke:#7CFFB0}#ba.prs{background:#FF7A00!important;border-bottom-color:#B85400!important}#ba.prs em{font-size:13px}#ba.prs.tired{opacity:.6}#ba.prs.tired #st2{stroke:#FF3B4E}#br.sw>svg{opacity:0}#br.sw{opacity:1!important}
+#hud .pw[hidden]{display:none}#hud .pw.fire{right:102px;bottom:calc(116px + var(--sb))}.wide #hud .pw.fire{right:calc(118px + var(--sr))}
