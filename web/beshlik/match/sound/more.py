@@ -1,5 +1,5 @@
 """more.py <music dir> <voice dir> <chosen.json> : the free music and the commentator into pack.json (the other sounds stay as they are).
-music dir: the two files named in MUS (see SOURCES.md). voice dir + chosen.json: takes from voice_say.py and the list picked by voice_check.py --pick.
+music dir: the two files named in MUS (see SOURCES.md). voice dir + chosen.json: made by voice_cut.py (ch.json).
 Every file starts with .12 s from the end of its loop (PAD in sfx.js) so a phone never clicks at the join."""
 import sys,json,base64,subprocess,os,numpy as np,tempfile; from scipy.io import wavfile
 M,V,C=sys.argv[1:4]; P=os.path.dirname(os.path.abspath(__file__))+'/pack.json'; D=json.load(open(P)); PAD=.12; R=44100
@@ -14,8 +14,7 @@ for n,(f,s,L) in MUS.items():
     if a>=c: y[-c:]=y[-c:]*(1-w)+x[a-c:a]*w           # the last 12 ms melt into what comes before the first beat
     else: y[-c:]*=1-w*.6
     o=np.concatenate([y[-p:],y,y[:e]]); D[n]=[0.,mp3(o,R,'-b:a','112k')]; print(n,round(len(o)/R,2),'s',len(D[n][1])//1365,'KB')
-AF='silenceremove=start_periods=1:start_threshold=-42dB,areverse,silenceremove=start_periods=1:start_threshold=-42dB,areverse,highpass=f=130,equalizer=f=3000:t=q:w=1:g=4,acompressor=threshold=-20dB:ratio=4:attack=4:release=90:makeup=3,aecho=0.85:0.6:70|130:0.16|0.08'
 t=0
-for n,f in json.load(open(C)).items():
-    x=np.frombuffer(ff('-i',f'{V}/{f}.wav','-af',AF,'-ar',str(R),'-ac','1','-f','f32le','-'),'f4').copy(); q=np.sqrt(np.mean(np.sort(np.abs(x))[len(x)//2:]**2)); x=np.tanh(x*.30/q*1.05)*.92; x=np.concatenate([np.zeros(round(.02*R)),x]); a=np.abs(x); D[n]=[round(float(np.argmax(a>a.max()*.1)/R),4),mp3(x,R,'-b:a','72k')]; t+=len(D[n][1])
+for n,f in json.load(open(C)).items():      # the voice stays as recorded: only a low cut and one loudness (sad lines a little softer)
+    x=np.frombuffer(ff('-i',f'{V}/{f}.wav','-af','highpass=f=90','-ar',str(R),'-ac','1','-f','f32le','-'),'f4').copy(); q=np.sqrt(np.mean(np.sort(np.abs(x))[len(x)//2:]**2)); x*=(.21 if any(k in n for k in('against','lose','post2')) else .26)/q; a=np.abs(x); k=.75; x=np.where(a>k,np.sign(x)*(k+(1-k)*np.tanh((a-k)/(1-k))),x)*.97; x=np.concatenate([np.zeros(round(.02*R)),x]); a=np.abs(x); D[n]=[round(float(np.argmax(a>a.max()*.1)/R),4),mp3(x,R,'-b:a','96k')]; t+=len(D[n][1])
 print(len(json.load(open(C))),'lines',t//1365,'KB'); json.dump(D,open(P,'w')); print('all',round(sum(len(v[1]) for v in D.values())/1e6,2),'MB')

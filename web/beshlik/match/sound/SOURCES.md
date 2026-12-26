@@ -87,8 +87,8 @@ Players choose nothing here: they only get three volume sliders (music, sounds, 
 |---|---|---|
 | Menu music (`music`, bars 14-45 of the track) | Bouncer, Of Far Different Nature: https://opengameart.org/content/bouncer-0 | CC0 |
 | Last 20 seconds and golden goal (`musichot`, first 40 bars) | Fever Stadium "climax", MintoDog: https://opengameart.org/content/fever-stadium | CC0 |
-| Commentator, English and Russian (`en_*`, `ru_*`) | Qwen3-TTS-12Hz-1.7B-CustomVoice, voice Aiden, run on our own machine | Apache 2.0 |
+| Commentator, English and Russian (`en_*`, `ru_*`) | ElevenLabs v4 through Poyo, voice Liam, stability 0.3 (chosen by the user, 2026-12-26; replaced the free Qwen voice) | paid; check Poyo's and ElevenLabs' terms for use in a paid app before the store |
 
 Music files come from the Hugging Face copy `nyuuzyou/OpenGameArt-CC0`.
-Order: `voice_lines.py` (the texts) -> `voice_say.py` (three takes of each) -> `voice_check.py` (Whisper reads them back, keeps the best) -> `more.py` (music + voice into `pack.json`).
-The commentator speaks through `sfx.say(name, language, importance)`: a goal cuts a smaller line, small lines wait 7 seconds, saves and posts 4; goals, saves and posts have two takes that take turns.
+Order: `voice/*.mp3` (the bought recordings, several lines each, never lose them) -> `voice_cut.py` (one file per line, by the pauses) -> `more.py` (music + voice into `pack.json`; the voice is not changed, only its loudness).
+The commentator speaks through `sfx.say(name, language, importance)`: a goal cuts a smaller line, small lines wait 7 seconds, saves and posts 4; a goal has one line per hero.
