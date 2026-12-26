@@ -185,3 +185,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/fixed/ui_pass.jpg`, `../web/beshlik/reports/UI_UX_CHECKLIST.txt` — new team, settings, pause and result screens; what is done and open from the UI/UX document (2026-12-26).
 - `../web/beshlik/art/fixed/more_room.jpg` — before and now: smaller heroes, one patch of ice, wider vertical view (2026-12-26).
 - `../web/beshlik/art/fixed/pro_look.jpg`, `pro_goal.mp4` — new night light, celebration and goal replay (2026-12-26).
+- `../web/beshlik/art/fixed/movement_before_now.mp4`, `practice.jpg` — heavier movement, and the practice for new players (2026-12-26).

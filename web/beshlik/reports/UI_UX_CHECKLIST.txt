@@ -12,8 +12,9 @@ DONE IN THE PLAYABLE MATCH
 - First page: matches, wins, best streak, most goals (13H)
 - English and Russian checked on these screens for overlaps (19)
 
+- First match teaches by playing: five tasks, can be skipped and repeated (6)
+
 NOT DONE
-- First match that teaches by playing (6)
 - Comparing two heroes (7)
 - Graphics quality choice; the game lowers quality by itself when it is slow (11, 21)
 - Shapes besides colour for the two teams (20)
