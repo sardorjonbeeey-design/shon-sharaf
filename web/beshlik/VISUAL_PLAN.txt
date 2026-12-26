@@ -2,7 +2,7 @@ RIVAL BALL: VISUAL PLAN (26 December 2026)
 
 KEEP (already good, approved)
 - Ten heroes, their paint, hair and faces
-- Stadium shape: two stands, roof, floodlights, benches, tunnel, cameras, about 4,000 fans
+- Stadium shape: two stands, roof, floodlights, benches, tunnel, cameras, about 5,000 fans
 - Four floodlight shadows, goal replay, ten powers, sounds
 
 STAGE 1: DONE NOW (no new models)
