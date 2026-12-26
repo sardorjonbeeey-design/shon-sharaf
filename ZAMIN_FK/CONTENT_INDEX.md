@@ -196,3 +196,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/models/arena/mocap.py`, `MOCAP.md`, `mocap/` — Rival Ball: recorded human movement on the heroes' skeletons. `../web/beshlik/match/logic.mjs` — the football logic in numbers. `../web/beshlik/art/move/move_before_now.mp4` — before/now video
 - `../web/beshlik/match/shots.mjs` — Rival Ball: goals, saves and misses by shooting distance
 - `../web/beshlik/match/ball.mjs`, `foot_check.js` — Rival Ball: checks of the ball's movement and of the foot at every touch
+- `../web/beshlik/reports/Love return and share.md` — Rival Ball: research and plan for love, return and sharing (2026-12-26)

@@ -52,6 +52,7 @@ export class Match{
     // the ball is lost: once, the nearest of us takes over. After that only a tap changes the hero
     if(b.own&&b.own.team!==this.lt){this.lt=b.own.team;this.ctr=this.time+4;for(const q of this.p)q.sp=null;if(this.lt===1&&!inp.auto){const n=this.p.filter(q=>q.team===0&&!q.gk).sort((a,c)=>hy(a.x-b.x,a.y-b.y)-hy(c.x-b.x,c.y-b.y))[0];if(n!==this.act){this.act=n;this.say('switch')}}}
     if(b.own&&b.own.team===0&&!b.own.gk&&b.own!==this.act){this.act=b.own;this.say('switch')}
+    if(!inp.auto)this.autoSwitch(dt);
     this.tr.push({x:b.x,y:b.y});if(this.tr.length>60)this.tr.shift();this.input(inp,dt);
     for(const p of this.p){p.t+=dt;p.cd=Math.max(0,p.cd-dt);p.no=Math.max(0,p.no-dt);p.slow=Math.max(0,p.slow-dt);p.cut=Math.max(0,p.cut-dt);p.burst=Math.max(0,p.burst-dt);let w=null;if(p===this.act&&!inp.auto)w=this.user(p,inp);else if(p.gk)w=this.keep(p,dt);else{w=this.space(p,this.brain(p,dt));if(p.dodge>0){p.dodge-=dt;if(b.own===p){const v=hy(p.vx,p.vy)||1;w={x:-p.vy/v*p.side2+p.vx/v*.25,y:p.vx/v*p.side2+p.vy/v*.25,run:true,k:w.k}}}}if(b.own===p&&!p.gk&&!b.held&&p.st==='free'&&!this.calm){const dx=b.x-p.x,dy=b.y-p.y,d=hy(dx,dy),L=hy(w.x,w.y);if(d>.80&&L>.1&&(dx*w.x+dy*w.y)/(d*L)<.93){const X=dx+b.vx*.12,Y=dy+b.vy*.12,q=hy(X,Y)||1,c=(X*w.x+Y*w.y)/(q*L),k=c<.5?1:cl(.45+(d-.80)*1.5,0,1),x=w.x/L*(1-k)+X/q*k,y=w.y/L*(1-k)+Y/q*k,z=hy(x,y)||1;w={...w,x:x/z*Math.max(L,.75),y:y/z*Math.max(L,.75),face:null}}else if(d>1.0&&L<=.1)w={x:dx/d*.7,y:dy/d*.7}}this.move(p,w,dt)}
     // a ball that lies where nobody can reach it goes to the nearest keeper
@@ -59,13 +60,18 @@ export class Match{
     powers(this,dt,inp);this.bump();if(b.own)this.carry(dt);else{this.fly(dt);if(this.phase==='play')this.touch()}}
   finish(){this.pw=[];this.phase='end';this.pt=2.5;const w=this.score[0]===this.score[1]?-1:this.score[0]>this.score[1]?0:1;this.win=w;for(const p of this.p){this.set(p,w<0?'free':p.team===w?'joy':'sad')}this.say('end',{w})}
   // ------------------------------------------------------------ the person's buttons
+  // AUTOMATIC CHANGE (user, 2026-12-26: "switch automatically to the hero near the ball"). Only without the ball. He must be clearly nearer, and between the ball and our goal counts more.
+  // Never while the hero is already in a duel or a tackle, not twice within .7 s, and a change by hand is respected for 2 s
+  autoSwitch(dt){const b=this.b,p=this.act;this.sw=Math.max(0,(this.sw||0)-dt);if(this.last_!==p){if(this.last_)this.sw=Math.max(this.sw,.7);this.last_=p}if(this.sw>0||b.held||b.shot||b.own&&b.own.team===0||b.to&&b.to.team===0||p.st==='tackle'||p.st==='cast'||p.st==='wave'||p.st==='sink')return;
+    const o=b.own,X=b.x+(o?o.vx:b.vx)*.35,Y=b.y+(o?o.vy:b.vy)*.35,c=q=>{let d;if(o)d=hy(X-q.x,Y-q.y)+(q.x>b.x+.6?1.6:0);else{const m=this.meet(q);d=hy(m.x-q.x,m.y-q.y)}return d*4.8/q.vmax+(q.st==='free'?0:5)+(q.slow>0?1:0)},me=c(p);if(o&&me<2.2)return;
+    const n=this.p.filter(q=>q.team===0&&!q.gk&&q!==p).map(q=>({q,d:c(q)})).sort((a,d)=>a.d-d.d)[0];if(n&&n.d<me-(o?1.5:.9)){this.act=n.q;this.last_=n.q;this.sw=.9;this.say('switch',{auto:1})}}
   input(i,dt){const p=this.act,b=this.b,mine=b.own===p;if(i.auto)return;
     if(mine&&i.shoot&&p.st==='free')p.charge=(p.charge||0)+dt/.62;
     if(mine&&p.st==='free'&&p.charge&&(!i.shoot||p.charge>1.35)){const L=hy(i.x,i.y),k=this.keeper(1),free=(k.y>0?-1:1)*(F.gw-.55),aim=L>.3?cl(i.y*2.6,-1,1)*(F.gw-.42):free,ty=Math.abs(i.y)<.35*L?free:aim*(1-.35*this.L.help)+Math.sign(aim||1)*(F.gw-.5)*.35*this.L.help;this.shoot(p,ty,cl(p.charge-.1,0,this.L.help===1?.95:this.L.help?1.12:1.3),0);p.charge=0;i.shoot=false}
     if(!mine)p.charge=0;
     if(i.flick){this.buf={f:i.flick,t:.55};i.flick=null}if(this.buf){this.buf.t-=dt;if(this.buf.t<=0)this.buf=null;else if(mine&&p.st==='free'){const f=this.buf.f;this.buf=null;this.flick(p,f)}else if(!mine&&b.to!==p&&!(b.own&&b.own.team===0)&&p.st==='free'){const f=this.buf.f;this.buf=null;this.tackle(p,f)}}
-    if(i.tap){i.tap=false;if(!mine&&!(b.own&&b.own.team===0)){const m=this.near(p);if(m){this.act=m;this.say('switch')}}}
-    if(i.pass&&!(b.to===p&&!mine)){const kind=i.pass;i.pass=false;if(mine&&p.st==='free'){const k=kind===true?'feet':kind;this.pass(p,this.pick(p,i,k),k,i)}else if(!mine&&!(b.own&&b.own.team===0)){const m=this.near(p);if(m){this.act=m;this.say('switch')}}}
+    if(i.tap){i.tap=false;if(!mine&&!(b.own&&b.own.team===0)){const m=this.near(p);if(m){this.act=this.last_=m;this.sw=2;this.say('switch')}}}
+    if(i.pass&&!(b.to===p&&!mine)){const kind=i.pass;i.pass=false;if(mine&&p.st==='free'){const k=kind===true?'feet':kind;this.pass(p,this.pick(p,i,k),k,i)}else if(!mine&&!(b.own&&b.own.team===0)){const m=this.near(p);if(m){this.act=this.last_=m;this.sw=2;this.say('switch')}}}
     if(i.tackle){i.tackle=false;if(!mine&&p.st==='free'&&!(b.own&&b.own.team===0))this.tackle(p,i)}
     if(i.power){const k=i.power;i.power=0;if(k===p.k||k===true){const e=p.en;this.power(p,i);if(p.en<e)this.used=(this.used||0)+1}}}
   // a swipe with the ball: at the goal it is a shot, at a team-mate a pass
