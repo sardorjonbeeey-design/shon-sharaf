@@ -189,3 +189,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/test/` — the test link: worker, notice, statistics page, `build.sh` (2026-12-26). `../web/beshlik/art/fixed/heroes_page.jpg` — the Heroes page.
 - `../web/beshlik/test/story/story_uz.png` — Uzbek story that invites the first 10 testers (`story.html`, `node render.js`; heroes from the real game) (2026-12-26).
 - `../web/beshlik/art/fixed/app_version.jpg` — home screen, Element Cup, profile, trophy and phone icon (`match/cup.js`, `test/icon/`) (2026-12-26).
+- `../web/beshlik/android/` — the Android test app (source and `build.sh`; the APK itself is not in the repo). `../web/beshlik/art/fixed/any_screen.jpg` — the game on many screen shapes (2026-12-26).

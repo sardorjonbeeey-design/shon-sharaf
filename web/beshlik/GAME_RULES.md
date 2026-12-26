@@ -78,3 +78,5 @@
 - **App version (user, 2026-12-26):** a real home screen (menu: Play, Heroes, Cup, Profile), the Element Cup, a profile and an icon on the phone. Everything on it works; no screen for a feature that does not exist (shop, friends, league come later).
 - **Element Cup:** three matches in a row (`cup.js`, six rival teams with their own style). First match one level easier than chosen, final one level harder. Win = next round, draw = the same match again, loss or leaving = the cup starts again. Three wins = golden trophy.
 - Language is a button at the top right and in Settings. PLAY starts a match at once; the team is changed with its own button.
+- **Any screen (user, 2026-12-26):** small phones, long phones, foldables and tablets, both ways. Squarer screens see more to the sides, match buttons grow on tablets. Check with 640x360, 915x412, 700x640, 1024x768, 1280x800, 360x640, 800x1280.
+- **Android test app:** `android/build.sh` packs the match into an offline APK (com.element3v3.game, Android 7+). Signed with a test key that is NOT in this repository; the store version needs its own key, kept safe for ever.

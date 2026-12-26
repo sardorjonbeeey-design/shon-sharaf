@@ -13,7 +13,7 @@ canvas{position:fixed;inset:0;display:block;touch-action:none}
 .btn.xl{min-height:72px;font-size:32px!important}
 .hi{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}.w h3{line-height:1.15}.n{width:52px;font-size:19px;font-weight:800;text-align:center}
 .keys{display:none;font-size:13px;margin-top:12px}@media(hover:hover) and (pointer:fine){.keys{display:block}}
-.vsb{left:0;top:max(40px,calc(50% - 386px));width:393px;height:740px}.vs{left:136px;top:322px;width:121px;height:108px;line-height:108px;font-size:64px;color:#061B66;background:#FFD21E;border-radius:30px;animation:pop .35s .15s both cubic-bezier(.2,1.6,.4,1)}
+.vsb{left:50%;margin-left:-196.5px;top:max(40px,calc(50% - 386px));width:393px;height:740px}.vs{left:136px;top:322px;width:121px;height:108px;line-height:108px;font-size:64px;color:#061B66;background:#FFD21E;border-radius:30px;animation:pop .35s .15s both cubic-bezier(.2,1.6,.4,1)}
 .vsb img{animation:inl .45s both cubic-bezier(.2,.9,.3,1)}.vsb img:nth-child(n+5){animation-name:inr}@keyframes inl{from{transform:translateX(-120%)}}@keyframes inr{from{transform:translateX(120%)}}@keyframes pop{from{transform:scale(0)}}
 .res{left:0;right:0;top:0}.res svg{width:100%}
 #hud{position:fixed;inset:0;z-index:3;pointer-events:none;color:#fff}#hud button{pointer-events:auto;touch-action:none}
@@ -91,3 +91,5 @@ body:not(.wide) .side.tp.hp,body:not(.wide) .side.tp.cp,body:not(.wide) .side.tp
 .fv{padding:7px 12px;gap:11px}.fv small,.ls small{display:block;font:700 12px R,sans-serif;color:#A9C1FF}.fv b{font:italic 900 20px/1.1 R,sans-serif}.fv em{font:italic 900 22px/1 R,sans-serif;text-align:center;color:#FFD21E}.pf .rec{margin:0}.ls{padding:8px 12px 10px}.ls .row{gap:6px;margin-top:5px}.ls em{flex:1;max-width:62px;text-align:center;font:900 15px R,sans-serif;background:#4A6BD8;border-radius:9px;padding:4px 0}.ls .w1{background:#12A150}.ls .l1{background:#D92B41}.ls p{margin:3px 0 0;font-size:13px;font-weight:700}
 .il{margin:12px 0 16px;padding-left:24px;font-weight:700;font-size:16px;line-height:1.55}
 .hb .seg button{text-align:center;padding-left:0;padding-right:0}
+#hud,#msg{zoom:var(--z,1)}.nar .pills [data-a=install]{display:none}.how .btn.b{background:#DCE6FF!important;border-bottom-color:#A9BFF5!important}
+.sq .side.tp,.sq .side.rs{justify-content:center;gap:14px}.sq .hp .av,.sq .tp .tg .av{flex:none}
