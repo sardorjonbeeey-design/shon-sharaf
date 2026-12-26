@@ -9,3 +9,6 @@ Data: CMU Graphics Lab Motion Capture Database, mocap.cs.cmu.edu (copy taken fro
 | Stop | 16_57 |
 Still handmade: Stand, Ready, Side, Tackle, Fall, Stumble, Dive, Celebrate, Sad, powers.
 Run: `python mocap.py <work dir> ice,fire,...`, then rebuild the match file. The handmade moves are kept in `hb/<hero>_hand.npz`.
+
+## Our own moves (acting.py, 2026-12-26)
+Tackle, Fall, Dive landing and getting up, Celebrate and Sad are made by hand in `acting.py`; no outside data, no licence needed. Run it after `mocap.py`. Order: mocap.py, acting.py, mb.sh, then `node match/check/clips.mjs <match.bin.gz>`.

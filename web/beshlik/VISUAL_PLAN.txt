@@ -35,3 +35,16 @@ LIMITS
 - One web page, now 25.5 MB. The players' link allows 25 MB for the packed file (about 17 MB)
 - Measured here without a phone: about 260 draw calls and 760,000 triangles in a match picture, as before
 - Time for one picture in software drawing: the same as before. This is NOT proof for a phone
+
+STAGE 2 - DONE (2026-12-26)
+Evening light, team entrance, power light, thunder bolts, new hand-made moves.
+- Edge light on heroes (venue.js edge): cold rim only on surfaces that look up, so heroes stand off the grass at the wide camera; inside colours stay.
+- Entrance (game.js entrance/walkOut): 3.4 s, a touch skips it, first match of a session and every cup match. The match does not run meanwhile.
+- Last 20 seconds: a little darker and cooler. Golden goal: warm gold, boards say GOLDEN GOAL. Only strength and colour of existing lights change, no new shaders are compiled.
+- Power light: up to three soft colour lights inside the grass shader, no real lights.
+- Powers changed only where the camera showed a weakness: Thunder had no bolt, Wind was hardly visible, Stone was too dark. The other seven stayed.
+- Moves (models/arena/acting.py, our own, no outside data): Tackle, Fall, Dive landing and getting up, Celebrate, Sad. The flight of the dive is the old one.
+REJECTED: full-screen bloom (cost), new crowd people (enough), rebuilding camera or replay (they work), motion capture for tackle and dive (the free library has none).
+MEASURED: 263 -> 263 draw calls, 757k -> 761k triangles, 152 -> 152 MB pictures at full quality. 199 checks passed; one run of three had one duel at 13.5 cm, limit 12.
+BALANCE: 360 paired matches: goals 1118 -> 1114, saves 1419 -> 1422. Single matches can end differently, because the keeper gets up in another way.
+NOT PROVEN: speed on a real phone.
