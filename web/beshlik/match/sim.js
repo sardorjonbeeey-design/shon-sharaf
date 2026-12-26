@@ -125,7 +125,8 @@ export class Match{
     if(d<.34&&v>.9){const k=.34/d;b.x=p.x+dx*k;b.y=p.y+dy*k}
     // beside the goal the ball can roll where no foot gets: it stops at the line. And nobody waits for ever
     if(Math.abs(b.y)<F.gw+1&&Math.abs(b.x)>F.gx-.12&&!this.box(b)){b.x=Math.sign(b.x)*(F.gx-.12);b.vx=0}
-    p.far=d>.88?(p.far||0)+dt:0;if(p.far>1.1){const k=1-Math.exp(-6*dt);b.x+=(p.x+hx*rest-b.x)*k;b.y+=(p.y+hy_*rest-b.y)*k;b.ft=1}
+    p.far=d>reach+.02?(p.far||0)+dt:0;if(p.far>1.2){const g=this.keeper(p.team);if(g.st==='free'&&Math.abs(b.x)>11&&hy(b.x-g.x,b.y-g.y)<1.1){p.far=0;p.no=.5;this.hold(g);this.say('catch',{p:g});return} // his own keeper stands in the way: he takes it
+      const k=1-Math.exp(-6*dt);b.x+=(p.x+hx*rest-b.x)*k;b.y+=(p.y+hy_*rest-b.y)*k;b.ft=1}
     // too far from the foot: whoever is nearer may have it
     if(d>.98&&this.time-(p.got||0)>(me?.7+.4*this.L.help:.8))for(const q of this.opp(p)){if(q.gk||q.no>0||(q.st!=='free'&&q.st!=='cast')||this.onIce(q))continue;const e=hy(b.x-q.x,b.y-q.y);if(e<(q===this.act&&!this.auto?.62:q.team?[.40,.47,.50][this.level]:.34)&&e<d-.42&&Math.cos(wrap(q.a-ang(b.x-q.x,b.y-q.y)))>.2&&(dx*(b.x-q.x)+dy*(b.y-q.y))/(d*(e||1))<.25){b.prev=null;b.own=q;b.last=q;b.ft=1;b.tc=0;q.got=this.time;q.think=.3;p.no=.45;q.won++;this.st[q.team].tackles++;this.say('nick',{p:q,v:p});return}}
     if(d>2.3){this.loose(p,b.vx,b.vy);p.no=0;this.say('heavy',{p});return}
