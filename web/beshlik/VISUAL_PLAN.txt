@@ -1,0 +1,37 @@
+RIVAL BALL: VISUAL PLAN (26 December 2026)
+
+KEEP (already good, approved)
+- Ten heroes, their paint, hair and faces
+- Stadium shape: two stands, roof, floodlights, benches, tunnel, cameras, about 4,000 fans
+- Four floodlight shadows, goal replay, ten powers, sounds
+
+STAGE 1: DONE NOW (no new models)
+- Grass cut in two directions, natural green, worn at the goals
+- LED boards brighter, their light falls on the grass
+- After a goal all boards say GOAL!, crowd jumps, phone lights in the stands
+- Net is cloth and gives way where the ball hits
+- Big screen shows the real score and time (it showed a false 2:1)
+- Darker benches, light in the tunnel, RIVAL BALL sign, windows in the upper hall
+
+STAGE 2: NEXT (small cost)
+- Heroes: stronger edge light, so they stand out more from the grass at the wide camera
+- Kick-off: a short camera flight and the teams walking out
+- Golden goal and last 20 seconds: stadium light gets darker and warmer
+- Power moments: short light on the grass in the hero's colour
+
+STAGE 3: LATER, NEEDS NEW BLENDER PARTS
+- Recorded movement for tackle, fall, keeper dive (biggest step left for the "real game" feeling)
+- Technical areas, ball boys, better dugout, photographers
+- Second stadium look (day or rain)
+
+NOT RECOMMENDED
+- Bloom over the whole picture: it draws every pixel again several times; phones get hot. The glow is painted instead
+- Baked light for the stadium: 10-20 MB more; boards and goal light change, so it would look wrong
+- Single animated fans: thousands of skeletons. They move in the graphics chip already
+- Halftime show: a match is 90 seconds
+- Unreal Engine: agreed, no
+
+LIMITS
+- One web page, now 25.5 MB. The players' link allows 25 MB for the packed file (about 17 MB)
+- Measured here without a phone: about 260 draw calls and 760,000 triangles in a match picture, as before
+- Time for one picture in software drawing: the same as before. This is NOT proof for a phone

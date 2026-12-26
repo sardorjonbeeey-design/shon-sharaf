@@ -13,12 +13,12 @@ function bend(h,s,p,pitch){const T_=h.B[h.ix['thigh_'+s]],S=h.B[h.ix['shin_'+s]]
 const L0=()=>({on:'',lx:0,ly:0,lz:0,ox:0,oy:0,oz:0,h:0,px:0,pz:0});
 // two points under every boot, taken from its real shape: heel and ball of the foot (user's check, 2026-12-26: a still ankle is not a still boot, the sole turned and slid under it)
 function soles(h){const g=h.mesh.Boots.geometry,I=g.attributes.skinIndex,W=g.attributes.skinWeight,p=g.attributes.position,o={};for(const s of['L','R']){const f=h.ix['foot_'+s],J=h.J[f],v=[];for(const i of new Set(g.index.array)){let w=0;for(let j=0;j<4;j++)if(I.getComponent(i,j)===f)w+=W.getComponent(i,j);if(w>.7)v.push([p.getX(i)-J[0],p.getY(i)-J[1],p.getZ(i)-J[2]])}const lo=Math.min(...v.map(q=>q[2])),b=v.filter(q=>q[2]<lo+.035).sort((x,y)=>x[1]-y[1]),at=u=>{const k=b.slice(Math.floor(b.length*u),Math.floor(b.length*u)+Math.max(3,b.length*.08|0)),m=j=>k.reduce((x,q)=>x+q[j],0)/k.length;return new T.Vector3(m(0),m(1),Math.min(...k.map(q=>q[2])))};o[s]={toe:at(.10),heel:at(.86)}}return o}
-const GRASS=.012,A1=V(),P1=V(),P2=V(),arm=V(),c1=V(),c2=V();
+const REACH=.31/* ankle to the middle of the ball when the boot touches it */,GRASS=.012,A1=V(),P1=V(),P2=V(),arm=V(),c1=V(),c2=V();
 // on: the legs run or step (not a slide, a dive, a fall). ball: THREE point of the ball, only while he pokes
 export function legs(h,p,dt,on,v,ball){const G=h.G,k=p.poke,F=h.ft||(h.ft={L:L0(),R:L0()});let w=0;if(k&&ball)w=k.t<k.T?sm(0,1,k.t/k.T):k.hit?1-sm(.05,.22,k.t-k.hit):1;
   if(w>.01){G.position.z-=.085*w;G.rotation.x+=.10*w}
   // the ball is a little further than the leg is long: the hips go with the leg (drawing only, 20 cm at most)
-  if(w>.01&&k.leg&&k.at){G.updateMatrixWorld(true);const n=k.leg,L=pos(h,'thigh_'+n,H).distanceTo(pos(h,'shin_'+n,K))+K.distanceTo(pos(h,'foot_'+n,A1)),t=k.hit?k.at:ball,x=t.x-H.x,z=t.z-H.z,d=Math.hypot(x,z)||1,far=Math.hypot(Math.max(0,d-.42),H.y-.17)-L*.98;if(far>0){const m=Math.min(.2,far*1.25)*w;c1.set(x/d*m,0,z/d*m);const at=G.getWorldPosition(c2).add(c1);if(G.parent)G.parent.worldToLocal(at);G.position.copy(at)}}
+  if(w>.01&&k.leg&&k.at){G.updateMatrixWorld(true);const n=k.leg,L=pos(h,'thigh_'+n,H).distanceTo(pos(h,'shin_'+n,K))+K.distanceTo(pos(h,'foot_'+n,A1)),t=k.hit?k.at:ball,x=t.x-H.x,z=t.z-H.z,d=Math.hypot(x,z)||1,far=Math.hypot(Math.max(0,d-REACH),H.y-.17)-L*.98;if(far>0){const m=Math.min(.2,far*1.25)*w;c1.set(x/d*m,0,z/d*m);const at=G.getWorldPosition(c2).add(c1);if(G.parent)G.parent.worldToLocal(at);G.position.copy(at)}}
   const idle=f=>!f.on&&f.h<.004&&Math.abs(f.ox)+Math.abs(f.oy)+Math.abs(f.oz)<.008;if(!on&&w<.01&&idle(F.L)&&idle(F.R))return;const so=h.so||(h.so=soles(h));
   G.updateMatrixWorld(true);side.set(1,0,0).applyQuaternion(wq(G,q)).setY(0).normalize();
   // ---- the foot that stands: the point of the sole on the grass keeps its place, heel first, then the ball of the foot; the boot turns over it
@@ -33,4 +33,4 @@ export function legs(h,p,dt,on,v,ball){const G=h.G,k=p.poke,F=h.ft||(h.ft={L:L0(
     if(!f.on){const e=Math.exp(-dt*16);f.ox*=e;f.oy*=Math.exp(-dt*45);f.oz*=e;f.pi=(f.pi||0)*e;pitch=f.pi;if(idle(f)&&pitch<.02)continue;c1.set(A1.x+f.ox,A1.y+f.oy+f.h,A1.z+f.oz)}
     bend(h,s,c2.copy(c1),pitch)}
   // ---- the leg that goes for the ball
-  if(w>.01){if(!k.leg){const c=side.dot(a.copy(ball).sub(G.getWorldPosition(b)));k.leg=pos(h,'foot_L',a).sub(b).dot(side)*c>0?'L':'R'}if(!k.hit||!k.at)k.at=ball.clone();const s=k.leg;pos(h,'thigh_'+s,H);pos(h,'foot_'+s,A);b.copy(k.at).sub(H).setY(0);const d=b.length()||1;b.multiplyScalar(Math.max(0,d-.42)/d);c1.set(H.x+b.x,.17,H.z+b.z).lerp(A,1-w);bend(h,s,c1,0);F[s].on=''}}
+  if(w>.01){if(!k.leg){const c=side.dot(a.copy(ball).sub(G.getWorldPosition(b)));k.leg=pos(h,'foot_L',a).sub(b).dot(side)*c>0?'L':'R'}if(!k.hit||!k.at)k.at=ball.clone();const s=k.leg;pos(h,'thigh_'+s,H);pos(h,'foot_'+s,A);b.copy(k.at).sub(H).setY(0);const d=b.length()||1;b.multiplyScalar(Math.max(-.14,d-REACH)/d);c1.set(H.x+b.x,.17,H.z+b.z).lerp(A,1-w);bend(h,s,c1,0);F[s].on=''}}

@@ -35,7 +35,7 @@ function build(buf){
   const geo=d=>{let ix;const q=d.z?(()=>{const r=reader(get(d.z)),x=r.num(d.t*3,d.w);let h=0;for(let i=0;i<x.length;i++){const v=h-x[i];if(!x[i])h++;x[i]=v}ix=d.n<65536?Uint16Array.from(x):x;return r.delta(d.n,3,2)})():get(d.p),v=new Float32Array(q.length);for(let i=0;i<q.length;i++)v[i]=q[i]*d.s+d.lo[i%3];const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(v,3));g.setIndex(new T.BufferAttribute(ix||get(d.i),1));if(d.uv){const u=get(d.uv);g.setAttribute('uv',new T.BufferAttribute(u,2,u instanceof Uint16Array))};return g};
   const cache={},matOf=(m,sm)=>cache[m+sm]||(cache[m+sm]=material(m,H.mats[m],sm));
   for(const d of H.meshes){const g=geo(d);if(d.m==='soil'){const p=g.attributes.position,u=new Float32Array(p.count*2);for(let i=0;i<p.count;i++){u[2*i]=p.getX(i)/36+.5;u[2*i+1]=p.getY(i)/24+.5}g.setAttribute('uv',new T.BufferAttribute(u,2))}
-    g.computeVertexNormals();const o=new T.Mesh(g,matOf(d.m,d.sm));o.receiveShadow=d.m==='soil';o.castShadow=/^(goal|goalbar|pole|flagred|ballwhite)/.test(d.m);Z.add(o);if(d.m.startsWith('glass')||d.m==='roofglass')o.renderOrder=3}
+    g.computeVertexNormals();const o=new T.Mesh(g,matOf(d.m,d.sm));o.name=d.m;o.receiveShadow=d.m==='soil';o.castShadow=/^(goal|goalbar|pole|flagred|ballwhite)/.test(d.m);Z.add(o);if(d.m.startsWith('glass')||d.m==='roofglass')o.renderOrder=3}
   const mt=new T.Matrix4(),q=new T.Quaternion(),up=new T.Vector3(0,0,1);
   for(const d of H.inst){const t=get(d.T),people=!!d.part,pal=people&&get(d.pal),sec={};
     for(let i=0;i<d.n;i++){const a=d.n<60||!people&&(d.t||0)*d.n<9000?0:Math.floor((Math.atan2(t[5*i+1],t[5*i])/PI+1)*5)%10;(sec[a]=sec[a]||[]).push(i)}
