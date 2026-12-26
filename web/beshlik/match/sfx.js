@@ -17,7 +17,7 @@ function beds(){if(N.b1)return;N.b1=bed('crowd',N.calm);N.b2=bed('crowdhot',N.ho
 function level(){if(!N.b1)return;const t=A.currentTime,x=cl(want,0,2);N.calm.gain.setTargetAtTime(want<=0?0:.55+.55*Math.min(x,1),t,.5);N.hot.gain.setTargetAtTime(x<.12?0:.08+.75*Math.min(x,1)+.35*Math.max(0,x-1),t,x>1?.12:.7)}
 function music(){if(!A||!ready)return;const t=A.currentTime;if(mus&&!N.b3){N.b3=bed('music',N.music)}else if(!mus&&N.b3){const s=N.b3;N.b3=null;s.stop(t+1.2)}N.music.gain.cancelScheduledValues(t);N.music.gain.setTargetAtTime(mus?.95:0,t,mus?.5:.25)}
 const CROWD={ooh:1,goal:1,groan:1,clap:1},UI={ui:1,no:1,ready:1,switch:1,tick:1,tock:1,win:1,lose:1,horn:1,whistle:1,short:1,end:1};
-const GAP={step:.05,stepstone:.09,ooh:1.4,clap:1.6,board:.08,bounce:.06,touch:.07},DUCK={comet:.35,ice:.40,blink:.55,rise:.6,sink:.65,win:.35,lose:.4,post:.6,save:.7};
+const GAP={step:.05,stepstone:.09,ooh:1.4,clap:1.6,board:.08,bounce:.06,touch:.07},DUCK={pblast:.5,procks:.55,pwave:.55,psand:.55,comet:.35,ice:.40,blink:.55,rise:.6,sink:.65,win:.35,lose:.4,post:.6,save:.7};
 export const sfx={
 start(){try{if(!A){A=new(window.AudioContext||window.webkitAudioContext)();graph();if(!ready)loadAll(A);else beds()}if(A.state!=='running')A.resume()}catch(e){A=null}},
 // v = 0..1 how loud, x = place on the pitch in metres (left goal -15, right goal 15)

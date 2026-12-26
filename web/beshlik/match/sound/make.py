@@ -188,6 +188,29 @@ def _sink(i):
 SND['sink']=(_sink,0,-14,.89,True)
 @snd('rise',-12)           # and bursts out behind you
 def rise(i): d=.5; r=nz(move(noise(d),240,4200,.8)); return room(mix(1.4,(shape(r,(0,0),(.9,1),(1,0)),.55),(nz(rec('413219',.68,.8,.9)),.7,d-.10),(drive(sweep(140,40,.6),2.6),.7,d-.10),(shape(nz(move(noise(.7),2600,400,.8)),(0,1),(1,0)),.35,d-.08)),1.4,.30,3000)
+# ================================================================= POWERS OF THE OTHER HEROES (2026-12-26): recordings already in raw.json + synthesis
+def bub(n,d,lo=350,hi=1500): return mix(d,*[(sweep(f,f*1.9,.05,3,dec=3),g,a) for f,g,a in zip(rng.uniform(lo,hi,n),rng.uniform(.2,1,n),np.sort(rng.uniform(0,d-.08,n)))])
+def roar(d,f0,f1,pts,q=.8): return nz(shape(move(noise(d),f0,f1,q),*pts))
+@snd('pwave',-13)          # Water: the wave rises and rolls
+def pwave(i): return room(mix(1.7,(roar(1.5,300,1700,((0,0),(.25,1),(.7,.8),(1,0))),.8),(roar(1.3,1800,5200,((0,0),(.35,1),(1,0))),.32,.1),(nz(bub(34,1.4)),.30,.05),(drive(sweep(90,44,.9,2,dec=2),2),.45,.1)),1.1,.22,7000)
+@snd('splash',-13)
+def splash(i): return room(mix(.8,(roar(.6,3600,700,((0,1),(.2,.7),(1,0))),.8),(nz(bub(14,.5,500,2200)),.4,.04),(drive(sweep(150,55,.2),2),.5),(leather(0,.12,.8),.25)),.7,.18)
+@snd('ppaper',-17)         # Wind: a breath and a light flute
+def ppaper(i): return room(mix(1.2,(roar(.9,900,4200,((0,0),(.5,1),(1,0)),1.6),.55),(shape(roar(.9,1174,1568,((0,0),(.4,1),(1,0)),24),(0,1),(1,1)),.45,.12),(pluck(1568,.4),.18,.35),(pluck(2093,.5),.16,.45)),1.3,.28,9000)
+@snd('pfly',-16)           # the light ball sails
+def pfly(i): return room(mix(1.2,(leather(0,.1,1.25),.45),(shape(roar(1.1,1600,900,((0,0),(.1,1),(1,0)),2.2)*(1+.5*np.sin(2*np.pi*9*T(1.1)))/1.5,(0,1),(1,1)),.7)),1.0,.24)
+@snd('psand',-13.5)        # Sand: a funnel that grinds and turns
+def psand(i): x=noise(2.0,500,6500); w=1+.6*np.sin(2*np.pi*np.cumsum(np.linspace(1.6,4.5,len(x)))/R); return room(mix(2.1,(nz(shape(x*w,(0,0),(.12,1),(.7,.7),(1,0))),.6),(nz(filt(rec('591162',.3,1.2,.6),200,5000)),.4,.05),(drive(sweep(70,38,1.6,1.5,dec=1.4),2.2),.55)),.8,.14)
+@snd('pmag',-14)           # Iron: the magnet hums up, metal rings
+def pmag(i): t=T(1.05); f=np.linspace(55,165,len(t)); h=sum(np.sin(2*np.pi*np.cumsum(f*k)/R)/k for k in(1,2,3,5)); return room(mix(1.4,(nz(shape(drive(nz(h),2.4),(0,0),(.8,1),(1,0))),.6),(nz(filt(snap('369081',.04,.4,.9),160,5000)),.6),(nz(filt(snap('369088',.04,.5,.7),160,5000)),.4,.01),(bells([(740,1,1),(1235,.6,1.3),(2090,.3,2)],1.1,dec=4),.18)),1.0,.2)
+@snd('pblast',-11.5)       # and pushes everyone away
+def pblast(i): return room(mix(1.2,(drive(sweep(210,38,.6,5),3),.8),(roar(.5,5200,300,((0,1),(.3,.5),(1,0))),.6),(nz(filt(snap('581616',.0,.6,.8),150,7000)),.5),(nz(snap('392008',26.63,.4,.9)),.6)),1.3,.26)
+@snd('pnet',-14)           # Tree: roots crack out of the ground, leaves
+def pnet(i): c=mix(.9,*[(nz(filt(snap('48248',ST[k%6],.10,r),180,4200)),g,a) for k,(r,g,a) in enumerate(zip(rng.uniform(.6,1.1,11),rng.uniform(.4,1,11),np.sort(rng.uniform(0,.55,11))))]); return room(mix(1.5,(nz(c),.8),(nz(filt(snap('346692',.49,.35,.8),60,900)),.5),(roar(1.0,4200,6500,((0,0),(.4,1),(1,0)),.9),.18,.2),(drive(sweep(80,45,.5),2),.5)),.7,.16)
+@snd('procks',-12)         # Stone: rocks fly and lock into a wall
+def procks(i): return room(mix(1.3,*[(nz(filt(snap('48248',ST[k%6],.18,r),110,5000)),g,.05+k*.055) for k,(r,g) in enumerate(zip([.9,.7,.8,.62,.75,.55,.5],[.5,.6,.6,.7,.7,.85,1]))],(nz(snap('392008',12.85,.5,.75)),.8,.38),(drive(sweep(120,40,.55),2.6),.7,.38)),.9,.2)
+@snd('phit',-11.5)         # the ball against rock
+def phit(i): return room(mix(.7,(drive(nz(snap('369116',.04,.35,.85)),2),.6),(nz(filt(snap('48248',ST[1],.2,.6),110,4500)),.6),(leather(0,.14,.8),.4),(drive(sweep(150,50,.25),2.4),.6)),.8,.18)
 # ================================================================= BUTTONS  (one family: soft glass and felt)
 def pluck(f,d=.22,b=.35): return bells([(f,1,1),(f*2,.35,1.7),(f*3.98,b*.5,3.2)],d,dec=6)
 @snd('ui',-25)

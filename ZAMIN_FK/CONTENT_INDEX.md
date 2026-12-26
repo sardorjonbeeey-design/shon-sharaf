@@ -180,3 +180,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/fixed/team_brain.jpg` — a free team-mate asks for the ball (2026-12-26); `../web/beshlik/reports/RECOMMENDATIONS_CHECKLIST.txt` — the user's game checklist.
 - `../web/beshlik/art/fixed/press_button.jpg` — buttons with and without the ball (2026-12-26).
 - `../web/beshlik/art/fixed/one_power_button.jpg` — one power button for the controlled hero (2026-12-26).
+- `../web/beshlik/art/fixed/eight_powers.jpg` — the eight new hero powers in the match (2026-12-26).
