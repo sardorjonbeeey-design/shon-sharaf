@@ -1,0 +1,1 @@
+{"name":"element-3v3-match","private":true,"type":"module","scripts":{"build":"node build.mjs","test":"node match/test.mjs build/match.bin.gz 40 1 user"},"dependencies":{"three":"0.188.0"},"devDependencies":{"esbuild":"0.28.2"}}
