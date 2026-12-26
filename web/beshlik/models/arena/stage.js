@@ -14,7 +14,7 @@ const world=(m,frag,decl='')=>{m.onBeforeCompile=q=>{q.uniforms.tick=tick;q.vert
 const ghost={value:0}; // 1 = our own goal lets the camera look through
 function material(n,d,smooth){
   const c=new T.Color(...d.c),flat=!smooth;
-  if(n==='soil')return world(new T.MeshLambertMaterial({map:tex('pitch')}),'float gd=distance(wp,cameraPosition.xzy*vec3(1.,-1.,1.));float fade=smoothstep(26.,3.,gd);float g1=n2(wp.xy*vec2(60.,95.))*.6+n2(wp.xy*vec2(150.,210.))*.4;diffuseColor.rgb*=1.08*mix(1.,.42+1.12*g1,.25+.65*fade);');
+  if(n==='soil')return world(new T.MeshLambertMaterial({map:tex('pitch')}),'float gd=distance(wp,cameraPosition.xzy*vec3(1.,-1.,1.));float fade=smoothstep(26.,3.,gd);float g1=n2(wp.xy*vec2(60.,95.))*.6+n2(wp.xy*vec2(150.,210.))*.4;float lm=dot(diffuseColor.rgb,vec3(.3,.6,.1));diffuseColor.rgb=mix(vec3(lm),diffuseColor.rgb,1.04)*vec3(.86,.94,.80);float wear=n2(wp.xy*.55)*.6+n2(wp.xy*2.3)*.4;diffuseColor.rgb*=1.10*mix(1.,.42+1.12*g1,.25+.65*fade)*(.88+.24*wear);float pool=1.-smoothstep(3.,19.,length(wp.xy*vec2(.92,1.25)));diffuseColor.rgb*=.46+.40*pool;');
   if(n==='LED_Pitch'||n==='Ribbon')return new T.MeshBasicMaterial({map:n==='Ribbon'?led2:led,side:T.DoubleSide,toneMapped:false});
   if(n==='scorepic')return new T.MeshBasicMaterial({map:tex('score'),toneMapped:false,side:T.DoubleSide});
   if(d.win)return world(new T.MeshLambertMaterial({color:c,flatShading:flat}),n==='curtain'?'vec2 w=vec2((atan(wp.y,wp.x)*30.)/1.1,wp.z/3.1),f=fract(w);float on=step(.12,f.x)*step(f.x,.88)*step(.14,f.y)*step(f.y,.86);float r=h2(floor(w));diffuseColor.rgb=mix(diffuseColor.rgb,mix(vec3(.05,.09,.2),vec3(1.4,.95,.5),step(.42,r)*(.45+.55*h2(floor(w)+3.))),on);':'vec2 w=vec2((wp.x+wp.y)/1.8,wp.z/1.9),f=fract(w);float on=step(.2,f.x)*step(f.x,.8)*step(.25,f.y)*step(f.y,.8)*step(abs(wn.z),.5);float r=h2(floor(w));diffuseColor.rgb=mix(diffuseColor.rgb*.55,mix(vec3(.03,.05,.12),vec3(1.5,1.05,.6),step(.66,r)),on);');
@@ -50,7 +50,7 @@ function build(buf){
 }
 // ---------------------------------------------------------------- heroes: skeleton, moves, one short attack that repeats
 const HERO={},COL={stone:0x9fd06a,ice:0x5cc8ff,fire:0xff8a2a},qa=new T.Quaternion(),qb=new T.Quaternion(),va=new T.Vector3(),vb=new T.Vector3(),vc=new T.Vector3(),UP=new T.Vector3(0,0,1),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},mixA=(a,b,k)=>a+Math.atan2(Math.sin(b-a),Math.cos(b-a))*k;
-const PL=['.92','.75','.30']; // painted skin: own light, stadium light, bright edge
+const PL=['.80','.80','.62']; // painted skin: own light, stadium light, bright edge
 // squeeze.py backwards: bytes -> steps -> points. Points cut by the picture share one normal.
 function reader(b){let o=0;const num=(n,w)=>{const a=new Uint32Array(n);for(let j=0;j<w;j++)for(let i=0;i<n;i++)a[i]+=b[o++]*2**(8*j);return a};
   return{num,delta(n,c,w){const a=num(n*c,w),r=new(w===1?Uint8Array:Uint16Array)(n*c);for(let k=0;k<c;k++){let v=0;for(let i=0;i<n;i++){const z=a[k*n+i];v+=z&1?-(z+1)/2:z/2;r[i*c+k]=v}}return r}}}
