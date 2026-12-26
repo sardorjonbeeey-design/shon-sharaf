@@ -80,3 +80,4 @@
 - Language is a button at the top right and in Settings. PLAY starts a match at once; the team is changed with its own button.
 - **Any screen (user, 2026-12-26):** small phones, long phones, foldables and tablets, both ways. Squarer screens see more to the sides, match buttons grow on tablets. Check with 640x360, 915x412, 700x640, 1024x768, 1280x800, 360x640, 800x1280.
 - **Android test app:** `android/build.sh` packs the match into an offline APK (com.element3v3.game, Android 7+). Signed with a test key that is NOT in this repository; the store version needs its own key, kept safe for ever.
+- **DECIDED (user, 2026-12-26): the game is called RIVAL BALL.** "Element 3v3" was only a working name.
