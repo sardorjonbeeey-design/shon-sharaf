@@ -6,10 +6,10 @@ let clips,m=null,mode='home',level=1,paused=false,dpr=Math.min(devicePixelRatio|
 const inp={x:0,y:0,shoot:false,pass:false,tackle:false,flick:null,tap:false,power:0};
 // night: cool light from above, so the heroes and their powers are the brightest things on the screen
 sun.color.set(0xdfe9ff);sun.intensity=1.45;R.toneMappingExposure=.98;S.traverse(o=>{if(o.isHemisphereLight){o.color.set(0x9db6ff);o.groundColor.set(0x16285e);o.intensity=.78}});
-const EL={ice:0x3fb4ff,fire:0xff6a10,tree:0x58d040,lightning:0xffd21e,shadow:0x8a3cff,stone:0xffa53a};
+const EL={ice:0x3fb4ff,fire:0xff6a10,tree:0x58d040,lightning:0xffd21e,shadow:0x8a3cff,stone:0xffa53a,sand:0xffc04a,iron:0xaebcd6};
 // ---------------------------------------------------------------- heroes on their skeletons
 const ringG=r=>new T.RingGeometry(r,r+.11,40),V={};
-function dress(){for(const k in HERO){const h=HERO[k],big=k==='stone';h.red.value=['lightning','shadow','stone'].includes(k)?1:0;h.rg.geometry.dispose();h.rg.geometry=ringG(big?1.0:.66);h.from=h.B.map(()=>new T.Quaternion());h.cur=h.B.map(()=>new T.Quaternion());h.fo=[0,0,0];h.off=[0,0,0];h.key='';h.bt=1;h.bd=.2;h.clock=Math.random()*3;h.gl=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:glow,color:EL[k],blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:.55}));h.gl.position.z=.04;h.gl.renderOrder=1;Z.add(h.gl);V[k]=h}}
+function dress(){for(const k in HERO){const h=HERO[k],big=k==='stone';h.red.value=['lightning','shadow','iron','stone'].includes(k)?1:0;h.rg.geometry.dispose();h.rg.geometry=ringG(big?1.0:.66);h.from=h.B.map(()=>new T.Quaternion());h.cur=h.B.map(()=>new T.Quaternion());h.fo=[0,0,0];h.off=[0,0,0];h.key='';h.bt=1;h.bd=.2;h.clock=Math.random()*3;h.gl=new T.Mesh(new T.PlaneGeometry(1,1),new T.MeshBasicMaterial({map:glow,color:EL[k],blending:T.AdditiveBlending,transparent:true,depthWrite:false,opacity:.55}));h.gl.position.z=.04;h.gl.renderOrder=1;Z.add(h.gl);V[k]=h}}
 function draw(h,name,time,o={}){ // time in seconds of the move; o.amp mixes with standing, o.xy uses the body's own travel
   if(h.key!==name){for(let i=0;i<h.n;i++)h.from[i].copy(h.cur[i]);h.fo=o.jump?[0,0,h.off[2]]:[...h.off];h.key=name;h.bt=0;h.bd=o.blend||.16}
   const p=clip(h,name,time,T1);let q=[0,0,p[2]];if(o.amp!=null&&o.amp<1){const s=clip(h,'Stand',h.clock,T2);for(let i=0;i<h.n;i++)T1[i].copy(T2[i].slerp(T1[i],o.amp));q[2]=s[2]+(p[2]-s[2])*o.amp}
@@ -41,7 +41,7 @@ const shot={k:'',t:0};
 function scene(name,dt){if(shot.k!==name){shot.k=name;shot.t=0;cam.on=0}shot.t+=dt;return shot.t}
 // line-up on the pitch for the first page and the result
 function line(list,st,dt,wide){for(const k in V){V[k].G.visible=V[k].rg.visible=V[k].gl.visible=false}hole.visible=false;list.forEach(([k,x,y,a],i)=>{const h=V[k];h.clock+=dt;draw(h,st,h.clock+i*.27,{x,y,a,dt,blend:.3});h.rg.visible=false});ball.visible=st==='Stand';ball.position.set(1.75,-.75,BR);arrow.visible=aim.visible=false;fx.comet(false)}
-const LINE=[['ice',3.0,0,-PI/2],['fire',4.5,1.55,-PI/2-.18],['tree',4.9,-1.75,-PI/2+.18]],LOST=[['lightning',3.0,0,-PI/2],['shadow',4.5,1.6,-PI/2-.18],['stone',5.1,-2.0,-PI/2+.18]];
+const LINE=[['ice',3.0,.35,-PI/2],['fire',4.3,1.75,-PI/2-.18],['sand',4.3,-1.05,-PI/2+.12],['tree',5.6,3.15,-PI/2-.25]];
 // ---------------------------------------------------------------- what happened -> sound, sparks, words
 let sl=1,slT=0;const slo=(k,t)=>{if(slT<=0||k<sl){sl=k;slT=t}};
 function events(){const b=m.b;for(const e of m.ev){const p=e.p;switch(e.t){
@@ -82,7 +82,8 @@ function play(dt){if(slT>0){slT-=dt;dt*=sl;if(slT<=0)sl=1}const n=Math.max(1,Mat
   else{if(shot.k.startsWith('goal'))cam.on=0;shot.k='play';follow(dt)}
   H.show(m);far();
   if(m.phase==='end'&&m.pt<=0)result()}
-function far(){const q=m.p[1-m.p.indexOf(m.act)];if(!q||m.phase==='end'||m.phase==='goal')return H.far(null);va.copy(W(q.x,q.y,1.2)).project(C);const w=VP.w,h=VP.h,x=(va.x*.5+.5)*w,y=(.5-va.y*.5)*h;if(va.z<1&&x>6&&x<w-6&&y>60&&y<h-30)return H.far(null);const bh=va.z>1;H.far([cl(bh?w-x:x,8,w-48),side()?cl(y,70,h*.5):cl(bh?h*.55:y,170,h*.60)],q.k)}
+function far(){m.p.filter(q=>q.team===0&&!q.gk&&q!==m.act).forEach((q,i)=>far1(q,i))}
+function far1(q,i){if(m.phase==='end'||m.phase==='goal')return H.far(i,null);va.copy(W(q.x,q.y,1.2)).project(C);const w=VP.w,h=VP.h,x=(va.x*.5+.5)*w,y=(.5-va.y*.5)*h;if(va.z<1&&x>6&&x<w-6&&y>60&&y<h-30)return H.far(i,null);const bh=va.z>1;H.far(i,[cl(bh?w-x:x,8,w-48),side()?cl(y,70,h*.5):cl(bh?h*.55:y,170,h*.60)],q.k)}
 // ---------------------------------------------------------------- pages
 function fade(f){$('#fade').classList.add('on');setTimeout(()=>{f();$('#fade').classList.remove('on')},window.SHOT?0:170)}
 function home(){mode='home';ghost.value=0;paused=false;m=null;H.hud(false);H.msg('');H.home();shot.k='';cam.on=0;fx.clear();sfx.slow(1);sfx.crowd(0);sfx.music(true)}
@@ -112,7 +113,7 @@ function size(){H.view();R.setSize(VP.w,VP.h);C.aspect=VP.w/VP.h;C.updateProject
 let last=0,slow=0,fr=0,sum=0;window.STAT={};
 function frame(ms){const dt=Math.min(.05,Math.max(.001,(ms-last)/1000));last=ms;if(!paused)tick.value+=dt;if(!still){led.offset.x=-tick.value*.006;led2.offset.x=tick.value*.008}
   if(mode==='match'){if(!paused)play(dt)}
-  else if(mode==='result'){const s=scene('res',dt),w=m.win,L=w===1?LINE:LINE;line(L,w===0?'Celebrate':w===1?'Sad':'Stand',dt);if(w!==0)ball.visible=false;look(W(-3.6+.0*s,Math.sin(s*.25)*.5,1.9),W(3.6,tall()?-.05:-1.55,tall()?.35:1.15),tall()?58:40,dt,3)}
+  else if(mode==='result'){const s=scene('res',dt),w=m.win;line(LINE,w===0?'Celebrate':w===1?'Sad':'Stand',dt);if(w!==0)ball.visible=false;look(W(-3.6+.0*s,Math.sin(s*.25)*.5,1.9),W(3.6,tall()?-.05:-1.55,tall()?.35:1.15),tall()?58:40,dt,3)}
   else{const s=scene('home',dt);line(LINE,'Stand',dt);look(W(-3.7,Math.sin(s*.22)*.7,1.75),W(3.6,tall()?-.05:-1.55,tall()?.55:1.15),tall()?58:40,dt,3);if(mode==='versus'){vsT-=dt;if(vsT<=0)fade(kickoff),mode='wait'}}
   if(!paused)fx.step(dt,m&&mode==='match'?m.ice:0,slT>0&&mode==='match'?sl:1);SKY.position.copy(C.position);fx.scale.value=VP.h*dpr/2/Math.tan(C.fov*PI/360);if(!window.NODRAW)R.render(S,C);
   sum+=dt;if(++fr===45){const f=sum/45;STAT.fps=1/f;fr=sum=0;if(!window.SHOT&&!document.hidden&&f>1/33&&slow<5){slow++;if(slow<3){dpr=Math.max(.9,dpr*.78);R.setPixelRatio(dpr);size()}else if(slow===3)fans.forEach(o=>o.count=Math.ceil(o.userData.n*.6));else{sun.shadow.mapSize.set(1024,1024);sun.shadow.map&&sun.shadow.map.dispose();sun.shadow.map=null;fans.forEach(o=>o.count=Math.ceil(o.userData.n*.4))}}}

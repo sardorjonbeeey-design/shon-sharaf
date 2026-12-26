@@ -1,7 +1,7 @@
 """hero_paint.py <scratch> <id> [px] : the APPROVED hero (hb/<id>.blend) for the match, wearing his own paint as a picture instead of rough colour dots. Shapes are never redesigned, only thinned.
 Reads hb/<id>_flat.npz (hero_web.py), adds his own one-piece hair, writes hb/<id>_web.npz (with UV) and two pictures: hb/<id>_t0.png (hair, face) and hb/<id>_t1.png (arms, legs, rocks). UV 0,0 = not painted: kit, boots, bolts, apples keep plain colours."""
 import bpy,sys,os,json,shutil,numpy as np
-S,k=sys.argv[1:3]; PX=int((sys.argv[3:] or [2048])[0]); HAIR=dict(ice='Crystals',fire='Flames',lightning='Cloud',shadow='Smoke',tree='Leaves').get(k); TR=18000
+S,k=sys.argv[1:3]; PX=int((sys.argv[3:] or [2048])[0]); HAIR=dict(ice='Crystals',fire='Flames',lightning='Cloud',shadow='Smoke',tree='Leaves',sand='Turban').get(k); TR=18000
 bpy.ops.wm.open_mainfile(filepath=f'{S}/hb/{k}.blend'); sc=bpy.context.scene; dg=bpy.context.evaluated_depsgraph_get(); O={o.name:o for o in bpy.data.objects if o.type=='MESH'}; grp={n:(0 if o.data.materials[0].name=='Painted_head' else 1) for n,o in O.items() if len(o.data.materials) and o.data.materials[0].name.startswith('Painted')}
 f=f'{S}/hb/{k}_flat.npz'; os.path.exists(f) or shutil.copy(f'{S}/hb/{k}_web.npz',f); z=dict(np.load(f)); mt=json.loads(str(z['meta'])); P=mt['parts']; hd=mt['names'].index('head')
 def new(name,V,F): me=bpy.data.meshes.new(name); me.vertices.add(len(V)); me.vertices.foreach_set('co',V.astype('f4').ravel()); me.loops.add(F.size); me.loops.foreach_set('vertex_index',F.astype('i4').ravel()); me.polygons.add(len(F)); me.polygons.foreach_set('loop_start',np.arange(0,F.size,3,'i4')); me.update(calc_edges=True); me.shade_smooth(); q=bpy.data.objects.new(name,me); sc.collection.objects.link(q); return q
@@ -15,7 +15,7 @@ if HAIR and HAIR not in P:
 for o in O.values(): o.hide_render=True; o.hide_set(True)
 # ---- same look, fewer triangles: flat or tiny parts carry their detail in the picture now, and what sits under the hair is never seen
 from scipy.spatial import cKDTree; from mathutils.bvhtree import BVHTree; from mathutils import Vector
-GOAL=dict(Head=5000,Number=900,Eye=800,Brow=450,Mouth=1000,Shirt=6000,Collar=500,Cuff=400,Neck=400,In=300)
+GOAL=dict(Turban=3000,Head=5000,Number=900,Eye=800,Brow=450,Mouth=1000,Shirt=6000,Collar=500,Cuff=400,Neck=400,In=300)
 def swap(i,V,Fn): # part i gets a new mesh; bones, kit and colour come from the nearest old point
     o=np.unique(z['F'][z['PT'][z['F'][:,0]]==i]); j=o[cKDTree(z['V'][o]).query(V)[1]]; n=len(z['V']); z['F']=np.r_[z['F'][z['PT'][z['F'][:,0]]!=i],Fn.astype(z['F'].dtype)+n]
     for c in('PT','K','C','I','W'): z[c]=np.concatenate([z[c],z[c][j]])
@@ -34,14 +34,14 @@ for i in [q for q in HP if P[q]==HAIR or P[q].split('_')[0]=='Head']:
     f2=f_[see]; u,inv=np.unique(f2,return_inverse=True); print(P[i],len(f_),'seen',len(f2)); swap(i,v[u],inv.reshape(-1,3))
 for i,nm in enumerate(P):
     g=GOAL.get(nm.split('_')[0]); v,f_=part(i)
-    if not g or len(f_)<=g: continue
+    if not g or len(f_)<=g or nm==HAIR: continue
     q=new('d',v,f_); only(q); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.mesh.remove_doubles(threshold=1e-5); bpy.ops.object.mode_set(mode='OBJECT'); d=q.modifiers.new('d','DECIMATE'); d.ratio=g/len(q.data.polygons); bpy.ops.object.modifier_apply(modifier='d'); v,f_=points(q); bpy.data.objects.remove(q); swap(i,v,f_)
 print(k,'triangles',n0,'->',len(z['F']),flush=True)
 F=z['F']; pt=z['PT'][F[:,0]]; LU=np.zeros((len(F),3,2),'f4'); sc.render.engine='CYCLES'; sc.cycles.samples=2; b=sc.render.bake; b.margin=5; b.target='IMAGE_TEXTURES'; size=next(o for o in bpy.data.objects if o.type=='ARMATURE').scale[0]
 for g in(0,1):
     fi=np.flatnonzero(np.isin(pt,[P.index(n) for n in P if grp.get(n,9)==g])); u,inv=np.unique(F[fi],return_inverse=True); q=new('Low%d'%g,z['V'][u],inv.reshape(-1,3)); only(q)
     bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.smart_project(angle_limit=1.2,island_margin=.002); bpy.ops.object.mode_set(mode='OBJECT'); a=np.empty(len(fi)*6,'f4'); q.data.uv_layers[0].data.foreach_get('uv',a); a=a.reshape(-1,3,2)
-    if g==0: a[np.isin(pt[fi],[i for i,n in enumerate(P) if n.split('_')[0] in('Eye','Brow','Mouth','Head')])]*=1.7 # more picture for the face
+    if g==0: a[np.isin(pt[fi],[i for i,n in enumerate(P) if n.split('_')[0] in('Eye','Brow','Mouth','Head','Face')])]*=1.7 # more picture for the face
     q.data.uv_layers[0].data.foreach_set('uv',a.ravel()); bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='SELECT'); bpy.ops.uv.select_all(action='SELECT'); bpy.ops.uv.pack_islands(margin=.002,rotate=True); bpy.ops.object.mode_set(mode='OBJECT'); a=np.empty(len(fi)*6,'f4'); q.data.uv_layers[0].data.foreach_get('uv',a); a=a.reshape(-1,3,2)*.985+.012; LU[fi]=a; bpy.data.objects.remove(q)
     im=bpy.data.images.new('T%d'%g,PX,PX,alpha=False); m=bpy.data.materials.new('B%d'%g); m.use_nodes=True; T=m.node_tree.nodes.new('ShaderNodeTexImage'); T.image=im; m.node_tree.nodes.active=T
     for i in np.unique(pt[fi]): # part by part, so an eye never takes the colour of a brow
