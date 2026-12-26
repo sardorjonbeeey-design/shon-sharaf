@@ -37,9 +37,9 @@ LIMITS
 - Time for one picture in software drawing: the same as before. This is NOT proof for a phone
 
 STAGE 2 - DONE (2026-12-26)
-Evening light, team entrance, power light, thunder bolts, new hand-made moves.
+Evening light, power light, thunder bolts, new hand-made moves.
 - Edge light on heroes (venue.js edge): cold rim only on surfaces that look up, so heroes stand off the grass at the wide camera; inside colours stay.
-- Entrance (game.js entrance/walkOut): 3.4 s, a touch skips it, first match of a session and every cup match. The match does not run meanwhile.
+- Team entrance: made, then REMOVED. The user does not want it (2026-12-26). The match starts at once.
 - Last 20 seconds: a little darker and cooler. Golden goal: warm gold, boards say GOLDEN GOAL. Only strength and colour of existing lights change, no new shaders are compiled.
 - Power light: up to three soft colour lights inside the grass shader, no real lights.
 - Powers changed only where the camera showed a weakness: Thunder had no bolt, Wind was hardly visible, Stone was too dark. The other seven stayed.
@@ -48,3 +48,14 @@ REJECTED: full-screen bloom (cost), new crowd people (enough), rebuilding camera
 MEASURED: 263 -> 263 draw calls, 757k -> 761k triangles, 152 -> 152 MB pictures at full quality. 199 checks passed; one run of three had one duel at 13.5 cm, limit 12.
 BALANCE: 360 paired matches: goals 1118 -> 1114, saves 1419 -> 1422. Single matches can end differently, because the keeper gets up in another way.
 NOT PROVEN: speed on a real phone.
+
+MATCH HEROES - TEST ON ICE (2026-12-26)
+Only the match version. Presentation models were not opened for writing.
+Found: all surfaces had one gloss; painted skin lit itself by 80 percent; kit like plastic; white boots and shorts burnt out; pale dashes on fists and hair (thin folded edges whose light direction pointed sideways).
+Done: match/look.js (skin answers the floodlights, sees the stadium by formula, deep colour in the middle; cloth, leather and crystal each have own gloss; white keeps detail) and models/arena/hero_polish.py (paint edges, light directions, soft shade in folds). No new picture, no new mesh, no triangles added. Contact points for the rules are the old ones.
+Undo: take ice out of LOOK in match/look.js.
+Tried and dropped: relief worked out from the paint (grainy), stronger flat cuts (showed the thin steps of the hair).
+Measured: 265 -> 264 draw calls, 763k -> 765k triangles, 152 -> 149-152 MB pictures, software drawing time 224 -> 221 ms, light directions +about 0.1 MB in the file. 199 checks passed.
+Honest: clear gain in close pictures (home, goal, replay); small gain at the wide match camera, where a hero is about 60 points high.
+Not measured: phone speed, heat, graphics chip time.
+Next, only after the user looked at it on the phone: the other nine, each with own LOOK line.

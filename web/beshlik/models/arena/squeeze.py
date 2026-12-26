@@ -28,7 +28,7 @@ def index(F): # how far back from the newest point; 0 = a new one
         o[i]=hw-v
         if v==hw: hw+=1
     assert o.min()>=0 and o.max()<65536*2; return o
-def hero(F,T,P,NR,UV,C,I,W,K): # P,UV u2; NR,C,I,W,K u1; T = part ranges [layer,name,first,count]. Returns one byte block and its sizes
+def hero(F,T,P,NR,UV,C,I,W,K,own=False): # P,UV u2; NR,C,I,W,K u1; T = part ranges [layer,name,first,count]. Returns one byte block and its sizes
     paint=UV.sum(1)>0; pt=np.zeros(len(P),'i4')
     for j,(_,_,a,c) in enumerate(T): pt[np.unique(F[a//3:(a+c)//3])]=j
     C=C.copy()
@@ -40,8 +40,8 @@ def hero(F,T,P,NR,UV,C,I,W,K): # P,UV u2; NR,C,I,W,K u1; T = part ranges [layer,
         if q in seen: ref[i]=len(base)-seen[q]
         else: seen[q]=len(base); base.append(new[i]); ref[i]=0
     b=np.array(base); ix=index(F); wi=3 if ix.max()>65535 else 2; one=lambda a,w:planes(a.ravel(),w) if w<3 else np.concatenate([planes(a.ravel()%65536,2),(a.ravel()>>16).astype('u1')])
-    parts=[one(ix,wi),one(ref,wi),delta(UV[new],2),delta(P[b],2),delta(C[b],1),delta(I[b],1),delta(W[b],1),delta(K[b],1)]
-    return np.concatenate(parts).astype('u1'),dict(t=len(F),n=len(new),m=len(b),w=wi)
+    parts=[one(ix,wi),one(ref,wi),delta(UV[new],2),delta(P[b],2),delta(C[b],1),delta(I[b],1),delta(W[b],1),delta(K[b],1)]+([delta(NR[b],1)] if own else []) # own: the hero brings his light directions (hero_polish.py)
+    return np.concatenate(parts).astype('u1'),dict(t=len(F),n=len(new),m=len(b),w=wi,**({'nn':1} if own else {}))
 def plain(F,P): # stadium shapes: only places
     F=F[order(F)]; u,first=np.unique(F.ravel(),return_index=True); new=u[np.argsort(first)]; mp=np.zeros(len(P),'i8'); mp[new]=np.arange(len(new)); ix=index(mp[F]); wi=3 if ix.max()>65535 else 2; a=planes(ix%65536,2); a=a if wi<3 else np.concatenate([a,(ix>>16).astype('u1')])
     return np.concatenate([a,delta(P[new],2)]).astype('u1'),dict(t=len(F),n=len(new),w=wi)

@@ -4,10 +4,11 @@ export const less=(ix,g,k,err=.03)=>{const p=g.attributes.position.array,want=Ma
 // squeeze.py backwards: bytes -> steps -> points. Points cut by the picture share one normal.
 export function reader(b){let o=0;const num=(n,w)=>{const a=new Uint32Array(n);for(let j=0;j<w;j++)for(let i=0;i<n;i++)a[i]+=b[o++]*2**(8*j);return a};
   return{num,delta(n,c,w){const a=num(n*c,w),r=new(w===1?Uint8Array:Uint16Array)(n*c);for(let k=0;k<c;k++){let v=0;for(let i=0;i<n;i++){const z=a[k*n+i];v+=z&1?-(z+1)/2:z/2;r[i*c+k]=v}}return r}}}
-export function unpack(d,b){const r=reader(b),{t,n,m,w}=d,x=r.num(t*3,w),ref=r.num(n,w),uv=r.delta(n,2,2),p=r.delta(m,3,2),c=r.delta(m,3,1),si=r.delta(m,4,1),sw=r.delta(m,4,1),kt=r.delta(m,1,1);let h=0;for(let i=0;i<x.length;i++){const v=h-x[i];if(!x[i])h++;x[i]=v}
+export function unpack(d,b){const r=reader(b),{t,n,m,w}=d,x=r.num(t*3,w),ref=r.num(n,w),uv=r.delta(n,2,2),p=r.delta(m,3,2),c=r.delta(m,3,1),si=r.delta(m,4,1),sw=r.delta(m,4,1),kt=r.delta(m,1,1),nn=d.nn?r.delta(m,3,1):null;let h=0;for(let i=0;i<x.length;i++){const v=h-x[i];if(!x[i])h++;x[i]=v}
   const src=new Uint32Array(n);h=0;for(let i=0;i<n;i++)src[i]=ref[i]?h-ref[i]:h++;const g=new T.BufferGeometry(),P=new Float32Array(n*3),N=new Float32Array(n*3),M=new Float32Array(m*3),L=new Float32Array(n*3),I=new Uint8Array(n*4),W=new Uint8Array(n*4),K=new Uint8Array(n);
   for(let i=0;i<n;i++){const s=src[i];K[i]=kt[s];for(let j=0;j<3;j++){P[3*i+j]=p[3*s+j]*d.s+d.lo[j];L[3*i+j]=(c[3*s+j]/255)**2.2}for(let j=0;j<4;j++){I[4*i+j]=si[4*s+j];W[4*i+j]=sw[4*s+j]}}
   const A=new T.Vector3(),B=new T.Vector3(),D=new T.Vector3();for(let i=0;i<x.length;i+=3){A.fromArray(P,x[i]*3);B.fromArray(P,x[i+1]*3).sub(A);D.fromArray(P,x[i+2]*3).sub(A);B.cross(D);for(let j=0;j<3;j++){const s=src[x[i+j]]*3;M[s]+=B.x;M[s+1]+=B.y;M[s+2]+=B.z}}
+  if(nn)for(let i=0;i<m*3;i++)M[i]=nn[i]-127;
   for(let i=0;i<n;i++){A.fromArray(M,src[i]*3).normalize().toArray(N,i*3)}
   for(const[q,a,k,z]of[['position',P,3],['normal',N,3],['color',L,3],['kit',K,1,1],['skinIndex',I,4],['skinWeight',W,4,1],['uv',uv,2,1]])g.setAttribute(q,new T.BufferAttribute(a,k,!!z));g.setIndex(new T.BufferAttribute(n<65536?Uint16Array.from(x):x,1));return g}
 // 1 = match, 2 = slow phone (layer by layer), 3 = one very light body that throws the shadow. src: {layer: triangles}
