@@ -10,5 +10,5 @@ dalvik-exchange --dex --min-sdk-version=24 --output="$W/b/classes.dex" "$W/b/cls
 aapt package -f -M "$D/AndroidManifest.xml" -S "$D/res" -A "$W/b/assets" -I $J -F "$W/b/raw.apk"
 (cd "$W/b" && aapt add raw.apk classes.dex >/dev/null)
 zipalign -f 4 "$W/b/raw.apk" "$W/b/al.apk"
-[ -f "$3" ] || keytool -genkeypair -keystore "$3" -storepass "$(cat "$3.pass")" -alias test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Element 3v3 test"
+[ -f "$3" ] || keytool -genkeypair -keystore "$3" -storepass "$(cat "$3.pass")" -alias test -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Rival Ball test"
 apksigner sign --ks "$3" --ks-pass "file:$3.pass" --ks-key-alias test --min-sdk-version 24 --out "$4" "$W/b/al.apk"

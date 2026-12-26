@@ -1,4 +1,4 @@
-package com.element3v3.game;
+package com.rivalball.game;
 
 import android.app.Activity;
 import android.content.Context;

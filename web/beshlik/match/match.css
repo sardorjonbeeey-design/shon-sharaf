@@ -93,3 +93,6 @@ body:not(.wide) .side.tp.hp,body:not(.wide) .side.tp.cp,body:not(.wide) .side.tp
 .hb .seg button{text-align:center;padding-left:0;padding-right:0}
 #hud,#msg{zoom:var(--z,1)}.nar .pills [data-a=install]{display:none}.how .btn.b{background:#DCE6FF!important;border-bottom-color:#A9BFF5!important}
 .sq .side.tp,.sq .side.rs{justify-content:center;gap:14px}.sq .hp .av,.sq .tp .tg .av{flex:none}
+
+/* the Rival Ball logo */
+.logo{width:230px;aspect-ratio:1.616}#load .logo{width:min(320px,60vw,70vh)}.hl{top:calc(8px + var(--st));text-shadow:none}.hl .logo{width:168px}

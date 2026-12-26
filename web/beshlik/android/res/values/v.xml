@@ -1,3 +1,3 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources><string name="app">Element 3v3</string><color name="bg">#01061B</color><color name="blue">#1552F0</color>
+<resources><string name="app">Rival Ball</string><color name="bg">#3A0B2A</color><color name="blue">#1552F0</color>
 <style name="Game" parent="@android:style/Theme.Material.NoActionBar"><item name="android:windowBackground">@color/blue</item><item name="android:windowFullscreen">true</item><item name="android:statusBarColor">@android:color/transparent</item><item name="android:navigationBarColor">@android:color/transparent</item></style></resources>
