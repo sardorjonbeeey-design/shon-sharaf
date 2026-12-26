@@ -1,16 +1,43 @@
-// studio.js: the stage of one hero on his page: his colour, slow rays, drifting specks and a round floor. The stadium is not drawn meanwhile, so this page is lighter than the pitch.
-import {T,Z,S,tick} from '../models/arena/stage.js';
-const c=()=>({value:new T.Color()}),U={a:c(),m:c(),d:c(),tick,o:{value:new T.Vector2(.3,.55)},asp:{value:1}};
-const back=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:U,vertexShader:'varying vec2 q;void main(){q=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:`varying vec2 q;uniform vec3 a,m,d;uniform vec2 o;uniform float tick,asp;
-float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
-void main(){vec2 v=(q-o)*(asp>1.?vec2(asp,1.):vec2(1.,1./asp));float r=length(v)/(asp>1.?1.:1.25);vec3 c=mix(a,m,smoothstep(0.,.52,r));c=mix(c,d,smoothstep(.35,1.05,r));
- float g=atan(v.y,v.x)+tick*.05;c+=a*.13*smoothstep(-.12,.12,sin(g*18.))*smoothstep(1.,.12,r);
- for(int i=0;i<2;i++){float s=float(i)*3.+7.;vec2 p=vec2(v.x*s,v.y*s-tick*(.35+.2*float(i)));vec2 f=floor(p);float n=h(f);vec2 w=fract(p)-vec2(.3+.4*h(f+3.1),.3+.4*h(f+7.7));c+=a*step(.72,n)*smoothstep(.10*n,.0,length(w))*(.35+.35*sin(tick*2.+n*40.))*smoothstep(1.1,.2,r);}
- gl_FragColor=vec4(c,1.);}`}));back.frustumCulled=false;back.renderOrder=-20;
-const top=new T.MeshBasicMaterial({color:0xffffff}),side=new T.MeshBasicMaterial({color:0x222222});top.onBeforeCompile=s=>{Object.assign(s.uniforms,{ta:U.a,tm:U.m});s.vertexShader='varying vec2 e;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\ne=position.xz;');s.fragmentShader='varying vec2 e;uniform vec3 ta,tm;\n'+s.fragmentShader.replace('#include <color_fragment>','float r=length(e)/.92;diffuseColor.rgb=mix(mix(ta,tm,.35),tm*.8,smoothstep(.1,.95,r))*(1.-.45*smoothstep(.55,.05,r))+ta*.9*smoothstep(.90,.93,r)*smoothstep(1.,.97,r);')};
-const disc=new T.Mesh(new T.CylinderGeometry(.92,.86,.12,56),[side,top,side]);disc.rotation.x=Math.PI/2;disc.position.z=-.055;const box=new T.Group();box.add(disc);box.visible=back.visible=false;
-let hid=null;
-export function open(k,col,x,keep){box.position.set(x,0,0);['a','m','d'].forEach((n,i)=>U[n].value.set(col[i]).convertLinearToSRGB());side.color.set(col[2]);if(hid)return;if(!box.parent){Z.add(box);S.add(back)}
+// studio.js: the stage of one hero on his page (user, 2026-12-26: "3 and 4 both", and "hero settings side should be something gradient plain").
+// Behind the hero: the world of his element in a poster stripe, with his shirt number. Behind the skills: one plain gradient of his colour. The stadium is not drawn meanwhile.
+// The world is painted small (WW wide) and stretched, because it is soft anyway; stripe, number and edges are drawn sharp on top.
+import {T,Z,S,R,tick,still} from '../models/arena/stage.js';
+const WW=360,c=()=>({value:new T.Color()}),rt=new T.WebGLRenderTarget(WW,160,{depthBuffer:false}),U={a:c(),m:c(),d:c(),tick,o:{value:new T.Vector2(.3,.55)},asp:{value:2.3},pane:{value:new T.Vector2(.54,0)},hor:{value:.2},wd:{value:rt.texture},num:{value:null},res:{value:new T.Vector2(800,400)}};
+const VS='varying vec2 q;void main(){q=position.xy*.5+.5;gl_Position=vec4(position.xy,0.,1.);}',NOISE=`float h(vec2 p){return fract(sin(dot(mod(p,97.),vec2(41.3,289.1)))*4375.85);}vec2 h2(vec2 p){return vec2(h(p),h(p+17.7));}
+float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+1.),f.x),f.y);}
+float fb(vec2 p){float s=0.,k=.5;for(int i=0;i<4;i++){s+=k*n2(p);p=p*2.03+3.1;k*=.5;}return s;}
+// cells: x distance to the edge of the piece, y a number of the piece
+vec2 cell(vec2 p){vec2 i=floor(p);float b1=9.,b2=9.,id=0.;for(int y=-1;y<2;y++)for(int x=-1;x<2;x++){vec2 g=vec2(x,y),e=g+h2(i+g)-fract(p);float D=dot(e,e);if(D<b1){b2=b1;b1=D;id=h(i+g);}else if(D<b2)b2=D;}return vec2(sqrt(b2)-sqrt(b1),id);}`;
+// v: place around the hero, height of the page = 1. t: seconds. k dark, m middle, a bright. Every world stays darker than the hero
+const WORLD={
+ ice:`vec2 p=v*3.+vec2(3.,1.);p.x+=p.y*.35;vec2 e=cell(p*vec2(1.25,.8));c=mix(k,m,(.30+.65*e.y)*.85*exp(-r*.9))+a*(.20*smoothstep(.10,0.,e.x)+.24*pow(e.y,5.))*exp(-r*1.1)+a*.10*smoothstep(.04,0.,abs(fract(e.y*7.+t*.04)-.5));`,
+ fire:`vec2 p=v*2.2;p.y-=t*.24;float w=fb(p*1.3+vec2(0.,fb(p*1.8-t*.10)*1.6)),f=smoothstep(.28,.95,w*1.6-.34*(v.y+.45));c=mix(k*.6,m*.9,f)+a*.62*smoothstep(.62,1.05,f*w*1.9);`,
+ lightning:`float w=fb(v*2.4+vec2(t*.05,fb(v*3.+t*.03)));c=mix(k*.7,m*.85,smoothstep(.25,.8,w));for(int i=0;i<3;i++){float n=float(i),b=floor(t*.9+n*.37),x=(h(vec2(b,n))-.5)*1.3,y=v.y*3.;float l=x+(n2(vec2(y*1.6,b+n*7.))-.5)*.42+(n2(vec2(y*6.,b+n*3.))-.5)*.10,f=pow(1.-fract(t*.9+n*.37),3.);c+=a*(.010/(abs(v.x-l)+.008)*.55+.10*exp(-abs(v.x-l)*7.))*f;}`,
+ water:`vec2 p=v*3.4;float w=0.;for(int i=0;i<3;i++){float n=float(i)+1.;p+=vec2(sin(p.y*1.3+t*.5*n),cos(p.x*1.2-t*.4*n))*.42;w+=pow(1.-abs(sin(p.x*1.1+n)*cos(p.y*1.2-n)),7.);}c=mix(k,m,.45+.45*(v.y+.5))+a*.20*w*(.45+.55*smoothstep(-.4,.5,v.y));float g=sin(v.x*5.+v.y*2.+t*.2)*sin(v.x*8.-t*.13);c+=a*.10*smoothstep(.2,1.,g)*smoothstep(-.4,.5,v.y);`,
+ wind:`float w=fb(vec2(v.x*1.1-t*.16+.6*sin(v.y*3.+t*.15),v.y*4.2+.5*sin(v.x*2.6+t*.2))),l=abs(fract(w*5.)-.5);c=mix(k,m,.35+.5*w)+a*.20*smoothstep(.16,0.,l)*smoothstep(.2,.6,w)+a*.12*smoothstep(.55,.85,w);`,
+ sand:`float y=v.y+.10*sin(v.x*2.3+.6)+.05*sin(v.x*5.1);c=mix(m*.55,a*.42+m*.40,smoothstep(-.1,.7,v.y));for(int i=0;i<3;i++){float n=float(i),e=y+.02+n*.17+.05*sin(v.x*(3.+n)+n*2.);if(e<0.){float s=.5+.5*sin((v.x*1.6+e*9.+.7*sin(v.x*3.+n))*11.);c=mix(mix(m,k,.22+n*.20),a,.05+.10*s*exp(e*4.)+.24*smoothstep(-.05,0.,e));}}c+=a*.14*smoothstep(.55,.85,fb(vec2(v.x*1.6-t*.22,v.y*5.)));`,
+ shadow:`vec2 p=v*1.9;p+=.55*vec2(fb(p+t*.07),fb(p+9.-t*.06));float w=fb(p*1.7-vec2(0.,t*.09));c=mix(k*.45,m*.95,smoothstep(.38,.85,w))+a*.38*pow(smoothstep(.52,.92,w),2.);`,
+ iron:`vec2 p=v*4.2;vec2 g=vec2(1.,1.732),b1=mod(p,g)-g*.5,b2=mod(p+g*.5,g)-g*.5,e=dot(b1,b1)<dot(b2,b2)?b1:b2,id=p-e;e=abs(e);float D=max(dot(e,vec2(.5,.866)),e.x),n=h(floor(id*3.+.5));float l=.5+.5*sin(v.x*2.4-v.y*3.1+t*.35+n*1.4);c=mix(k,m,.20+.28*n+.55*l*l)*(.93+.14*n2(vec2(v.x*4.,v.y*150.)));c+=a*.26*smoothstep(.045,0.,abs(D-.455))*l;c*=1.-.75*smoothstep(.465,.495,D);`,
+ tree:`c=mix(k,m*.9,smoothstep(-.5,.7,v.y));for(int i=0;i<4;i++){float n=float(i),s=5.4-n*1.1;vec2 p=v*s+vec2(n*3.7+.12*sin(t*.7+n),n*2.3+.08*sin(t*.9+n*2.));vec2 i2=floor(p),e=fract(p)-.5-(h2(i2+n*9.)-.5)*.35;float g=h(i2+n*5.)*6.28+.10*sin(t+h(i2)*6.);e=mat2(cos(g),sin(g),-sin(g),cos(g))*e;float L=length(e*vec2(1.,2.1)+vec2(0.,.0))+.18*e.x;if(L<.40){float q2=h(i2+n*2.);c=mix(c,mix(k,mix(m,a,.18+.22*n/3.),.25+.6*q2)*(.75+.35*step(0.,e.y)),smoothstep(.40,.37,L));}}c+=a*.16*smoothstep(.55,.9,n2(v*2.6+vec2(t*.1,0.)))*smoothstep(-.3,.6,v.y);`,
+ stone:`vec2 p=v*2.7+vec2(5.);p+=.12*vec2(n2(p*3.),n2(p*3.+7.));vec2 e=cell(p);float g=fb(v*9.);c=mix(k,m,(.35+.55*e.y)*(.60+.75*g));c*=mix(.30,1.,smoothstep(0.,.10,e.x));c+=a*.12*smoothstep(.10,.16,e.x)*smoothstep(.26,.16,e.x)*step(.0,v.y+.6);float s=smoothstep(.50,.72,fb(v*3.1+4.));c=mix(c,vec3(.26,.42,.12)*(.45+.8*g),s*.75);`};
+const cam=new T.OrthographicCamera(-1,1,1,-1,0,1),wS=new T.Scene(),wM=new T.Mesh(new T.PlaneGeometry(2,2));wM.frustumCulled=false;wS.add(wM);const mats={};
+const world=k=>mats[k]||(mats[k]=new T.ShaderMaterial({depthTest:false,depthWrite:false,toneMapped:false,uniforms:U,vertexShader:VS,fragmentShader:`varying vec2 q;uniform vec3 a,m,d;uniform vec2 o;uniform float tick,asp;\n${NOISE}\nvoid main(){vec2 v=(q-o)*(asp>1.?vec2(asp,1.):vec2(1.,1./asp)*1.35);float r=length(v),t=mod(${still?'20.':'tick+20.'},900.);vec3 k=d*.62,c=k;${WORLD[k]}gl_FragColor=vec4(clamp(c,0.,1.),1.);}`}));
+const back=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({depthTest:false,depthWrite:false,uniforms:U,vertexShader:VS,fragmentShader:`varying vec2 q;uniform vec3 a,m,d;uniform vec2 o,pane,res;uniform float tick,asp,hor;uniform sampler2D wd,num;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*4375.85);}
+void main(){bool w=asp>1.;vec2 v=(q-o)*(w?vec2(asp,1.):vec2(1.,1./asp)*1.0);float px=1.5/(w?res.y:res.x),r=length(v);vec3 c=texture2D(wd,q).rgb;
+ float s=v.x*.94-v.y*.34,k=w?1.:1.05,in1=smoothstep(px,-px,abs(s)-.33*k),in2=smoothstep(px,-px,abs(s)-.395*k)-smoothstep(px,-px,abs(s)-.375*k); // the poster stripe: outside it the world is dark
+ c=mix(c*.42+d*.10,c*1.06+m*.16,in1);c+=a*.30*in2;
+ vec2 u=(v-vec2(0.,.03))/(w?1.02:1.06)+.5;if(u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){float n=texture2D(num,u).a;c=mix(c,mix(a,vec3(1.),.35),n*.30);}
+ c+=m*.22*exp(-r*r*9.);float fl=(q.y-hor)/(w?1.:asp);c*=mix(1.,.40,smoothstep(.10,-.10,fl));
+ for(int i=0;i<2;i++){float z=float(i)*4.+8.;vec2 p=vec2(v.x*z,v.y*z-tick*(.18+.12*float(i))),f=floor(p),e=fract(p)-vec2(.3+.4*h(f+3.1),.3+.4*h(f+7.7));float n=h(f);c+=a*step(.86,n)*smoothstep(.07*n,.0,length(e))*.45*smoothstep(1.,.1,r);}
+ // the side of the skills: one plain gradient, cut at a slant like the stripe
+ float e=w?(q.x-pane.x)*asp-(q.y-1.)*.16+.012:pane.y-q.y+(q.x-.5)*.03;float P=smoothstep(-px,px,e);vec3 g=w?mix(mix(m,d,.40),d*.82,clamp((q.x-pane.x)*.75+(1.-q.y)*.62,0.,1.)):mix(mix(m,d,.38),d*.82,clamp((pane.y-q.y)/max(pane.y,.01)*1.05,0.,1.));
+ c*=1.-.30*smoothstep(-.10,0.,e)*(1.-P);c=mix(c,g,P);c=mix(c,a,smoothstep(px*2.6,px*1.2,abs(e))*.85);
+ c+=(h(gl_FragCoord.xy)-.5)*.012;gl_FragColor=vec4(c,1.);}`}));back.frustumCulled=false;back.renderOrder=-20;
+const sha=new T.Mesh(new T.CircleGeometry(.95,40),new T.ShaderMaterial({transparent:true,depthWrite:false,vertexShader:'varying vec2 e;void main(){e=position.xy/.95;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 e;void main(){gl_FragColor=vec4(0.,0.,0.,.68*pow(max(0.,1.-length(e)),1.4));}'}));sha.position.z=.012;
+const box=new T.Group();box.add(sha);box.visible=back.visible=false;let hid=null;const nums={};
+const digits=n=>nums[n]||(()=>{const e=document.createElement('canvas');e.width=e.height=512;const g=e.getContext('2d');g.font='italic 900 400px R';g.textAlign='center';g.textBaseline='middle';g.fillStyle='#fff';g.fillText(n,245,270);return nums[n]=new T.CanvasTexture(e)})();
+export function open(k,col,n,x,keep){wM.material=world(k);U.num.value=digits(n);box.position.set(x,0,0);sha.scale.setScalar(k==='stone'?1.45:1);['a','m','d'].forEach((q,i)=>U[q].value.set(col[i]).convertLinearToSRGB());if(hid)return;if(!box.parent){Z.add(box);S.add(back)}
   hid=[];for(const o of[...S.children,...Z.children])if(o!==Z&&o!==box&&o!==back&&!o.isLight&&o.visible&&!keep.has(o)&&!(o.isPoints&&o.renderOrder===6)){hid.push(o);o.visible=false}box.visible=back.visible=true}
 export function close(){if(!hid)return;for(const o of hid)o.visible=true;hid=null;box.visible=back.visible=false}
-export const aim=(x,y,asp)=>{U.o.value.set(x,y);U.asp.value=asp};
+// every frame, before the picture: where the hero is, where the floor begins, where the skills begin (0..1)
+export function aim(x,y,asp,hor,px,py){if(!hid)return;U.o.value.set(x,y);U.asp.value=asp;U.hor.value=hor;U.pane.value.set(px,py);R.getDrawingBufferSize(U.res.value);const w=asp>1?WW:Math.round(WW*.62),h=Math.round(w/asp);if(rt.width!==w||rt.height!==h)rt.setSize(w,h);const q=R.getRenderTarget();R.setRenderTarget(rt);R.render(wS,cam);R.setRenderTarget(q)}

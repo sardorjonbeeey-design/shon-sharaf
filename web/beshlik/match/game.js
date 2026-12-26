@@ -2,7 +2,7 @@
 import {NAMES,pick as teamName} from './names.js';
 import {look as surface} from './look.js';import * as vn from './venue.js';
 import {MAKE,glow,ghost,T,PI,still,R,S,C,Z,tick,LOD,SKY,sun,led,led2,fans,HERO,qa,va,vc,cl,sm,mixA,clip,T1,T2,BR,ball,load} from '../models/arena/stage.js';
-import {Match,readClips,F} from './sim.js';import {sfx} from './sfx.js';import * as fx from './fx.js';import * as pf from './powfx.js';import {pose,LEN} from './moves.js';import * as sh from './show.js';import * as tr from './train.js';import * as cu from './cup.js';import {legs} from './legs.js';import {Quality} from './quality.js';import{RoomEnvironment}from 'three/examples/jsm/environments/RoomEnvironment.js';import * as H from './hud.js';import * as GR from './grow.js';import * as ST from './studio.js';import {TINT} from './heropage.js';
+import {Match,readClips,F} from './sim.js';import {sfx} from './sfx.js';import * as fx from './fx.js';import * as pf from './powfx.js';import {pose,LEN} from './moves.js';import * as sh from './show.js';import * as tr from './train.js';import * as cu from './cup.js';import {legs} from './legs.js';import {Quality} from './quality.js';import{RoomEnvironment}from 'three/examples/jsm/environments/RoomEnvironment.js';import * as H from './hud.js';import * as GR from './grow.js';import * as ST from './studio.js';import {TINT,NUM} from './heropage.js';
 const {U,t,NAME,POW,VP}=H,side=()=>VP.wide&&U.view===0,$=q=>document.querySelector(q),W=(x,y,z)=>new T.Vector3(x,z,-y),hy=Math.hypot;
 let clips,m=null,mode='home',level=1,paused=false,dpr=Math.min(devicePixelRatio||1,2);R.setPixelRatio(dpr);
 const inp={x:0,y:0,sprint:false,shoot:false,pass:false,tackle:false,flick:null,tap:false,power:0};
@@ -154,14 +154,14 @@ function home(){ST.close();tryK=null;if(rep)repEnd();document.body.classList.rem
 let inCup=false,cupT=null;const lvl=()=>inCup?cu.level(U.cup.r,U.level):U.level;
 function cupMatch(){if(!U.cup)U.cup=cu.draw();inCup=true;H.save();const q=cu.TEAMS[U.cup.T[U.cup.r]];foes=[...q.h];how=q.s;start(q.n)}
 // the page of one hero: he stands on his own stage and is never quite still. A tap makes him do the next thing, a finger turns him
-const studio=()=>ST.open(hk,TINT[hk],3,new Set(Object.values(V).flatMap(h=>[h.G,h.rg,h.gl])));
+const studio=()=>ST.open(hk,TINT[hk],NUM[hk],3,new Set(Object.values(V).flatMap(h=>[h.G,h.rg,h.gl])));
 const IDLE=['Celebrate','Jog','Shot','Ready','Pass','Celebrate','Run'],DUR={Celebrate:2.6,Jog:2.2,Run:1.8,Shot:1.5,Pass:1.3,Ready:1.8};
 const nextAct=()=>{const n=IDLE[turnI++%IDLE.length];act_={n,t:0,d:DUR[n]}};
 function show1(dt){const s=scene('hero1',dt),h=body(hk),L=LEN[hk],big=hk==='stone';mv+=dt;act_.t+=dt;if(act_.t>=act_.d)act_.n==='Stand'?nextAct():act_={n:'Stand',t:0,d:2.4};if(mv<L)act_={n:'Stand',t:0,d:1.6};
   if(!drag){yaw+=yv*dt;yv*=Math.exp(-dt*3);yaw*=Math.exp(-dt*.9)}const c=act_.n==='Stand'||act_.n==='Jog'&&!h.mv.Jog?'Stand':act_.n;line([],'Stand',dt);h.red.value=0;gift(h,true);h.clock+=dt;h.lx=h.ly=0;
   draw(h,c,c==='Stand'?h.clock:act_.t,{x:3,y:0,a:-PI/2+.32*Math.sin(s*.6)+yaw,dt,blend:.22});h.G.visible=h.painted();h.gl.visible=h.rg.visible=ball.visible=false;h.G.position.z-=.02;
   if(mv<L){pose(h,mv,true);if(mv-dt<L*.42&&mv>=L*.42){fx.burst(hk,3,0,60);cam.sh=.4}}if(Math.random()<dt*7){const a=Math.random()*6.283;fx.step1(hk,3+.8*Math.cos(a),.8*Math.sin(a))}
-  const b=big?1.30:hk==='tree'||hk==='iron'?1.12:1,w=!tall();if(w)look(W(3-3.35*b,0,.82*b),W(3,-1.06*b,.86*b),40,dt,9);else look(W(3-4.9*b,0,.80*b),W(3,0,-.30*b),47,dt,9);C.updateMatrixWorld();va.copy(W(3,0,.9*b)).project(C);ST.aim(va.x*.5+.5,va.y*.5+.5,VP.w/VP.h)}
+  const b=big?1.30:hk==='tree'||hk==='iron'?1.12:1,w=!tall();if(w)look(W(3-3.35*b,0,.82*b),W(3,-1.06*b,.86*b),40,dt,9);else look(W(3-4.9*b,0,.80*b),W(3,0,-.30*b),47,dt,9);C.updateMatrixWorld();va.copy(W(3,0,.9*b)).project(C);const X=va.x*.5+.5,Y=va.y*.5+.5;va.copy(W(3,0,0)).project(C);const e=$('.hero aside');if(!window.NODRAW)ST.aim(X,Y,VP.w/VP.h,va.y*.5+.5,window.NOPANE?3:e?(e.offsetLeft-10)/e.parentNode.offsetWidth:.54,e?1-(e.offsetTop-10)/e.parentNode.offsetHeight:.5)}
 addEventListener('pointerdown',e=>{if(mode==='hero'&&e.target.dataset&&e.target.dataset.hz){const[x]=H.at(e);drag={x,x0:x,t:performance.now()}}});addEventListener('pointermove',e=>{if(!drag)return;const[x]=H.at(e),d=(x-drag.x)*.012;yaw+=d;yv=d*40;drag.x=x});
 for(const n of['pointerup','pointercancel'])addEventListener(n,e=>{if(!drag)return;const[x]=H.at(e);if(n==='pointerup'&&Math.abs(x-drag.x0)<8&&performance.now()-drag.t<400&&mode==='hero'){mv=9;nextAct();sfx.play('ui');buzz(8)}drag=null});
 const trophy=()=>{if(!cupT){const g=new T.PMREMGenerator(R),e=g.fromScene(new RoomEnvironment(),.04).texture;g.dispose();cupT=cu.trophy(e);Z.add(cupT)}return cupT};
