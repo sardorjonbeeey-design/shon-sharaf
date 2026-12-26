@@ -175,3 +175,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/fixed/water_wind_in_match.jpg` — Water and Wind: approved look beside the match (2026-12-26).
 - `../web/beshlik/art/fixed/choose_team.jpg` — the Choose your team screen (2026-12-26).
 - `../web/beshlik/art/fixed/new_controls.jpg` — pass into space, high ball and sprint in the match (2026-12-26).
+- `../web/beshlik/GAME_STATUS.txt` — full status of the element game: done, have, remaining, links (2026-12-26); `GAME_ANSWERS.txt` — answers about gameplay.

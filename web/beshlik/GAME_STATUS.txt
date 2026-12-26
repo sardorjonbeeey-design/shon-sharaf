@@ -1,0 +1,245 @@
+ELEMENT 3v3 - FULL PROJECT STATUS
+26 December 2026
+("Element 3v3" is a working name. The real name is not decided.)
+
+CONTENTS
+1. The game in short
+2. What we did so far
+3. What we have now
+4. What is remaining
+5. Decisions waiting for the owner
+6. Links and files
+
+
+==================================================
+1. THE GAME IN SHORT
+==================================================
+A real-time 3D football game for phones with ten element heroes.
+- 3 players + 1 goalkeeper on each side
+- Non-stop football: run, pass, shoot, tackle
+- Horizontal screen, joystick on the left, buttons on the right
+- 90 seconds, golden goal after a draw
+- Every hero has one unique power
+- English and Russian
+- Its own project, not connected to Zamin FK
+- Goal: a real app on Google Play, and later the App Store
+
+
+==================================================
+2. WHAT WE DID SO FAR
+==================================================
+
+23 DECEMBER - idea and heroes
+- Compared many game ideas and looked at why people play Clash Royale, PUBG, DLS, FIFA and CS
+- Tried human, animal and other character styles, and chose the element style
+- Designed and locked ten heroes
+- Chose English and Russian
+- Made the first 3D heroes with skeletons
+
+24 DECEMBER - 3D heroes and powers
+- Built all ten heroes in 3D, with skeletons and separate parts
+- Made hero cards for all ten in both languages
+- Designed ten powers and animated them on the hero pages
+
+25 DECEMBER - stadium, screens and first match
+- Repaired the heroes: one clean model from every side, with fixed colours
+- Made Stone the biggest and strongest hero, with a round belly
+- Built the first 3D stadium in Blender, then a light version for phones
+- Balanced the sizes of heroes, goal and pitch
+- Designed 26 game screens in both languages, with a clickable prototype and editable Canva files
+- Built the first playable match
+- Tested swipes and a vertical screen, then chose joystick, buttons and a horizontal screen
+- Rebuilt all match sounds: 43 sounds in 85 versions
+- Put the approved hero look into the match
+
+26 DECEMBER - better football
+- Made the match file smaller without a visible loss of quality (it grew again when more heroes joined)
+- Added a goalkeeper to each side
+- Gave every hero his own movement
+- Made heroes, goal and ball 16% smaller, so there is more space
+- Made tackling harder: it needs timing, and a sharp turn can dodge it
+- Moved PASS to the corner, with SHOOT beside it
+- Added the rule: no hero twice in one team, but both teams may have the same hero
+- Built the "Choose your team" screen with all ten heroes
+- Added sprint, the pass into space and the high ball
+- Fixed a problem where a rival beside you could take the ball right after your pass
+
+TRIED AND NOT USED
+- Turn-based "football chess"
+- Throwing heroes at a giant ball
+- One-thumb swipe controls
+- Historical Uzbek stadium
+- Pixel style
+- Fantasy arenas (Element Island, Power Core, Titan's Hands): good ideas, but too much fantasy
+
+
+==================================================
+3. WHAT WE HAVE NOW
+==================================================
+
+TEN HEROES
+Numbers: speed / shot / tackle / pass / goalkeeping
+ 1. Ice      #10   78 / 84 / 52 / 80 / 58   Power: Glass Pitch
+ 2. Fire     #7    84 / 93 / 40 / 66 / 42   Power: Comet Shot
+ 3. Stone    #1    38 / 62 / 96 / 58 / 95   Power: Mountain
+ 4. Thunder  #11   96 / 76 / 44 / 70 / 62   Power: Three Places
+ 5. Water    #8    82 / 78 / 60 / 90 / 64   Power: Tidal Ride
+ 6. Wind     #9    92 / 82 / 44 / 78 / 60   Power: Paper Ball
+ 7. Sand     #6    80 / 74 / 58 / 82 / 55   Power: Quicksand
+ 8. Shadow   #13   88 / 80 / 56 / 62 / 66   Power: Swap
+ 9. Tree     #4    46 / 58 / 92 / 76 / 92   Power: Living Net
+10. Iron     #5    70 / 86 / 82 / 60 / 78   Power: Polarity
+
+For each hero we have: the locked picture, a reference sheet from every side, a 3D model with a skeleton, his own movement, a card in two languages, and an animated power on his page.
+
+PLAYABLE MATCH - works now
+- Choose 3 players and a goalkeeper from all ten heroes
+- Joystick, SPRINT with energy, PASS in three ways, SHOOT with power and aim, TACKLE, SWITCH
+- Dodging, stealing, intercepting, goalkeeper saves
+- Teammates and rivals controlled by the computer
+- Three levels: Easy, Normal, Hard
+- Rivals change from match to match
+- Golden goal, pause, result screen, short "How to play"
+- Vertical screen is also possible
+
+POWERS IN THE MATCH - 4 of 10
+- Ice and Fire: you have a button
+- Thunder and Shadow: only when they play against you
+
+STADIUM
+- One finished 3D stadium with crowd, lights, LED boards and scoreboard
+
+SOUNDS
+- 43 sounds: ball, boots, tackles, crowd, whistle, powers, buttons, menu music and more
+
+DESIGNED, BUT NOT WORKING IN THE GAME YET
+- Screens for shop, rewards, quests, league, friends, profile and more
+- These designs are vertical, and the game is now horizontal, so they must be adapted
+
+WHAT I TESTED
+- Hundreds of computer-played matches: no match got stuck
+- Test page on phone-size screens, horizontal and vertical: no errors
+- The latest test player won 28 of 40 on Easy, 22 of 40 on Normal and 29 of 80 on Hard
+- The owner said an earlier version ran smoothly on their phone. The newest version still needs that check.
+
+
+==================================================
+4. WHAT IS REMAINING
+==================================================
+
+STEP 1 - TEAM BRAIN (next)
+- Teammates run behind defenders and ask for the ball
+- One-two passes
+- Rival teams with their own playing style
+- Heroes use their strengths: fast heroes run more, strong shooters shoot more
+
+STEP 2 - GOALKEEPERS
+- Come out of the goal at the right moment
+- Quick throws
+- Learn your favourite corner
+- Better dives, and different ones for each hero
+
+STEP 3 - VIEW AND BUTTONS
+- With Ice and Fire in your team there are five buttons on the right, which is too busy
+- Thumbs and buttons can hide a player
+- Ice and Water look similar from far away
+
+STEP 4 - BIG MOMENTS
+- Replay after a goal
+- Own celebration for every hero
+- Headers and volleys from high balls
+- Face expressions in the match
+
+STEP 5 - POWERS (paused until the football feels right)
+- Buttons for Thunder and Shadow
+- Six more powers in the match: Stone, Water, Wind, Sand, Tree, Iron
+- Pair powers, for example Fire + Wind = fire tornado
+- Balance all ten, so no hero is always the best
+
+STEP 6 - A REASON TO COME BACK
+- Element Cup: beat six captains, and each one joins your team (proposal, not decided)
+- Rewards, daily quests and hero levels
+- Save progress on the phone, later with an account
+
+STEP 7 - MORE CONTENT
+- More stadiums, starting with the street cage at night
+- Better menu music and win and lose tunes (I think these are the weakest sounds)
+- Remaining screens, adapted to horizontal
+
+STEP 8 - TEST WITH REAL PEOPLE
+- About 10 followers play it, and we watch what they enjoy and where they stop
+- Test on old, cheap and new phones
+- Fix what they find before spending money
+
+STEP 9 - REAL APP
+- Decide how to build it: put the current web game into an app, or rebuild it in a game engine such as Unity
+- Smaller files and smooth play on weak phones (the page is 19.5 MB now)
+- Playing without internet
+- Matches against real people: a big and expensive step, best after the first launch
+- Maybe a 3D artist to polish the heroes
+
+STEP 10 - LAUNCH
+- Final name, logo and app icon, and a check that nobody else owns the name
+- Google Play and Apple developer accounts (both are paid)
+- Google may ask new personal accounts for a test with at least 12 people for 14 days. Check the current rule first.
+- Privacy policy, age rating, store pictures, video and texts in two languages
+- Check the rights again for every sound, font and AI-made picture
+- Decide how the game earns money: free, ads, cosmetic items or a season pass
+- A launch plan on Instagram
+
+KNOWN WEAK POINTS TODAY
+- Teammates are still simple
+- Rivals play too much alike
+- Nobody can head a high ball
+- Only four powers are in the match
+- One stadium only
+- No progress, so there is no strong reason to come back tomorrow
+- Not tested on many phones or with many people
+
+
+==================================================
+5. DECISIONS WAITING FOR THE OWNER
+==================================================
+1. Is holding PASS easy for the thumb?
+2. Should the team brain be next?
+3. Do you want the Element Cup?
+4. Which sounds should change?
+5. What is the real name of the game?
+6. Who will be the first 10 testers?
+7. Web game inside an app, or a rebuild in a game engine? (decide after the test)
+8. What is the budget for the app?
+
+
+==================================================
+6. LINKS AND FILES
+==================================================
+The claude.ai links are private: they open only for the owner until the owner shares them.
+
+Match:             https://claude.ai/artifact/78eyrMmrNQ5eMvoFpZ8kGR
+Stadium:           https://claude.ai/artifact/1qrvitn4XxawPY6W7phXk2
+Sounds:            https://claude.ai/artifact/W1UkWQfao3Sumv7qjwsQF7
+Screens prototype: https://claude.ai/artifact/TZhHzTErjhLWrm97bLm7sa
+Canva, English:    https://www.canva.com/d/LGAfcykJqmgehSw
+Canva, Russian:    https://www.canva.com/d/nzEPuK_iGYV-WWk
+
+Hero pages (powers can be watched here; Stone does not have his round belly here yet):
+Ice:     https://claude.ai/artifact/L5XUR8cK5ULsjLX5jHqjfd
+Fire:    https://claude.ai/artifact/6Qu9md2ybbA7S9VCd5KUxm
+Stone:   https://claude.ai/artifact/QLT5ziQu4rDB1msj2kSWMs
+Thunder: https://claude.ai/artifact/1FTxHL7tpYL6yDMqizdUDJ
+Water:   https://claude.ai/artifact/9N8QJXPM3v7cL2Mjixra8N
+Wind:    https://claude.ai/artifact/SqAvTVswdcWDEEuNkMq2Nj
+Sand:    https://claude.ai/artifact/JypDgJ5wLGTWqyJX8anD7u
+Shadow:  https://claude.ai/artifact/GeXrC5UE2Z3W6QC9Jw8x4e
+Tree:    https://claude.ai/artifact/MYfQUnNYdchjVV42o85zBS
+Iron:    https://claude.ai/artifact/9wfzKVUSLqpg8vwEz1JGES
+
+In the project, folder web/beshlik:
+- GAME_RULES.md      all decisions and rules
+- GAME_ANSWERS.txt   answers about gameplay
+- GAME_STATUS.txt    this file
+- match              the playable match and its sounds
+- models             heroes and stadium
+- cards              hero cards
+- ui                 the designed screens
+- art                all pictures and videos
