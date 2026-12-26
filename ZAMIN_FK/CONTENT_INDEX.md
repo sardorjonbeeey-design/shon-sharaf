@@ -187,3 +187,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/fixed/pro_look.jpg`, `pro_goal.mp4` — new night light, celebration and goal replay (2026-12-26).
 - `../web/beshlik/art/fixed/movement_before_now.mp4`, `practice.jpg` — heavier movement, and the practice for new players (2026-12-26).
 - `../web/beshlik/test/` — the test link: worker, notice, statistics page, `build.sh` (2026-12-26). `../web/beshlik/art/fixed/heroes_page.jpg` — the Heroes page.
+- `../web/beshlik/test/story/story_uz.png` — Uzbek story that invites the first 10 testers (`story.html`, `node render.js`; heroes from the real game) (2026-12-26).
