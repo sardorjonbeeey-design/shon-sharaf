@@ -32,10 +32,10 @@ export function clocks(){const o={wait:{},ago:{},end:{},brain:{}};for(const HZ o
 // ---- whole matches: anything broken, how much football
 export function matches(level=1,N=40,who='auto',HZ=60,s0=70){const o={N,goals:[0,0],stuck:0,bad:0,jumps:0,jumpMax:0,passes:0,shots:0,saves:0,tackles:0,duels:0,heavy:0,recvLoss5:0,recv:0,poss:0,len:0};const dt=1/HZ;
   for(let g=0;g<N;g++){seed=s0+g*31;for(let i=0;i<9;i++)rnd();const m=new Match(C,{rnd,level});m.auto=true;const i={x:0,y:0,auto:true};let t=0,sk=0,lx=0,ly=0,v0=0;while(!(m.phase==='end'&&m.pt<=0)&&t<420){const b=m.b,ox=b.x,oy=b.y,ph=m.phase;m.step(dt,i);t+=dt;let blink=0,tk=0,rs=0;for(const e of m.ev){if(e.t==='blink'||e.t==='rise')blink=1;if(e.t==='take')tk=1;if(e.t==='pass')o.passes++;if(e.t==='kick')o.shots++;if(e.t==='save')o.saves++;if(e.t==='nick')o.duels++;if(e.t==='heavy')o.heavy++}m.ev.length=0;const d=hy(b.x-ox,b.y-oy);if(![b.x,b.y,b.z,...m.p.flatMap(p=>[p.x,p.y,p.a])].every(Number.isFinite))o.bad++;if(ph==='play'&&m.phase==='play'&&!blink&&d>1.2){o.jumps++;o.jumpMax=Math.max(o.jumpMax,r(d,1))}
-      if(o.w>0&&b.own&&!b.own.gk){o.w=0;if(v0-d/dt>5)o.recvLoss5++}else o.w=0;if(tk&&b.own&&!b.own.gk&&ph==='play'&&!blink){o.recv++;if(v0-d/dt>5)o.recvLoss5++;else o.w=1}v0=d/dt;
+      /* the first 0.3 s after the ball arrives, every picture of it, while he does nothing else with it */if(o.w>0&&b.own&&!b.own.gk&&b.own.st==='free'&&!blink){o.w-=dt;if(v0-d/dt>5){o.w=0;o.recvLoss5++}}else o.w=0;if(tk&&b.own&&!b.own.gk&&ph==='play'&&!blink){o.recv++;if(v0-d/dt>5)o.recvLoss5++;else o.w=.3}v0=d/dt;
       if(m.phase==='play'){if(hy(b.x-lx,b.y-ly)<.5)sk+=dt;else{sk=0;lx=b.x;ly=b.y}if(sk>8){o.stuck++;sk=0}}}
     if(t>=420)o.stuck++;o.goals[0]+=m.score[0];o.goals[1]+=m.score[1];o.tackles+=m.st[0].tackles+m.st[1].tackles;o.len+=t/N}
-  delete o.w;o.len=r(o.len,1);o.recvLoss5=r(o.recvLoss5/o.recv);return o}
+  delete o.w;o.len=r(o.len,1);o.recvLoss5=r(o.recvLoss5/o.recv,3);return o}
 const G={reception:()=>({hz60:reception(60),hz30:reception(30)}),distance,turns:()=>turns(1),turnsEasy:()=>turns(0),duels:()=>duels(1),clocks,matches0:()=>matches(0),matches1:()=>matches(1),matches2:()=>matches(2),m30:()=>matches(1,24,'auto',30),m120:()=>matches(1,14,'auto',120)};
 if(process.argv[1].endsWith('measure.mjs'))for(const k of process.argv.slice(2))console.log(JSON.stringify({[k]:G[k]()}));
 export {G};

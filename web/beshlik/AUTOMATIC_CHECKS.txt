@@ -1,0 +1,223 @@
+RIVAL BALL: ALL AUTOMATIC CHECKS
+Command: node web/beshlik/match/check/run.mjs match.html   (exit code 1 when one check fails)
+
+"New" = this version. "Old" = 0889f92, before the audit fixes.
+x = outside the limits. "-" or Infinity = the old version has no such thing to measure.
+
+New: 199 of 199 pass.  Old: 74 pass, 125 fail.
+
+WHAT WAS WRONG WITH THE FIRST 113 CHECKS
+- 40 of the 60 old failures were the foot checks. They measured the ankle bone, not the drawn boot. The boot still slid. Replaced.
+- 19 failed for the intended reason (reception, sprint, duels, clocks, ball jumps, VS screen).
+- 1 failed only because the old version had no such measurement (light bodies).
+- The match start was timed without drawing, so its long freeze was missed. Added.
+- Reception in matches looked at the first 2 pictures only. Now the first 0.3 s.
+- Duels were only staged. Now also whole matches.
+
+IN THIS LIST, OLD FAILURES THAT PROVE LITTLE
+- The 5 "whole matches: balls won with a leg" checks and "light bodies": the old version has nothing to measure.
+- Sprint distance and "ball runs away" are design targets you asked for in C4, not bugs of the old version.
+- The limits were set by me from measurements. They catch changes; they do not prove that the game feels good.
+
+NOT TESTED HERE: real phone speed, heat, touch feel, sound, how fun it is.
+
+        new       old  allowed      what
+          0        0   0..0         passes nobody receives
+       1.69      5.4x  0..3         pass received: most speed lost in one picture, m/s
+        5.6    13.24x  0..6.5       the same, worst of 400 passes
+       0.47     0.42   0.08..0.6    pass received: seconds until it is calm
+       0.77     0.76   0..1         pass received: how far it jumps off, m
+          0        0   0..0         ball inside the body
+          0        0   0..0         passes nobody receives, 30 steps
+      0.019    0.324x  0..0.02      whole matches: receptions that lose 5 m/s at once
+        0.7      0.7   0.45..0.8    ball distance walking, m
+       0.72     0.72   0.5..0.78    ball distance running, m
+       0.76     0.76   0.5..0.9     the same, longest
+          0        0   0..0.02      ball behind the runner
+       1.17     0.87x  0.95..1.35   ball distance in full sprint, m
+       1.34     0.99x  1..1.6       the same, longest
+          0        0   0..0.03      ball behind the sprinter
+       0.17     0.17   0..0.3       seconds to full running speed
+       0.18     0.18   0..0.35      seconds to stop with the ball
+       0.18     0.18   0..0.35      running, turn 90 degrees, s
+       0.25     0.25   0..0.45      running, turn 180 degrees, s
+          0        0   0..0         ball lost when turning at a run
+          0        0   0..0         ball lost when turning back at a run
+       0.32     0.32   0..0.45      sprint, turn 90 degrees, s
+        0.1        0x  0.03..0.22   ball runs away: sprint, 90 degrees, Normal
+       0.13        0x  0.03..0.25   ball runs away: sprint, 180 degrees, Normal
+       0.06        0   0..0.12      the same on Easy
+       0.37     0.37   0.3..0.55    ball lost head-on
+       0.25     0.23   0.05..0.5    ball lost to a rival from the side
+          0        0   0..0.02      ball lost to a rival from behind
+       0.66     0.64   0..0.75      ball to the winner when it changes owner, m
+        0.1        0x  0.06..0.5    the leg is seen before the ball changes owner, s
+        0.4      0.2x  0.37..0.43   waiting clock at 30 steps (0.4 s real)
+        0.4      0.4   0.37..0.43   at 60
+        0.4    0.333x  0.37..0.43   at 120
+        0.3      0.6x  0.26..0.34   reaction delay at 30 steps (0.3 s real)
+        0.3      0.3   0.26..0.34   at 60
+        0.3     0.15x  0.26..0.34   at 120
+       1.41     2.66x  1.3..1.5     slowing down after the match, 30 steps
+       1.41      0.4x  1.3..1.5     at 120
+          0        0   0..0         matches0: ball stuck
+          0        0   0..0         matches0: broken numbers
+          0        1x  0..0         matches0: ball jumps by itself
+          0        0   0..0         matches1: ball stuck
+          0        0   0..0         matches1: broken numbers
+          0        2x  0..0         matches1: ball jumps by itself
+          0        0   0..0         matches2: ball stuck
+          0        0   0..0         matches2: broken numbers
+          0        0   0..0         matches2: ball jumps by itself
+          0        0   0..0         m30: ball stuck
+          0        0   0..0         m30: broken numbers
+          0        0   0..0         m30: ball jumps by itself
+          0        0   0..0         m120: ball stuck
+          0        0   0..0         m120: broken numbers
+          0        0   0..0         m120: ball jumps by itself
+        3.2      3.5   1.8..5.5     goals in a match, Normal
+       61.5     60.3   40..80       passes in a match
+        8.4        8   5..12        shots in a match
+        6.4        6   2..10        balls won with a leg out, in a match
+        3.9      3.5   1.5..7       saves in a match
+          0        0   0..0         fast phone: best picture
+          4        4   1..5         slow for 8 s: picture gets lighter
+          1        1   0..1         then it comes back
+          0        0   0..0         Low Power Mode does not lower the picture
+          5        5   3..5         slow phone: stays light
+          9        9   0..12        changes in 4 minutes at the edge
+          5        5   5..5         very slow phone: lightest
+       0.05     0.96x  0..0.25      ice: drawn boot slides on the grass, walk, m/s
+         81       45   12..999      ice: pictures in which the boot touches, walk
+       0.13     4.15x  0..0.35      ice: drawn boot slides on the grass, run, m/s
+         39        4x  12..999      ice: pictures in which the boot touches, run
+       0.19     2.93x  0..0.6       ice: drawn boot slides on the grass, sprint, m/s
+         25        9x  12..999      ice: pictures in which the boot touches, sprint
+       0.15       99x  0..0.4       ice: drawn boot slides on the grass, turn90, m/s
+         66        0x  12..999      ice: pictures in which the boot touches, turn90
+       0.33      9.5x  0..1         ice: drawn boot slides on the grass, turn180, m/s
+         96        3x  12..999      ice: pictures in which the boot touches, turn180
+       0.14      5.9x  0..0.7       ice: drawn boot slides on the grass, sprint90, m/s
+         33        4x  12..999      ice: pictures in which the boot touches, sprint90
+       0.07     0.97x  0..0.25      fire: drawn boot slides on the grass, walk, m/s
+        111       36   12..999      fire: pictures in which the boot touches, walk
+       0.15     5.52x  0..0.35      fire: drawn boot slides on the grass, run, m/s
+         55        3x  12..999      fire: pictures in which the boot touches, run
+       0.19     3.72x  0..0.6       fire: drawn boot slides on the grass, sprint, m/s
+         30       10x  12..999      fire: pictures in which the boot touches, sprint
+       0.17       99x  0..0.4       fire: drawn boot slides on the grass, turn90, m/s
+         78        0x  12..999      fire: pictures in which the boot touches, turn90
+       0.32     6.83x  0..1         fire: drawn boot slides on the grass, turn180, m/s
+         89        3x  12..999      fire: pictures in which the boot touches, turn180
+       0.22     5.35x  0..0.7       fire: drawn boot slides on the grass, sprint90, m/s
+         52        6x  12..999      fire: pictures in which the boot touches, sprint90
+       0.05     0.95x  0..0.25      sand: drawn boot slides on the grass, walk, m/s
+         64       38   12..999      sand: pictures in which the boot touches, walk
+       0.11     3.94x  0..0.35      sand: drawn boot slides on the grass, run, m/s
+         37        2x  12..999      sand: pictures in which the boot touches, run
+       0.25     5.65x  0..0.6       sand: drawn boot slides on the grass, sprint, m/s
+         39        6x  12..999      sand: pictures in which the boot touches, sprint
+       0.12       99x  0..0.4       sand: drawn boot slides on the grass, turn90, m/s
+         59        0x  12..999      sand: pictures in which the boot touches, turn90
+       0.22     4.33x  0..1         sand: drawn boot slides on the grass, turn180, m/s
+         92       15   12..999      sand: pictures in which the boot touches, turn180
+       0.18     6.03x  0..0.7       sand: drawn boot slides on the grass, sprint90, m/s
+         39        8x  12..999      sand: pictures in which the boot touches, sprint90
+       0.05     0.82x  0..0.25      tree: drawn boot slides on the grass, walk, m/s
+        105       56   12..999      tree: pictures in which the boot touches, walk
+        0.1      3.9x  0..0.35      tree: drawn boot slides on the grass, run, m/s
+         56        2x  12..999      tree: pictures in which the boot touches, run
+       0.14     3.61x  0..0.6       tree: drawn boot slides on the grass, sprint, m/s
+         51        9x  12..999      tree: pictures in which the boot touches, sprint
+        0.1       99x  0..0.4       tree: drawn boot slides on the grass, turn90, m/s
+         76        0x  12..999      tree: pictures in which the boot touches, turn90
+       0.36     2.42x  0..1         tree: drawn boot slides on the grass, turn180, m/s
+        124       51   12..999      tree: pictures in which the boot touches, turn180
+       0.12     6.71x  0..0.7       tree: drawn boot slides on the grass, sprint90, m/s
+         58        3x  12..999      tree: pictures in which the boot touches, sprint90
+       0.08     0.95x  0..0.25      lightning: drawn boot slides on the grass, walk, m/s
+         68       38   12..999      lightning: pictures in which the boot touches, walk
+       0.12     4.46x  0..0.35      lightning: drawn boot slides on the grass, run, m/s
+         36        6x  12..999      lightning: pictures in which the boot touches, run
+       0.24     3.79x  0..0.6       lightning: drawn boot slides on the grass, sprint, m/s
+         28       11x  12..999      lightning: pictures in which the boot touches, sprint
+       0.18     6.27x  0..0.4       lightning: drawn boot slides on the grass, turn90, m/s
+         56        6x  12..999      lightning: pictures in which the boot touches, turn90
+       0.45     5.26x  0..1         lightning: drawn boot slides on the grass, turn180, m/s
+        102       35   12..999      lightning: pictures in which the boot touches, turn180
+       0.22     5.59x  0..0.7       lightning: drawn boot slides on the grass, sprint90, m/s
+         34       15   12..999      lightning: pictures in which the boot touches, sprint90
+       0.04     0.97x  0..0.25      shadow: drawn boot slides on the grass, walk, m/s
+        120       53   12..999      shadow: pictures in which the boot touches, walk
+       0.08     4.37x  0..0.35      shadow: drawn boot slides on the grass, run, m/s
+         52        6x  12..999      shadow: pictures in which the boot touches, run
+       0.13     4.46x  0..0.6       shadow: drawn boot slides on the grass, sprint, m/s
+         46       10x  12..999      shadow: pictures in which the boot touches, sprint
+       0.09       99x  0..0.4       shadow: drawn boot slides on the grass, turn90, m/s
+         77        0x  12..999      shadow: pictures in which the boot touches, turn90
+        0.2      5.2x  0..1         shadow: drawn boot slides on the grass, turn180, m/s
+        122       26   12..999      shadow: pictures in which the boot touches, turn180
+       0.16     4.32x  0..0.7       shadow: drawn boot slides on the grass, sprint90, m/s
+         61       12   12..999      shadow: pictures in which the boot touches, sprint90
+       0.05     0.89x  0..0.25      iron: drawn boot slides on the grass, walk, m/s
+         99       47   12..999      iron: pictures in which the boot touches, walk
+       0.08     1.54x  0..0.35      iron: drawn boot slides on the grass, run, m/s
+         44        8x  12..999      iron: pictures in which the boot touches, run
+       0.22     3.41x  0..0.6       iron: drawn boot slides on the grass, sprint, m/s
+         47       14   12..999      iron: pictures in which the boot touches, sprint
+       0.14     2.95x  0..0.4       iron: drawn boot slides on the grass, turn90, m/s
+         68        3x  12..999      iron: pictures in which the boot touches, turn90
+       0.26        6x  0..1         iron: drawn boot slides on the grass, turn180, m/s
+         87       10x  12..999      iron: pictures in which the boot touches, turn180
+       0.16     4.91x  0..0.7       iron: drawn boot slides on the grass, sprint90, m/s
+         42        8x  12..999      iron: pictures in which the boot touches, sprint90
+       0.09     0.91x  0..0.25      stone: drawn boot slides on the grass, walk, m/s
+         99       71   12..999      stone: pictures in which the boot touches, walk
+       0.17     0.81x  0..0.35      stone: drawn boot slides on the grass, run, m/s
+         50        6x  12..999      stone: pictures in which the boot touches, run
+       0.28     2.26x  0..0.6       stone: drawn boot slides on the grass, sprint, m/s
+         80       44   12..999      stone: pictures in which the boot touches, sprint
+        0.2     0.08   0..0.4       stone: drawn boot slides on the grass, turn90, m/s
+         44        1x  12..999      stone: pictures in which the boot touches, turn90
+       0.65     4.72x  0..1         stone: drawn boot slides on the grass, turn180, m/s
+         92       70   12..999      stone: pictures in which the boot touches, turn180
+       0.34     2.62x  0..0.7       stone: drawn boot slides on the grass, sprint90, m/s
+         73       21   12..999      stone: pictures in which the boot touches, sprint90
+       0.07     0.88x  0..0.25      water: drawn boot slides on the grass, walk, m/s
+         58       42   12..999      water: pictures in which the boot touches, walk
+       0.16       99x  0..0.35      water: drawn boot slides on the grass, run, m/s
+         39        0x  12..999      water: pictures in which the boot touches, run
+       0.19      6.1x  0..0.6       water: drawn boot slides on the grass, sprint, m/s
+         34        3x  12..999      water: pictures in which the boot touches, sprint
+       0.13       99x  0..0.4       water: drawn boot slides on the grass, turn90, m/s
+         53        0x  12..999      water: pictures in which the boot touches, turn90
+       0.44       99x  0..1         water: drawn boot slides on the grass, turn180, m/s
+         59        0x  12..999      water: pictures in which the boot touches, turn180
+       0.19     5.62x  0..0.7       water: drawn boot slides on the grass, sprint90, m/s
+         47        5x  12..999      water: pictures in which the boot touches, sprint90
+       0.08     0.92x  0..0.25      wind: drawn boot slides on the grass, walk, m/s
+         96       45   12..999      wind: pictures in which the boot touches, walk
+       0.13     2.85x  0..0.35      wind: drawn boot slides on the grass, run, m/s
+         45        7x  12..999      wind: pictures in which the boot touches, run
+       0.21     3.71x  0..0.6       wind: drawn boot slides on the grass, sprint, m/s
+         54        8x  12..999      wind: pictures in which the boot touches, sprint
+       0.17     3.86x  0..0.4       wind: drawn boot slides on the grass, turn90, m/s
+         55        3x  12..999      wind: pictures in which the boot touches, turn90
+       0.36       99x  0..1         wind: drawn boot slides on the grass, turn180, m/s
+         83        0x  12..999      wind: pictures in which the boot touches, turn180
+       0.25     5.91x  0..0.7       wind: drawn boot slides on the grass, sprint90, m/s
+         55        7x  12..999      wind: pictures in which the boot touches, sprint90
+          1      0.5x  0.9..1       boot at the ball when it is won
+          1        0x  0.9..1       the loser stumbles
+         29       32   5..99        balls won in the test
+         12        0x  8..99        whole matches: balls won with a leg
+       0.83        0x  0.7..1       boot within 5 cm of the ball in the picture it changes owner
+      0.109 -Infinityx  -1..0.16     the same, worst, m
+        0.1 Infinityx  0.06..0.5    the leg starts before that, s
+          1        0x  1..1         the loser stumbles in the same picture
+        103      638x  0..200       longest of the first 10 pictures of a match, ms
+          0        -x  0..0         light bodies made on the phone
+          1      154x  0..60        longest picture on the VS screen, ms
+       14.1      5.9   0..60        longest picture in play, ms
+        0.3      0.3   0..8         game code for one picture, ms
+          0        0   0..0         page errors
