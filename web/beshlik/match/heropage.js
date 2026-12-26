@@ -6,7 +6,9 @@ import {MAX,cost,level,val,GIFT} from './grow.js';
 export const TINT={ice:['#7fd4ff','#0b63d6','#062a7a'],fire:['#ffc247','#f0520c','#6b1206'],lightning:['#ffe14a','#6d43d9','#251058'],water:['#7df0ff','#0793c9','#053a6b'],wind:['#d8fff4','#2bb7a0','#0b4f57'],sand:['#ffe6a3','#c98a24','#5c3608'],shadow:['#d79bff','#6a1fd0','#1d0647'],iron:['#dfe7f2','#5d6d86','#1c2636'],tree:['#c5f56a','#2f9a2c','#0d3f1a'],stone:['#d5e0c0','#66756b','#222b2b']};
 export const NUM={ice:10,fire:7,lightning:11,water:8,wind:9,sand:6,shadow:13,iron:5,tree:4,stone:1};
 const SAY={ice:['Cool head. Never in a hurry.','Холодная голова. Никогда не спешит.'],fire:['Shoots first, thinks later.','Сначала бьёт, потом думает.'],lightning:['Gone before you blink.','Исчезает быстрее, чем вы моргнёте.'],water:['Finds a way through.','Всегда найдёт дорогу.'],wind:['Light feet, sly shots.','Лёгкие ноги, хитрые удары.'],sand:['Patient. Then you sink.','Терпеливый. А потом вы тонете.'],shadow:['Look behind you.','Обернитесь.'],iron:['Nobody moves him.','Его не сдвинуть.'],tree:['Calm, tall, hard to pass.','Спокойный, высокий, не обойти.'],stone:['Slow to anger. A wall in goal.','Долго терпит. Стена в воротах.']};
-const vars=k=>`--a:${TINT[k][0]};--m:${TINT[k][1]};--d:${TINT[k][2]}`;
+// 45 parts of the hero's colour in the black of a card
+const dark=c=>`rgba(${[1,3,5].map((i,n)=>Math.round(parseInt(c.slice(i,i+2),16)*.45+[4,8,18][n]*.55)).join()},.97)`;
+const vars=k=>`--a:${TINT[k][0]};--m:${TINT[k][1]};--d:${TINT[k][2]};--g:${TINT[k][0]}47;--cd:${dark(TINT[k][1])}`;
 export const can=k=>{const g=gr(k);return g.s.some((n,i)=>n<MAX[i]&&cost(n)<=g.p)};
 export const SKILL=()=>[t('Speed','Скорость'),t('Shot','Удар'),t('Tackle','Отбор'),t('Pass','Пас'),t('Power','Сила')];
 const GN=()=>({plate:t('Gold card','Золотая карта'),joy:t('Spin jump','Прыжок'),gold:t('Gold number','Золотой номер'),boots:t('Glow boots','Яркие бутсы')}),GI={plate:'cards',joy:'confetti',gold:'number-circle-one',boots:'sneaker-move'};
