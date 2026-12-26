@@ -174,3 +174,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/moves/all_eight_moves.mp4` — new movement of all eight heroes side by side; `../web/beshlik/art/fixed/match_size_before_now.jpg` — match with the old and the smaller heroes (2026-12-26).
 - `../web/beshlik/art/fixed/water_wind_in_match.jpg` — Water and Wind: approved look beside the match (2026-12-26).
 - `../web/beshlik/art/fixed/choose_team.jpg` — the Choose your team screen (2026-12-26).
+- `../web/beshlik/art/fixed/new_controls.jpg` — pass into space, high ball and sprint in the match (2026-12-26).
