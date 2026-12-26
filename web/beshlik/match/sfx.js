@@ -3,10 +3,12 @@
 const VOL=.84,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),PAD=.12,LOOP={crowd:12,crowdhot:10,music:60,musichot:53.3333};
 let A=null,on=true,ready=false,want=.1,mus=0,slowk=1,duckT=0;const N={},B={},TAKES={},last={},when={},live=new Set();
 const bytes=s=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return u.buffer};
-for(const k in window.SND||{}){const n=k.replace(/\d+$/,'');(TAKES[n]=TAKES[n]||[]).push(k)}
+const names=()=>{for(const k in window.SND||{}){const n=k.replace(/\d+$/,'');(TAKES[n]=TAKES[n]||[]).push(k)}};names();
 // some phones keep a little silence at the start of an mp3: find the real start once
 function head(b,t0){const d=b.getChannelData(0),n=Math.min(d.length,Math.round(b.sampleRate*.35));let m=0;for(let i=0;i<d.length;i++)m=Math.max(m,Math.abs(d[i]));for(let i=0;i<n;i++)if(Math.abs(d[i])>m*.1)return cl(i/b.sampleRate-t0,0,.09);return 0}
-const decode=(c,k)=>new Promise((y,n)=>{const p=c.decodeAudioData(bytes(window.SND[k][1]),y,n);p&&p.then&&p.then(y,n)}).then(b=>{B[k]={b,t:head(b,window.SND[k][0])}}).catch(()=>{});
+const decode=(c,k)=>new Promise((y,n)=>{const p=c.decodeAudioData((typeof window.SND[k][1]==='string'?bytes(window.SND[k][1]):window.SND[k][1].slice(0)),y,n);p&&p.then&&p.then(y,n)}).then(b=>{B[k]={b,t:head(b,window.SND[k][0])}}).catch(()=>{});
+// the sounds arrive after the pictures (test/split.py): [u32 length][names and places][mp3 files]
+function addPack(b){const n=new DataView(b).getUint32(0,true),I=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));window.SND={};for(const k in I)window.SND[k]=[I[k][0],b.slice(4+n+I[k][1],4+n+I[k][1]+I[k][2])];names();work=null;const O=window.OfflineAudioContext;return loadAll(A||new O(1,1,44100))}
 let work=null;const loadAll=c=>work=work||Promise.all(Object.keys(window.SND||{}).map(k=>decode(c,k))).then(()=>{ready=true;if(A)beds()});
 try{const O=window.OfflineAudioContext;if(O&&window.SND)setTimeout(()=>loadAll(new O(1,1,44100)),60)}catch(e){}
 const gain=(v,to)=>{const g=A.createGain();g.gain.value=v;g.connect(to);return g};
@@ -21,7 +23,7 @@ function music(){if(!A||!ready)return;const t=A.currentTime;[['music','music',1,
 let line=null,said=-99;
 const CROWD={ooh:1,goal:1,groan:1,clap:1},UI={ui:1,no:1,ready:1,switch:1,tick:1,tock:1,win:1,lose:1,horn:1,whistle:1,short:1,end:1};
 const GAP={step:.05,stepstone:.09,ooh:1.4,clap:1.6,board:.08,bounce:.06,touch:.07},DUCK={pblast:.5,procks:.55,pwave:.55,psand:.55,comet:.35,ice:.40,blink:.55,rise:.6,sink:.65,win:.35,lose:.4,post:.6,save:.7};
-export const sfx={
+export const sfx={add:addPack,
 start(){try{if(!A){A=new(window.AudioContext||window.webkitAudioContext)();graph();if(!ready)loadAll(A);else beds()}if(A.state!=='running')A.resume()}catch(e){A=null}},
 // v = 0..1 how loud, x = place on the pitch in metres (left goal -15, right goal 15)
 play(n,v=1,x=null){if(!A||!on||!ready||A.state==='closed')return;const L=TAKES[n];if(!L)return;const t=A.currentTime;if(t-(when[n]??-9)<(GAP[n]||.035))return;when[n]=t;if(live.size>(n==='step'||n==='stepstone'?12:32))return;
