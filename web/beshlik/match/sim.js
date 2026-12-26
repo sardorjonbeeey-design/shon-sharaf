@@ -17,7 +17,7 @@ export const LV=[
 export const FILL={tree:.62,iron:.88,fire:1.3,shadow:1.1,water:1.1,wind:1.2}; // how fast each hero fills his power, so that all teams are worth playing
 // numbers of the audit fixes of 2026-12-26, all in one place
 export const SPRINT={touch:.62,turn:1.15,far:1.05},POKE={see:.17,min:.08,back:.22,reach:.34,wait:.12},RECV={soft:70,hard:260};
-const OUR=.3;const N=4,START={0:[[-2.2,0],[-4.4,4.4],[-5.6,-4.2],[-13,0]],1:[[3.6,-1.0],[5.0,-4.4],[6.0,4.2],[13,0]]}; // the last of each team is the keeper
+const OUR=.3,OUT=7;const N=4,START={0:[[-2.2,0],[-4.4,4.4],[-5.6,-4.2],[-13,0]],1:[[3.6,-1.0],[5.0,-4.4],[6.0,4.2],[13,0]]}; // the last of each team is the keeper
 // clips: {hero:{Shot:{hit,toe,n,p0},Pass:{...},Run:{speed,per},sph:{Ready:[frame][x,y,z,r]...}}}
 // form: rivals get smarter between two levels (user, 2026-12-26: "rival will improve as users experience growth"). 0 = the level as it is, .5 = half way to the next one. Only the rivals change: how soon they see, when they tackle, how well they shoot; our own help stays
 const mix=(a,q)=>{const i=Math.min(a.length-2,Math.floor(q)),u=q-i;return a[i]+(a[i+1]-a[i])*u};
@@ -262,14 +262,15 @@ export class Match{
   // WILL HE SAVE IT? Decided once, when the shot leaves the foot. Near and into the corner is dangerous, from far away hardly ever.
   // Counts: distance, how far from him it goes, speed, height, curve, a rival at the shooter's side, how good the keeper is, the level. match/shots.mjs measures it
   chance(k,S,y,z){const near=Math.max(1,S.q-(F.gx-Math.min(F.gx,Math.abs(k.x)))),off=Math.abs(y-k.y)*cl(S.q/near,1,2.2),place=S.q<6?.55+.45*cl(off/1.0):off<.35?.06:.22+.78*cl((off-.25)/1.15),far=.95*Math.exp(-Math.pow(Math.max(0,S.q-3)/11,1.7)),fast=cl(.86+(S.sp-17)*.045,.75,1.15),high=z>1.35&&off>.7?1.10:1,curve=1+Math.min(1,Math.abs(S.bend||0))*.12;
-    return cl(.80*far*place*fast*high*curve*(1-.22*(S.press||0))*(1+(90-k.s[4])*.008)*(k.team?mix([.92,1,.86],this.q):[1.0,.92,1][this.level])*(S.comet?1:cl(1-(k.team?.10:.10*OUR)*(Math.abs(k.x)<F.gx?F.gx-Math.abs(k.x)-1.2:0),.68,1))*(this.onIce(k)?1.35:1)*(S.comet?1.75:1),0,S.comet?.9:.86)}
+    return cl(.80*far*place*fast*high*curve*(1-.22*(S.press||0))*(1+(90-k.s[4])*.008)*(k.team?mix([.92,1,.86],this.q):[1.0,.92,1][this.level])*(S.comet?1:cl(1-(k.team?mix([.10,.24,.34],this.q):.10*OUR)*(Math.abs(k.x)<F.gx?F.gx-Math.abs(k.x)-1.2:0),.68,1))*(this.onIce(k)?1.35:1)*(S.comet?1.75:1),0,S.comet?.9:.86)}
   // ------------------------------------------------------------ THE GOALKEEPER (user, 2026-12-26: "in general keeper should have reaction to ball")
   // He reads every ball that comes to his goal, not only shots; comes out when an attacker is alone and dives at his feet; claims high balls; takes a team-mate's pass with the foot.
   // How late he reacts to an attacker who is alone (s), how far he comes out, how often the dive at the feet works: Easy, Normal, Hard. Ours is a little below Normal, so that the wins stay as they were before he learned this (growth.mjs)
+  // OUT: he comes out when an attacker who is alone is this near to the goal, in metres (user, 2026-12-26: 11.5 was too early and too fast)
   gkq(k){return k.team?this.q:OUR}
   dive(k,dy,T,sure){const m=dy*k.d>0?'Dive_L':'Dive_R',f=5,peak=17;k.dive={m,f,rate:sure?cl((peak-f)/30/Math.max(T,.05),1.0,2.1):1.25,v:Math.sign(dy)*cl((Math.abs(dy)-Q*(k.k==='stone'?1.25:1.15))/Math.max(T,.15),0,sure?4.2:2.2)};k.a=ang(k.d,0);k.big=0;this.set(k,'dive');this.say('dive',{p:k})}
   smother(){const b=this.b,o=b.own;if(!o||o.gk||b.held)return;const k=this.keeper(1-o.team);if(k.st!=='dive'||!k.dive.low||k.dive.low>1)return;const u=k.dive.f+k.t*k.dive.rate*30;if(u<9||u>26)return;const[x,y]=this.hands(k),d=Math.min(hy(b.x-x,b.y-y),hy(b.x-k.x,b.y-k.y));if(d>.62*Q)return;k.dive.low=2;
-    if(this.rnd()<mix([.40,.58,.68],this.gkq(k))*(1+(k.s[4]-85)*.006)*(this.onIce(k)?.5:1)){o.no=.8;o.slow=.5;this.hold(k);this.st[k.team].saves++;this.say('save',{p:k,catch:1,low:1})}}
+    if(this.rnd()<mix([.40,.74,.80],this.gkq(k))*(1+(k.s[4]-85)*.006)*(this.onIce(k)?.5:1)){o.no=.8;o.slow=.5;this.hold(k);this.st[k.team].saves++;this.say('save',{p:k,catch:1,low:1})}}
   keep(k,dt){const b=this.b,g=-F.gx*k.d,o=b.own,L0=this.gkq(k),stand={x:0,y:0,face:ang(b.x-k.x,b.y-k.y)},to=(x,y,run,f)=>{const X=x-k.x,Y=y-k.y,q=hy(X,Y),s=Math.min(1,q/.5);return q<.08?stand:{x:X/q*s,y:Y/q*s,run,face:f?null:stand.face}};k.big=Math.max(0,(k.big||0)-dt*4);
     if(o===k){k.hold+=dt;if(k.st!=='free')return stand;const V=q=>Math.min(3.5,...this.opp(q).filter(e=>!e.gk).map(e=>hy(e.x-q.x,e.y-q.y)))+(this.block(k,q,k)?-1.4:0)+cl((q.x-k.x)*k.d/16)*1.6,f=this.mates(k).filter(q=>!q.gk).sort((a,c)=>V(c)-V(a))[0];const face=this.aimAt(k,f.x,f.y),e=Math.min(...this.opp(k).map(e=>hy(e.x-k.x,e.y-k.y)));if(k.hold>(b.held?(k.team&&this.L.help===1?1.0:.6):e<3?.10:.38)){this.pass(k,f);k.hold=-9}return{x:0,y:0,face}}
     const slip=this.onIce(k),S=b.shot,v=hy(b.vx,b.vy);if(o&&b.thr)b.thr=null;
@@ -279,7 +280,7 @@ export class Match{
     if(!o&&b.vx*k.d<0&&v>5&&!(S&&S.p.team===k.team)&&b.last!==k){const T=(k.x-b.x)/b.vx,y=b.y+b.vy*T+.5*(S?b.ay||0:0)*T*T,z=b.z+b.vz*T-.5*F.g*T*T,dy=y-k.y,w=k.rad*.55,near=!S&&b.to&&b.to.team!==k.team&&hy(b.to.x-b.x,b.to.y-b.y)<hy(k.x-b.x,k.y-b.y)-.8;let M=S;
       if(!S&&!near&&T>0&&T<1.3&&Math.abs(y)<F.gw+.6&&z<F.gh+.5){if(!b.thr||b.thr.k!==k||b.thr.l!==b.last)b.thr={k,l:b.last,seen:0,save:null,q:hy(b.x-g,b.y),sp:v,press:0,bend:0};M=b.thr}
       if(M){M.seen+=dt;if(M.save==null&&T>0)M.save=this.rnd()>=this.chance(k,M,y,cl(z,0,3))*(S?1:.7);
-        if(T>0&&M.seen>(M.save?.10:.15)&&k.st==='free'&&Math.abs(y)<F.gw+.9&&z<F.gh+.8){if(Math.abs(dy)>w&&T<(M.save?.62:.46)){this.dive(k,dy,T,M.save);return stand}const q=M.save?2.2:.9;return{x:0,y:T<.62&&!M.save?0:cl(dy*q,-1,1),face:ang(k.d,0)}}
+        if(T>0&&M.seen>mix([.28,.23,.19],L0)+(M.save?0:.05)&&k.st==='free'&&Math.abs(y)<F.gw+.9&&z<F.gh+.8){if(Math.abs(dy)>w&&T<(M.save?.62:.46)){this.dive(k,dy,T,M.save);return stand}const q=M.save?2.2:.9;return{x:0,y:T<.62&&!M.save?0:cl(dy*q,-1,1),face:ang(k.d,0)}}
         if(S)return{...stand,y:0}}}
     // a high ball that comes down near his goal: he claims it if he is there first
     if(!o&&!S&&b.lift&&b.spot&&b.last&&b.last.team!==k.team&&b.vz<2&&Math.abs(b.spot.x-g)<4.6&&Math.abs(b.spot.y)<4&&!slip){const X=b.spot,q=hy(X.x-k.x,X.y-k.y),r=Math.min(...this.opp(k).filter(e=>!e.gk).map(e=>hy(e.x-X.x,e.y-X.y)));if(q<r+.3){k.rush=this.time+.25;return to(X.x,X.y,true)}}
@@ -287,8 +288,8 @@ export class Match{
     if(!o&&!S&&Math.abs(b.x-g)<6.5&&Math.abs(b.y)<5.2&&v<8.5&&!(b.to&&b.to.team===k.team)){const q=hy(b.x-k.x,b.y-k.y),r=Math.min(...this.opp(k).filter(e=>!e.gk).map(e=>hy(e.x-b.x,e.y-b.y)));if(q<r*.85+.4){if(q<2.4)k.rush=this.time+.1;return to(b.x+b.vx*.15,b.y+b.vy*.15,true,q>3)}}
     const q=hy(b.x-g,b.y)||1,foe=o&&o.team!==k.team&&!o.gk;
     // ONE AGAINST ONE: nobody of his own between the ball and the goal. He comes out to make the goal small, stands big, then dives at the feet
-    const solo=foe&&q<11.5&&Math.abs(b.y)<7&&!this.field(k).some(f=>f.st!=='fall'&&(b.x-f.x)*k.d>-.2&&hy(f.x-b.x,f.y-b.y)<3.2);k.solo=solo?(k.solo||0)+dt:Math.max(0,(k.solo||0)-dt*2);
-    if(k.solo>mix([.55,.30,.16],L0)&&solo&&!slip){const d=hy(b.x-k.x,b.y-k.y),out=Math.min(mix([2.2,3.3,4.0],L0),Math.max(.8,q-1.5));k.big=d<4.5?Math.min(1,(k.big||0)+dt*9):k.big;
+    const solo=foe&&q<OUT&&Math.abs(b.y)<7&&!this.field(k).some(f=>f.st!=='fall'&&(b.x-f.x)*k.d>-.2&&hy(f.x-b.x,f.y-b.y)<3.2);k.solo=solo?(k.solo||0)+dt:Math.max(0,(k.solo||0)-dt*2);
+    if(k.solo>mix([.50,.36,.26],L0)&&solo&&!slip){const d=hy(b.x-k.x,b.y-k.y),out=Math.min(mix([2.2,3.3,4.0],L0),Math.max(.8,q-1.5));k.big=d<4.5?Math.min(1,(k.big||0)+dt*9):k.big;
       if(d<2.0*Q&&k.cd<=0&&k.st==='free'&&o.st==='free'&&Math.abs(b.x-g)>.9){k.wait=(k.wait||0)+dt;if(k.wait>mix([.34,.20,.12],L0)){k.wait=0;k.cd=1.8;const y=b.y+b.vy*.22-k.y;this.dive(k,Math.abs(y)<.05?(b.y>0?-.1:.1):y,.30,true);k.dive.low=1;k.a=stand.face;/* across the way of the ball */const n=Math.cos(stand.face)*(b.x+b.vx*.22-k.x)+Math.sin(stand.face)*(b.y+b.vy*.22-k.y);k.dive.m=n>0?'Dive_L':'Dive_R';return stand}}else k.wait=Math.max(0,(k.wait||0)-dt);
       if(o.st==='shot'||o.charge>.12)return stand; // set: he waits for the shot on both feet
       return to(g+(b.x-g)/q*out,cl(b.y/q*out,-2.6,2.6),d>3.2)}
