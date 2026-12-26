@@ -125,7 +125,7 @@ export class Match{
   // team-mates keep a few steps between them, unless one goes for the ball
   space(p,w){const b=this.b;if(p.press||b.own===p||b.to===p||(!b.own&&hy(b.x-p.x,b.y-p.y)<4))return w;let x=w.x,y=w.y;for(const q of this.field(p)){const dx=p.x-q.x,dy=p.y-q.y,d=hy(dx,dy)||.01;if(d<3){const k=(3-d)/3*1.3;x+=dx/d*k;y+=(Math.abs(dy)<.15?(p.id>q.id?1:-1):dy/d)*k}}const L=hy(x,y);return L<.12?w:{...w,x:L>1?x/L:x,y:L>1?y/L:y}}
   // ------------------------------------------------------------ computer players
-  brain(p,dt){const b=this.b,o=b.own,G=F.gx*p.d,lead=this.score[p.team]-this.score[1-p.team],lv=p.team===1?cl(.885+.075*this.level-.03*lead,.76,1.06):1,go=(x,y,run,k=1)=>{const q=hy(x-p.x,y-p.y);if(q<.3)return{x:0,y:0,face:this.aimAt(p,b.x,b.y),k};const s=Math.min(1,q/1.1);return{x:(x-p.x)/q*s,y:(y-p.y)/q*s,run,k}};
+  brain(p,dt){const b=this.b,o=b.own,G=F.gx*p.d,lead=this.score[p.team]-this.score[1-p.team],lv=p.team===1?cl(.885+.095*this.level-.03*lead,.76,1.09):1,go=(x,y,run,k=1)=>{const q=hy(x-p.x,y-p.y);if(q<.3)return{x:0,y:0,face:this.aimAt(p,b.x,b.y),k};const s=Math.min(1,q/1.1);return{x:(x-p.x)/q*s,y:(y-p.y)/q*s,run,k}};
     if(p.team===1&&p.en>=100&&p.st==='free'&&this.phase==='play'&&!(this.ice>0)){
       if(p.k==='lightning'&&o===p&&this.opp(p).some(q=>!q.gk&&hy(q.x-p.x,q.y-p.y)<2.3)&&p.x*p.d<8){const x0=p.x,y0=p.y,x=p.x+p.d*4.4,y=cl(p.y*.7+(this.rnd()-.5)*3,-7,7);if(!this.p.some(q=>q!==p&&hy(q.x-x,q.y-y)<1.5)){p.en=0;p.x=x;p.y=y;this.b.x+=x-x0;this.b.y+=y-y0;p.a=ang(p.d,0);p.think=.5;p.got=this.time;this.say('blink',{p,x0,y0})}}
       else if(p.k==='shadow'&&o&&o.team===0&&!o.gk&&o.st==='free'&&this.time-(o.got||0)>.6&&hy(o.x-p.x,o.y-p.y)<9){p.en=0;p.tgt=o;this.set(p,'sink');this.say('sink',{p});return{x:0,y:0}}}

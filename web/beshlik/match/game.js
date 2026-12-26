@@ -17,9 +17,10 @@ function draw(h,name,time,o={}){ // time in seconds of the move; o.amp mixes wit
   h.bt+=o.dt;const k=sm(0,1,h.bt/h.bd);for(let i=0;i<h.n;i++){if(k<1)T1[i].slerp(h.from[i],1-k);h.cur[i].copy(T1[i]);h.B[i].quaternion.copy(T1[i])}for(let i=0;i<3;i++)h.off[i]=h.fo[i]+(q[i]-h.fo[i])*k;
   h.G.position.set(o.x+h.off[0],o.y+h.off[1],h.off[2]+.02);h.G.rotation.set(h.lx||0,h.ly||0,o.a,'ZXY');h.G.visible=true;h.gl.visible=true;h.gl.position.x=o.x;h.gl.position.y=o.y;h.gl.scale.setScalar((h.k==='stone'?6.4:4.6)*(1+.06*Math.sin(tick.value*5+o.x)))}
 // weight: he leans into a turn, forward when he starts, back when he stops; a lost ball makes him stumble. Only heroes with the new moves (Stop, Stumble)
-function feel(p,h,dt,v){if(!h.mv.Stop||p.gk||!dt)return;const s=Math.sin(p.a),c=Math.cos(p.a),e=1-Math.exp(-dt*14);h.ax=(h.ax||0)+((p.vx-(h.vx??p.vx))/dt-(h.ax||0))*e;h.ay=(h.ay||0)+((p.vy-(h.vy??p.vy))/dt-(h.ay||0))*e;h.vx=p.vx;h.vy=p.vy;
-  const f=h.ax*s-h.ay*c,l=h.ax*c+h.ay*s,run=p.st==='free'&&h.stu<=0,e2=1-Math.exp(-dt*11);h.lx=(h.lx||0)+((run?cl(f*.012,-.20,.24):0)-(h.lx||0))*e2;h.ly=(h.ly||0)+((run?cl(l*.017,-.36,.36)*Math.min(1,v/3):0)-(h.ly||0))*e2;
-  h.brk=Math.max(0,(h.brk||0)-dt);h.stu=Math.max(0,(h.stu||0)-dt);h.top=Math.max((h.top||0)-dt*9,v);
+const LEAN={fire:1.2,lightning:1.25,shadow:1.4,sand:1.1,iron:.5,tree:.6,stone:.5};
+function feel(p,h,dt,v){if(!h.mv.Stop||!dt)return;const LN=LEAN[p.k]||1;const s=Math.sin(p.a),c=Math.cos(p.a),e=1-Math.exp(-dt*14);h.ax=(h.ax||0)+((p.vx-(h.vx??p.vx))/dt-(h.ax||0))*e;h.ay=(h.ay||0)+((p.vy-(h.vy??p.vy))/dt-(h.ay||0))*e;h.vx=p.vx;h.vy=p.vy;
+  const f=h.ax*s-h.ay*c,l=h.ax*c+h.ay*s,run=p.st==='free'&&h.stu<=0,e2=1-Math.exp(-dt*11);h.lx=(h.lx||0)+((run?cl(f*.012,-.20,.24)*LN:0)-(h.lx||0))*e2;h.ly=(h.ly||0)+((run?cl(l*.017,-.30,.30)*Math.min(1.35,LN*1.2)*Math.min(1,v/3):0)-(h.ly||0))*e2;
+  if(p.gk)return;h.brk=Math.max(0,(h.brk||0)-dt);h.stu=Math.max(0,(h.stu||0)-dt);h.top=Math.max((h.top||0)-dt*9,v);
   if(run&&h.top>4&&v<2.4&&f<-6&&h.brk<=0){h.brk=.6;h.top=0;fx.turf(p.x+s*.4,p.y-c*.4,s*5,-c*5)}if(h.brk>0&&(v>3.2||p.st!=='free'))h.brk=0;
   if(p.slow>.45&&p.st==='free'&&!h.sl)h.stu=.75;h.sl=p.slow>0;if(p.st!=='free'&&p.st!=='cast')h.stu=0}
 function hero(p,dt){const h=V[p.k];if(p.st==='sink'){h.G.visible=h.rg.visible=h.gl.visible=false;h.key='';const g=p.tgt,k=Math.min(1,p.t/.95);hole.visible=true;hole.position.set(p.x+(g.x-p.x)*sm(0,.55,k),p.y+(g.y-p.y)*sm(0,.55,k),.055);hole.scale.setScalar(.8+.5*k+.08*Math.sin(tick.value*22));hole.rotation.z=tick.value*3;if(Math.random()<dt*26)fx.smoke(hole.position.x,hole.position.y);h.last='';return}
