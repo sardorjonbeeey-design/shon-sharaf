@@ -1,5 +1,5 @@
 """Light web copy of the stadium: low shapes, repeated things stored once, everything in one small binary. Used by arena.py when the view is 'web'."""
-import kit,bpy,json,gzip,numpy as np
+import kit,squeeze,bpy,json,gzip,numpy as np
 INST=[]
 _t,_b,_ball=kit.tubes,kit.box,kit.ball
 def tubes(name,segs,r,m,k=8): return _t(name,segs,r,m,3 if r<.03 else 4 if r<.08 else 6)
@@ -23,7 +23,7 @@ def save(out,S,heroes,scale):
     bpy.context.view_layer.update(); B=[]; H=dict(mats={},meshes=[],inst=[],heroes=[]); off=[0]
     def put(a): 
         a=np.ascontiguousarray(a); p=(-off[0])%4; B.append(b'\0'*p); off[0]+=p; o=off[0]; B.append(a.tobytes()); off[0]+=a.nbytes; return [o,a.size,a.dtype.str[1:]]
-    def quant(V): V=np.asarray(V,'f8'); lo=V.min(0); s=max((V.max(0)-lo).max()/65535,1e-9); return dict(p=put(np.round((V-lo)/s).astype('u2')),lo=lo.tolist(),s=float(s))
+    def quant(V,write=1): V=np.asarray(V,'f8'); lo=V.min(0); s=max((V.max(0)-lo).max()/65535,1e-9); v=np.round((V-lo)/s).astype('u2'); return dict(**(dict(p=put(v)) if write else dict(v=v)),lo=lo.tolist(),s=float(s))
     def matd(M):
         if M.name in H['mats']: return
         i=next(q for q in M.node_tree.nodes if q.type=='BSDF_PRINCIPLED').inputs; H['mats'][M.name]=dict(c=[round(float(v),4) for v in i['Base Color'].default_value[:3]],r=round(i['Roughness'].default_value,3),m=round(i['Metallic'].default_value,3),e=round(i['Emission Strength'].default_value,3),a=round(i['Alpha'].default_value,3),win=any(q.type=='TEX_WHITE_NOISE' for q in M.node_tree.nodes))
@@ -34,7 +34,11 @@ def save(out,S,heroes,scale):
         if uv is not None: l=f.copy(); me.loop_triangles.foreach_get('loops',l); u=np.empty(len(me.loops)*2,'f4'); uv.data.foreach_get('uv',u); vi=np.empty(len(me.loops),'i4'); me.loops.foreach_get('vertex_index',vi); g[0].append(v[vi]); g[1].append(l+g[3]); g[2].append(u.reshape(-1,2)); g[3]+=len(vi)
         else: me.loop_triangles.foreach_get('vertices',f); g[0].append(v); g[1].append(f+g[3]); g[3]+=len(v)
     tr=0
-    for (m,sm,uv),(V,F,U,n) in G.items(): V=np.concatenate(V); F=np.concatenate(F); tr+=len(F)//3; d=dict(m=m,sm=sm,i=put(F.astype('u4' if n>65535 else 'u2')),**quant(V)); d.update(uv=put(np.concatenate(U).astype('f4'))) if uv else None; H['meshes'].append(d)
+    for (m,sm,uv),(V,F,U,n) in G.items():
+        V=np.concatenate(V); F=np.concatenate(F); tr+=len(F)//3
+        if uv: d=dict(m=m,sm=sm,i=put(F.astype('u4' if n>65535 else 'u2')),uv=put(np.concatenate(U).astype('f4')),**quant(V))
+        else: q=quant(V,0); b,t=squeeze.plain(F.reshape(-1,3),q.pop('v')); d=dict(m=m,sm=sm,z=put(b),**q,**t)
+        H['meshes'].append(d)
     ti=0
     for q in INST:
         F=tri(q['F']); M=bpy.data.materials[q['mat']]; matd(M); d=dict(name=q['name'],m=q['mat'],sm=q['smooth'],i=put(F.astype('u2')),T=put(q['T']),n=len(q['T']),**quant(q['V'])); ti+=len(F)*len(q['T'])
@@ -52,5 +56,7 @@ def save(out,S,heroes,scale):
             v=V[((W*(I==i)).sum(1)>.55)]
             if len(v)>20: c=(np.percentile(v,3,0)+np.percentile(v,97,0))/2; o.append([i,*(c-z['J'][i]*scale).round(3).tolist(),round(float(np.percentile(np.linalg.norm(v-c,axis=1),70)),3)])
         return o
-    for k in heroes: z=np.load(f'{S}/hb/{k}_web.npz'); mt=json.loads(str(z['meta'])); mv={n:dict(m,q=put(z['q_'+n]),p=[[round(float(a)*scale,4) for a in r] for r in z['p_'+n]],speed=m.get('speed',0)*scale,toe=[v*scale for v in m.get('toe',[])]) for n,m in mt['moves'].items()}; F,pt=layers(z,mt['parts']); H['heroes'].append(dict(k=k,pt=pt,sph=spheres(z,mt['names']),names=mt['names'],par=mt['par'],J=(z['J']*scale).round(5).tolist(),mv=mv,kt=put(z['K']),si=put(z['I']),sw=put(z['W']),i=put(F.astype('u4' if len(z['V'])>65535 else 'u2')),c=put((np.clip(z['C'],0,1)**(1/2.2)*255).round().astype('u1')),**(dict(uv=put(np.round(z['UV'].clip(0,1)*65535).astype('u2')),nr=put(np.round(z['NR']*127+127).astype('u1'))) if 'UV' in z else {}),**quant(z['V']*scale))); ti+=len(z['F'])
+    def body(z,F,pt):
+        q=quant(z['V']*scale,0); u1=lambda a:np.round(a).astype('u1'); c=u1(np.clip(z['C'],0,1)**(1/2.2)*255); b,s=squeeze.hero(F,pt,q.pop('v'),u1(z['NR']*127+127),np.round(z['UV'].clip(0,1)*65535).astype('u2'),c,z['I'],z['W'],z['K']); return dict(q,z=put(b),**s)
+    for k in heroes: z=np.load(f'{S}/hb/{k}_web.npz'); mt=json.loads(str(z['meta'])); mv={n:dict(m,q=put(squeeze.delta(z['q_'+n].reshape(len(z['p_'+n]),-1),2)),p=[[round(float(a)*scale,4) for a in r] for r in z['p_'+n]],speed=m.get('speed',0)*scale,toe=[v*scale for v in m.get('toe',[])]) for n,m in mt['moves'].items()}; F,pt=layers(z,mt['parts']); H['heroes'].append(dict(k=k,pt=pt,sph=spheres(z,mt['names']),names=mt['names'],par=mt['par'],J=(z['J']*scale).round(5).tolist(),mv=mv,**body(z,F,pt))); ti+=len(z['F'])
     j=json.dumps(H,separators=(',',':')).encode(); j+=b' '*((-len(j))%4); raw=np.array([len(j)],'<u4').tobytes()+j+b''.join(B); z=gzip.compress(raw,9); open(out,'wb').write(z); print('static tris',tr,'repeated',ti,'raw MB',len(raw)/1e6,'gz MB',len(z)/1e6); [print(q['name'],q['n'],q['i'][1]//3) for q in H['inst']]
