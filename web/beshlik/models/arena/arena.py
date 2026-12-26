@@ -20,7 +20,8 @@ gt=[] if WEB else [tile(9000 if view in('goal','heroes') else 4200,i) for i in r
 for i,x in enumerate([] if WEB else np.arange(-gx+.5,gx)):
     for j,y in enumerate(np.arange(-gy+.5,gy)): o=bpy.data.objects.new('Grass',gt[(i*7+j*3)%3].data); o.location=(x,y,0); o.rotation_euler=(0,0,PI/2*((i*5+j*11)%4)); sc.collection.objects.link(o)
 for o in gt: bpy.data.objects.remove(o)
-GW,GH=4.8,2.8 # goal and Stone sizes come from balance.py
+GW,GH=4.1,2.4 # 2026-12-26: heroes, goal and ball 16% smaller, so the pitch has more room (was 4.8 x 2.8, HS .37).
+# goal and Stone sizes come from balance.py
 goal(-L/2,-1,GW,GH,1.5); goal(L/2,1,GW,GH,1.5)
 for x in(-L/2,L/2):
     for y in(-WD/2,WD/2): tubes('Corner_Pole',[((x,y,0),(x,y,1.5))],.025,mat('pole',(250,214,60),.4),10); s_=-np.sign(x); mesh('Corner_Flag',[(x,y,1.5),(x,y,1.12),(x+s_*.42,y+.08,1.30)],[(0,1,2)],mat('flagred',(226,40,46),.7))
@@ -190,7 +191,7 @@ def hero(k,x,y,rz,h=None):
     for o in b.objects:
         if o and o.type=='MESH': sc.collection.objects.link(o); o.parent=e if o.parent is None else o.parent
     e.scale=(HS,)*3; e.location=(x,y,.035); e.rotation_euler=(0,0,rz)
-HS=.37
+HS=.31
 
 if view=='main': hero('stone',12.9,0,-PI/2+.25); hero('ice',-.6,-2.6,PI/2-.2); hero('fire',4.2,3.4,-PI/2+.45)
 if view in('goal','heroes'): hero('stone',13.0,.3,-PI/2+.42); hero('ice',7.9,.9,PI/2-.75)
