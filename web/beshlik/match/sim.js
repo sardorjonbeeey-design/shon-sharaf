@@ -10,7 +10,7 @@ export class Match{
   constructor(clips,{teams=[['ice','fire','sand','tree'],['lightning','shadow','iron','stone']],level=1,rnd=Math.random}={}){
     this.c=clips;this.rnd=rnd;this.level=level;this.score=[0,0];this.clock=F.len;this.time=0;this.phase='count';this.pt=3.64;this.ev=[];this.golden=false;this.ice=0;this.kick=0;this.scorers=[];this.armed=0;this.buf=null;this.lt=0;
     this.st=[{shots:0,on:0,saves:0,tackles:0,passes:0,poss:0},{shots:0,on:0,saves:0,tackles:0,passes:0,poss:0}];
-    for(const T of teams){const o=T.slice(0,N-1);if(new Set(o).size<o.length)throw Error('One team cannot have the same hero twice')} // user's rule, 2026-12-26: both teams may have the same hero; the goalkeeper is the exception
+    for(const T of teams)if(new Set(T).size<T.length)throw Error('One team cannot have the same hero twice'); // user's rule, 2026-12-26: all four of a team are different, goalkeeper included; both teams may have the same hero
     this.p=[];teams.forEach((T,t)=>T.forEach((k,i)=>this.p.push({id:t*N+i,k,team:t,gk:i===N-1,d:t?-1:1,x:0,y:0,vx:0,vy:0,a:0,st:'free',t:0,ph:0,cd:0,no:0,stam:1,en:t?0:i===0?55:30,goals:0,ast:0,won:0,think:0,go:null,slow:0,side:i===1?1:i===2?-1:(t?1:-1),rad:Q*(k==='stone'?.8:k==='tree'?.6:k==='iron'?.5:.45),cut:0,vmax:3.75+.017*STAT[k][0],shot:STAT[k][1],hold:0,dive:null,seen:0})));
     this.act=this.p[0];this.b={x:0,y:0,z:F.br,vx:0,vy:0,vz:0,own:null,last:null,prev:null,to:null,comet:0,shot:null,goal:0,held:false};this.reset(0)}
   say(t,o={}){this.ev.push({t,...o})}
