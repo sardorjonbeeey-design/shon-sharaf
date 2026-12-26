@@ -11,7 +11,7 @@ const cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,hy=Math.hypot,ang=(x,y)=>Math.atan2(x,-y),wr
 // mw/mt our team-mates' tackles, help: automatic sprint without the ball, no shot over the bar, longer tackle, a team-mate always presses
 // lag: how late the one who attacks the ball sees it (s)
 export const LV=[
- {lag:.46,sp:.77,run:0,wait:1.5,tk:.62,win:.42,safe:1.4,sh:.62,err:.090,slow:.30,kr:.30,our:.02,en:1.5,me:2.8,r:.64,mw:.70,mt:2.0,help:1},
+ {lag:.38,sp:.83,run:0,wait:1.3,tk:.75,win:.46,safe:1.2,sh:.74,err:.080,slow:.22,kr:.20,our:.0,en:1.5,me:2.6,r:.67,mw:.70,mt:2.0,help:1},
  {lag:.30,sp:.865,run:1,wait:1.10,tk:.88,win:.48,safe:1.2,sh:.71,err:.072,slow:.18,kr:.20,our:.03,en:2.0,me:2.5,r:.70,mw:.76,mt:1.8,help:.6},
  {lag:.27,sp:.90,run:1,wait:.90,tk:1.05,win:.56,safe:1.0,sh:.72,err:.066,slow:.08,kr:.07,our:.01,en:2.6,me:1.8,r:.74,mw:.70,mt:1.5,help:.35}];
 export const FILL={tree:.62,iron:.88,fire:1.3,shadow:1.1,water:1.1,wind:1.2}; // how fast each hero fills his power, so that all teams are worth playing
@@ -53,7 +53,7 @@ export class Match{
     if(b.own&&b.own.team!==this.lt){this.lt=b.own.team;this.ctr=this.time+4;for(const q of this.p)q.sp=null;if(this.lt===1&&!inp.auto){const n=this.p.filter(q=>q.team===0&&!q.gk).sort((a,c)=>hy(a.x-b.x,a.y-b.y)-hy(c.x-b.x,c.y-b.y))[0];if(n!==this.act){this.act=n;this.say('switch')}}}
     if(b.own&&b.own.team===0&&!b.own.gk&&b.own!==this.act){this.act=b.own;this.say('switch')}
     this.tr.push({x:b.x,y:b.y});if(this.tr.length>60)this.tr.shift();this.input(inp,dt);
-    for(const p of this.p){p.t+=dt;p.cd=Math.max(0,p.cd-dt);p.no=Math.max(0,p.no-dt);p.slow=Math.max(0,p.slow-dt);p.cut=Math.max(0,p.cut-dt);p.burst=Math.max(0,p.burst-dt);let w=null;if(p===this.act&&!inp.auto)w=this.user(p,inp);else if(p.gk)w=this.keep(p,dt);else{w=this.space(p,this.brain(p,dt));if(p.dodge>0){p.dodge-=dt;if(b.own===p){const v=hy(p.vx,p.vy)||1;w={x:-p.vy/v*p.side2+p.vx/v*.25,y:p.vx/v*p.side2+p.vy/v*.25,run:true,k:w.k}}}}this.move(p,w,dt)}
+    for(const p of this.p){p.t+=dt;p.cd=Math.max(0,p.cd-dt);p.no=Math.max(0,p.no-dt);p.slow=Math.max(0,p.slow-dt);p.cut=Math.max(0,p.cut-dt);p.burst=Math.max(0,p.burst-dt);let w=null;if(p===this.act&&!inp.auto)w=this.user(p,inp);else if(p.gk)w=this.keep(p,dt);else{w=this.space(p,this.brain(p,dt));if(p.dodge>0){p.dodge-=dt;if(b.own===p){const v=hy(p.vx,p.vy)||1;w={x:-p.vy/v*p.side2+p.vx/v*.25,y:p.vx/v*p.side2+p.vy/v*.25,run:true,k:w.k}}}}if(b.own===p&&!p.gk&&!b.held&&p.st==='free'&&!this.calm){const dx=b.x-p.x,dy=b.y-p.y,d=hy(dx,dy),L=hy(w.x,w.y);if(d>.80&&L>.1&&(dx*w.x+dy*w.y)/(d*L)<.93){const X=dx+b.vx*.12,Y=dy+b.vy*.12,q=hy(X,Y)||1,c=(X*w.x+Y*w.y)/(q*L),k=c<.5?1:cl(.45+(d-.80)*1.5,0,1),x=w.x/L*(1-k)+X/q*k,y=w.y/L*(1-k)+Y/q*k,z=hy(x,y)||1;w={...w,x:x/z*Math.max(L,.75),y:y/z*Math.max(L,.75),face:null}}else if(d>1.0&&L<=.1)w={x:dx/d*.7,y:dy/d*.7}}this.move(p,w,dt)}
     // a ball that lies where nobody can reach it goes to the nearest keeper
     this.lost=!b.own&&hy(b.vx,b.vy)<1.2&&(Math.abs(b.x)>F.gx?Math.abs(b.y)<3.6:false)?(this.lost||0)+dt:!b.own&&hy(b.vx,b.vy)<.3?(this.lost||0)+dt*.25:0;if(this.lost>.8){this.lost=0;const k=this.keeper(b.x<0?0:1);if(k.st==='free')this.hold(k)}
     powers(this,dt,inp);this.bump();if(b.own)this.carry(dt);else{this.fly(dt);if(this.phase==='play')this.touch()}}
@@ -103,12 +103,33 @@ export class Match{
   rot([x,y],a){const c=Math.cos(a),s=Math.sin(a);return[x*c-y*s,x*s+y*c]}
   // ------------------------------------------------------------ ball at the boot, in the hands
   carry(dt){const b=this.b,p=b.own;if(b.held){const u=p.st==='dive'?Math.min(74,Math.floor(p.dive.f+p.t*p.dive.rate*30)):0,S=this.c[p.k].sph[p.st==='dive'?p.dive.m:'Ready'],h=S[Math.min(u,S.length-1)].hands,m=[(h[0][0]+h[1][0])/2,(h[0][1]+h[1][1])/2],q=this.rot(m,p.a);const tx=p.x+q[0],ty=p.y+q[1],tz=Math.max(F.br,(h[0][2]+h[1][2])/2),k=1-Math.exp(-22*dt);b.vx=b.vy=b.vz=0;b.x+=(tx-b.x)*k;b.y+=(ty-b.y)*k;b.z+=(tz-b.z)*k;return}
+    if(p.st==='free'&&!p.gk&&this.phase==='play'&&!this.calm)return this.dribble(p,dt);
     let l;if((p.st==='shot'||p.st==='pass')&&!p.done)l=this.c[p.k][p.st==='shot'?'Shot':'Pass'].ball;else{const u=p.ph%1,m=Math.min(1,(p.v||0)/4);l=[-.10*Q,-Q*(.72+.23*m+.34*m*4*u*(1-u)+(p.k==='stone'?.25:0)+(p.run?.20*m:0))]}
     const q=this.rot(l,p.a),k=1-Math.exp(-(p.st==='free'?16:20)*dt),x=b.x,y=b.y;b.x+=(p.x+q[0]-b.x)*k;b.y+=(p.y+q[1]-b.y)*k;b.z+=(F.br-b.z)*k;b.vx=(b.x-x)/dt;b.vy=(b.y-y)/dt;b.vz=0;
-    {const qx=Math.abs(b.x)-(F.hx-F.r),qy=Math.abs(b.y)-(F.hy-F.r),R=F.r-F.br;if(qx>0&&qy>0){const q=hy(qx,qy);if(q>R){b.x-=Math.sign(b.x)*qx*(1-R/q);b.y-=Math.sign(b.y)*qy*(1-R/q)}}else{if(qx>R)b.x=Math.sign(b.x)*(F.hx-F.br);if(qy>R)b.y=Math.sign(b.y)*(F.hy-F.br)}}
+    this.edge(p)}
+  // the ball at somebody's foot stays inside the boards, and a keeper takes what is walked into him
+  edge(p){const b=this.b;{const qx=Math.abs(b.x)-(F.hx-F.r),qy=Math.abs(b.y)-(F.hy-F.r),R=F.r-F.br;if(qx>0&&qy>0){const q=hy(qx,qy);if(q>R){b.x-=Math.sign(b.x)*qx*(1-R/q);b.y-=Math.sign(b.y)*qy*(1-R/q)}}else{if(qx>R)b.x=Math.sign(b.x)*(F.hx-F.br);if(qy>R)b.y=Math.sign(b.y)*(F.hy-F.br)}}
     if(this.box(b)){const s=Math.sign(b.x);b.x=Math.min(Math.abs(b.x),F.gx-.1)*s}
     // walked into a keeper: he takes it
     const g=this.keeper(1-p.team);if(!p.gk&&g.st==='free'&&g.slowk!==1&&hy(b.x-g.x,b.y-g.y)<g.rad+.42*Q&&g.cd<=0&&!this.onIce(g)){p.no=.6;p.slow=.4;this.hold(g);this.st[g.team].saves++;this.say('save',{p:g,catch:1})}}
+  // DRIBBLING (user, 2026-12-26: "start with the ball"). The ball is not tied to the foot: a touch sends it ahead, it rolls, slows down and he runs after it.
+  // Walking: short touches. Running: longer. Sprinting: long ones, so he is fast but the ball is open and he cannot turn at once. Good passers keep it closer.
+  dribble(p,dt){const b=this.b,v=hy(p.vx,p.vy),me=p===this.act&&!this.auto,ctl=1.32-.0068*STAT[p.k][3],help=me?1-.3*this.L.help:p.team?.85:1;b.tc=(b.tc||0)-dt;
+    b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=(F.br-b.z)*(1-Math.exp(-16*dt));b.vz=0;{const w=hy(b.vx,b.vy),k=Math.max(0,w-(b.dec||4)*dt)/(w||1);b.vx*=k;b.vy*=k}
+    let dx=b.x-p.x,dy=b.y-p.y,d=hy(dx,dy)||.01;const hx=v>.9?p.vx/v:Math.sin(p.a),hy_=v>.9?p.vy/v:-Math.cos(p.a),f=dx*hx+dy*hy_,bw=hy(b.vx,b.vy),turn=bw>.8?Math.abs(wrap(ang(hx,hy_)-ang(b.vx,b.vy))):0,rest=(p.k==='stone'?.62:.53);
+    if(v<.9){ // standing: the sole stops it in front of him
+      if(d<1.0){const k=1-Math.exp(-9*dt),tx=p.x+Math.sin(p.a)*rest-Math.cos(p.a)*.07,ty=p.y-Math.cos(p.a)*rest-Math.sin(p.a)*.07;b.vx=(tx-b.x)*k/dt;b.vy=(ty-b.y)*k/dt;b.dec=0;b.ft=0}}
+    else if(d<.88&&(b.tc<=0||b.ft)&&(b.ft||f<rest+.10||turn>.5||bw<v*.55)){const run=p.run&&v>p.vmax*1.02,far=(p.charge?.05:run?.80:v>3?.24:.10)*ctl*help*(.85+.3*this.rnd())+(b.ft?Math.min(.5,bw*.05)*ctl*help:0),R=this.c[p.k].Run,cyc=R.per/Math.min(1.65,Math.max(.5,v/(R.speed*(p.amp||1))));
+      let T=run?.62:v>3?.42:.34;{const h=cyc/2,at=((R.foot-p.ph)%.5+.5)%.5*cyc;let n=at;while(n<T-.06)n+=h;if(n<T+.24)T=n} // the next touch falls on a step
+      const sd=(this.rnd()-.5)*.16*ctl,X=p.x+hx*(v*T+rest)-hy_*sd-b.x,Y=p.y+hy_*(v*T+rest)+hx*sd-b.y,D=hy(X,Y)||1;b.dec=8*far/(T*T);const u=D/T+b.dec*T/2;b.vx=X/D*u;b.vy=Y/D*u;b.tc=.16;b.ft=0;this.say('dribble',{p,run:run?1:0,x:b.x,y:b.y})}
+    if(d<.34&&v>.9){const k=.34/d;b.x=p.x+dx*k;b.y=p.y+dy*k}
+    // beside the goal the ball can roll where no foot gets: it stops at the line. And nobody waits for ever
+    if(Math.abs(b.y)<F.gw+1&&Math.abs(b.x)>F.gx-.12&&!this.box(b)){b.x=Math.sign(b.x)*(F.gx-.12);b.vx=0}
+    p.far=d>.88?(p.far||0)+dt:0;if(p.far>1.1){const k=1-Math.exp(-6*dt);b.x+=(p.x+hx*rest-b.x)*k;b.y+=(p.y+hy_*rest-b.y)*k;b.ft=1}
+    // too far from the foot: whoever is nearer may have it
+    if(d>.82&&this.time-(p.got||0)>(me?.5+.4*this.L.help:.4))for(const q of this.opp(p)){if(q.gk||q.no>0||(q.st!=='free'&&q.st!=='cast')||this.onIce(q))continue;const e=hy(b.x-q.x,b.y-q.y);if(e<(q===this.act&&!this.auto?.62:q.team?[.40,.47,.50][this.level]:.34)&&e<d-.25){b.prev=null;b.own=q;b.last=q;b.ft=1;b.tc=0;q.got=this.time;q.think=.3;p.no=.45;q.won++;this.st[q.team].tackles++;this.say('nick',{p:q,v:p});return}}
+    if(d>2.3){this.loose(p,b.vx,b.vy);p.no=0;this.say('heavy',{p});return}
+    this.edge(p)}
   box(b){return Math.abs(b.x)>F.gx&&Math.abs(b.y)<F.gw+.1}
   loose(p,vx,vy,vz=0){const b=this.b;b.prev=b.last;b.last=p;b.own=null;b.held=false;b.vx=vx;b.vy=vy;b.vz=vz;b.shot=null;b.to=null;b.comet=0;b.soft=0;b.age=9;b.lift=false}
   hold(k){const b=this.b;b.own=k;b.held=true;b.shot=null;b.to=null;b.comet=0;k.hold=0;b.last=k;b.soft=0;b.spot=null}
@@ -148,7 +169,7 @@ export class Match{
   touch(){const b=this.b,v=hy(b.vx,b.vy);if(b.own)return;let best=null,bd=9;for(const p of this.p){if(p.no>0||(p.st!=='free'&&p.st!=='cast'&&!(p.st==='tackle'&&p.done)))continue;const X=p.x+Math.sin(p.a)*.45*Q,Y=p.y-Math.cos(p.a)*.45*Q,q=Math.min(hy(b.x-X,b.y-Y),hy(b.x-p.x,b.y-p.y));if(p.gk){if(b.last===p&&b.to)continue;const area=Math.abs(p.x-b.x)<2&&Math.abs(b.x)>9&&Math.abs(b.y)<5.5;const R=p.rush>this.time;if((area||(R&&Math.abs(b.x)>8.5&&Math.abs(b.y)<6))&&q<(R?1.35:1.05)*Q&&b.z<2.2*Q&&v<(R?18:9)){this.hold(p);this.say('catch',{p});return}continue}
       const own=b.to===p;if(b.age<(b.lift?.45:.22)&&b.last&&b.last.team!==p.team&&!b.shot){const u=v||1,rx=p.x-b.x,ry=p.y-b.y;if(b.lift||Math.abs(rx*b.vy-ry*b.vx)/u>.34||rx*b.vx+ry*b.vy<0)continue} // beside the passer is not in the way of the pass
       const r=Q*(own?(p.burst>0?1.28:1.05):p.team&&!p.gk?this.L.r:.78);if(b.z>(own?1.7:b.lift&&b.to&&b.to.team!==p.team?.62:1.15))continue;if(q<r&&q<bd){if(b.shot&&b.shot.p.team!==p.team&&v>11){if(q<p.rad+.02){b.vx*=-.25+this.rnd()*.3;b.vy=b.vy*.4+(this.rnd()-.5)*6;b.vz=2+2*this.rnd();b.shot=null;b.comet=0;b.last=p;p.no=.3;this.say('body',{p});return}continue}if(b.shot&&b.shot.p.team===p.team)continue;if(!own&&v>12.5&&this.rnd()>.12)continue;best=p;bd=q}}
-    if(best){const p=best;if(b.last!==p){b.prev=b.last&&b.last.team===p.team?b.last:null}b.own=p;b.held=false;b.last=p;b.to=null;b.shot=null;b.spot=null;b.soft=0;p.got=this.time;p.think=.25+.2*this.rnd();this.say('take',{p})}}
+    if(best){const p=best;if(b.last!==p){b.prev=b.last&&b.last.team===p.team?b.last:null}b.own=p;b.held=false;b.last=p;b.ft=1;b.tc=0;b.to=null;b.shot=null;b.spot=null;b.soft=0;p.got=this.time;p.think=.25+.2*this.rnd();this.say('take',{p})}}
   meet(p){const b=this.b,sp=p.vmax*(p.burst>0?1.30:1.1);let x=b.x,y=b.y,vx=b.vx,vy=b.vy;for(let t=0;t<1.6;t+=.1){if(hy(x-p.x,y-p.y)<sp*t+.3)break;x+=vx*.1;y+=vy*.1;const v=hy(vx,vy)||1,s=b.soft&&v>3?Math.max(0,1-b.soft*.1/v):.955;vx*=s;vy*=s}return{x:cl(x,-16.2,16.2),y:cl(y,-10.4,10.4)}}
   // team-mates keep a few steps between them, unless one goes for the ball
   space(p,w){const b=this.b;if(p.press||b.own===p||b.to===p||(!b.own&&hy(b.x-p.x,b.y-p.y)<4))return w;let x=w.x,y=w.y;for(const q of this.field(p)){const dx=p.x-q.x,dy=p.y-q.y,d=hy(dx,dy)||.01;if(d<4.8){const k=(4.8-d)/4.8*1.4;x+=dx/d*k;y+=(Math.abs(dy)<.15?(p.id>q.id?1:-1):dy/d)*k}}const L=hy(x,y);return L<.12?w:{...w,x:L>1?x/L:x,y:L>1?y/L:y}}
@@ -201,7 +222,9 @@ export class Match{
 }
 // what the match needs to know about each hero, read from the same file as the pictures
 export function readClips(H,get){const C={};const mul=(a,b)=>[a[3]*b[0]+a[0]*b[3]+a[1]*b[2]-a[2]*b[1],a[3]*b[1]-a[0]*b[2]+a[1]*b[3]+a[2]*b[0],a[3]*b[2]+a[0]*b[1]-a[1]*b[0]+a[2]*b[3],a[3]*b[3]-a[0]*b[0]-a[1]*b[1]-a[2]*b[2]],turn=(q,v)=>{const[x,y,z,w]=q,tx=2*(y*v[2]-z*v[1]),ty=2*(z*v[0]-x*v[2]),tz=2*(x*v[1]-y*v[0]);return[v[0]+w*tx+y*tz-z*ty,v[1]+w*ty+z*tx-x*tz,v[2]+w*tz+x*ty-y*tx]};
-  for(const h of H){const c=C[h.k]={},n=h.names.length,ix=Object.fromEntries(h.names.map((q,i)=>[q,i]));for(const m of['Shot','Pass']){const M=h.mv[m],p=M.p[M.hit];c[m]={hit:M.hit,n:M.p.length,ball:[M.toe[0]-p[0],M.toe[1]-p[1]-F.br*.72]}}c.Run={speed:h.mv.Run.speed,per:h.mv.Run.p.length/30};c.ends={};c.sph={};
+  for(const h of H){const c=C[h.k]={},n=h.names.length,ix=Object.fromEntries(h.names.map((q,i)=>[q,i]));for(const m of['Shot','Pass']){const M=h.mv[m],p=M.p[M.hit];c[m]={hit:M.hit,n:M.p.length,ball:[M.toe[0]-p[0],M.toe[1]-p[1]-F.br*.72]}}c.Run={speed:h.mv.Run.speed,per:h.mv.Run.p.length/30,foot:0};c.ends={};c.sph={};
     for(const m of['Ready','Dive_L','Dive_R']){const M=h.mv[m],Q=ArrayBuffer.isView(M.q)?M.q:get(M.q),N=M.p.length;c.ends[m]=M.p[N-1];c.sph[m]=[];for(let f=0;f<(m==='Ready'?1:N);f++){const G=[];for(let i=0;i<n;i++){const o=(f*n+i)*4,s=1/Math.hypot(Q[o],Q[o+1],Q[o+2],Q[o+3]),q=[Q[o]*s,Q[o+1]*s,Q[o+2]*s,Q[o+3]*s],a=h.par[i];if(a<0)G.push([q,h.J[i].map((v,j)=>v+M.p[f][j])]);else{const g=G[a],r=turn(g[0],h.J[i].map((v,j)=>v-h.J[a][j]));G.push([mul(g[0],q),r.map((v,j)=>v+g[1][j])])}}
       const all=h.sph.map(([b,x,y,z,r])=>{const g=G[b],v=turn(g[0],[x,y,z]);return[v[0]+g[1][0],v[1]+g[1][1],v[2]+g[1][2],r,/hand|fore|Finger/.test(h.names[b])]}),hd=s=>{const i=h.sph.findIndex(q=>q[0]===ix['hand_'+s]);return all[i]};c.sph[m].push({all,hands:[hd('L'),hd('R')]})}}}
+  // the moment of the step when a foot is furthest in front (0..0.5 of the cycle), so a touch falls on a step
+  for(const h of H){const M=h.mv.Run,Q=ArrayBuffer.isView(M.q)?M.q:get(M.q),N=M.p.length,n=h.names.length,fi=h.names.findIndex(q=>/^(foot|ankle)/i.test(q));if(fi<0)continue;let best=9,at=0;for(let f=0;f<N;f++){const G=[];for(let i=0;i<=fi;i++){const o=(f*n+i)*4,s=1/Math.hypot(Q[o],Q[o+1],Q[o+2],Q[o+3]),q=[Q[o]*s,Q[o+1]*s,Q[o+2]*s,Q[o+3]*s],a=h.par[i];if(a<0)G.push([q,h.J[i].map((v,j)=>v+M.p[f][j])]);else{const g=G[a],r=turn(g[0],h.J[i].map((v,j)=>v-h.J[a][j]));G.push([mul(g[0],q),r.map((v,j)=>v+g[1][j])])}}const y=G[fi][1][1]-M.p[f][1];if(y<best){best=y;at=f}}C[h.k].Run.foot=(at/N)%.5}
   return C}

@@ -191,3 +191,5 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/fixed/app_version.jpg` — home screen, Element Cup, profile, trophy and phone icon (`match/cup.js`, `test/icon/`) (2026-12-26).
 - `../web/beshlik/android/` — the Android test app (source and `build.sh`; the APK itself is not in the repo). `../web/beshlik/art/fixed/any_screen.jpg` — the game on many screen shapes (2026-12-26).
 - `../web/beshlik/brand/` — game name chosen by the user 2026-12-26: **RIVAL BALL** (one L). Logo (`logo.png`, `logo.css`), icon (`final_icon.png`), store banner (`feature.png`), all together (`final.jpg`); `node fin.js` renders them. Approved by the user and used in the game, the Android app (`com.rivalball.game`), the test link and the Uzbek story. `android_icon.png` is the round-mask version.
+- `../web/beshlik/art/fixed/ball_before_now.mp4` — the ball at the foot, before and after the new dribbling (2026-12-26)
+- `../web/beshlik/ios/` — Rival Ball iPhone app (offline), built on GitHub's Mac by `.github/workflows/rival-ball-ios.yml`; `add_game.py` puts the game in
