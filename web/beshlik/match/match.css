@@ -96,3 +96,8 @@ body:not(.wide) .side.tp.hp,body:not(.wide) .side.tp.cp,body:not(.wide) .side.tp
 
 /* the Rival Ball logo */
 .logo{width:230px;aspect-ratio:1.616}#load .logo{width:min(320px,60vw,70vh)}.hl{top:calc(8px + var(--st));text-shadow:none}.hl .logo{width:168px}
+/* volume sliders */
+.vo{min-height:46px}.vo input{-webkit-appearance:none;appearance:none;flex:0 0 56%;max-width:210px;height:40px;margin:0;background:none;touch-action:none;cursor:pointer}
+.vo input::-webkit-slider-runnable-track{height:12px;border-radius:6px;background:linear-gradient(90deg,#FFD21E var(--p),#061B66 var(--p))}.vo input::-moz-range-track{height:12px;border-radius:6px;background:linear-gradient(90deg,#FFD21E var(--p),#061B66 var(--p))}
+.vo input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-8px;border-radius:50%;background:#fff;box-shadow:0 3px 0 #061B66}.vo input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 3px 0 #061B66}
+.vo input:focus-visible{outline:3px solid #fff;outline-offset:2px;border-radius:10px}

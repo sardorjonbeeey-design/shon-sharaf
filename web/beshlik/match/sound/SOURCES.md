@@ -80,12 +80,15 @@ Everything else (drums, brass, chimes, menu music, buttons, whooshes) is made in
 | 74892 | lightning strike.wav | parnellij |
 | 88499 | ball tap catch basketball.wav | shakaharu |
 
-## Candidates, waiting for the user's choice (2026-12-26; none is in the game yet)
-Music, all CC0 on OpenGameArt (copy: Hugging Face `nyuuzyou/OpenGameArt-CC0`):
-- Fever Stadium + its "climax" version, MintoDog — https://opengameart.org/content/fever-stadium
-- Bouncer, Of Far Different Nature — https://opengameart.org/content/bouncer-0
-- City Loop, wipics — https://opengameart.org/content/city-loop-0
-- Funked Up, Joth — https://opengameart.org/content/funked-up
+## Music and commentator (chosen with the user, 2026-12-26)
+Players choose nothing here: they only get three volume sliders (music, sounds, commentator).
 
-Commentator: Qwen3-TTS-12Hz-1.7B-CustomVoice (Apache 2.0), run here on the CPU; voices Aiden (clear in English and Russian) and Ryan.
-`voice_say.py <lines.json> <out dir>` makes the lines, `voice_check.py <lines.json> <out dir>` reads them back with Whisper to catch wrong words. Run in a folder with the models in `m/` and `w/`.
+| In the game | Source | Licence |
+|---|---|---|
+| Menu music (`music`, bars 14-45 of the track) | Bouncer, Of Far Different Nature: https://opengameart.org/content/bouncer-0 | CC0 |
+| Last 20 seconds and golden goal (`musichot`, first 40 bars) | Fever Stadium "climax", MintoDog: https://opengameart.org/content/fever-stadium | CC0 |
+| Commentator, English and Russian (`en_*`, `ru_*`) | Qwen3-TTS-12Hz-1.7B-CustomVoice, voice Aiden, run on our own machine | Apache 2.0 |
+
+Music files come from the Hugging Face copy `nyuuzyou/OpenGameArt-CC0`.
+Order: `voice_lines.py` (the texts) -> `voice_say.py` (three takes of each) -> `voice_check.py` (Whisper reads them back, keeps the best) -> `more.py` (music + voice into `pack.json`).
+The commentator speaks through `sfx.say(name, language, importance)`: a goal cuts a smaller line, small lines wait 7 seconds, saves and posts 4; goals, saves and posts have two takes that take turns.
