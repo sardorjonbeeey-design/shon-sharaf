@@ -202,3 +202,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/match/names.js` — Rival Ball: names of the rival teams
 - `58_Reel_Rival_Ball/` — Reel for the game RIVAL BALL (20.8 s, comment «+» → link by DM): `exports/ZFK_REEL_rival_ball.mp4` (local only; `.srt`, `caption.txt`, `cover_58.jpg`), `script.md` = how it is made
 - `59_Reel_Tests/`: four trial reels for RIVAL BALL (gameplay, challenge, pick hero, made by Uzbeks), 12-14 s, posted 2026-12-27 as trial reels (links in README)
+- Rival Ball hero pictures in film quality (test, Fire): `web/beshlik/art/wow/`, made by `web/beshlik/models/fix/hero_shot.py`.
