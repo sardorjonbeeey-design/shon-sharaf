@@ -79,7 +79,7 @@ function spread(){const mv=(o,f)=>{const p=o.geometry.attributes.position;for(le
     if(/^(goal|pole|flagred)/.test(n))mv(o,(x,y,z)=>ab(x)>14.4&&ab(x)<16.8&&ab(y)<9.6&&z<2.6?[x+sg(x)*2,ab(y)>8?y+sg(y)*1.5:y]:null);
     else if(/^(camblack|lensglass)/.test(n))mv(o,(x,y,z)=>z>2?null:ab(x)>16&&ab(x)<17.8&&ab(y)<8?[x+sg(x),y]:y<-10.2&&y>-11.5&&ab(x)<10?[x,y-1]:null);
     else if(/^(concrete2|glass)/.test(n))mv(o,(x,y,z)=>z<2.2&&ab(x)>3.1&&ab(x)<7.7&&y>10.4&&y<12.3?[x,BY(y)]:null)}}
-export function dress(){spread();street();lights();boards();screen();grass();nets();crowd();sides()}
+export async function dress(rest=()=>{}){for(const f of[spread,street,lights,boards,screen,grass,nets,crowd,sides]){f();await rest()}}
 // ---- a goal: net, boards, crowd
 let hitT=9,amp=0,joy=0,show=0;
 export function goal(b,us,word){U.hit.value.set(Math.sign(b.x)*18.1,b.y,Math.max(.25,Math.min(1.8,b.z)),0);hitT=0;amp=Math.min(.75,.30+Math.hypot(b.vx||0,b.vy||0)*.03);say(word,us?0x1552f0:0xd3132c);show=1;joy=us?1:.15}
