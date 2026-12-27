@@ -24,12 +24,19 @@ def nt(m): return m.node_tree.nodes,m.node_tree.links,next(n for n in m.node_tre
 _=0; MT=dict(head=paintmat('Painted_head',HB+KEY+'_t0p.png'),arm=paintmat('Painted_arm',HB+KEY+'_t1p.png'),cloth=colmat('Kit_cloth'),boot=colmat('Kit_boot'),print=colmat('Kit_print')); MT['leg']=MT['arm'].copy(); MT['leg'].name='Painted_leg'
 for i_,n in enumerate(META['parts']): # the approved game hero, part by part, welded and rounded
     f=z['F'][(z['PT'][z['F']]==i_).all(1)]
+    if n=='Shirt' or n in('Stripe_1_R','Stripe_2_R'): # the raised thigh goes in front of the shirt: no blue inside the shorts
+        a_,b_=G['thigh_R'][1],G['shin_R'][1]; ax_=(b_-a_)/np.linalg.norm(b_-a_); q_=POS-a_; t_=q_@ax_; ds=np.linalg.norm(q_-t_[:,None]*ax_,axis=1); f=f[~((t_>.10)&(ds<(.42 if n=='Shirt' else .36)))[f].any(1)]
     if not len(f): continue
     ids,inv=np.unique(f,return_inverse=True); f=inv.reshape(-1,3); _,first,wd=np.unique(np.round(GV[ids],5),axis=0,return_index=True,return_inverse=True); wd=wd.ravel(); t=wd[f]; ok=(t[:,0]!=t[:,1])&(t[:,1]!=t[:,2])&(t[:,0]!=t[:,2]); t,f=t[ok],f[ok]; src=ids[first]
-    me=bpy.data.meshes.new(n); me.from_pydata(POS[src].tolist(),[],t.tolist()); u=me.uv_layers.new(name='UV'); u.data.foreach_set('uv',z['UV'][ids][f].astype('f4').ravel()); a=me.color_attributes.new('Col','FLOAT_COLOR','POINT'); a.data.foreach_set('color',np.c_[z['C'][src]*(np.array([.7,.8,.80]) if n=='Shirt' else 1.12 if n.startswith(('Shorts','Boot')) else 1.),np.ones(len(src))].astype('f4').ravel()); me.polygons.foreach_set('use_smooth',np.ones(len(t),bool))
+    PP=POS[src]
+    me=bpy.data.meshes.new(n); me.from_pydata(PP.tolist(),[],t.tolist()); u=me.uv_layers.new(name='UV'); u.data.foreach_set('uv',z['UV'][ids][f].astype('f4').ravel()); a=me.color_attributes.new('Col','FLOAT_COLOR','POINT'); a.data.foreach_set('color',np.c_[z['C'][src]*(np.array([.7,.8,.80]) if n=='Shirt' else 1.12 if n.startswith(('Shorts','Boot')) else 1.),np.ones(len(src))].astype('f4').ravel()); me.polygons.foreach_set('use_smooth',np.ones(len(t),bool))
     r0=me.attributes.new('rest','FLOAT_VECTOR','POINT'); r0.data.foreach_set('vector',GV[src].astype('f4').ravel())
     g='arm' if n.startswith(('Arm','Palm','Finger','Thumb','In_Arm')) else 'leg' if n[:3]=='Leg' else 'boot' if n[:4]=='Boot' else 'print' if n.startswith(('Number','Stripe')) else 'cloth' if n.startswith(('Shirt','Collar','Cuff','Shorts','In_Chest')) else 'head'; me.materials.append(MT[g]); o=bpy.data.objects.new(n,me); sc.collection.objects.link(o)
     if g in('cloth','boot','print'): q=o.modifiers.new('Round','SUBSURF'); q.levels=q.render_levels=1 if g in('head','print') else 2; q.uv_smooth='NONE'
+for N_ in 'RL': # a round core under the elbow: nothing is open there
+    p0,p1=G['upper_'+N_][1],G['hand_'+N_][1]; el=G['fore_'+N_][1]
+    for a_,b_ in((p0,el),(el,p1)):
+        d_=Vector(b_-a_); bpy.ops.mesh.primitive_uv_sphere_add(segments=32,ring_count=16,location=(a_+b_)/2); o=bpy.context.object; o.name='Core_'+N_; o.scale=(.175,.175,d_.length*.62); o.rotation_euler=d_.to_track_quat('Z','Y').to_euler(); bpy.ops.object.shade_smooth(); o.data.materials.append(MT['arm'])
 bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()
 def world(o): # deformed points and normals
     e=o.evaluated_get(dg); me=e.data; v=np.empty(len(me.vertices)*3,'f4'); me.vertices.foreach_get('co',v); nn=np.empty(len(me.vertices)*3,'f4'); me.vertex_normals.foreach_get('vector',nn); M=np.array(o.matrix_world); return v.reshape(-1,3)@M[:3,:3].T+M[:3,3],nn.reshape(-1,3)
@@ -61,7 +68,20 @@ def split(obs,name):
 g=lambda *n:[o for o in ob if o.type=='MESH' and o.name.startswith(n)]
 eye=split(g('Eye'),'Eye_Glass'); brow=split(g('Brow'),'Brow_Coal'); mouth=split(g('Mouth'),'Teeth'); flame=split(g('Flames'),'Hair_Fire')
 for m,ro,co,em in((eye,.16,.8,.42),(brow,.45,.1,0.),(mouth,.28,.4,.40)): N,L,b=nt(m); L.new(b.inputs['Base Color'].links[0].from_socket,b.inputs['Emission Color']); b.inputs['Roughness'].default_value=ro; b.inputs['Coat Weight'].default_value=co; b.inputs['Coat Roughness'].default_value=.04; b.inputs['Emission Strength'].default_value=em; b.inputs['Specular IOR Level'].default_value=.5
-fire(flame,1.1,1.2); fire(base['Painted_head'],.62,.7); fire(base['Painted_arm'],.85,1.); fire(base['Painted_leg'],.85,1.)
+fire(flame,1.1,1.2); fire(base['Painted_head'],.62,.7); 
+def lava(m,scale):
+    """hands and legs (user, 2026-12-27): no flames, natural volcanic rock with some glowing lines. His own paint stays under it"""
+    N,L,b=nt(m); M=lambda *a,**k:math_(N,L,*a,**k); col=b.inputs['Base Color'].links[0].from_socket; ra=N.new('ShaderNodeAttribute'); ra.attribute_name='rest'
+    def noise(sc,d=4): n=N.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=sc; n.inputs['Detail'].default_value=d; L.new(ra.outputs['Vector'],n.inputs[0]); return n
+    wob=N.new('ShaderNodeVectorMath'); wob.operation='MULTIPLY_ADD'; L.new(noise(4.5).outputs[1],wob.inputs[0]); wob.inputs[1].default_value=(.16,)*3; L.new(ra.outputs['Vector'],wob.inputs[2])
+    v=N.new('ShaderNodeTexVoronoi'); v.feature='DISTANCE_TO_EDGE'; v.inputs['Scale'].default_value=scale; L.new(wob.outputs[0],v.inputs[0]); d=v.outputs['Distance']
+    ln=M('POWER',M('SUBTRACT',1.,M('DIVIDE',d,.042),clamp=True),1.5); halo=M('POWER',M('SUBTRACT',1.,M('DIVIDE',d,.17),clamp=True),2.)
+    live=M('MULTIPLY',M('SUBTRACT',noise(2.2,2).outputs[0],.36),4.,clamp=True); ln=M('MULTIPLY',ln,M('ADD',M('MULTIPLY',live,.8),.2)) # some lines burn, some sleep
+    rp=N.new('ShaderNodeValToRGB'); e=rp.color_ramp.elements; e[0].position=.30; e[0].color=(.13,.008,.002,1); e[1].position=.75; e[1].color=(.80,.095,.006,1); L.new(noise(6.5,8).outputs[0],rp.inputs[0])
+    def mix(f,a,b_): x=N.new('ShaderNodeMix'); x.data_type='RGBA'; [L.new(q,x.inputs[i]) if hasattr(q,'is_linked') else setattr(x.inputs[i],'default_value',q) for i,q in((0,f),(6,a),(7,b_))]; return x.outputs[2]
+    ao=N.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value=.14; ao.samples=8; gap=M('POWER',ao.outputs['AO'],1.8); rock=mix(gap,(.035,.003,.001,1),mix(.20,rp.outputs[0],col)); warm=mix(M('MULTIPLY',M('MULTIPLY',halo,.7),live),rock,(1,.20,.012,1)); out=mix(ln,warm,(1,.56,.09,1)); L.new(out,b.inputs['Base Color']); L.new(out,b.inputs['Emission Color']); L.new(M('ADD',M('ADD',.30,M('MULTIPLY',halo,.40)),M('MULTIPLY',ln,3.0)),b.inputs['Emission Strength'])
+    b.inputs['Roughness'].default_value=.62; b.inputs['Specular IOR Level'].default_value=.35; bp=N.new('ShaderNodeBump'); bp.inputs['Strength'].default_value=.55; bp.inputs['Distance'].default_value=.035; L.new(M('ADD',M('MULTIPLY',M('MINIMUM',d,.16),5.),M('MULTIPLY',noise(14,8).outputs[0],.45)),bp.inputs['Height']); L.new(bp.outputs[0],b.inputs['Normal'])
+lava(base['Painted_arm'],2.5); lava(base['Painted_leg'],2.1)
 def bump(m,strength,scale,kind,ro,**k):
     N,L,b=nt(m); tc=N.new('ShaderNodeTexCoord'); ra=N.new('ShaderNodeAttribute'); ra.attribute_name='rest'; sock=ra.outputs['Vector']
     if kind=='weave':
@@ -85,29 +105,7 @@ def ball_mat():
     r=N.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].position=.30; e[0].color=(.42,.030,.003,1); e[1].position=.72; e[1].color=(1,.42,.03,1); x=e.new(.52); x.color=(.95,.15,.008,1); L.new(no.outputs[0],r.inputs[0]); mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; L.new(M('MULTIPLY',s.outputs[1],.86),mx.inputs[0]); L.new(r.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(.16,.012,.004,1); my=N.new('ShaderNodeMix'); my.data_type='RGBA'; L.new(M('POWER',s.outputs[0],1.6),my.inputs[0]); L.new(mx.outputs[2],my.inputs[6]); my.inputs[7].default_value=(1,.58,.10,1)
     L.new(my.outputs[2],b.inputs['Base Color']); L.new(my.outputs[2],b.inputs['Emission Color']); L.new(M('ADD',M('MULTIPLY',M('POWER',s.outputs[0],1.6),3.2),M('MULTIPLY',M('SUBTRACT',1.,s.outputs[1]),.55)),b.inputs['Emission Strength']); b.inputs['Roughness'].default_value=.32; b.inputs['Coat Weight'].default_value=.4; return m
 me.materials.append(ball_mat())
-# ---------- flames that lick off arms, legs, boots and ball
-rng=np.random.default_rng(7); LV,LT,LC=[],[],[]; nv=0
-def tongue(p,dr,L,w,ph):
-    global nv
-    n,k=18,10; dr=dr/np.linalg.norm(dr); up=np.array([0,0,1.]); pts=[]; q=p.copy(); d=dr.copy(); side=np.cross(up,dr); side=side/(np.linalg.norm(side)+1e-6); sg=rng.choice([-1,1])
-    for i in range(n):
-        t=i/(n-1); pts.append(q.copy()); d=d*(1-.16)+up*.16+side*sg*.22*math.sin(t*7.5+ph+O.t*2*math.pi/1.2); d/=np.linalg.norm(d); q=q+d*L/n
-    pts=np.array(pts); tg=np.gradient(pts,axis=0); tg/=np.linalg.norm(tg,axis=1)[:,None]; view=np.array([math.sin(math.radians(O.az)),-math.cos(math.radians(O.az)),0]); a=np.cross(tg,view); a/=np.linalg.norm(a,axis=1)[:,None]+1e-6; b=np.cross(tg,a); t=np.linspace(0,1,n); r=w*np.minimum(1,(.55+t*2.2))*np.clip(1-t,0,1)**.85*1.05; th=np.linspace(0,2*np.pi,k,endpoint=False)
-    vv=pts[:,None]+r[:,None,None]*(np.cos(th)[None,:,None]*a[:,None]+.42*np.sin(th)[None,:,None]*b[:,None]); i0=np.arange(n-1)[:,None]*k; j=np.arange(k)[None]; q4=np.stack([i0+j,i0+(j+1)%k,i0+k+(j+1)%k,i0+k+j],-1).reshape(-1,4)+nv; LV.append(vv.reshape(-1,3)); LT.append(q4); LC.append(np.repeat(t,k)); nv+=n*k
-def grow(o,count,L,w,test):
-    v,n=world(o); ok=np.nonzero(test(v,n))[0]
-    if not len(ok): print('no place on',o.name); return
-    ch=[]
-    for i in rng.permutation(ok)[:400]:
-        if not ch or np.linalg.norm(v[ch]-v[i],axis=1).min()>w*1.5: ch.append(i)
-        if len(ch)>=count: break
-    for i in ch: s=rng.choice([.45,.75,1.1,1.45],p=[.35,.3,.23,.12]); tongue(v[i]-n[i]*w*.45,n[i]*.75+np.array([0,.25,.75]),L*s,w*rng.uniform(.75,1.15),rng.uniform(0,6.28))
-out_=lambda v,n:n[:,1]>-.25
-for N in 'RL': grow(ob['Arm_'+N],15,.60,.082,lambda v,n:out_(v,n)); grow(ob['Leg_'+N],14,.62,.085,lambda v,n:out_(v,n)&(v[:,2]<np.percentile(v[:,2],75))); grow(ob['Palm_'+N],4,.42,.07,lambda v,n:n[:,1]>0)
-bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get(); grow(B,26,.66,.10,lambda v,n:(n[:,1]>-.15)&(n[:,2]>-.35)&(v[:,2]<bc[2]+BR*.75))
-me=bpy.data.meshes.new('Licks'); me.from_pydata(np.concatenate(LV).tolist(),[],np.concatenate(LT).tolist()); me.polygons.foreach_set('use_smooth',np.ones(len(me.polygons),bool)); t=np.concatenate(LC); at=me.color_attributes.new('Col','FLOAT_COLOR','POINT'); at.data.foreach_set('color',np.stack([t]*3+[t*0+1],1).astype('f4').ravel()); K=bpy.data.objects.new('Licks',me); sc.collection.objects.link(K)
-m=bpy.data.materials.new('Lick'); m.use_nodes=True; N,L,b=nt(m); N.remove(b); M=lambda *a,**k:math_(N,L,*a,**k); a=N.new('ShaderNodeAttribute'); a.attribute_name='Col'; r=N.new('ShaderNodeValToRGB'); e=r.color_ramp.elements; e[0].color=(1,.10,.004,1); e[1].color=(1,.46,.045,1); x=e.new(.45); x.color=(1,.20,.010,1); L.new(a.outputs['Fac'],r.inputs[0]); lw=N.new('ShaderNodeLayerWeight'); lw.inputs[0].default_value=.4; mx=N.new('ShaderNodeMix'); mx.data_type='RGBA'; L.new(lw.outputs['Facing'],mx.inputs[0]); L.new(r.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(1,.55,.09,1)
-em=N.new('ShaderNodeEmission'); L.new(mx.outputs[2],em.inputs[0]); em.inputs[1].default_value=1.7; tr=N.new('ShaderNodeBsdfTransparent'); ms=N.new('ShaderNodeMixShader'); L.new(M('MULTIPLY',M('ADD',M('MULTIPLY',a.outputs['Fac'],1.6),M('MULTIPLY',lw.outputs['Facing'],.5)),1.,clamp=True),ms.inputs[0]); L.new(tr.outputs[0],ms.inputs[1]); L.new(em.outputs[0],ms.inputs[2]); L.new(ms.outputs[0],next(n for n in N if n.type=='OUTPUT_MATERIAL').inputs[0]); me.materials.append(m)
+rng=np.random.default_rng(7)
 # embers
 E,F=[],[]
 for i in range(85):
