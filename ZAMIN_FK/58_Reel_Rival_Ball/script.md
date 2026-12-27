@@ -8,4 +8,4 @@ Rebuild (work folder = one flat folder next to each other, paths are set at the 
 2. copy into the folder: rubik-*.woff2 (`web/beshlik/test/story`), logo.png + final_icon.png (`web/beshlik/brand`), card_*.webp (`web/beshlik/ui/img`), paper-plane-tilt-fill.svg (Phosphor)
 3. `comp.js 0..3 4` -> `out/`; `mix.py` (voice in `vo/1..7.mp3`, game sounds from `match/sound/pack.json` in `snd/`) -> `mix.wav`; join with ffmpeg
 
-DM after the comment «+» (AutoDM, not made yet): game link + `web/beshlik/test/story/homescreen_uz.png`.
+DM after the comment «+» (AutoDM, to be set up): `exports/dm_text.txt` + `exports/dm_instruction_uz.png`.
