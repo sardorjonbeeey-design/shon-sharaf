@@ -10,11 +10,15 @@ export const ITEMS=[
  {id:'s_violet',t:'shirt',k:1,p:700,c:'#8A3CF0',l:['Violet','Лиловая']},{id:'s_yellow',t:'shirt',k:1,p:700,c:'#FFD21E',n:'#10246B',l:['Yellow','Жёлтая']},{id:'s_gold',t:'shirt',k:2,p:1500,c:'#E09A12',n:'#201400',l:['Gold','Золотая'],need:['cups',1]},
  {id:'b_blue',t:'boots',k:0,p:400,c:'#1552F0',l:['Blue','Синие']},{id:'b_black',t:'boots',k:0,p:400,c:'#232838',l:['Black','Чёрные']},{id:'b_orange',t:'boots',k:0,p:400,c:'#FF7A1C',l:['Orange','Оранжевые']},
  {id:'b_violet',t:'boots',k:1,p:900,c:'#9A48FF',l:['Violet','Лиловые']},{id:'b_pink',t:'boots',k:1,p:900,c:'#FF4FA3',l:['Pink','Розовые']},{id:'b_gold',t:'boots',k:2,p:2000,c:'#F0AE1E',l:['Gold','Золотые'],need:['days',10]}];
+// stadiums (user, 2026-12-27: by level AND coins, both). lv: level of the best hero, p: coins. They change nothing in the match. pv: this save already knows about locked stadiums
+export const PLACE=[null,{id:'p_beach',lv:10,p:300},{id:'p_cyber',lv:25,p:800}];
+export const open=(q,i)=>!PLACE[i]||q.o.includes(PLACE[i].id);
+export function buyPlace(q,i,best){const x=PLACE[i];if(!x||open(q,i))return'no';if(best<x.lv)return'level';if(q.c<x.p)return'coins';q.c-=x.p;q.o.push(x.id);return''}
 export const item=id=>ITEMS.find(x=>x.id===id);
 const int=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v)||0));
 // c coins, sk wins in a row, d day of the last match, n matches of that day, g gifts taken, gd day of the last gift, r3 r5 days of the row prizes, o owned, s b what the team wears, fs fb free choices
-export const fresh=()=>({c:0,sk:0,d:0,n:0,g:0,gd:0,r3:0,r5:0,o:[],s:'',b:'',fs:0,fb:0});
-export function clean(x){const q=fresh();if(!x||typeof x!=='object')return q;q.c=int(x.c,0,99999);q.sk=int(x.sk,0,5);for(const k of['d','gd','r3','r5'])q[k]=int(x[k],0,99999);q.n=int(x.n,0,999);q.g=int(x.g,0,9999);q.fs=int(x.fs,0,3);q.fb=int(x.fb,0,3);q.o=Array.isArray(x.o)?ITEMS.map(i=>i.id).filter(i=>x.o.includes(i)):[];for(const[k,t]of[['s','shirt'],['b','boots']])q[k]=q.o.includes(x[k])&&item(x[k]).t===t?x[k]:'';return q}
+export const fresh=()=>({c:0,sk:0,d:0,n:0,g:0,gd:0,r3:0,r5:0,o:[],s:'',b:'',fs:0,fb:0,pv:1});
+export function clean(x){const q=fresh();if(!x||typeof x!=='object')return q;q.c=int(x.c,0,99999);q.sk=int(x.sk,0,5);for(const k of['d','gd','r3','r5'])q[k]=int(x[k],0,99999);q.n=int(x.n,0,999);q.g=int(x.g,0,9999);q.fs=int(x.fs,0,3);q.fb=int(x.fb,0,3);q.o=Array.isArray(x.o)?[...ITEMS,PLACE[1],PLACE[2]].map(i=>i.id).filter(i=>x.o.includes(i)):[];q.pv=x.pv?1:0;for(const[k,t]of[['s','shirt'],['b','boots']])q[k]=q.o.includes(x[k])&&item(x[k]).t===t?x[k]:'';return q}
 export const gift=n=>WEEK[n<7?0:1][n%7];
 const left=(q,t)=>ITEMS.filter(i=>i.t===t&&!i.k&&!q.o.includes(i.id)).length;
 // one finished match. w: win 0 / loss 1 / draw 2, l: level, first: first win against the Rival of the day. Returns what was earned and why
