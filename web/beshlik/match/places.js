@@ -7,7 +7,7 @@ const sky=(top,mid,low,cl,s)=>{return new T.ShaderMaterial({side:T.BackSide,dept
 void main(){vec3 p=normalize(p_);float y=max(p.y,0.);vec3 c=mix(vec3(${low}),vec3(${mid}),smoothstep(0.,.16,y));c=mix(c,vec3(${top}),smoothstep(.12,.75,y));vec2 q=p.xz/(y+.16)*1.1+tick*.004;float k=smoothstep(${cl},${cl}+.22,b(q))*smoothstep(.01,.12,y),sh=b(q+vec2(.12,.08));c=mix(c,mix(vec3(1.),c*.72+.22,smoothstep(.35,.75,sh)),k*.92);float d=max(0.,dot(p,normalize(vec3(${s}))));c+=vec3(1.,.86,.6)*(pow(d,900.)*3.+pow(d,24.)*.22);gl_FragColor=vec4(c,1.);}`})};
 
 // ---- the night stadium as it is: what belongs to it, its light, its sky, the seats of its fans
-const KEEP=/^(soil|goal|pole|flagred|LED_Pitch|cloth|camblack|lensglass|net)/,ST0=[];let n0=0,base=null,G=null;const DONE={};
+const KEEP=/^(soil|goal|pole|flagred|LED_|cloth|camblack|lensglass|net)/,ST0=[];let n0=0,base=null,G=null;const DONE={};
 export const mark=()=>{n0=Z.children.length},took=()=>{for(const o of Z.children.slice(n0))if(!KEEP.test(o.name)&&!fans.includes(o)&&!ST0.includes(o))ST0.push(o)};
 const hemi=()=>{let h;S.traverse(o=>{if(o.isHemisphereLight)h=o});return h},side=()=>S.children.filter(o=>o.isDirectionalLight&&o!==sun)[0];
 const snap=()=>{const h=hemi(),l=side();return{sky:SKY.material,sun:[sun.color.clone(),sun.intensity,sun.position.clone()],hemi:[h.color.clone(),h.groundColor.clone(),h.intensity],side:[l.color.clone(),l.intensity],ex:R.toneMappingExposure,vis:ST0.map(o=>o.visible),fans:fans.map(o=>[o.instanceMatrix.array.slice(),o.userData.n])}};

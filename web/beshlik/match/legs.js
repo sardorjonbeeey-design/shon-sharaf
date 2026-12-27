@@ -34,3 +34,14 @@ export function legs(h,p,dt,on,v,ball){const G=h.G,k=p.poke,F=h.ft||(h.ft={L:L0(
     bend(h,s,c2.copy(c1),pitch)}
   // ---- the leg that goes for the ball
   if(w>.01){if(!k.leg){const c=side.dot(a.copy(ball).sub(G.getWorldPosition(b)));k.leg=pos(h,'foot_L',a).sub(b).dot(side)*c>0?'L':'R'}if(!k.hit||!k.at)k.at=ball.clone();const s=k.leg;pos(h,'thigh_'+s,H);pos(h,'foot_'+s,A);b.copy(k.at).sub(H).setY(0);const d=b.length()||1;b.multiplyScalar(Math.max(-.14,d-REACH)/d);c1.set(H.x+b.x,.17,H.z+b.z).lerp(A,1-w);bend(h,s,c1,0);F[s].on=''}}
+
+// THE KEEPER'S HANDS ON THE BALL (2026-12-27, measured: a save turned the ball 32 cm in front of the hand). Both arms bend so that the palms are at the ball when it arrives; what is missing the body gives (25 cm at most). Drawing only
+const g0=Q(),g1=Q(),g2=Q(),tg=V(),mid=V();
+export function grip(h,at,w){if(w<.02)return;const G=h.G;G.updateMatrixWorld(true);side.set(1,0,0).applyQuaternion(wq(G,q)).normalize();const r0=h.k==='stone'?.22:.17;let far=0;
+  const len=s=>pos(h,'upper_'+s,H).distanceTo(pos(h,'fore_'+s,K))+K.distanceTo(pos(h,'hand_'+s,A)),near=pos(h,'upper_L',a).distanceTo(at)<pos(h,'upper_R',b).distanceTo(at)?'L':'R';
+  {const L=len(near);far=H.distanceTo(at)-r0-L*.97;if(far>0){tg.copy(at).sub(H).normalize().multiplyScalar(Math.min(.25,far)*w);const n=G.getWorldPosition(mid).add(tg);if(G.parent)G.parent.worldToLocal(n);G.position.copy(n);G.updateMatrixWorld(true)}}
+  for(const s of['L','R']){const U=h.B[h.ix['upper_'+s]],E=h.B[h.ix['fore_'+s]],L=len(s);if(s!==near&&H.distanceTo(at)-r0>L*1.25)continue;g0.copy(U.quaternion);g1.copy(E.quaternion);mid.copy(H).add(pos(h,'upper_'+(s==='L'?'R':'L'),a)).multiplyScalar(.5);
+    // the palm: on the side of the ball where this shoulder is, a little in front of it
+    tg.copy(H).sub(at).normalize().multiplyScalar(.62*r0);a.copy(H).sub(mid).normalize().multiplyScalar(.78*r0);tg.add(a).normalize().multiplyScalar(r0).add(at);
+    const l1=H.distanceTo(K),l2=K.distanceTo(A),d=cl(H.distanceTo(tg),Math.abs(l1-l2)+.02,(l1+l2)*.995);a.copy(H).sub(K);b.copy(A).sub(K);const now=a.angleTo(b),want=Math.acos(cl((l1*l1+l2*l2-d*d)/(2*l1*l2),-1,1));t.crossVectors(a,b);if(t.length()<l1*l2*.05)t.copy(side);turn(E,r.setFromAxisAngle(t.normalize(),want-now));
+    pos(h,'hand_'+s,A);a.copy(A).sub(H).normalize();b.copy(tg).sub(H).normalize();turn(U,r.setFromUnitVectors(a,b));if(w<1){U.quaternion.copy(g0.slerp(U.quaternion,w));E.quaternion.copy(g1.slerp(E.quaternion,w));U.updateMatrixWorld(true)}}}
