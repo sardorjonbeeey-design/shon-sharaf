@@ -7,9 +7,9 @@ export const WEEK=[[20,'shirt',30,40,50,60,'boots'],[20,40,30,40,50,60,120]];
 // c: colour as seen, n: colour of the number (none = stays white), k: 0 common, 1 rare, 2 gold. need: what must be done first
 export const ITEMS=[
  {id:'s_white',t:'shirt',k:0,p:300,c:'#F4F6FA',n:'#10246B',l:['White','Белая']},{id:'s_black',t:'shirt',k:0,p:300,c:'#1B2030',l:['Black','Чёрная']},{id:'s_sky',t:'shirt',k:0,p:300,c:'#39C4FF',n:'#0B1F5C',l:['Sky','Небесная']},
- {id:'s_violet',t:'shirt',k:1,p:700,c:'#8A3CF0',l:['Violet','Фиолетовая']},{id:'s_yellow',t:'shirt',k:1,p:700,c:'#FFD21E',n:'#10246B',l:['Yellow','Жёлтая']},{id:'s_gold',t:'shirt',k:2,p:1500,c:'#E09A12',n:'#201400',l:['Gold','Золотая'],need:['cups',1]},
+ {id:'s_violet',t:'shirt',k:1,p:700,c:'#8A3CF0',l:['Violet','Лиловая']},{id:'s_yellow',t:'shirt',k:1,p:700,c:'#FFD21E',n:'#10246B',l:['Yellow','Жёлтая']},{id:'s_gold',t:'shirt',k:2,p:1500,c:'#E09A12',n:'#201400',l:['Gold','Золотая'],need:['cups',1]},
  {id:'b_blue',t:'boots',k:0,p:400,c:'#1552F0',l:['Blue','Синие']},{id:'b_black',t:'boots',k:0,p:400,c:'#232838',l:['Black','Чёрные']},{id:'b_orange',t:'boots',k:0,p:400,c:'#FF7A1C',l:['Orange','Оранжевые']},
- {id:'b_violet',t:'boots',k:1,p:900,c:'#9A48FF',l:['Violet','Фиолетовые']},{id:'b_pink',t:'boots',k:1,p:900,c:'#FF4FA3',l:['Pink','Розовые']},{id:'b_gold',t:'boots',k:2,p:2000,c:'#F0AE1E',l:['Gold','Золотые'],need:['days',10]}];
+ {id:'b_violet',t:'boots',k:1,p:900,c:'#9A48FF',l:['Violet','Лиловые']},{id:'b_pink',t:'boots',k:1,p:900,c:'#FF4FA3',l:['Pink','Розовые']},{id:'b_gold',t:'boots',k:2,p:2000,c:'#F0AE1E',l:['Gold','Золотые'],need:['days',10]}];
 export const item=id=>ITEMS.find(x=>x.id===id);
 const int=(v,a,b)=>Math.max(a,Math.min(b,Math.round(+v)||0));
 // c coins, sk wins in a row, d day of the last match, n matches of that day, g gifts taken, gd day of the last gift, r3 r5 days of the row prizes, o owned, s b what the team wears, fs fb free choices
