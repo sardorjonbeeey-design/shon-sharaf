@@ -1,13 +1,13 @@
 """Pictures used on the stadium: pitch, LED boards, scoreboard. textures.py <out dir>"""
 import sys,os,numpy as np; from PIL import Image,ImageDraw,ImageFont,ImageFilter
 R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../..'); F=lambda s:ImageFont.truetype(R+'/ZAMIN_FK/web/city/assets/fonts/Montserrat_900Black.ttf',s)
-def pitch(out,L=30.,W=18.,M=3.,k=80,gw=4.8):
-    """grass colour from above, k pixels per metre, margin M"""
-    w,h=int((L+2*M)*k),int((W+2*M)*k); g=np.random.default_rng(2); y,x=np.mgrid[0:h,0:w]/k; x=x-L/2-M; y=y-W/2-M
-    n=lambda c:np.asarray(Image.fromarray(g.random((int(h/k*c)+2,int(w/k*c)+2)).astype('f4')).resize((w,h),3)); a=(np.floor((x+L/2)/2.5)%2); base=np.array([58,126,40])+a[...,None]*np.array([26,38,16]); v=.86+.13*n(.5)+.10*n(3)+.08*n(14); c=base*v[...,None]
+def pitch(out,L=34.,W=21.,TX=37.2,TY=24.6,k=80,gw=5.6,D=5.0,SP=3.75,RA=2.65,RC=3.0):
+    """grass colour from above, k pixels per metre, TX x TY metres of grass (TURF in stage.js), D depth of the box"""
+    w,h=round(TX*k),round(TY*k); g=np.random.default_rng(2); y,x=np.mgrid[0:h,0:w]/k; x=x-TX/2; y=y-TY/2
+    n=lambda c:np.asarray(Image.fromarray(g.random((int(h/k*c)+2,int(w/k*c)+2)).astype('f4')).resize((w,h),3)); a=(np.floor((x+L/2)/(L/12))%2); base=np.array([58,126,40])+a[...,None]*np.array([26,38,16]); v=.86+.13*n(.5)+.10*n(3)+.08*n(14); c=base*v[...,None]
     wear=sum(np.exp(-(((x-s*(L/2-.9))/1.5)**2+(y/1.9)**2)) for s in(-1,1))*.55+np.exp(-((x/1.1)**2+(y/1.1)**2))*.22; wear=np.clip(wear*(.4+1.1*n(5)),0,.6)[...,None]; c=c*(1-wear)+np.array([122,112,62])*wear
-    d=np.full(x.shape,9.); lw=.055; box=lambda x0,x1,y0,y1:np.minimum(np.where((y>=y0-lw)&(y<=y1+lw),np.minimum(abs(x-x0),abs(x-x1)),9),np.where((x>=x0-lw)&(x<=x1+lw),np.minimum(abs(y-y0),abs(y-y1)),9)); d=np.minimum(d,box(-L/2,L/2,-W/2,W/2)); d=np.minimum(d,np.where(abs(y)<W/2,abs(x),9)); r=np.hypot(x,y); d=np.minimum(d,abs(r-2.6)); d=np.minimum(d,np.maximum(r-.10,0))
-    for s in(-1,1): X=x*s; d=np.minimum(d,np.where(X>0,np.where((abs(y)<gw/2+1.6+lw)&(X<L/2),abs(X-(L/2-4.4)),9),9)); d=np.minimum(d,np.where((X>L/2-4.4)&(X<L/2),abs(abs(y)-gw/2-1.6),9)); q=np.hypot(X-(L/2-3.3),y); d=np.minimum(d,np.maximum(q-.09,0)); d=np.minimum(d,np.where(X<L/2-4.4,abs(q-2.3),9)); [None for _ in(0,)]; e=np.hypot(X-L/2,abs(y)-W/2); d=np.minimum(d,np.where((X<L/2)&(abs(y)<W/2),abs(e-.6),9))
+    d=np.full(x.shape,9.); lw=.055; box=lambda x0,x1,y0,y1:np.minimum(np.where((y>=y0-lw)&(y<=y1+lw),np.minimum(abs(x-x0),abs(x-x1)),9),np.where((x>=x0-lw)&(x<=x1+lw),np.minimum(abs(y-y0),abs(y-y1)),9)); d=np.minimum(d,box(-L/2,L/2,-W/2,W/2)); d=np.minimum(d,np.where(abs(y)<W/2,abs(x),9)); r=np.hypot(x,y); d=np.minimum(d,abs(r-RC)); d=np.minimum(d,np.maximum(r-.10,0))
+    for s in(-1,1): X=x*s; d=np.minimum(d,np.where(X>0,np.where((abs(y)<gw/2+1.6+lw)&(X<L/2),abs(X-(L/2-D)),9),9)); d=np.minimum(d,np.where((X>L/2-D)&(X<L/2),abs(abs(y)-gw/2-1.6),9)); q=np.hypot(X-(L/2-SP),y); d=np.minimum(d,np.maximum(q-.09,0)); d=np.minimum(d,np.where(X<L/2-D,abs(q-RA),9)); [None for _ in(0,)]; e=np.hypot(X-L/2,abs(y)-W/2); d=np.minimum(d,np.where((X<L/2)&(abs(y)<W/2),abs(e-.6),9))
     m=np.clip((lw-d)*k*.7+.5,0,1)[...,None]*(.90+.10*n(9)[...,None]); c=c*(1-m)+np.array([244,247,240])*m; Image.fromarray(c.clip(0,255).astype('u1')).save(out+'/pitch.png')
 EL=[('ICE',(40,150,255),(190,240,255)),('FIRE',(240,70,10),(255,205,70)),('STONE',(84,104,84),(196,214,150)),('THUNDER',(96,40,190),(255,224,60)),('WATER',(0,110,220),(110,235,255)),('WIND',(30,160,150),(210,255,240)),('SAND',(196,130,40),(255,232,160)),('SHADOW',(48,16,96),(230,110,255)),('TREE',(30,130,50),(190,250,110)),('IRON',(150,20,30),(226,232,240))]
 def led(out,H=128,w=1024):

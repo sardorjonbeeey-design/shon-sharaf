@@ -7,7 +7,7 @@ let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},q
 const pick=(a,x)=>[a,...TEN.filter(k=>k!==a&&k!==x).slice(0,2),x];
 // one hero alone on the pitch, everybody else lies far away. foe: one rival takes part
 function alone(k='ice',level=1,foe=null){const m=new Match(C,{rnd,level,teams:[pick(k,k==='tree'?'stone':'tree'),pick(foe||'fire',foe==='stone'?'tree':'stone')]});m.phase='play';m.calm=0;m.clock=80;const a=m.p[0];m.act=a;m.ev.length=0;park(m,foe?[a,m.p[4]]:[a]);a.x=a.y=0;a.vx=a.vy=0;a.st='free';a.stam=1;Object.assign(m.b,{x:0,y:0,z:F.br,vx:0,vy:0,vz:0,own:null,held:false,shot:null,to:null,last:a});return[m,a]}
-function park(m,keep){for(const p of m.p)if(!keep.includes(p)){p.st='fall';p.t=-99;p.x=p.d*-16;p.y=9.5-p.id*.5;p.vx=p.vy=0}}
+function park(m,keep){for(const p of m.p)if(!keep.includes(p)){p.st='fall';p.t=-99;p.x=-p.d*(F.gx+1);p.y=F.hw+.5-p.id*.5;p.vx=p.vy=0}}
 const give=(m,p,a=Math.PI/2)=>{const b=m.b;p.a=a;b.own=p;b.last=p;b.x=p.x+Math.sin(a)*.5;b.y=p.y-Math.cos(a)*.5;b.vx=p.vx;b.vy=p.vy;p.got=-9;m.lt=p.team};
 const inp=()=>({x:0,y:0});
 // ---- a pass arrives: speeds x directions x standing or running, all ten heroes
