@@ -200,3 +200,4 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/match/ball.mjs`, `foot_check.js` — Rival Ball: checks of the ball's movement and of the foot at every touch
 - `../web/beshlik/reports/Love return and share.md` — Rival Ball: research and plan for love, return and sharing (2026-12-26)
 - `../web/beshlik/match/names.js` — Rival Ball: names of the rival teams
+- `58_Reel_Rival_Ball/` — Reel for the game RIVAL BALL (20.8 s, comment «+» → link by DM): `exports/ZFK_REEL_rival_ball.mp4` (local only; `.srt`, `caption.txt`, `cover_58.jpg`), `script.md` = how it is made

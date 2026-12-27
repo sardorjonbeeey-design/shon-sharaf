@@ -1,0 +1,35 @@
+1
+00:00:00,120 --> 00:00:01,580
+Meni to‘xtata olasanmi?
+
+2
+00:00:01,680 --> 00:00:03,500
+Olov! Uning zarbasini ushlab ko‘r!
+
+3
+00:00:04,020 --> 00:00:05,260
+Chaqmoqdek tez!
+
+4
+00:00:05,380 --> 00:00:06,580
+To‘lqindek kuchli!
+
+5
+00:00:07,030 --> 00:00:08,030
+Soyadan chiqadi!
+
+6
+00:00:08,380 --> 00:00:09,740
+Maydonni muzlatadi!
+
+7
+00:00:10,080 --> 00:00:12,360
+O‘nta qahramon. O‘nta kuch.
+
+8
+00:00:12,500 --> 00:00:16,130
+Yangi futbol o‘yinimiz tayyor! Telefoningizda, bepul!
+
+9
+00:00:16,720 --> 00:00:20,480
+Izohga plyus yozing. O‘yin havolasini Directga yuboramiz!
