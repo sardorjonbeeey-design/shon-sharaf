@@ -9,3 +9,5 @@ Rebuild (work folder = one flat folder next to each other, paths are set at the 
 3. `comp.js 0..3 4` -> `out/`; `mix.py` (voice in `vo/1..7.mp3`, game sounds from `match/sound/pack.json` in `snd/`) -> `mix.wav`; join with ffmpeg
 
 DM after the comment «+» (AutoDM, to be set up): `exports/dm_text.txt` + `exports/dm_instruction_uz.png`.
+
+Posted 2026-12-27 as a TRIAL reel (non-followers only) on fk_zamin: https://www.instagram.com/reel/DhdHalDMp6g/ . AutoDM automation "Game" answers «+» on this reel only. `dm/` = the DM as swipe cards.

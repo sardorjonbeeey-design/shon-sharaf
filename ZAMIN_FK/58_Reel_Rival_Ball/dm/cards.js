@@ -1,0 +1,2 @@
+// node cards.js <folder with cards.html, fonts, icons, logo.png, final_icon.png> <out folder>
+const{chromium}=require('playwright');(async()=>{const[i,o]=process.argv.slice(2),b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1080}});await p.goto('file://'+i+'/cards.html');await p.evaluate(()=>Promise.all(['italic 900 40px R','700 40px R','700 40px C'].map(f=>document.fonts.load(f,'aЯ'))));for(let k=0;k<4;k++){await p.evaluate(k=>card(k),k);await p.screenshot({path:`${o}/dm_card_${k}.jpg`,type:'jpeg',quality:90})}await b.close()})()
