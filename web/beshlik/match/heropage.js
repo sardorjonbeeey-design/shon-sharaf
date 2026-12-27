@@ -1,5 +1,5 @@
 // heropage.js: the Heroes section (design approved by the user, 2026-12-26): ten cards, and one page for each hero with his own stage (studio.js), skills to improve and rewards.
-import {U,t,NAME,POW,ROLE,INFO,ALL,VP,page,I,nav,gr,own} from './hud.js';
+import {U,t,NAME,POW,ROLE,INFO,ALL,VP,page,I,av,nav,gr,own} from './hud.js';import {stage} from './night.js';
 import {STAT} from './sim.js';
 import {MAX,cost,level,val,GIFT} from './grow.js';
 // edge, middle, dark
@@ -15,7 +15,10 @@ const GN=()=>({plate:t('Gold card','Золотая карта'),joy:t('Spin jump
 // how far on the way of rewards, 0..1 : every reward has the same length on the line
 const way=l=>{const P=[1,...GIFT.map(g=>g[0])];let i=0;while(i<4&&l>=P[i+1])i++;return i>=4?1:(i+(l-P[i])/(P[i+1]-P[i]))/4};
 const pos=l=>{const w=way(l)*4;return (w<1?w*12.5:12.5+(w-1)*25)/.875};
-export const heroes=()=>page(`<div class="ab hall"><div class="row sp hh"><h1>${t('Heroes','Герои')}</h1><p>${I('star',16,'#FFD21E')}${t('Play matches, earn points, improve your heroes','Играйте, получайте очки, улучшайте героев')}</p></div><div class="hgrid">${ALL.map(k=>{const g=gr(k),l=level(g.s);return`<button data-a="hero:${k}" class="hc${own(k,'plate')?' au':''}" style="${vars(k)}"><img src="${IMGS['card_'+k]}" alt=""><em>${NUM[k]}</em>${can(k)?`<u class="upg">${I('arrow-fat-up',14,'#061B66')}</u>`:''}<span class="hcf"><b>${NAME[k][U.L]}</b><small>${ROLE[k][U.L]}</small><span class="lv"><s>${l}</s><i><q style="width:${Math.round(way(l)*100)}%"></q></i></span></span></button>`}).join('')}</div></div>${nav('heroes')}`);
+// all ten: the one that is tapped stands on the stage. IMPROVE opens his own page
+export const heroes=k=>{const g=gr(k),l=level(g.s),N=SKILL(),bar=i=>{const v=val(k,i,g.s[i]);return`<div class="nbar"><span>${N[i]}</span><i><q style="width:${v}%"></q></i><b>${v}</b></div>`};
+  page(`${stage(k,{at:'side'})}<div class="ab npn nhp"><div class="nh1"><h1>${NAME[k][U.L]}</h1><p class="nsub">${ROLE[k][U.L]}, ${t('number','номер')} ${NUM[k]}. ${t('Level','Уровень')} ${l}</p>${[0,1,2,3].map(bar).join('')}<div class="npw">${I('lightning',17)}<span><b>${POW[k][U.L]}</b>${INFO[k][U.L]}</span></div><div class="row nbt"><button class="nb y" data-a="hero:${k}">${I('arrow-fat-up',16)}${t('Improve','Улучшить')}${g.p?`<em>${g.p}</em>`:''}</button><button class="nb" data-a="move">${I('play',15)}${t('Power','Сила')}</button></div></div>
+  <div class="ngr">${ALL.map(h=>`<button data-a="star:${h}" aria-pressed="${h===k}" class="${h===k?'on':''}${own(h,'plate')?' au':''}">${av(h,VP.wide?46:52,12)}${can(h)?'<u class="dot"></u>':''}<span>${NAME[h][U.L]}</span></button>`).join('')}</div></div><button class="ab tbk" data-a="team">${I('users-three',18)}${t('Team','Команда')}</button>${nav('heroes')}`)};
 // one hero. msg: a short line instead of the next goal, hit: the skill that has just grown
 export const hero=(k,msg='',hit=-1)=>{const g=gr(k),l=level(g.s),N=SKILL(),R=GN(),nx=GIFT.find(x=>x[0]>l),inT=U.team.includes(k);
   const chip=i=>{const n=g.s[i];return n>=MAX[i]?`<em class="mx">MAX</em>`:`<em class="${cost(n)<=g.p?'ok':''}">${I('star',11)}${cost(n)}</em>`},pow=80+Math.round(g.s[4]*100/9*.2);
