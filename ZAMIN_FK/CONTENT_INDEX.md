@@ -188,6 +188,7 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 - `../web/beshlik/art/fixed/movement_before_now.mp4`, `practice.jpg` — heavier movement, and the practice for new players (2026-12-26).
 - `../web/beshlik/test/` — the test link: worker, notice, statistics page, `build.sh` (2026-12-26). `../web/beshlik/art/fixed/heroes_page.jpg` — the Heroes page.
 - `../web/beshlik/test/story/story_uz.png` — Uzbek story that invites the first 10 testers (`story.html`, `node render.js`; heroes from the real game) (2026-12-26).
+- `../web/beshlik/test/story/moments_uz.png` and `homescreen_uz.png` — two Uzbek stories for the open test link: 4 best moments of the game, and how to put it on the home screen (`moments.html`, `homescreen.html`, `node render2.js`; pictures: `shoot_moments.js`) (2026-12-27).
 - `../web/beshlik/art/fixed/app_version.jpg` — home screen, Element Cup, profile, trophy and phone icon (`match/cup.js`, `test/icon/`) (2026-12-26).
 - `../web/beshlik/android/` — the Android test app (source and `build.sh`; the APK itself is not in the repo). `../web/beshlik/art/fixed/any_screen.jpg` — the game on many screen shapes (2026-12-26).
 - `../web/beshlik/brand/` — game name chosen by the user 2026-12-26: **RIVAL BALL** (one L). Logo (`logo.png`, `logo.css`), icon (`final_icon.png`), store banner (`feature.png`), all together (`final.jpg`); `node fin.js` renders them. Approved by the user and used in the game, the Android app (`com.rivalball.game`), the test link and the Uzbek story. `android_icon.png` is the round-mask version.
