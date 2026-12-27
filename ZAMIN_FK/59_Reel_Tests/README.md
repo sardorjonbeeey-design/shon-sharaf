@@ -11,3 +11,5 @@ Rebuild: `film3.js K 2` -> `k/`, `play5.js fire|ice 105 1 1.8` -> `g_*/`, `play6
 - T3 https://www.instagram.com/reel/DhdPR0KgYEw/ (media 18134877724822882)
 - T4 https://www.instagram.com/reel/DhdPYt7hqxp/ (media 18113777675366675)
 AutoDM: "Plus reply + game DM once" answers «+», "Positions reply" the positions, "Fire reply" everything else, on all posts. Compare after 24 h (2026-12-28 20:20).
+
+**DM = text with two buttons (since 2026-12-27, ~20:45 Tashkent), user approved for all three automations.** Instagram blocks picture DMs (also carousels) to some people who do not follow the account: "You can't send media ... unless they follow you". Buttons: play link, picture guide. Once per person by the tag `rival-ball-dm`. The user's own automations "Game", "Reaction" (x2) are paused, not deleted.
