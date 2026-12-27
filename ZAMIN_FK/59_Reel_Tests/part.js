@@ -1,0 +1,2 @@
+// part.js <video> <from> <to> : draw some pictures again
+const{chromium}=require('playwright');(async()=>{const[v,a,z]=process.argv.slice(2).map(Number),b=await chromium.launch(),p=await b.newPage({viewport:{width:1080,height:1920}});await p.goto('file://'+__dirname+'/film.html');await p.evaluate(()=>document.fonts.load('italic 900 40px R').then(()=>document.fonts.load('700 40px R')));for(let f=a;f<z;f++){await p.evaluate(([v,f])=>draw(v,f),[v,f]);await p.screenshot({path:__dirname+`/out${v}/`+String(f).padStart(4,'0')+'.jpg',type:'jpeg',quality:95})}await b.close()})()
