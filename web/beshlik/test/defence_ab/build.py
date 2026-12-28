@@ -24,5 +24,5 @@ h=open(W+'/test.html').read();O=W+'/out';shutil.rmtree(O,ignore_errors=True);os.
 for k in('IMGS','NIGHT','PAINT','SND','DATA'):
     i=h.index(f'window.{k}=');e=[h.find(x,i) for x in(';window.','</script>')];j=min(x for x in e if x>0);open(f'{O}/{k.lower()}.js','w').write(h[i:j]+';');h=h[:i]+'0'+h[j:];tags+=f'<script src="{k.lower()}.js"></script>'
 i=h.index('<script>window.LAZY');h=h[:i]+tags+h[i:]
-h=h.replace('<title>Rival Ball</title>','<title>Rival Ball defence test</title>',1);h=re.sub(r'(<meta name="claude:search" content=")[^"]*','\\1A private test version of the football game Rival Ball for the phone. The orange TEST button opens four versions of defending: Original, A only, B only, A and B. It lists what happened in each finished match.',h,count=1)
+h=h.replace('<title>Rival Ball</title>','<title>Rival Ball defence test</title>',1);h=re.sub(r'(<meta name="claude:search" content=")[^"]*','\\1A private test version of the football game Rival Ball for the phone. The orange TEST button opens four versions of defending: Original, A only, B only, A and B. It lists what happened in each finished match and saves it in a private database.',h,count=1)
 open(O+'/index.html','w').write(h);print({f:os.path.getsize(O+'/'+f) for f in sorted(os.listdir(O))})

@@ -1,30 +1,57 @@
 // panel.js: only in the private defence test (build.py beside it). Shows which of the four configurations is played, lets the tester change it, and counts what happened in each match.
 // The rules read globalThis.AB = {a,b}. A choice made in the menu or in the pause counts from the next match, never in the middle of one.
 import {Match} from './sim.js';
-const AB=globalThis.AB=globalThis.AB||{a:0,b:0},KEY='rbdef1',N=['Original','A only','B only','A + B'],W=['Today\'s game, nothing changed','A: no duel bonus while you press nothing','B: PRESS follows the ball 0.25 s late','Both changes'],LV=['Easy','Normal','Hard'];
-let st={w:0,log:[]};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.log))st=s}catch(e){}
-const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},now=()=>AB.a+2*AB.b,use=()=>{AB.a=st.w&1;AB.b=st.w>>1};use();
-let cur=null,r=null;const step=Match.prototype.step;
+const AB=globalThis.AB=globalThis.AB||{a:0,b:0},KEY='rbdef2',N=['Original','A only','B only','A + B'],W=['Today\'s game, nothing changed','A: no duel bonus while you press nothing','B: PRESS follows the ball 0.25 s late','Both changes'],LV=['Easy','Normal','Hard'];
+// AUTOMATIC (user, 2026-12-28: "make one link, I'll play and you'll be able to get all statistics"): the four versions come one after the other in mixed blocks of four, so nobody has to choose. A fixed version can still be chosen.
+// Every match, the phone and the frame times go to the private database of this page (claude.use('db')); without it they wait on the phone and are sent later.
+let st={w:-1,q:[],log:[],out:{},sid:0,n:0};try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.log))st={...st,...s}}catch(e){}
+const keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}},now=()=>AB.a+2*AB.b,mix=()=>{const a=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a},next=()=>{if(st.w>=0)return st.w;if(!st.q.length)st.q=mix();return st.q[0]},use=()=>{const c=next();AB.a=c&1;AB.b=c>>1};
+const sid=Date.now().toString(36)+Math.random().toString(36).slice(2,5);let db=null,link='wait',busy=false;
+// ---- sending: one write at a time, the newest state of a document wins, nothing is lost without a connection
+const send=(path,d)=>{st.out[path]=d;keep();pump()};async function pump(){if(busy||!db)return;busy=true;try{for(;;){const p=Object.keys(st.out)[0];if(!p)break;const d=st.out[p],s=JSON.stringify(d);await db.doc(p).set(JSON.parse(s));link='ok';if(st.out[p]&&JSON.stringify(st.out[p])===s)delete st.out[p];keep()}}catch(e){link='error '+String(e&&(e.code||e.message)||e).slice(0,60);setTimeout(pump,15000)}busy=false}
+(async()=>{try{db=window.claude&&claude.use?await claude.use('db'):null}catch(e){}link=db?'ok':'none';pump()})();addEventListener('online',()=>pump());
+const ses={sid,at:Date.now(),phone:navigator.userAgent.slice(0,200),w:innerWidth,h:innerHeight,dpr:+(window.devicePixelRatio||1).toFixed(2),mem:navigator.deviceMemory||0,cores:navigator.hardwareConcurrency||0,tz:-new Date().getTimezoneOffset(),ev:[]},session=()=>send('sessions/'+sid,ses);let sesT=0;
+const note=(k,v)=>{if(ses.ev.length<300)ses.ev.push([Math.round((Date.now()-ses.at)/1000),k,v==null?'':typeof v==='object'?JSON.stringify(v):String(v).slice(0,120)]);clearTimeout(sesT);sesT=setTimeout(session,2500)};window.TELL=note;addEventListener('error',e=>note('err',e.message));addEventListener('unhandledrejection',e=>note('err',e.reason&&e.reason.message||e.reason));document.addEventListener('visibilitychange',()=>{note(document.hidden?'hidden':'back');if(document.hidden&&r)save(0)});note('open');
+// ---- frame times while the match runs
+let fr=[],fl=0;const ft=t=>{if(r&&!document.hidden&&fl&&inMatch()){const d=t-fl;if(d<1000)fr.push(d)}fl=t;requestAnimationFrame(ft)};requestAnimationFrame(ft);
+let cur=null,r=null,cs=null,pe=null,tS=0,tW=0;const step=Match.prototype.step,hy=Math.hypot,f1=x=>Math.round(x*10)/10,COUNT=/^(kick|pass|save|steal|nick|miss|slide|poke|past|post|heavy|ice|armed|pow|slip|dodge|body|trap|out|golden)$/;
+function save(done){if(!r)return;const m=cur,s=fr.slice().sort((a,b)=>a-b),q=u=>s.length?f1(s[Math.min(s.length-1,Math.floor(u*s.length))]):0,D=r.def||1;
+  const d={sid,no:r.no,at:r.at,done,version:N[r.c],a:r.c&1,b:r.c>>1,auto:st.w<0?1:0,level:LV[r.l],score:m.score.join(':'),us:m.score[0],them:m.score[1],golden:m.golden?1:0,clock:f1(m.clock),style:m.style||'balanced',team:m.p.slice(0,4).map(p=>p.k).join(' '),foes:m.p.slice(4).map(p=>p.k).join(' '),rule:m.rl||{},look:document.body.classList.contains('wide')?'wide':'vertical',lang:document.documentElement.lang,
+    seconds:f1(r.t),defence:{seconds:f1(r.def),press:Math.round(100*r.press/D),thumb:Math.round(100*r.thumb/D),nothing:Math.round(100*r.idle/D),near2m:Math.round(100*r.near/D),distance:f1(r.dist/D),goalSide:Math.round(100*r.gs/D),onGround:Math.round(100*r.down/D)},
+    attack:{seconds:f1(r.att),sprint:Math.round(100*r.spr/(r.att||1)),stood:Math.round(100*r.st0/(r.att||1))},freeBall:f1(r.free),won:r.won,lost:r.lost,switches:{game:r.sa,hand:r.sh},buttons:r.btn,events:r.ev,presses:r.pr,goals:r.goals,stats:m.st,energy:m.p.map(p=>Math.round(p.en)),
+    frames:{n:s.length,mean:s.length?f1(s.reduce((a,b)=>a+b,0)/s.length):0,p50:q(.5),p95:q(.95),p99:q(.99),over50:s.filter(x=>x>50).length},path:r.path.join(' '),feel:r.feel||null};
+  r.doc=d;send('matches/'+sid+'-'+String(r.no).padStart(3,'0'),d)}
 Match.prototype.step=function(dt,i){
-  if(this!==cur){cur=this;use();r=this.auto||this.train?null:{c:now(),l:this.level,d:0,p:0,n:0,s:0,t:0,a:0,h:0};paint()}
-  const n=this.ev.length,o=this.b.own,ours=o&&o.team===0,live=this.phase==='play',hand=!ours&&live&&(i.tap||i.pass),who=this.act;
-  if(r&&live&&o&&o.team===1&&!o.gk){r.d+=dt;if(i.sprint)r.p+=dt}
-  const out=step.call(this,dt,i);if(!r)return out;
-  for(const e of this.ev.slice(n)){if(e.t==='nick'&&e.p===who&&e.duel)r.n++;else if(e.t==='steal'&&e.p.team===0)r.s++;else if(e.t==='slide'&&e.p===who)r.t++;else if(e.t==='switch'&&e.auto)r.a++}
-  if(hand&&this.act!==who)r.h++;
-  if(this.phase==='end'){const x=r;r=null;st.log.unshift({c:x.c,l:x.l,g:this.score.join(':'),p:Math.round(100*x.p/(x.d||1)),n:x.n,s:x.s,t:x.t,a:x.a,h:x.h});st.log.length=Math.min(st.log.length,40);keep();paint()}
+  if(this!==cur){if(r&&!r.end)save(0);cur=this;if(this.auto||this.train){AB.a=AB.b=0;r=null}else{use();if(st.w<0)st.q.shift();fr=[];st.n++;tS=tW=0;pe=null;cs=null;
+      r={c:now(),l:this.level,no:++ses.n0||(ses.n0=1),at:Date.now(),t:0,def:0,press:0,thumb:0,idle:0,near:0,dist:0,gs:0,down:0,att:0,spr:0,st0:0,free:0,won:{},lost:{},sa:0,sh:0,btn:{press:0,tackle:0,pass:0,switch:0,power:0,shoot:0},ev:{},pr:[],goals:[],path:[]};keep()}paint()}
+  if(!r||r.end)return step.call(this,dt,i);
+  const n=this.ev.length,b=this.b,o=b.own,T=o?o.team:-1,live=this.phase==='play',who=this.act,sp=!!i.sprint,L=hy(i.x,i.y),pa=!!i.pass,ta=!!i.tap,sh=!!i.shoot,B=r.btn;
+  if(live){if(i.tackle&&T!==0)B.tackle++;if(i.power)B.power++;if(sh&&!r.s0)B.shoot++;if(T===0){if(pa)B.pass++}else if(pa||ta)B.switch++;r.s0=sh;
+    if(T===1&&!o.gk){const d=hy(b.x-who.x,b.y-who.y);r.def+=dt;if(sp)r.press+=dt;else if(L>=.12)r.thumb+=dt;else r.idle+=dt;r.dist+=d*dt;if(d<2)r.near+=dt;if(who.x<b.x)r.gs+=dt;if(who.st==='tackle')r.down+=dt}
+    else if(T===0&&!o.gk){r.att+=dt;if(sp)r.spr+=dt;if(L<.12)r.st0+=dt}else if(T<0)r.free+=dt;
+    // one press = [second, how long, metres to the ball at the start, at the end, 1 won the ball while pressing]
+    if(sp&&T!==0&&!pe){pe=[f1(90-this.clock),0,f1(hy(b.x-who.x,b.y-who.y)),0,0];B.press++}if(pe){pe[1]+=dt;pe[3]=f1(hy(b.x-who.x,b.y-who.y));if(T===0||!sp){pe[1]=+pe[1].toFixed(2);pe[4]=T===0?1:0;if(r.pr.length<150)r.pr.push(pe.join(','));pe=null}}}
+  const out=step.call(this,dt,i);r.t+=dt;let how='';
+  for(const e of this.ev.slice(n)){const p=e.p,k=e.t;if(COUNT.test(k)){const q=k+(p&&p.team!=null?p.team?'_them':'_us':'');r.ev[q]=(r.ev[q]||0)+1}if(k==='nick')how=e.duel?'body':'foot';else if(k==='steal')how='tackle';else if(k==='switch'&&e.auto)r.sa++;else if(k==='goal')r.goals.push([f1(this.golden?90+45-this.clock:90-this.clock),e.team?'them':'us',e.own?'own':e.p&&e.p.k].join(' '))}
+  if(how)r.how=[how,r.t];if((pa||ta)&&live&&T!==0&&this.act!==who)r.sh++;
+  const w=b.own;if(w&&live){if(cs!=null&&cs!==w.team){const h=w.gk?'keeper':r.how&&r.t-r.how[1]<1.2?r.how[0]:'free ball',A=w.team?r.lost:r.won;A[h]=(A[h]||0)+1}cs=w.team}
+  // twice a second: second, ball x y, who has it (0-3 us, 4-7 them), controlled hero, his x y, 1 press 2 stick
+  if(live&&(tS-=dt)<=0){tS=.5;const a=this.act;r.path.push([f1(90-this.clock),f1(b.x),f1(b.y),w?w.id+(w.team&&w.id<4?4:0):'-',a.id,f1(a.x),f1(a.y),(sp?1:0)+(L>=.12?2:0)].join(','))}
+  if((tW+=dt)>12&&this.phase!=='end'){tW=0;save(0)}
+  if(this.phase==='end'){save(1);const d=r.doc;r.end=1;st.log.unshift({c:r.c,l:r.l,g:d.score,p:d.defence.press,n:r.won.body||0,s:r.won.tackle||0,t:B.tackle,a:r.sa,h:r.sh,id:r.no,sid});st.log.length=Math.min(st.log.length,40);keep();paint()}
   return out};
 const el=(t,c)=>{const e=document.createElement(t);e.className=c;return e},css=el('style','');
 css.textContent=`#abx{position:fixed;z-index:40;left:50%;top:calc(6px + var(--st,0px));transform:translateX(-50%);height:44px;padding:0 16px;border:0;border-radius:22px;background:#F99C38;color:#1A1003;font:800 14px R,sans-serif;white-space:nowrap}
-#abx.in{left:calc(12px + var(--sl,0px));top:calc(12px + var(--st,0px));transform:none;pointer-events:none;height:26px;padding:0 10px;font-size:12px;line-height:26px;opacity:.9}
+#abx[hidden]{display:none}#abx.in{left:calc(12px + var(--sl,0px));top:calc(12px + var(--st,0px));transform:none;pointer-events:none;height:26px;padding:0 10px;font-size:12px;line-height:26px;opacity:.9}
 #abp{position:fixed;inset:0;z-index:41;background:#0E1536;color:#fff;overflow:auto;-webkit-overflow-scrolling:touch;touch-action:pan-y;padding:calc(14px + var(--st,0px)) 16px 24px;font:600 14px/1.35 R,sans-serif}#abp[hidden]{display:none}#abp h2{font:900 italic 22px R,sans-serif;margin:0 0 4px}#abp p{margin:0 0 10px;color:#C6D6FF}
 #abp .o{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin:0 0 12px}#abp button{min-height:52px;border:0;border-radius:12px;background:#232D5E;color:#fff;font:700 14px/1.25 R,sans-serif;text-align:left;padding:8px 12px}#abp button small{display:block;font-weight:600;font-size:12px;opacity:.85}#abp button.on{background:#F99C38;color:#1A1003}
 #abp .x{float:right;min-height:44px;text-align:center;background:#fff;color:#1A2248}#abp table{width:100%;border-collapse:collapse;font-size:12.5px}#abp td,#abp th{text-align:left;padding:5px 6px;border-bottom:1px solid #ffffff22}#abp .t{overflow-x:auto}`;
 const chip=el('button',''),pan=el('div','');chip.id='abx';pan.id='abp';pan.hidden=true;
 const inMatch=()=>!!window.G&&G.mode==='match'&&!document.querySelector('#page button');
-function paint(){const c=inMatch();chip.className=c?'in':'';const t='TEST: '+N[c?now():st.w];if(chip.textContent!==t)chip.textContent=t;if(!pan.hidden)list()}
-function list(){pan.innerHTML=`<button class="x" data-x>Close</button><h2>Defence test</h2><p>Your choice counts from the next match.</p><div class="o">${N.map((n,i)=>`<button data-c="${i}" class="${i===st.w?'on':''}">${n}<small>${W[i]}</small></button>`).join('')}</div>${st.log.length?`<div class="t"><table><tr>${['Version','Level','Score','PRESS held','Won by body','Tackles won','Switches: game','Switches: you'].map(x=>`<th>${x}</th>`).join('')}</tr>${st.log.map(m=>`<tr>${[N[m.c],LV[m.l],m.g,m.p+'%',m.n,m.s+' of '+m.t,m.a,m.h].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p>Finished matches will be listed here.</p>'}`}
+function paint(){const c=inMatch();chip.className=c?'in':'';chip.hidden=!!window.G&&!/^(home|result|match)$/.test(G.mode);/* elsewhere it would lie on a button */const t=c?!r||r.end?cur&&cur.train?'TEST: practice':'TEST':'TEST: '+N[now()]:r&&r.end&&!r.feel&&G.mode==='result'?'TEST: how did it feel?':'TEST';if(chip.textContent!==t)chip.textContent=t;if(!pan.hidden)list()}
+const FEEL=['Worse','Same','Better'],left=()=>Object.keys(st.out).length;
+function list(){const m=st.log[0],ask=m&&m.sid===sid&&r&&r.end&&r.no===m.id;const h=`<button class="x" data-x>Close</button><h2>Defence test</h2><p>${link==='ok'?left()?'Sending your results…':'Your results are saved online.':link==='wait'?'Connecting…':'Not connected. Results stay on this phone and are sent later.'}</p>${ask?`<p><b>${N[m.c]}, ${m.g}.</b> How did defending feel?</p><div class="o f">${FEEL.map((n,i)=>`<button data-f="${i}" class="${m.f===i?'on':''}">${n}</button>`).join('')}</div>`:''}<div class="o"><button data-c="-1" class="${st.w<0?'on':''}">Automatic<small>A different version every match</small></button>${N.map((n,i)=>`<button data-c="${i}" class="${i===st.w?'on':''}">${n}<small>${W[i]}</small></button>`).join('')}</div>${st.log.length?`<div class="t"><table><tr>${['Version','Level','Score','PRESS held','Won by body','Won by tackle','Switches: game','Switches: you','Feeling'].map(x=>`<th>${x}</th>`).join('')}</tr>${st.log.map(m=>`<tr>${[N[m.c],LV[m.l],m.g,m.p+'%',m.n,m.s+' ('+m.t+' tries)',m.a,m.h,m.f==null?'':FEEL[m.f]].map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`:'<p>Finished matches will be listed here.</p>'}`;if(h!==list.h){const y=pan.scrollTop;pan.innerHTML=list.h=h;pan.scrollTop=y}}
 for(const e of['pointerdown','touchstart','mousedown'])for(const x of[chip,pan])x.addEventListener(e,q=>q.stopPropagation());
-chip.addEventListener('click',()=>{pan.hidden=false;list()});
-pan.addEventListener('click',q=>{const b=q.target.closest('button');if(!b)return;if('x'in b.dataset)pan.hidden=true;else{st.w=+b.dataset.c;keep();list()}paint()});
+chip.addEventListener('click',()=>{pan.hidden=false;list.h='';list()});
+pan.addEventListener('click',q=>{const b=q.target.closest('button');if(!b)return;if('x'in b.dataset)pan.hidden=true;else if('f'in b.dataset){const f=+b.dataset.f;st.log[0].f=f;r.feel=FEEL[f];r.doc.feel=FEEL[f];send('matches/'+sid+'-'+String(r.no).padStart(3,'0'),r.doc)}else{st.w=+b.dataset.c;keep();note('choose',st.w<0?'automatic':N[st.w])}paint()});
 document.head.append(css);document.body.append(chip,pan);paint();setInterval(paint,250);
