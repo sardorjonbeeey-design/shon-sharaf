@@ -18,7 +18,7 @@ function bed(k,to){const q=B[k];if(!q)return null;const s=A.createBufferSource()
 function beds(){if(N.b1)return;N.b1=bed('crowd',N.calm);N.b2=bed('crowdhot',N.hot);level();music()}
 function level(){if(!N.b1)return;const t=A.currentTime,x=cl(want,0,2);N.calm.gain.setTargetAtTime(want<=0?0:.55+.55*Math.min(x,1),t,.5);N.hot.gain.setTargetAtTime(x<.12?0:.08+.75*Math.min(x,1)+.35*Math.max(0,x-1),t,x>1?.12:.7)}
 // music: 0 = none, 1 = menu, 2 = the last seconds of a match
-function music(){if(!A||!ready)return;const t=A.currentTime;[['music','music',1,.8],['musichot','mhot',2,.5]].forEach(([k,g,n,v])=>{const is=mus===n,b='m_'+n;if(is&&!N[b])N[b]=bed(k,N[g]);else if(!is&&N[b]){const s=N[b];N[b]=null;s.stop(t+1.4)}N[g].gain.cancelScheduledValues(t);N[g].gain.setTargetAtTime(is?v:0,t,is?.25:.3)})}
+function music(){if(!A||!ready)return;const t=A.currentTime;[['music','music',1,.56],['musichot','mhot',2,.38]].forEach(([k,g,n,v])=>{const is=mus===n,b='m_'+n;if(is&&!N[b])N[b]=bed(k,N[g]);else if(!is&&N[b]){const s=N[b];N[b]=null;s.stop(t+1.4)}N[g].gain.cancelScheduledValues(t);N[g].gain.setTargetAtTime(is?v:0,t,is?.25:.3)})}
 // the commentator: one line at a time; a more important line (p) cuts a smaller one, small ones wait their turn
 let line=null,said=-99;
 const CROWD={ooh:1,goal:1,groan:1,clap:1},UI={ui:1,no:1,ready:1,switch:1,tick:1,tock:1,win:1,lose:1,horn:1,whistle:1,short:1,end:1};

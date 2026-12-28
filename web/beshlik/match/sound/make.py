@@ -112,10 +112,10 @@ def net(i):
     n=nz(filt(rec('518048',[4.98,3.52][i],.8,1.1),250,9000)); c=nz(filt(rec('403655',[39.95,58.0+.0][i] if i<1 else 19.74,.45),200,7000)); fr=nz(rec('189223',[7.95,2.1][i],.9,1.1)); return room(mix(1.1,(n,.9),(c,.45,.01),(shape(move(noise(.4),5200,1100,.7),(0,0),(.05,1),(.3,.4),(1,0)),.16),(shape(fr,(0,1),(.4,.5),(1,0)),.16,.06)),.7,.13,6000)
 # ================================================================= THE PLAYERS
 ST=[.60,1.06,1.55,2.02,2.99,4.69]
-@snd('step',-31,8)       # studs in short grass
-def step(i): g=nz(filt(snap('591162',[.34,.55,.78,1.0,1.22,1.43,1.65,1.93][i],.13,.86),220,6500)); return mix(.16,(g,.7),(nz(filt(snap('48248',ST[i%6],.12),200,5000)),.35),(sweep(130,70,.06),.30))
-@snd('stepstone',-24,3)  # Stone is heavy
-def sstone(i): g=nz(filt(snap('48248',ST[i],.16,.78),150,5000)); q=nz(filt(snap('346692',.49,.3,1.1+.06*i),60,900)); return room(mix(.34,(g,.4),(drive(q,2),.7),(drive(sweep(120,52,.18),2.4),.6)),.3,.08)
+@snd('step',-40,8)       # studs in short grass: a soft push, no crackle (user, 2026-12-28: the old ones were too bold)
+def step(i): g=nz(filt(filt(snap('591162',[.34,.55,.78,1.0,1.22,1.43,1.65,1.93][i],.13,.72),160,1500),None,1900)); w=nz(filt(filt(snap('48248',ST[i%6],.12,.8),160,1200),None,1600)); return shape(mix(.15,(g,.55),(w,.40),(sweep(118+4*(i%4),72,.07),.42)),(0,0),(.07,1),(.4,.6),(1,0))
+@snd('stepstone',-35,3)  # Stone is heavier, but not a drum
+def sstone(i): g=nz(filt(filt(snap('48248',ST[i],.16,.7),120,1100),None,1500)); return shape(mix(.24,(g,.45),(sweep(104,56,.14),.6)),(0,0),(.05,1),(.4,.55),(1,0))
 @snd('slide',-18.5,2)      # sliding tackle on turf
 def slide(i): g=nz(filt(rec('530467',[1.09,23.68][i],.62),180,9000)); h=nz(filt(rec('591162',[.3,1.2][i],.5,.7),500,9000)); return room(mix(.68,(shape(g,(0,.6),(.1,1),(.6,.7),(1,0)),.9),(shape(h,(0,.2),(.2,1),(1,0)),.28),(shape(move(noise(.5),2600,900,.7),(0,0),(.12,1),(1,0)),.14),(nz(filt(snap('392008',12.85,.3),60,1200)),.30,.02)),.3,.07)
 @snd('steal',-14.5,3)      # clean tackle: boot on ball, hard and short
