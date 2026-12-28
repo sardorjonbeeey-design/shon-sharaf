@@ -30,3 +30,6 @@ Video bilan bir qatorda har kuni **3–4 story dizayni** tayyorlanadi va joylana
 3. **Taqiq:** o‘yin natijasi (kubok tugagan), yopiq loyiha ko‘rinishi/nomi, soxta o‘rin soni.
 4. **Joylash:** Windsor `upload_image` → curl → `create_story` (akkaunt `17841480304279830`). Instagram API rejalashtirmaydi → `send_later` eslatmalar, 1 soat farq bilan, birinchisi video postdan keyin. Dublikatni oldini olish: vaqt tugasa 75 s kutib o‘sha so‘rovni 1 marta qayta yuborish.
 5. Har story joylangach media id `CONTENT_INDEX.md` ga yoziladi.
+
+## Qiziqish (curiosity) formati — 2026-12-28, foydalanuvchi namunasi (1–10 mln ko‘rgan videolar)
+Nega ishlaydi: tomosha qiluvchi «bu nima? nima bo‘layapti? nima bo‘ladi?» deb qiziqadi. Qoida: (1) 0–3 s da tushunarsiz, jozibali harakat + «BU NIMA?» savol; (2) jarayon asta-sekin ochiladi (nuqtalar → stadion), voice sirni saqlaydi; (3) oxirida hal bo‘lmagan savol («3 000 bo‘lsa — nima bo‘ladi?») + CTA «MEN»; (4) namunani 1:1 nusxalamang — ZAMIN uslubi (kalm glass, crest) saqlansin, REC/jang HUD ishlatilmasin. Shablon: `72_Reel_Nuqtalar` (canvas simulyatsiya, har nuqta = 1 muxlis, 3 000 o‘rin, 262 qorong‘i). Haftada kamida 2–3 ta shu formatda: g‘oyalar — jamoa tarkibi yig‘ilishi, layk→so‘m oqimi, stadion qurilishi bosqichlari (ustalar nuqta-bosqich), kubok yo‘li.
