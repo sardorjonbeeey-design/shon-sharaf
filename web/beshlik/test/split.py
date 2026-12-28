@@ -21,9 +21,10 @@ def pack(I): # {name: [extra.., bytes]} -> [u32 length][json][bytes]
 def cut(n,b,q=2_000_000): return [[put(n,'bin',b[i:i+q])[3:],len(b[i:i+q])] for i in range(0,len(b),q)]
 D=base64.b64decode(var('DATA')); SN=var('SND'); PT=var('PAINT'); t=h.index('window.TEX='); e=h.index('};',t)+1; TEX=pics({k:v for k,v in re.findall(r'(\w+):"([^"]*)"',h[t:e])}); h=h[:t]+h[e+1:]
 IM=pics(var('IMGS')); NI=pics(var('NIGHT')); IC=var('ICONS')
-J,B=pack({k:[v[0],base64.b64decode(v[1])] for k,v in SN.items()}); J={k:[v[0],*v[1]] for k,v in J.items()}; j=json.dumps(J).encode(); snd=struct.pack('<I',len(j))+j+B
+def sounds(I): J,B=pack({k:[v[0],base64.b64decode(v[1])] for k,v in I.items()}); j=json.dumps({k:[v[0],*v[1]] for k,v in J.items()}).encode(); return struct.pack('<I',len(j))+j+B
+LG=('en','ru','uz','ar'); snd=sounds({k:v for k,v in SN.items() if k[:3] not in[l+'_' for l in LG]}); VO={'voice'+l:sounds({k:v for k,v in SN.items() if k.startswith(l+'_')}) for l in LG} # a phone loads one commentator
 J,B=pack({k:[base64.b64decode(x.split(',')[1]) for x in v] for k,v in PT.items()}); j=json.dumps(J).encode(); paint=struct.pack('<I',len(j))+j+B
-P={n:cut(n,b) for n,b in(('data',D),('paint',paint),('snd',snd))}
+P={n:cut(n,b) for n,b in(('data',D),('paint',paint),('snd',snd),*VO.items())}
 css=re.search(r'<style>(.*?)</style>',h,re.S)[1]; first=''.join(re.findall(r'#load[^{}]*\{[^{}]*\}|@keyframes ld\{[^{}]*\{[^{}]*\}\}',css)) # the look of the loading picture stays in the page
 m=re.search(r'\.logo\{background:url\((data:[^)]*)\)',css); logo=pics(m[1]); css=css.replace(m[1],logo)
 app=[x for x in re.findall(r'<script>(.*?)</script>',h,re.S)][-1]; assert len(app)>3e5

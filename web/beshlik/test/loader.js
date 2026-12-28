@@ -11,7 +11,7 @@ const file=async(n,len,main)=>{const u='/p/'+n,c=await box;try{const r=c&&await 
 // two files at a time, so a lost connection never costs more than two pieces
 let run=0;const Q=[],turn=f=>new Promise((y,n)=>{Q.push(()=>f().then(y,n).finally(()=>{run--;next()}));next()}),next=()=>{while(run<2&&Q.length){run++;Q.shift()()}};
 const join=async(L,main,blob)=>{const A=await Promise.all(L.map(([n,l])=>turn(()=>file(n,l,main))));if(blob)return new Blob(A);if(A.length<2)return A[0];const b=new Uint8Array(A.reduce((a,x)=>a+x.byteLength,0));let o=0;for(const x of A){b.set(new Uint8Array(x),o);o+=x.byteLength}return b.buffer};
-window.PART=n=>pr[n]=pr[n]||join(F[n],n!=='snd',n==='data');
+window.PART=n=>pr[n]=pr[n]||join(F[n],n!=='snd'&&!n.startsWith('voice'),n==='data');
 // pictures: the address becomes a picture in the memory, so no page has to wait for it later
 const pic=async(o,k,must)=>{const u=o[k];if(typeof u!=='string'||!u.startsWith('/p/'))return;for(let i=0;must||i<4;i++)try{const r=await fetch(u);if(!r.ok)throw Error(r.status);o[k]=URL.createObjectURL(await r.blob());return}catch(e){await nap(Math.min(8000,700*(i+1)))}};
 PART.art=()=>Promise.all([...Object.keys(TEX).map(k=>turn(()=>pic(TEX,k,true))),...Object.keys(IMGS).filter(k=>k.endsWith('_stand')).map(k=>turn(()=>pic(IMGS,k,true)))]);

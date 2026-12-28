@@ -7,7 +7,7 @@ MUS=dict(music=('Of_Far_Different_Nature_-_Bouncer_(CC0).wav',24.376,60.),musich
 ff=lambda *a,i=None:subprocess.run(['ffmpeg','-v','error',*a],input=i,capture_output=True,check=True).stdout
 def mp3(x,r,*q):
     with tempfile.NamedTemporaryFile(suffix='.wav') as f: wavfile.write(f.name,r,(np.clip(x,-1,1)*32767).astype('i2')); return base64.b64encode(ff('-i',f.name,'-c:a','libmp3lame',*q,'-f','mp3','-')).decode()
-for k in[k for k in D if k.startswith(('music','en_','ru_'))]: del D[k]
+for k in[k for k in D if k.startswith(('music','en_','ru_','uz_','ar_'))]: del D[k]
 for n,(f,s,L) in MUS.items():
     x=np.frombuffer(ff('-i',f'{M}/{f}','-af','loudnorm=I=-17:TP=-1.5:LRA=11','-ar',str(R),'-ac','2','-f','f32le','-'),'f4').reshape(-1,2); a,l,p,e=round(s*R),round(L*R),round(PAD*R),round(.25*R); y=x[a:a+l].copy()
     c=round(.012*R); w=np.linspace(0,1,c)[:,None]

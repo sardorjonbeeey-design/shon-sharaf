@@ -3,13 +3,19 @@
 const VOL=.84,cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),PAD=.12,LOOP={crowd:12,crowdhot:10,music:60,musichot:53.3333};
 let A=null,on=true,ready=false,want=.1,mus=0,slowk=1,duckT=0;const N={},B={},TAKES={},last={},when={},live=new Set();
 const bytes=s=>{const q=atob(s),u=new Uint8Array(q.length);for(let i=0;i<q.length;i++)u[i]=q.charCodeAt(i);return u.buffer};
-const names=()=>{for(const k in window.SND||{}){const n=k.replace(/\d+$/,'');(TAKES[n]=TAKES[n]||[]).push(k)}};names();
+const names=()=>{for(const k in TAKES)delete TAKES[k];for(const k in window.SND||{}){const n=k.replace(/\d+$/,'');(TAKES[n]=TAKES[n]||[]).push(k)}};names();
 // some phones keep a little silence at the start of an mp3: find the real start once
 function head(b,t0){const d=b.getChannelData(0),n=Math.min(d.length,Math.round(b.sampleRate*.35));let m=0;for(let i=0;i<d.length;i++)m=Math.max(m,Math.abs(d[i]));for(let i=0;i<n;i++)if(Math.abs(d[i])>m*.1)return cl(i/b.sampleRate-t0,0,.09);return 0}
 const decode=(c,k)=>new Promise((y,n)=>{const p=c.decodeAudioData((typeof window.SND[k][1]==='string'?bytes(window.SND[k][1]):window.SND[k][1].slice(0)),y,n);p&&p.then&&p.then(y,n)}).then(b=>{B[k]={b,t:head(b,window.SND[k][0])}}).catch(()=>{});
 // the sounds arrive after the pictures (test/split.py): [u32 length][names and places][mp3 files]
-function addPack(b){const n=new DataView(b).getUint32(0,true),I=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));window.SND={};for(const k in I)window.SND[k]=[I[k][0],b.slice(4+n+I[k][1],4+n+I[k][1]+I[k][2])];names();work=null;const O=window.OfflineAudioContext;return loadAll(A||new O(1,1,44100))}
-let work=null;const loadAll=c=>work=work||Promise.all(Object.keys(window.SND||{}).map(k=>decode(c,k))).then(()=>{ready=true;if(A)beds()});
+function unpack(b){const n=new DataView(b).getUint32(0,true),I=JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)));for(const k in I)window.SND[k]=[I[k][0],b.slice(4+n+I[k][1],4+n+I[k][1]+I[k][2])];names()}
+function addPack(b){window.SND={};unpack(b);work=null;const O=window.OfflineAudioContext;return loadAll(A||new O(1,1,44100)).then(()=>{voiceIn()})}
+// four commentators, but only the chosen one is unpacked: 0 English, 1 Russian, 2 Uzbek, 3 Arabic
+const LG=['en_','ru_','uz_','ar_'];let vl=0;const other=k=>LG.some((p,i)=>i!==vl&&k.startsWith(p));
+const sayV=()=>{const O=window.OfflineAudioContext,c=A||new O(1,1,44100);for(const k in window.SND||{})if(k.startsWith(LG[vl])&&!B[k])decode(c,k).then(()=>{if(other(k))delete B[k]})};
+// on our own server a voice is a file of its own: only the chosen one is loaded
+const voiceIn=()=>{if(!window.SND)return;const l=LG[vl];if(window.PART&&!Object.keys(window.SND).some(k=>k.startsWith(l)))PART('voice'+l.slice(0,2)).then(b=>{if(!Object.keys(window.SND).some(k=>k.startsWith(l)))unpack(b);sayV()});else sayV()};
+let work=null;const loadAll=c=>work=work||Promise.all(Object.keys(window.SND||{}).filter(k=>!other(k)).map(k=>decode(c,k))).then(()=>{ready=true;if(A)beds()});
 try{const O=window.OfflineAudioContext;if(O&&window.SND)setTimeout(()=>loadAll(new O(1,1,44100)),60)}catch(e){}
 const gain=(v,to)=>{const g=A.createGain();g.gain.value=v;g.connect(to);return g};
 let VM=1,VF=1,VC=1;function graph(){N.out=gain(on?VOL:0,A.destination);const c=A.createDynamicsCompressor();c.threshold.value=-9;c.knee.value=8;c.ratio.value=8;c.attack.value=.003;c.release.value=.16;c.connect(N.out);
@@ -36,7 +42,9 @@ crowd(x){if(Math.abs(x-want)<.02&&x!==0)return;want=x;if(A)level()},
 // slow motion: everything on the pitch drops in pitch, the crowd goes far away
 slow(k){const s=k<.99?.62+.38*k:1;if(s===slowk)return;slowk=s;if(A&&N.lp){const t=A.currentTime;N.lp.frequency.setTargetAtTime(k<.99?620:16000,t,k<.99?.03:.16)}},
 music(v){v=+v;if(mus===v)return;mus=v;music()},
-say(n,L=0,p=1){if(!A||!on||!ready||A.state!=='running'||VC===0)return;const t=A.currentTime,k=(L?'ru_':'en_')+n,T=TAKES[k];if(!T)return;if(line&&(line.p>=p&&t<line.end))return;if(t-said<[0,7,4,0][Math.min(p,3)])return;
+// the commentator changes his language; the old one is forgotten, the new one is ready in a moment
+talk(v){v=+v||0;if(v===vl)return;vl=v;for(const k in B)if(other(k))delete B[k];if(work||ready)voiceIn()},
+say(n,p=1){if(!A||!on||!ready||A.state!=='running'||VC===0)return;const t=A.currentTime,k=LG[vl]+n,T=TAKES[k];if(!T)return;if(line&&(line.p>=p&&t<line.end))return;if(t-said<[0,7,4,0][Math.min(p,3)])return;
   let i=Math.floor(Math.random()*T.length);if(T.length>1&&i===last[k])i=(i+1)%T.length;last[k]=i;const q=B[T[i]];if(!q)return;try{if(line&&t<line.end){line.g.gain.setTargetAtTime(0,t,.03);line.s.stop(t+.15)}
     const s=A.createBufferSource(),g=gain(1,N.say);s.buffer=q.b;s.connect(g);s.start(t,q.t);const d=q.b.duration;line={s,g,p,end:t+d,n:k};said=t+d;for(const[o,v]of[[N.md,.45],[N.duck,.6]]){o.gain.cancelScheduledValues(t);o.gain.setTargetAtTime(v,t,.05);o.gain.setTargetAtTime(1,t+d,.3)}}catch(e){}},
 quiet(){if(line&&A){line.g.gain.setTargetAtTime(0,A.currentTime,.05);line=null}},

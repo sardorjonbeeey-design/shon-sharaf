@@ -1,9 +1,10 @@
-"""voice_cut.py <out dir> : cut voice/<lang>_<n>.mp3 (ElevenLabs v4, voice Liam, bought through Poyo) into one wav per line, by the pauses. LINES = what is said, in order."""
+"""voice_cut.py <out dir> : cut voice/<lang>_<n>.mp3 (ElevenLabs v4, bought through Poyo: voice Liam, Uzbek = the Zamin FK voice) into one wav per line, by the pauses. LINES = what is said, in order."""
 import sys,os,glob,json,numpy as np,subprocess; from scipy.io import wavfile
 D=os.path.dirname(os.path.abspath(__file__))+'/voice/'; O=sys.argv[1]; os.makedirs(O,exist_ok=True); R=44100
-LINES=['goal_fire save1 ten post2','goal_ice goal_lightning goal_water goal_wind goal_sand','goal_shadow goal_tree goal_iron goal_stone champ','kickoff1 kickoff2 save2 save3 post1','against1 against2 tackle1 tackle2 pass1','golden win1 win2 lose1 draw1']; C={}
-for l in('en','ru'):
+LINES=['goal_fire save1 ten post2','goal_ice goal_lightning goal_water goal_wind goal_sand','goal_shadow goal_tree goal_iron goal_stone champ','kickoff1 kickoff2 save2 save3 post1','against1 against2 tackle1 tackle2 pass1','golden win1 win2 lose1 draw1','kickoff1 against1']; C={}   # the last one: said again, clearer (Arabic only)
+for l in('en','ru','uz','ar'):
     for i,N in enumerate(LINES):
+        if not os.path.exists(f'{D}{l}_{i}.mp3'): continue
         N=N.split(); x=np.frombuffer(subprocess.run(['ffmpeg','-v','error','-i',f'{D}{l}_{i}.mp3','-ac','1','-ar',str(R),'-f','f32le','-'],capture_output=True,check=True).stdout,'f4'); h=R//100; e=np.sqrt(np.add.reduceat(x[:len(x)//h*h]**2,np.arange(0,len(x)//h*h,h))/h); on=e>.012; g=[]; s=None
         for k,v in enumerate(on):
             if not v and s is None: s=k

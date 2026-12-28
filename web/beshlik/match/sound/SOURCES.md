@@ -88,6 +88,7 @@ Players choose nothing here: they only get three volume sliders (music, sounds, 
 | Menu music (`music`, bars 14-45 of the track) | Bouncer, Of Far Different Nature: https://opengameart.org/content/bouncer-0 | CC0 |
 | Last 20 seconds and golden goal (`musichot`, first 40 bars) | Fever Stadium "climax", MintoDog: https://opengameart.org/content/fever-stadium | CC0 |
 | Commentator, English and Russian (`en_*`, `ru_*`) | ElevenLabs v4 through Poyo, voice Liam, stability 0.3 (chosen by the user, 2026-12-26; replaced the free Qwen voice) | paid; check Poyo's and ElevenLabs' terms for use in a paid app before the store |
+| Commentator, Uzbek (`uz_*`) and Arabic (`ar_*`), 2026-12-28 | ElevenLabs v4 through Poyo, stability 0.3; Uzbek: the Zamin FK voice, Arabic: Liam | paid; same terms to check |
 
 Music files come from the Hugging Face copy `nyuuzyou/OpenGameArt-CC0`.
 Order: `voice/*.mp3` (the bought recordings, several lines each, never lose them) -> `voice_cut.py` (one file per line, by the pauses) -> `more.py` (music + voice into `pack.json`; the voice is not changed, only its loudness).
