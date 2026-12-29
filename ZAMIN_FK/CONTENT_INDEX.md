@@ -130,3 +130,5 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 | 71_Stories_Set9 | 4 story 2026-12-28: progress 2 738, zaxira pozitsiya vote (GK/LW/RW/ST DM), Reel pointer, Marakana viktorina |
 | 72_Reel_Nuqtalar | EP58 «Bu nima?» qiziqish formati (31 s, 2026-12-28): 2 738 nuqta stadionga yuradi, 262 qorong‘i o‘rin, CTA «MEN». Daily runbook’ga qiziqish formati qoidasi qo‘shildi. |
 | POSTED 2026-12-28 | EP57 Reel 18107306099549718 (15:00); EP58 trial Reel 18132166595301964 (verdict 29-dek: <5k reach = zaif g‘oya); stories: 18131138920693472, 18129135868906671, 18001514703064054, 17990562399066320 |
+| 73_Reel_Almashtirish | EP59 «Kim chiqdi?» (33 s, 2026-12-29): birinchi almashtirish LW @dalerbek.2013 → zaxira, @x7zm__ → asosiy; GK xavf ostida; 2 734/3 000 (yana 266). Reel 15:00 Tashkent. EP58 trial 12-28 10:06 UTC: reach 1 046 (<5k) — verdikt kutilmoqda. |
+| 74_Stories_Set10 | 4 story 2026-12-29: progress 2 734, kim keyingi almashadi (DM), Reel pointer, 2018 JCh viktorina |
