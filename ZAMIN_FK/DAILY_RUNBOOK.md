@@ -33,3 +33,5 @@ Video bilan bir qatorda har kuni **3–4 story dizayni** tayyorlanadi va joylana
 
 ## Qiziqish (curiosity) formati — 2026-12-28, foydalanuvchi namunasi (1–10 mln ko‘rgan videolar)
 Nega ishlaydi: tomosha qiluvchi «bu nima? nima bo‘layapti? nima bo‘ladi?» deb qiziqadi. Qoida: (1) 0–3 s da tushunarsiz, jozibali harakat + «BU NIMA?» savol; (2) jarayon asta-sekin ochiladi (nuqtalar → stadion), voice sirni saqlaydi; (3) oxirida hal bo‘lmagan savol («3 000 bo‘lsa — nima bo‘ladi?») + CTA «MEN»; (4) namunani 1:1 nusxalamang — ZAMIN uslubi (kalm glass, crest) saqlansin, REC/jang HUD ishlatilmasin. Shablon: `72_Reel_Nuqtalar` (canvas simulyatsiya, har nuqta = 1 muxlis, 3 000 o‘rin, 262 qorong‘i). Haftada kamida 2–3 ta shu formatda: g‘oyalar — jamoa tarkibi yig‘ilishi, layk→so‘m oqimi, stadion qurilishi bosqichlari (ustalar nuqta-bosqich), kubok yo‘li.
+
+> 2026-12-29 NATIJA: qiziqish (curiosity) formati EP58 trialda 1 053 reach oldi (<5 000) — zaif deb topildi; 2–3 marta/hafta qoidasi BEKOR. Ism + pozitsiya + almashtirish formatiga qayting.
