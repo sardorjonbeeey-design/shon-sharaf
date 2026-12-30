@@ -30,8 +30,8 @@ const css=`#tmb{position:fixed;z-index:60;top:calc(env(safe-area-inset-top) + 10
 #tm .end{position:absolute;inset:0;background:#030a22cc;display:grid;place-content:center;text-align:center;gap:10px;padding:20px}
 #tm .end h1{font:italic 900 46px/1 R,sans-serif;margin:0;color:#FFD21E}#tm .end .row{justify-content:center}#tm .end .bt{flex:none;min-width:130px}
 #tm .pick{position:absolute;inset:0;overflow:auto;padding:calc(env(safe-area-inset-top) + 64px) 14px 20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;align-content:start}
-#tm .card{position:relative;border:0;border-radius:20px;min-height:150px;padding:14px 14px 14px 130px;text-align:left;color:#fff;background:linear-gradient(120deg,#1C62E0,#0B2FA8);box-shadow:inset 0 0 0 1.5px #ffffff26;overflow:hidden}
-#tm .card img{position:absolute;left:-6px;bottom:-12px;height:175px;pointer-events:none}
+#tm .card{position:relative;border:0;border-radius:20px;min-height:150px;padding:14px 14px 14px 122px;text-align:left;color:#fff;background:linear-gradient(120deg,#1C62E0,#0B2FA8);box-shadow:inset 0 0 0 1.5px #ffffff26;overflow:hidden}
+#tm .card img{position:absolute;left:4px;bottom:-10px;width:112px;height:165px;object-fit:contain;object-position:50% 100%;pointer-events:none}
 #tm .card b{display:block;font:italic 900 22px/1.05 R,sans-serif;margin-bottom:6px}#tm .card span{display:block;font-size:13px;color:#d3e0ff}#tm .card em{display:block;margin-top:8px;font:italic 900 13px/1 R,sans-serif;color:#FFC94D}
 #tm .tag{position:absolute;right:10px;top:10px;font:italic 900 11px/1 R,sans-serif;background:#FF7A12;color:#2a1200;padding:4px 7px;border-radius:7px}
 #tm .lv{position:absolute;inset:0;overflow:auto;padding:calc(env(safe-area-inset-top) + 66px) 14px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;align-content:start}
@@ -109,10 +109,10 @@ function pen(){const T=team(),Rv=rivals(),kp=Rv[0],a=[],b=[],o={id:'pen',run:'no
   const next=()=>{const w=G.over(a,b);if(w){const win=w==='a';P.pen[win?'w':'l']++;keep();ph='end';endScreen(win,`${a.filter(Boolean).length} : ${b.filter(Boolean).length}`,pen);return true}return false};
   o.draw=dt=>{const q=pgeo();tt+=dt;shake=Math.max(0,shake-dt*1.6);stadium(q.gy-q.gh*.2);grass(q.gy);pitchLines(q);goalFrame(q,shake);
     // the keeper
-    const kh=q.gh*1.12;let kx=0,ky=.32,rot=0;
+    const kh=q.gh*1.25;let kx=0,ky=.32,rot=0;
     if(ph==='aim'){const l=Math.sin(tt*2.2)*.5+.5;kx=plan.lean*.06*l;rot=plan.lean*.07*l}else if(shot){const p=Math.min(1,Math.max(0,(Math.min(tt,shot.T+.25)-.13)/.5)),e=1-(1-p)*(1-p);kx=shot.k.x*e;ky=.32+(shot.k.y-.32)*e;rot=shot.k.x*e*1.15}
     const X=x=>q.gx0+(x+1)/2*q.gw,Y=y=>q.gy-y*q.gh;hero(kp,1,X(kx),Y(ky)-.24*q.gh+kh*.5,kh,rot,1,ph==='aim');
-    if(ph==='aim')pill(q.bx,q.gy-q.gh*.62,`${nm(kp).toUpperCase()} ${plan.lean<0?t('LEANS LEFT','НАКЛОН ВЛЕВО'):t('LEANS RIGHT','НАКЛОН ВПРАВО')}`,'#0a2276ee','#8EF5A8',13);
+    if(ph==='aim')pill(q.bx,q.gy+q.gh*.2,`${nm(kp).toUpperCase()} ${plan.lean<0?t('LEANS LEFT','НАКЛОН ВЛЕВО'):t('LEANS RIGHT','НАКЛОН ВПРАВО')}`,'#0a2276ee','#8EF5A8',13);
     // the ball
     const r0=q.gw*.05,r1=q.gh*.085;
     if(ph==='aim'||!shot){ball(q.bx,q.by,r0);if(sw&&sw.length>1){g.save();g.strokeStyle='#ffffffcc';g.lineWidth=5;g.lineCap='round';g.beginPath();sw.forEach((p,i)=>i?g.lineTo(p.x,p.y):g.moveTo(p.x,p.y));g.stroke();g.restore()}}
@@ -139,7 +139,7 @@ function keeper(){const T=team(),Rv=rivals(),me=T[0],a=[],b=[],o={id:'keep'};let
   const next=()=>{const w=G.over(a,b);if(w){const win=w==='a';P.keep[win?'w':'l']++;keep();ph='end';endScreen(win,`${a.filter(Boolean).length} : ${b.filter(Boolean).length}`,keeper);return true}return false};
   o.draw=dt=>{tt+=dt;const wide=W>H*1.15,fx0=W*.04,fx1=W*.96,top=H*(wide?.2:.24),gy=H*(wide?.98:.8),fw=fx1-fx0,fh=gy-top,hor=top+fh*.42;
     stadium(hor);grass(hor);g.strokeStyle='#ffffff90';g.lineWidth=2;g.beginPath();g.moveTo(0,hor+fh*.05);g.lineTo(W,hor+fh*.05);g.stroke();
-    const sh=shooter(),kat=k?k.at:9,pre=Math.min(1,tt/kat),sh_h=fh*(.5+.18*pre),feet=hor+fh*(.36+.12*pre),sx=W/2-fw*.08*(1-pre);
+    const sh=shooter(),kat=k?k.at:9,pre=Math.min(1,tt/kat),sh_h=fh*(.4+.12*pre),feet=hor+fh*(.28+.08*pre),sx=W/2-fw*.08*(1-pre);
     const kicked=tt>=kat,side=res?res.side:k?k.side:0,high=res?res.high:k?k.high:false;
     hero(sh,1,sx,feet,sh_h,kicked?.06:Math.sin(tt*9)*.03);
     // the signs, shortly before the kick
@@ -150,8 +150,8 @@ function keeper(){const T=team(),Rv=rivals(),me=T[0],a=[],b=[],o={id:'keep'};let
       if(ph==='res'&&res&&res.ok){const q=tt-kat-k.T;ball(tx+q*fw*.6*(side||1),ty-q*fh*.6+q*q*fh*2,r1,tt*12)}else if(ph!=='res'||(res&&!res.ok))ball(bx,by,br,tt*12)}
     if(kicked&&ph==='run'){ph='fly';S.kick();if(!res&&d===null&&false)res=null}
     // you: two gloves that move with your dive
-    const dv=d===null?0:Math.min(1,(tt-(k.at+td))/.28),gxp=W/2+(d===2||d===0||d===null?0:d*fw*.33*dv),gyp=d===2?top+fh*(.55-.3*dv):gy-fh*.25,col=HUE[me]?HUE[me][1]:'#1C62E0';
-    g.save();g.fillStyle=col;g.strokeStyle='#fff';g.lineWidth=3;for(const s of[-1,1]){g.beginPath();g.ellipse(gxp+s*fh*.08,gyp,fh*.06,fh*.075,s*.3,0,7);g.fill();g.stroke()}g.restore();
+    const dv=d===null?0:Math.min(1,(tt-(k.at+td))/.28),gxp=W/2+(d===2||d===0||d===null?0:d*fw*.33*dv),gyp=d===2?top+fh*(.55-.3*dv):d===null||d===0?gy-fh*.07:gy-fh*(.07+.16*dv),col=HUE[me]?HUE[me][1]:'#1C62E0';
+    g.save();g.globalAlpha=.92;g.fillStyle=col;g.strokeStyle='#fff';g.lineWidth=3;for(const s of[-1,1]){g.beginPath();g.ellipse(gxp+s*fh*.065,gyp,fh*.042,fh*.052,s*.3,0,7);g.fill();g.stroke();g.fillStyle='#ffffff55';g.beginPath();g.ellipse(gxp+s*fh*.065,gyp+fh*.012,fh*.022,fh*.016,0,0,7);g.fill();g.fillStyle=col}g.restore();
     // the goal frame around you
     g.fillStyle='#fff';const p=Math.max(8,W*.018);g.fillRect(fx0-p,top-p,p,fh+p);g.fillRect(fx1,top-p,p,fh+p);g.fillRect(fx0-p,top-p,fw+2*p,p);g.strokeStyle='#ffffff22';g.lineWidth=1;g.beginPath();for(let x=fx0;x<fx1;x+=fw/18){g.moveTo(x,top);g.lineTo(x,top+fh*.08)}g.stroke();
     if(ph==='fly'&&tt>=kat+k.T){ph='res';res=res||G.save(k,d===null?0:d,td);if(d===null&&!res.ok)res=G.save(k,0,null);const saved=res.ok;b.push(!saved);flash(saved?t('SAVED!','СЕЙВ!'):res.early?t('TOO EARLY','СЛИШКОМ РАНО'):res.late?t('TOO LATE','ПОЗДНО'):t('GOAL','ГОЛ'));saved?(S.save(),S.cheer(),buzz([20,30,20])):S.net();
@@ -164,7 +164,7 @@ function line(li){const L=G.LINES[li],o={id:'line'};let segs=[],drawing=null,ph=
   const holder=()=>segs.length?segs[segs.length-1].to:0,shotDone=()=>segs.length&&segs[segs.length-1].shot,my=team(),rv=rivals();
   const heroOf=i=>my[i%3],dHero=i=>rv[i%3];
   const upd=()=>{const st=P.line[li]||0;screen(o,`<div class="bar">${backB}<div class="ttl">${t('Level','Уровень')} ${li+1}</div><span class="pill">${'★'.repeat(st)}${'☆'.repeat(3-st)}</span></div>
-   <div class="pan"><b style="font-size:17px">${L.n?t(`Score in ${L.n} pass${L.n>1?'es':''}`,`Забейте за ${L.n} ${L.n>1?'паса':'пас'}`):t('Score','Забейте')}</b><p class="mut" style="margin:3px 0 8px">${t('Draw the path with your finger from the ball. End on a team-mate for a pass, in the goal for the shot.','Ведите пальцем от мяча. Конец на партнёре: пас, в воротах: удар.')}<br><span class="yel">${{curve:t('3rd star: score with a curve shot','3-я звезда: гол крученым ударом'),one:t('3rd star: only one pass','3-я звезда: только один пас'),all:t('3rd star: every team-mate touches the ball','3-я звезда: мяч у каждого партнёра')}[L.star]}</span></p>
+   <div class="pan"><b style="font-size:17px">${t(`Score, ${L.n} pass${L.n>1?'es':''} at most`,`Забейте, не больше ${L.n} ${L.n>1?'пасов':'паса'}`)}</b><p class="mut" style="margin:3px 0 8px">${t('Draw the path with your finger from the ball. End on a team-mate for a pass, in the goal for the shot.','Ведите пальцем от мяча. Конец на партнёре: пас, в воротах: удар.')}<br><span class="yel">${{curve:t('3rd star: score with a curve shot','3-я звезда: гол крученым ударом'),one:t('3rd star: only one pass','3-я звезда: только один пас'),all:t('3rd star: every team-mate touches the ball','3-я звезда: мяч у каждого партнёра')}[L.star]}</span></p>
    <div class="row"><button class="bt" data-k="hint" ${hints?'':'disabled'}>${t('Hint','Подсказка')} · ${hints}</button><button class="bt" data-k="undo" ${segs.length&&ph==='plan'?'':'disabled'}>${t('Undo','Отмена')}</button><button class="bt go" data-k="play" ${shotDone()&&ph==='plan'?'':'disabled'}>${t('Play it','Играть')}</button></div></div>`)};
   o.act=k=>{if(k==='back')return levels('line');if(k==='hint'&&hints){hints--;hintT=3;upd()}if(k==='undo'&&ph==='plan'){segs.pop();upd()}if(k==='play'&&shotDone()&&ph==='plan'){res=G.play(L,segs);ph='run';tt=0;S.kick();upd()}if(k==='again'){segs=[];ph='plan';res=null;upd()}if(k==='edit'){ph='plan';res=null;upd()}if(k==='next')li+1<G.LINES.length?line(li+1):levels('line')};
   const toU=p=>{const b=B();return[(p.x-b.ox)/b.s,(p.y-b.oy)/b.s]};
