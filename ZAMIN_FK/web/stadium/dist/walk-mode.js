@@ -432,7 +432,7 @@
     // tree trunks (the Kenney trees that replace the instanced ones stand on the same spots)
     const tr = A.trees; if (tr) for (const [x, z] of [...(tr.pop || []), ...(tr.round || [])]) if (!inStadium(x, z)) circShape(x, z, 0.38, 3.2);
     // fans standing in their seats: walk round them or step to the next row
-    for (const st of A.seats) if (st.fan && !st.hiddenByTunnel) circShape(st.x, st.z, 0.2, st.y + 1.5, st.y + 0.05);
+    for (const st of A.seats) if (st.fan && !st.hiddenByTunnel) circShape(st.x, st.z, 0.2, st.y + 1.75, st.y + 0.05);
     // goal posts and crossbars
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) circShape(sx * A.PW / 2, sz * 3.66, 0.12, 2.52);
     for (const sx of [-1, 1]) addShape({ kind: "seg", ax: sx * A.PW / 2, az: -3.66, bx: sx * A.PW / 2, bz: 3.66, th: 0.1, top: 2.52, bottom: 2.36, x0: sx * A.PW / 2 - 1, x1: sx * A.PW / 2 + 1, z0: -5, z1: 5 });
@@ -562,15 +562,20 @@
     ball.position.set(0, BR, 0); A.scene.add(ball);
     ballShadow = blob(0.5);
     // goal nets so a goal looks like a goal
-    const net = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.45 });
+    const nc = document.createElement("canvas"); nc.width = nc.height = 32; const nx = nc.getContext("2d");
+    nx.strokeStyle = "rgba(255,255,255,.95)"; nx.lineWidth = 3; nx.strokeRect(1.5, 1.5, 29, 29);
+    const netTex = new THREE.CanvasTexture(nc); netTex.wrapS = netTex.wrapT = THREE.RepeatWrapping; netTex.anisotropy = 4;
+    const netMat = (w, h) => { const t = netTex.clone(); t.needsUpdate = true; t.repeat.set(w / 0.14, h / 0.14);
+      return new THREE.MeshBasicMaterial({ map: t, transparent: true, alphaTest: 0.12, depthWrite: false, side: THREE.DoubleSide, opacity: 0.85 }); };
     for (const sx of [-1, 1]) {
       const g = new THREE.Group(); g.position.x = sx * A.PW / 2;
-      const back = new THREE.Mesh(new THREE.PlaneGeometry(7.32, 2.44, 18, 6), net); back.position.set(sx * 2, 1.22, 0); back.rotation.y = Math.PI / 2; g.add(back);
-      const top = new THREE.Mesh(new THREE.PlaneGeometry(2, 7.32, 5, 18), net); top.rotation.x = -Math.PI / 2; top.position.set(sx * 1, 2.44, 0); g.add(top);
-      for (const sz of [-1, 1]) { const side = new THREE.Mesh(new THREE.PlaneGeometry(2, 2.44, 5, 6), net); side.position.set(sx * 1, 1.22, sz * 3.66); g.add(side); }
+      const back = new THREE.Mesh(new THREE.PlaneGeometry(7.32, 2.44), netMat(7.32, 2.44)); back.position.set(sx * 2, 1.22, 0); back.rotation.y = Math.PI / 2; g.add(back);
+      const top = new THREE.Mesh(new THREE.PlaneGeometry(2, 7.32), netMat(2, 7.32)); top.rotation.x = -Math.PI / 2; top.position.set(sx * 1, 2.44, 0); g.add(top);
+      for (const sz of [-1, 1]) { const side = new THREE.Mesh(new THREE.PlaneGeometry(2, 2.44), netMat(2, 2.44)); side.position.set(sx * 1, 1.22, sz * 3.66); g.add(side); }
       A.scene.add(g);
     }
   }
+  function inGoal(x, y, z) { const gx = Math.abs(x) - A.PW / 2; return gx > -0.25 && gx < 2.4 && Math.abs(z) < 3.95 && y < 2.75; }   // goal frame + net, with a margin
   function ballFree(x, y, z) {                         // inside the goal nets the ball stops at the net
     const gx = Math.abs(x) - A.PW / 2;
     if (gx > 0 && gx < 2.4 && Math.abs(z) < 3.9 && y < 2.6) { if (gx > 2 || Math.abs(z) > 3.66 || y > 2.44) return false; return true; }
@@ -690,6 +695,12 @@
   }[LANG] || null;
   const T = TX || { title: "ZAMIN FK — 3D", start: "▶ O‘YNASH", rot: "Telefonni yotqizib ushlang", hint: "Chap: yurish · O‘ng: qarash", load: "Yuklanmoqda…", orbit: "Xarita", tip: "" };
 
+  const svg = (b) => '<svg viewBox="0 0 24 24" width="58%" height="58%" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">' + b + '</svg>';
+  const ICON = {
+    jump: svg('<path d="M12 20V6"/><path d="M5.5 12.5 12 6l6.5 6.5"/><path d="M5 3h14"/>'),
+    run: svg('<circle cx="14.5" cy="4" r="1.9" fill="currentColor" stroke="none"/><path d="M6 21l3.2-5.2 3.3 2.2L14 13"/><path d="M9.2 9.5 12 8l3 3 3.2.8"/><path d="M14 13l-2-5"/><path d="M8 13.2 5 12"/>'),
+    cam: svg('<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>'),
+  };
   function el(tag, id, parent, html) { const e = document.createElement(tag); if (id) e.id = id; if (html != null) e.innerHTML = html; (parent || document.body).appendChild(e); return e; }
   function buildUI() {
     const css = `
@@ -734,9 +745,9 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     ui.ring = el("div", "wjr", root); ui.ring.className = "hud";
     ui.jb = el("div", "wjb", root); ui.jk = el("div", "wjk", ui.jb);
     ui.map = el("canvas", "wmap", root); ui.map.className = "hud"; ui.map.width = ui.map.height = 236;
-    ui.jump = el("div", "wjump", root, "⤒"); ui.jump.className = "wb hud";
-    ui.run = el("div", "wrun", root, "🏃"); ui.run.className = "wb hud";
-    ui.cam = el("div", "wcam", root, "👁"); ui.cam.className = "wb hud";
+    ui.jump = el("div", "wjump", root, ICON.jump); ui.jump.className = "wb hud";
+    ui.run = el("div", "wrun", root, ICON.run); ui.run.className = "wb hud";
+    ui.cam = el("div", "wcam", root, ICON.cam); ui.cam.className = "wb hud";
     ui.top = el("div", "wtop", root); ui.top.className = "hud";
     ui.snd = el("button", null, ui.top, sound.on ? "🔊" : "🔇");
     ui.exit = el("button", null, ui.top, "🗺 " + T.orbit);
@@ -817,7 +828,7 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     } catch (e) {}
     if (!rig) hint(T.load); else hint(T.hint);
     sound.start();
-    window.__zfkNoBloom = !/[?&]time=night/.test(location.search);   // by day the bloom pass is almost invisible but costs a lot on phones
+    window.__zfkWalkOn = true; window.__zfkNoBloom = !/[?&]time=night/.test(location.search);   // by day the bloom pass is almost invisible but costs a lot on phones
     setupQuality();
   };
   W.stop = function () {
@@ -826,7 +837,7 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     if (saved) { A.camera.near = saved.near; A.camera.fov = saved.fov; A.camera.updateProjectionMatrix(); }
     A.controls.target.set(me.x, 0, me.z); A.camera.position.set(me.x + 90, 70, me.z + 110);
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
-    sound.stop(); window.__zfkNoBloom = false;
+    sound.stop(); window.__zfkNoBloom = false; window.__zfkWalkOn = false;
     try { A.renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); A.renderer.setSize(innerWidth, innerHeight, false); } catch (e) {}
   };
 
@@ -851,7 +862,7 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     return 0;
   }
   const V3 = () => new THREE.Vector3();
-  let camPos = null, camLook = null, mapT = 0, dynT = 0, speedNow = 0, stepT = 0, pShadow = null;
+  const mvel = { x: 0, z: 0 }; let camPos = null, camLook = null, mapT = 0, dynT = 0, speedNow = 0, stepT = 0, pShadow = null, pRing = null;
   W.tick = function (dt) {
     if (!me) return;
     dt = Math.min(dt, 0.05);
@@ -866,17 +877,22 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     const sp = mag < 0.05 ? 0 : (running ? RUN_V : WALK_V * (0.45 + 0.55 * mag));
     let mx = (fx * inp.jy + rx * inp.jx), mz = (fz * inp.jy + rz * inp.jx); const ml = Math.hypot(mx, mz) || 1; mx /= ml; mz /= ml;
     let moved = 0;
-    if (sp > 0) {
-      const dist = sp * dt, n = Math.ceil(dist / 0.2);
-      for (let i = 0; i < n; i++) moved += moveH(mx * dist / n, mz * dist / n) * dist / n;
-      const want = Math.atan2(mx, mz);
-      let d = want - me.face; d = Math.atan2(Math.sin(d), Math.cos(d)); me.face += d * Math.min(1, dt * 12);
-    }
+    { const tx = sp > 0 ? mx * sp : 0, tz = sp > 0 ? mz * sp : 0, ex = tx - mvel.x, ez = tz - mvel.z, el2 = Math.hypot(ex, ez);
+      const acc = (sp > 0 ? (running ? 11 : 14) : 16) * dt * (me.onGround !== false ? 1 : 0.35);       // run-up, braking, little control in the air
+      if (el2 <= acc) { mvel.x = tx; mvel.z = tz; } else { mvel.x += ex / el2 * acc; mvel.z += ez / el2 * acc; } }
+    const vlen = Math.hypot(mvel.x, mvel.z);
+    if (vlen > 0.02) {
+      const dist = vlen * dt, n = Math.ceil(dist / 0.2), ux = mvel.x / vlen, uz = mvel.z / vlen;
+      for (let i = 0; i < n; i++) { const m = moveH(ux * dist / n, uz * dist / n); moved += m * dist / n; if (m < 0.5) { mvel.x *= 0.85; mvel.z *= 0.85; } }
+      if (sp > 0) { const want = Math.atan2(mx, mz);
+        let d = want - me.face; d = Math.atan2(Math.sin(d), Math.cos(d)); me.face += d * Math.min(1, dt * (running ? 7 : 10)); }
+    } else { mvel.x = mvel.z = 0; }
     speedNow += ((moved / dt) - speedNow) * Math.min(1, dt * 10);
     tickBall(dt, sp > 0 ? mx * speedNow : 0, sp > 0 ? mz * speedNow : 0);
     // gravity, jump, ceilings
     const fl = floorAt(me.x, me.z, me.y, 0.05);
     const ground = fl !== null && me.y <= fl + 0.02;
+    me.onGround = ground;
     if (inp.jump && ground) { me.vy = JUMP_V; }
     inp.jump = false;
     if (!ground || me.vy > 0) {
@@ -899,7 +915,7 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     updateDoors(dt);
     // shadow, footsteps, crowd, sprint field of view
     const gfl = floorAt(me.x, me.z, me.y, 0.05);
-    if (pShadow) { pShadow.position.set(me.x, (gfl === null ? me.y : gfl) + 0.02, me.z); const hk = Math.max(0.35, 1 - (me.y - (gfl || 0)) * 0.4); pShadow.scale.setScalar(hk); pShadow.visible = camMode === "tps"; }
+    if (pShadow) { pShadow.position.set(me.x, (gfl === null ? me.y : gfl) + 0.02, me.z); const hk = Math.max(0.35, 1 - (me.y - (gfl || 0)) * 0.4); pShadow.scale.setScalar(hk); pShadow.visible = camMode === "tps"; if (pRing) { pRing.position.set(me.x, pShadow.position.y + 0.004, me.z); pRing.visible = camMode === "tps"; } }
     if (ground && speedNow > 0.6) { stepT -= dt * speedNow; if (stepT < 0) { stepT = running ? 1.6 : 1.1; const d = rhoOf(me.x, me.z) - P.rhoW; sound.step(d > -30 && d < 4.6 && me.y > 0.3, running); } }
     { const d = rhoOf(me.x, me.z) - P.rhoW; sound.crowd(d < 0 ? 0.28 : d < 4 ? 0.16 : Math.max(0.02, 0.12 - (d - 4) * 0.0015)); }
     { const fov = 62 + (running && speedNow > 4 ? 7 : 0); if (Math.abs(A.camera.fov - fov) > 0.05) { A.camera.fov += (fov - A.camera.fov) * Math.min(1, dt * 5); A.camera.updateProjectionMatrix(); } }
@@ -915,13 +931,15 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
       const shoulder = V3().set(rx, 0, rz).multiplyScalar(Math.max(0, sh));
       const tgt = head.clone().add(shoulder);
       let allowed = camDist;                                   // pull the camera in when a wall is behind you
-      for (let i = 1; i <= 14; i++) {                               // the camera keeps 0.3 m from walls on both sides as well
+      const hl = Math.hypot(dir.x, dir.z) || 1, bx = dir.x / hl, bz = dir.z / hl, headInGoal = inGoal(head.x, head.y, head.z);
+      for (let i = 1; i <= 14; i++) {                               // the camera keeps 0.3 m from walls, fans and goal nets on every side
         const t = camDist * i / 14, p = tgt.clone().addScaledVector(dir, t);
-        if (!pointFree(p.x, p.y, p.z) || !pointFree(p.x + rx * 0.3, p.y, p.z + rz * 0.3) || !pointFree(p.x - rx * 0.3, p.y, p.z - rz * 0.3)) { allowed = Math.max(0.12, t - 0.35); break; }
+        if (!pointFree(p.x, p.y, p.z) || !pointFree(p.x + rx * 0.3, p.y, p.z + rz * 0.3) || !pointFree(p.x - rx * 0.3, p.y, p.z - rz * 0.3) || !pointFree(p.x + bx * 0.3, p.y, p.z + bz * 0.3)
+          || (!headInGoal && inGoal(p.x, p.y, p.z))) { allowed = Math.max(0.12, t - 0.35); break; }
       }
       camCur += (allowed - camCur) * Math.min(1, dt * (allowed < camCur ? 18 : 3));
       const want = tgt.clone().addScaledVector(dir, camCur);
-      if (!camPos) camPos = want.clone(); camPos.lerp(want, Math.min(1, dt * 16));
+      if (!camPos) camPos = want.clone(); camPos.lerp(want, Math.min(1, dt * (allowed < camCur - 0.2 ? 20 : 9)));
       cam.position.copy(camPos); cam.lookAt(tgt);
       if (rig) rig.visible = camCur > 1.1;
     }
@@ -970,6 +988,8 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     buildUI();
     me = spawn();
     buildBall(); pShadow = blob(1.1);
+    pRing = new THREE.Mesh(new THREE.RingGeometry(0.46, 0.56, 40), new THREE.MeshBasicMaterial({ color: 0xffd23f, transparent: true, opacity: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -6 }));
+    pRing.rotation.x = -Math.PI / 2; pRing.renderOrder = 3; A.scene.add(pRing);
     loadPlayer();
     W.debug = { column, floorAt, stadiumCol, P: () => P, me: () => me, sOf, rhoOf, setMe: (x, z, y = 0) => Object.assign(me, { x, z, y }), setView: (y, p) => { yaw = y; pitch = p; }, input: inp, ball: () => ball, bv, kick, dyn: () => DYN, quality: () => Q, api: () => A };
     if (/[?&]walk=go/.test(location.search)) W.start();

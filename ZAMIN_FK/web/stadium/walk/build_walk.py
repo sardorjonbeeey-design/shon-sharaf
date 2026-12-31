@@ -53,6 +53,17 @@ PATCHES = [
     # 11. the walk can switch the bloom pass off on slow phones (it is almost invisible by day)
     ("render() { if (composer) composer.render(); else renderer.render(scene, camera); },",
      "render() { if (composer && !window.__zfkNoBloom) composer.render(); else renderer.render(scene, camera); },"),
+    # 12. the beige plaza and the stadium plot were both at y = -0.04, so the ground at the gates flickered
+    #     (z-fighting, seen in the phone recording). The plaza now sits 3 mm higher, still under the dark pad.
+    ("plaza.position.y = -.04;", "plaza.position.y = -.037;"),
+    # 13. walking among the fans: fewer, smaller name tags, only for fans close by
+    ("const NAME_R2 = 55 * 55;", "const NAME_R2 = window.__zfkWalkOn ? 13 * 13 : 55 * 55;"),
+    ("const LIM = fans <= 60 ? 60 : camR < 110 ? 8 : 6;", "const LIM = window.__zfkWalkOn ? 4 : fans <= 60 ? 60 : camR < 110 ? 8 : 6;"),
+    ("s.scale.set(0.55 * t.aspect, 0.55, 1); s.visible = true;",
+     "const ns = window.__zfkWalkOn ? 0.3 : 0.55; s.scale.set(ns * t.aspect, ns, 1); s.visible = true;"),
+    # 14. landscape on iPhone: draw under the notch areas too (the controls already keep to the safe area)
+    ('<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">',
+     '<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">'),
 ]
 
 out = src

@@ -2,7 +2,7 @@
 <html lang="uz">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <title>3D TEST · Zamin FK — stadion va shahar</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;900&display=swap" rel="stylesheet">
@@ -269,7 +269,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script charset="utf-8" src="walk-mode.js?v=9aadbff8"></script>
+<script charset="utf-8" src="walk-mode.js?v=ef9ee88b"></script>
 <script type="module">
 // One project, two entrances:
 //   Instagram / web link  -> camera opens on the stadium (city visible around it)
@@ -834,7 +834,7 @@ function buildRealTown(map) {
     const pc = document.createElement("canvas"); pc.width = pc.height = 128; const px = pc.getContext("2d"); px.fillStyle = "#d8cdb4"; px.fillRect(0, 0, 128, 128); px.strokeStyle = "#c4b796"; px.lineWidth = 2;
     for (let i = 0; i <= 128; i += 32) { px.beginPath(); px.moveTo(i, 0); px.lineTo(i, 128); px.moveTo(0, i); px.lineTo(128, i); px.stroke(); }
     const pt = new THREE.CanvasTexture(pc); pt.wrapS = pt.wrapT = THREE.RepeatWrapping; pt.repeat.set((OUT_A + 48) / 8, (OUT_B + 42) / 8);
-    const plaza = new THREE.Mesh(new THREE.PlaneGeometry((OUT_A + 48) * 2, (OUT_B + 42) * 2), new THREE.MeshLambertMaterial({ map: pt })); plaza.rotation.x = -Math.PI / 2; plaza.position.y = -.04; scene.add(plaza); }
+    const plaza = new THREE.Mesh(new THREE.PlaneGeometry((OUT_A + 48) * 2, (OUT_B + 42) * 2), new THREE.MeshLambertMaterial({ map: pt })); plaza.rotation.x = -Math.PI / 2; plaza.position.y = -.037; scene.add(plaza); }
   const AREA = { park: 0x5b9442, garden: 0x6aa04c, grass: 0x6aa04c, pitch: 0x3f8f3f, sports_centre: 0x8fa0a8, cemetery: 0x8c9a6b, farmland: 0xb8a965, orchard: 0x6f9a42, industrial: 0x9a948a, water: 0x5d8ea3 };
   const byKind = {};
   for (const [k, f] of map.areas) (byKind[k] = byKind[k] || []).push(pts(f));
@@ -1895,7 +1895,7 @@ function showName(s, st, txt, mine) {
   const t = nameTexture(txt, mine);
   s.material.map = t.tex; s.material.needsUpdate = true;
   s.position.set(st.x, st.y + 2.1, st.z);
-  s.scale.set(0.55 * t.aspect, 0.55, 1); s.visible = true;
+  const ns = window.__zfkWalkOn ? 0.3 : 0.55; s.scale.set(ns * t.aspect, ns, 1); s.visible = true;
 }
 function updateLabels(now) {
   if (now - lastLabel < 120 && !fly) return; lastLabel = now;
@@ -1923,8 +1923,8 @@ function updateLabels(now) {
     const cand = [], step = Math.max(1, Math.floor(fans / 3000));
     for (let k = 0; k < fans; k += step) { const st = seats[order[k]], d = (st.x - camPos.x) ** 2 + (st.y - camPos.y) ** 2 + (st.z - camPos.z) ** 2; cand.push([shownFans.has(st) ? d * .5 : d, st]); }   // names already on screen keep their place
     cand.sort((a, b) => a[0] - b[0]);
-    const NAME_R2 = 55 * 55;                                                                                  // names only on figures close to the camera
-    const LIM = fans <= 60 ? 60 : camR < 110 ? 8 : 6;                                                         // fewer names when zoomed out
+    const NAME_R2 = window.__zfkWalkOn ? 13 * 13 : 55 * 55;                                                                                  // names only on figures close to the camera
+    const LIM = window.__zfkWalkOn ? 4 : fans <= 60 ? 60 : camR < 110 ? 8 : 6;                                                         // fewer names when zoomed out
     const nowShown = new Set(); let si = 0;
     if (me && me.fan) { showName(nameSprites[si++], me, "@" + me.fan, true); nowShown.add(me); }
     for (const [d, st] of cand) { if (si >= LIM || d > NAME_R2) break; if (st === me) continue; showName(nameSprites[si++], st, "@" + st.fan, false); nowShown.add(st); }
