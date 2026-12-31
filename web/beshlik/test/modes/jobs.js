@@ -2,9 +2,9 @@
 // Power bars now fill ONLY by completed passes: every pass that reaches a team-mate fills the bars of all three field heroes of that team by 100/PASSES. Same rule for the rivals.
 // No filling by time, shots, tackles or goals any more (build.py takes those out of the copy of sim.js). PASSES is a first guess: his logs had about 3 to 5 passes a minute for his team and 10 for the rivals.
 import {Match} from './sim.js';
-export const PASSES=5;
+export const PASSES=[5,7]; // [you, rivals]: rivals pass 2-4x more, so they need 7 (user, 2026-12-31 "Yes, 7 for rivals"; 7 is a guess)
 Match.TR=()=>0;
-const give=(m,team)=>{if(m.phase!=='play'||(m.rl&&m.rl.nopow))return;for(const p of m.p)if(p.team===team&&!p.gk){const e=p.en;p.en=Math.min(100,p.en+100/PASSES);if(p.team===0&&p.en>e)m.ev.push({t:'charge',p,n:p.en-e,full:p.en>=100&&e<100})}};
+const give=(m,team)=>{if(m.phase!=='play'||(m.rl&&m.rl.nopow))return;for(const p of m.p)if(p.team===team&&!p.gk){const e=p.en;p.en=Math.min(100,p.en+100/PASSES[team]);if(p.team===0&&p.en>e)m.ev.push({t:'charge',p,n:p.en-e,full:p.en>=100&&e<100})}};
 const say0=Match.prototype.say;
 Match.prototype.say=function(t,o={}){say0.call(this,t,o);if(t==='pass'&&o.p)this.pp={p:o.p,team:o.p.team,t:this.time};else if(t==='goal'||t==='kick')this.pp=null};
 const step0=Match.prototype.step;
