@@ -679,7 +679,7 @@
     Q.acc += dt; Q.n++;
     if (Q.acc < 2) return;
     const fps = Q.n / Q.acc; Q.acc = 0; Q.n = 0;
-    if (fps < 40 && Q.i < Q.levels.length - 1) { Q.i++; Q.good = 0; applyQuality(); }
+    if (fps < 40 && Q.i < Q.levels.length - 1) { Q.i++; Q.good = 0; applyQuality(); if (LOOK.on && Q.i >= 3 && LOOK.shadows) setShadows(false); }
     else if (fps > 57 && Q.i > 0 && ++Q.good >= 3) { Q.i--; Q.good = 0; applyQuality(); }
   }
 
@@ -830,6 +830,7 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     sound.start();
     window.__zfkWalkOn = true; window.__zfkNoBloom = !/[?&]time=night/.test(location.search);   // by day the bloom pass is almost invisible but costs a lot on phones
     setupQuality();
+    try { applyLook(); } catch (e) { console.error("look", e); }
   };
   W.stop = function () {
     W.active = false; document.body.classList.remove("walking"); ui.root.classList.remove("playing"); ui.root.classList.add("left");
@@ -838,8 +839,114 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     A.controls.target.set(me.x, 0, me.z); A.camera.position.set(me.x + 90, 70, me.z + 110);
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
     sound.stop(); window.__zfkNoBloom = false; window.__zfkWalkOn = false;
+    try { if (LOOK.on) setShadows(false); } catch (e) {}
     try { A.renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); A.renderer.setSize(innerWidth, innerHeight, false); } catch (e) {}
   };
+
+
+  // ---------------------------------------------------------------- realistic look (walk only; the live page keeps its own)
+  // Textures were made in Blender (procedural grass, concrete and track, baked to images) and ship in walk-assets/.
+  W.assetV = "42ce5da9";
+  const LOOK = { on: false, sun: null, hemi: null, shadows: false, sunDir: null, lastSunPos: null, done: false };
+  const ASSET = (n) => "walk-assets/" + n + "?v=" + (W.assetV || "1");
+  function loadTex(n, rep) { const t = new THREE.TextureLoader().load(ASSET(n)); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; if (rep) t.repeat.set(rep[0], rep[1]); return t; }
+  function pitchCanvas() {                                   // sharp lines and mowing stripes (the live texture is 10 cm per pixel)
+    const PW = A.PW, PH = A.PH, M = 2, S = 18, w = Math.round((PW + 2 * M) * S), h = Math.round((PH + 2 * M) * S);
+    const c = document.createElement("canvas"); c.width = w; c.height = h; const x = c.getContext("2d");
+    const X = (m) => (m + PW / 2 + M) * S, Y = (m) => (m + PH / 2 + M) * S;
+    const band = PW / 20;
+    for (let i = -2; i < 22; i++) { x.fillStyle = i % 2 ? "#346c2e" : "#3e7a37"; x.fillRect(X(-PW / 2 + i * band), 0, band * S + 1, h); }
+    const wear = (cx, cy, r, a) => { const g = x.createRadialGradient(X(cx), Y(cy), 0, X(cx), Y(cy), r * S); g.addColorStop(0, "rgba(120,110,60," + a + ")"); g.addColorStop(1, "rgba(120,110,60,0)"); x.fillStyle = g; x.fillRect(0, 0, w, h); };
+    for (const sx of [-1, 1]) { wear(sx * (PW / 2 - 3), 0, 6, .32); wear(sx * (PW / 2 - 11), 0, 5, .16); }
+    wear(0, 0, 7, .12);
+    x.strokeStyle = "rgba(250,250,245,.95)"; x.lineWidth = 0.12 * S; x.lineCap = "round";
+    const L = (a, b, c2, d) => { x.beginPath(); x.moveTo(X(a), Y(b)); x.lineTo(X(c2), Y(d)); x.stroke(); };
+    const R = (a, b, c2, d) => { x.strokeRect(X(a), Y(b), (c2 - a) * S, (d - b) * S); };
+    const ARC = (cx, cy, r, a0, a1) => { x.beginPath(); x.arc(X(cx), Y(cy), r * S, a0, a1); x.stroke(); };
+    const DOT = (cx, cy) => { x.fillStyle = "rgba(250,250,245,.95)"; x.beginPath(); x.arc(X(cx), Y(cy), 0.16 * S, 0, 7); x.fill(); };
+    R(-PW / 2, -PH / 2, PW / 2, PH / 2); L(0, -PH / 2, 0, PH / 2); ARC(0, 0, 9.15, 0, 7); DOT(0, 0);
+    for (const sx of [-1, 1]) {
+      const gl = sx * PW / 2;
+      R(Math.min(gl, gl - sx * 16.5), -20.16, Math.max(gl, gl - sx * 16.5), 20.16);
+      R(Math.min(gl, gl - sx * 5.5), -9.16, Math.max(gl, gl - sx * 5.5), 9.16);
+      DOT(gl - sx * 11, 0);
+      const a = Math.acos(5.5 / 9.15); if (sx < 0) ARC(gl + 11, 0, 9.15, -a, a); else ARC(gl - 11, 0, 9.15, Math.PI - a, Math.PI + a);
+      for (const sz of [-1, 1]) { const cy = sz * PH / 2; ARC(gl, cy, 1, sx < 0 ? (sz < 0 ? 0 : -Math.PI / 2) : (sz < 0 ? Math.PI / 2 : Math.PI), sx < 0 ? (sz < 0 ? Math.PI / 2 : 0) : (sz < 0 ? Math.PI : Math.PI * 1.5)); }
+    }
+    const t = new THREE.CanvasTexture(c); t.anisotropy = 8; return { t, w: PW + 2 * M, h: PH + 2 * M };
+  }
+  function withDetail(mat, tex, rep, gain) {               // multiplies a tiling detail texture over the material's own map
+    mat.onBeforeCompile = (sh) => {
+      sh.uniforms.detailMap = { value: tex }; sh.uniforms.detailRep = { value: new THREE.Vector2(rep[0], rep[1]) };
+      sh.fragmentShader = "uniform sampler2D detailMap; uniform vec2 detailRep;\n" + sh.fragmentShader.replace("#include <map_fragment>",
+        "#include <map_fragment>\n diffuseColor.rgb *= texture2D(detailMap, vUv * detailRep).rgb * " + gain.toFixed(3) + ";");
+    };
+    mat.needsUpdate = true;
+  }
+  function slimFans() {                                     // fans: real head size and a shaped torso instead of a can
+    const F = A.FAN_MESHES; if (!F || F.length < 9) return;
+    const [bodies, heads, , , , , , hair, afro] = F;
+    for (const m of [heads, hair, afro]) { m.geometry.scale(0.8, 0.8, 0.8); m.geometry.translate(0, -0.03, 0); }
+    const prof = [[0.001, -0.25], [0.165, -0.25], [0.158, -0.12], [0.165, 0.02], [0.19, 0.13], [0.2, 0.19], [0.17, 0.235], [0.09, 0.255], [0.06, 0.27], [0.001, 0.27]].map(p => new THREE.Vector2(p[0], p[1]));
+    const g = new THREE.LatheGeometry(prof, 16); g.scale(1, 1, 0.72); bodies.geometry.dispose(); bodies.geometry = g;
+  }
+  function staffFigures() {                                 // club staff along the touchline had 52 cm heads
+    for (const s of (A.squad || [])) { if (!s || !s.g || s.rig || s.__slim) continue; s.__slim = true;
+      s.g.traverse(o => { if (o.isMesh && o.geometry && o.geometry.type === "SphereGeometry" && o.geometry.parameters.radius > 0.2) { o.scale.setScalar(0.48); o.position.y -= 0.12; } }); }
+  }
+  function setShadows(on) {
+    const r = A.renderer; LOOK.shadows = on;
+    r.shadowMap.enabled = on; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.needsUpdate = true;
+    if (LOOK.sun) LOOK.sun.castShadow = on;
+    if (pShadow) pShadow.material.opacity = on ? 0.45 : 1;
+    A.scene.traverse(o => { if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => { m.needsUpdate = true; }); } });
+  }
+  function applyLook() {
+    if (LOOK.done) { setShadows(Q.i < 3); return; }
+    LOOK.done = true;
+    A.scene.traverse(o => { if (o.isDirectionalLight && !LOOK.sun) LOOK.sun = o; if (o.isHemisphereLight && !LOOK.hemi) LOOK.hemi = o; });
+    const r = A.renderer;
+    const qs = new URLSearchParams(location.search), tm = qs.get("tm") || "none";
+    r.toneMapping = tm === "none" ? THREE.NoToneMapping : tm === "reinhard" ? THREE.ReinhardToneMapping : THREE.ACESFilmicToneMapping;
+    r.toneMappingExposure = +(qs.get("exp") || 1.0);
+    const sun = LOOK.sun;
+    if (sun) {
+      sun.shadow.mapSize.set(Q.levels[0] >= 1.4 ? 2048 : 1024, Q.levels[0] >= 1.4 ? 2048 : 1024);
+      const c = sun.shadow.camera; c.left = -24; c.right = 24; c.top = 24; c.bottom = -24; c.near = 5; c.far = 320; c.updateProjectionMatrix();
+      sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.03;
+      if (!sun.target.parent) A.scene.add(sun.target);
+    }
+    const detail = loadTex("grass_detail.jpg"), conc = loadTex("concrete.jpg"), trk = loadTex("track.jpg");
+    A.scene.traverse(o => {
+      if (!o.isMesh || !o.geometry) return;
+      const gp = o.geometry.parameters || {}, m = o.material;
+      if (o.geometry.type === "PlaneGeometry" && Math.abs(gp.width - (A.PW + 4)) < 0.01 && Math.abs(gp.height - (A.PH + 4)) < 0.01) {   // pitch
+        const pc = pitchCanvas(); o.geometry = new THREE.PlaneGeometry(pc.w, pc.h); m.map = pc.t; withDetail(m, detail, [pc.w / 1.6, pc.h / 1.6], 1.22);
+      } else if (o.geometry.type === "PlaneGeometry" && Math.abs(gp.width - (A.PW + 18)) < 0.01) {                                       // running track
+        m.color.set(0xad7570); m.map = trk; trk.repeat.set(gp.width / 2.2, gp.height / 2.2); m.needsUpdate = true;
+      } else if (o.geometry.type === "PlaneGeometry" && A.OUT_A && Math.abs(gp.width - (A.OUT_A + 48) * 2) < 0.01 && m.map) {        // plaza tiles read as snow in full sun
+        m.color.set(0xb4ad9f); m.needsUpdate = true;
+      } else if (m && m.vertexColors && m.map && m.emissive && m.emissive.getHex() === 0x0b0c0f) {                                       // stadium concrete
+        m.map = conc; m.needsUpdate = true;
+      }
+      o.receiveShadow = true;
+    });
+    const cast = (root) => root && root.traverse(o => { if (o.isMesh || o.isSkinnedMesh) o.castShadow = true; });
+    cast(rig); cast(ball);
+    for (const k of ["chairs", "chairBacks", "steps"]) if (A[k]) { A[k].castShadow = true; A[k].receiveShadow = true; }
+    (A.FAN_MESHES || []).forEach(m => { m.castShadow = true; });
+    try { slimFans(); } catch (e) { console.warn("fans", e); }
+    LOOK.on = true; setShadows(Q.i < 3);
+  }
+  function tickLook() {
+    if (!LOOK.on) return;
+    tickLook.t = (tickLook.t || 0) - 1; if (tickLook.t <= 0) { tickLook.t = 60; if (rig && !rig.__cast) { rig.__cast = true; rig.traverse(o => { if (o.isMesh || o.isSkinnedMesh) o.castShadow = true; }); } staffFigures(); for (const s of (A.squad || [])) if (s && s.g && !s.__cast) { s.__cast = true; s.g.traverse(o => { if (o.isMesh || o.isSkinnedMesh) o.castShadow = true; }); } }
+    const sun = LOOK.sun; if (!sun || !LOOK.shadows) return;
+    if (!LOOK.lastSunPos || !sun.position.equals(LOOK.lastSunPos)) { LOOK.sunDir = sun.position.clone().sub(sun.target.position).normalize(); }   // the day/night cycle moved the sun
+    const px = Math.round(me.x / 2) * 2, pz = Math.round(me.z / 2) * 2;             // snap to 2 m so the shadow edges do not crawl
+    sun.target.position.set(px, me.y, pz); sun.position.set(px, me.y, pz).addScaledVector(LOOK.sunDir, 160);
+    sun.target.updateMatrixWorld(); LOOK.lastSunPos = sun.position.clone();
+  }
 
   // ---------------------------------------------------------------- per-frame
   function tryMove(dx, dz) {
@@ -869,7 +976,7 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     hintT -= dt; if (hintT < 0 && ui.hint) ui.hint.style.opacity = 0;
     if ((dynT -= dt) < 0) { dynT = 3; refreshDynamic(); }
     gatherMovers(); pushOut();
-    tickQuality(dt);
+    tickQuality(dt); tickLook();
     // movement relative to the camera
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
     const mag = Math.min(1, Math.hypot(inp.jx, inp.jy));
@@ -878,12 +985,12 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     let mx = (fx * inp.jy + rx * inp.jx), mz = (fz * inp.jy + rz * inp.jx); const ml = Math.hypot(mx, mz) || 1; mx /= ml; mz /= ml;
     let moved = 0;
     { const tx = sp > 0 ? mx * sp : 0, tz = sp > 0 ? mz * sp : 0, ex = tx - mvel.x, ez = tz - mvel.z, el2 = Math.hypot(ex, ez);
-      const acc = (sp > 0 ? (running ? 11 : 14) : 16) * dt * (me.onGround !== false ? 1 : 0.35);       // run-up, braking, little control in the air
+      const acc = (sp > 0 ? (running ? 11 : 14) : 16) * dt * (me.onGround !== false ? 1 : 0.7);       // run-up, braking, little control in the air
       if (el2 <= acc) { mvel.x = tx; mvel.z = tz; } else { mvel.x += ex / el2 * acc; mvel.z += ez / el2 * acc; } }
     const vlen = Math.hypot(mvel.x, mvel.z);
     if (vlen > 0.02) {
       const dist = vlen * dt, n = Math.ceil(dist / 0.2), ux = mvel.x / vlen, uz = mvel.z / vlen;
-      for (let i = 0; i < n; i++) { const m = moveH(ux * dist / n, uz * dist / n); moved += m * dist / n; if (m < 0.5) { mvel.x *= 0.85; mvel.z *= 0.85; } }
+      for (let i = 0; i < n; i++) { const m = moveH(ux * dist / n, uz * dist / n); moved += m * dist / n; if (m < 0.5 && me.onGround !== false) { mvel.x *= 0.85; mvel.z *= 0.85; } }
       if (sp > 0) { const want = Math.atan2(mx, mz);
         let d = want - me.face; d = Math.atan2(Math.sin(d), Math.cos(d)); me.face += d * Math.min(1, dt * (running ? 7 : 10)); }
     } else { mvel.x = mvel.z = 0; }

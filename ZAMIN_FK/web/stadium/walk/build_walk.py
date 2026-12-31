@@ -73,7 +73,8 @@ for old, new in PATCHES:
         sys.exit(f"patch target found {n} times (need 1): {old[:80]}")
     out = out.replace(old, new)
 open(os.path.join(DIST, "walk.html"), "w", encoding="utf-8").write(out)
-shutil.copy2(os.path.join(HERE, "walk-mode.js"), os.path.join(DIST, "walk-mode.js"))
+_av = hashlib.sha1(b"".join(open(os.path.join(DIST, "walk-assets", f), "rb").read() for f in sorted(os.listdir(os.path.join(DIST, "walk-assets"))))).hexdigest()[:8]
+open(os.path.join(DIST, "walk-mode.js"), "w", encoding="utf-8").write(open(os.path.join(HERE, "walk-mode.js"), encoding="utf-8").read().replace("__ASSETV__", _av))
 # HUD-only preview page (controls + minimap without 3D), for checking the layout on screens without WebGL
 def grab(name):
     i = src.index("function " + name + "("); j = src.index("{", i); d = 0
