@@ -14,7 +14,7 @@ src = open(os.path.join(DIST, "index.html"), encoding="utf-8").read()
 
 PATCHES = [
     # 1. walk module loads before the page module
-    ('<script type="module">', '<script src="walk-mode.js?v=' + hashlib.sha1(open(os.path.join(HERE, "walk-mode.js"), "rb").read()).hexdigest()[:8] + '"></script>\n<script type="module">'),
+    ('<script type="module">', '<script charset="utf-8" src="walk-mode.js?v=' + hashlib.sha1(open(os.path.join(HERE, "walk-mode.js"), "rb").read()).hexdigest()[:8] + '"></script>\n<script type="module">'),
     # 2. stadium plan: entrances and tunnel positions, before the facade and the terrace slab are swept
     ("const GAP = 17, sA = len / 2 + GAP, sB = len * 1.5 - GAP;",
      "const GAP = 17, sA = len / 2 + GAP, sB = len * 1.5 - GAP;\n"
