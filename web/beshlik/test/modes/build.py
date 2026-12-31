@@ -5,7 +5,7 @@ import sys,os,shutil,subprocess,gzip,hashlib
 S=os.path.abspath(sys.argv[1]);O=os.path.abspath(sys.argv[2]);D=os.path.dirname(os.path.abspath(__file__));B=os.path.abspath(D+'/../..');W=S+'/tm';G=W+'/beshlik'
 shutil.rmtree(W,ignore_errors=True);os.makedirs(G);shutil.copytree(B+'/match',G+'/match')
 for d in('models','ui','test','brand','cards','art'): os.symlink(f'{B}/{d}',f'{G}/{d}')
-for f in('logic.js','tmodes.js','pick.js','pickui.js','pickicons.js'): shutil.copy(D+'/'+f,G+'/match/'+f)
+for f in('logic.js','tmodes.js','pick.js','pickui.js','pickicons.js','jobs.js'): shutil.copy(D+'/'+f,G+'/match/'+f)
 # the 2-second pick (user, 2026-12-30): three exact patches in the COPY of game.js, each must match once
 g=open(G+'/match/game.js').read()
 def patch(a,b):
@@ -20,6 +20,8 @@ SPD="setInterval(()=>{let e=document.getElementById('spd');if(!e){e=document.cre
 q=open(G+'/match/quality.js').read();A="const slow=f>1/(this.cap?26:33);";B="if(this.level>0&&f<1/(this.cap?28.5:50))"
 assert q.count(A)==1 and q.count(B)==1
 open(G+'/match/quality.js','w').write(q.replace(A,"const slow=f>1/(this.cap?26:48);").replace(B,"if(this.level>0&&f<1/(this.cap?28.5:57))")) # lighter picture below 48 a second (was 33), back up above 57 (was 50)
-open(G+'/match/game.js','w').write(g+"\nimport './tmodes.js';import './pick.js';\n"+SPD+"\n")
+# power bars fill by each hero's job (user, 2026-12-31 "Start it"): time alone fills slower (Match.TR), jobs.js adds the rest
+sm=open(G+'/match/sim.js').read();A="*(this.rl.charge||1));if(this.rl.nopow)";assert sm.count(A)==1;open(G+'/match/sim.js','w').write(sm.replace(A,"*(this.rl.charge||1)*(Match.TR?Match.TR(p.k):1));if(this.rl.nopow)"))
+open(G+'/match/game.js','w').write(g+"\nimport './tmodes.js';import './pick.js';import './jobs.js';\n"+SPD+"\n")
 subprocess.run([sys.executable,D+'/tools/app.py',G,S,W+'/app.js'],check=True)
 js=open(W+'/app.js','rb').read();n=f'app-{hashlib.sha256(js).hexdigest()[:16]}.js';os.makedirs(O+'/p',exist_ok=True);open(f'{O}/p/{n}','wb').write(gzip.compress(js,9,mtime=0));open(O+'/app.txt','w').write(n);print(n,len(js))
