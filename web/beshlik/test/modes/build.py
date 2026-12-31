@@ -5,7 +5,7 @@ import sys,os,shutil,subprocess,gzip,hashlib
 S=os.path.abspath(sys.argv[1]);O=os.path.abspath(sys.argv[2]);D=os.path.dirname(os.path.abspath(__file__));B=os.path.abspath(D+'/../..');W=S+'/tm';G=W+'/beshlik'
 shutil.rmtree(W,ignore_errors=True);os.makedirs(G);shutil.copytree(B+'/match',G+'/match')
 for d in('models','ui','test','brand','cards','art'): os.symlink(f'{B}/{d}',f'{G}/{d}')
-for f in('logic.js','tmodes.js','pick.js','pickui.js','pickicons.js','jobs.js','newheroes.js'): shutil.copy(D+'/'+f,G+'/match/'+f)
+for f in('logic.js','tmodes.js','pick.js','pickui.js','pickicons.js','jobs.js','newheroes.js','nhart.js'): shutil.copy(D+'/'+f,G+'/match/'+f)
 # the 2-second pick (user, 2026-12-30): three exact patches in the COPY of game.js, each must match once
 g=open(G+'/match/game.js').read()
 def patch(a,b):
