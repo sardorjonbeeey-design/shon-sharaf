@@ -330,9 +330,9 @@
       P.kiosks.push({ s, hw: 1.4 + RAD, d1: d + 0.55, top: CONC_FLOOR + 1.22 });
     }
     const add = (arr, mat) => { if (arr.length) A.scene.add(new THREE.Mesh(boxGeo(arr), mat)); };
-    add(conc, new THREE.MeshLambertMaterial({ color: 0xc9cdd4, side: THREE.DoubleSide }));
-    add(dark, new THREE.MeshLambertMaterial({ color: 0x5a6070, side: THREE.DoubleSide }));
-    add(floor, new THREE.MeshLambertMaterial({ color: 0x7c8088, side: THREE.DoubleSide }));
+    add(conc, new THREE.MeshLambertMaterial({ color: 0xc9cdd4, emissive: 0x1d2026, side: THREE.DoubleSide }));
+    add(dark, new THREE.MeshLambertMaterial({ color: 0x5a6070, emissive: 0x15181e, side: THREE.DoubleSide }));
+    add(floor, new THREE.MeshLambertMaterial({ color: 0x7c8088, emissive: 0x16181c, side: THREE.DoubleSide }));
     add(navy, new THREE.MeshLambertMaterial({ color: 0x0D2557, side: THREE.DoubleSide }));
     add(light, new THREE.MeshBasicMaterial({ color: 0xfff3d6 }));
   }
@@ -346,11 +346,12 @@
       if (st.ring >= KV) return;
       const s = sOf(st.x, st.z), v = vomAt(st.x, st.z, s, 0.31);
       if (!v) return;
-      A.steps.setMatrixAt(i, Z); A.chairs.setMatrixAt(i, Z); A.chairBacks.setMatrixAt(i, Z);
-      A.chairArms.setMatrixAt(i * 2, Z); A.chairArms.setMatrixAt(i * 2 + 1, Z);
+      A.steps.setMatrixAt(i, Z); A.chairs.setMatrixAt(i, Z);
+      if (A.chairBacks) A.chairBacks.setMatrixAt(i, Z);
+      if (A.chairArms) { A.chairArms.setMatrixAt(i * 2, Z); A.chairArms.setMatrixAt(i * 2 + 1, Z); }
       if (st.fi != null) { for (const m of one) m.setMatrixAt(st.fi, Z); for (const m of two) { m.setMatrixAt(st.fi * 2, Z); m.setMatrixAt(st.fi * 2 + 1, Z); } }
     });
-    [A.steps, A.chairs, A.chairBacks, A.chairArms, ...A.FAN_MESHES].forEach(m => m.instanceMatrix.needsUpdate = true);
+    [A.steps, A.chairs, A.chairBacks, A.chairArms, ...A.FAN_MESHES].forEach(m => { if (m) m.instanceMatrix.needsUpdate = true; });
     P.wallHoles = [];
     const wl = window.__zfkWall;
     if (wl) {

@@ -2995,7 +2995,7 @@ function loop(now) {
 }
 try { DN.init(); } catch (e) { console.error("DN.init failed:", e); }
 try { window.ZFKWalk.init({ THREE, scene, camera, renderer, controls, canvas, seats, PW, PH, ROW_D, ROW_H, OUT_A, OUT_B, rrPoint, rrLen,
-  steps, chairs, chairBacks, chairArms, FAN_MESHES, fiSeat, MAP, TG, get WORLD() { return WORLD; }, get homes() { return homeObjs; }, get hq() { return HQ_OBJS; } }); }
+  steps, chairs, chairBacks: typeof chairBacks !== 'undefined' ? chairBacks : null, chairArms: typeof chairArms !== 'undefined' ? chairArms : null, FAN_MESHES, fiSeat, MAP, TG, get WORLD() { return WORLD; }, get homes() { return homeObjs; }, get hq() { return HQ_OBJS; } }); }
 catch (e) { console.error("walk init failed:", e); }
 requestAnimationFrame(loop);
 if (new URLSearchParams(location.search).has("debug")) window.__zfk = { scene, camera, controls, flyTo, walkers: () => WALKERS, kenney: () => KENNEY, layoutHomes, homes: () => HOMES, selectLot, plots: () => plots, built: () => BUILT, hq: () => HQ_OBJS, kz: () => ({ cars: CAR_CLONES.length, trees: TREE_SPOTS && TREE_SPOTS.pop.length + TREE_SPOTS.round.length, kenney: Object.keys(KENNEY) }) };

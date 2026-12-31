@@ -41,7 +41,7 @@ PATCHES = [
     ('try { DN.init(); } catch (e) { console.error("DN.init failed:", e); }',
      'try { DN.init(); } catch (e) { console.error("DN.init failed:", e); }\n'
      "try { window.ZFKWalk.init({ THREE, scene, camera, renderer, controls, canvas, seats, PW, PH, ROW_D, ROW_H, OUT_A, OUT_B, rrPoint, rrLen,\n"
-     "  steps, chairs, chairBacks, chairArms, FAN_MESHES, fiSeat, MAP, TG, get WORLD() { return WORLD; }, get homes() { return homeObjs; }, get hq() { return HQ_OBJS; } }); }\n"
+     "  steps, chairs, chairBacks: typeof chairBacks !== 'undefined' ? chairBacks : null, chairArms: typeof chairArms !== 'undefined' ? chairArms : null, FAN_MESHES, fiSeat, MAP, TG, get WORLD() { return WORLD; }, get homes() { return homeObjs; }, get hq() { return HQ_OBJS; } }); }\n"
      'catch (e) { console.error("walk init failed:", e); }'),
     ("<title>", "<title>3D TEST · "),
 ]
@@ -54,4 +54,14 @@ for old, new in PATCHES:
     out = out.replace(old, new)
 open(os.path.join(DIST, "walk.html"), "w", encoding="utf-8").write(out)
 shutil.copy2(os.path.join(HERE, "walk-mode.js"), os.path.join(DIST, "walk-mode.js"))
+# HUD-only preview page (controls + minimap without 3D), for checking the layout on screens without WebGL
+def grab(name):
+    i = src.index("function " + name + "("); j = src.index("{", i); d = 0
+    for k in range(j, len(src)):
+        if src[k] == "{": d += 1
+        elif src[k] == "}":
+            d -= 1
+            if not d: return src[i:k + 1]
+hud = open(os.path.join(HERE, "hud_preview.html"), encoding="utf-8").read().replace("__RR__", grab("rrLen") + "\n" + grab("rrPoint"))
+open(os.path.join(DIST, "walk-hud.html"), "w", encoding="utf-8").write(hud)
 print("dist/walk.html", round(len(out) / 1024), "KB")

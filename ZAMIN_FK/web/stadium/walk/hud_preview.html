@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>walk HUD preview (no 3D)</title>
+<style>html,body{margin:0;height:100%;background:#4a6b8a;overflow:hidden}#c{position:fixed;inset:0;width:100%;height:100%;background:linear-gradient(#7fb6f0,#cfe6ff 55%,#8a9a6a 56%,#5f7a45)}</style></head>
+<body><canvas id="c"></canvas>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="walk-mode.js?v=1"></script>
+<script>
+// HUD-only preview: same controls and minimap as walk.html, without the 3D scene (for checking the layout on any screen).
+__RR__
+const PW = 105, PH = 68, ROW_D = 0.95, ROW_H = 0.48, R = 24;
+const a = PW / 2 + 9 + R * ROW_D, b = PH / 2 + 9 + R * ROW_D, r = 10 + R * ROW_D, len = rrLen(a, b, r);
+const HW = R * ROW_H + 3, H1 = HW - 0.8, HM = H1 * 0.52, GAP = 17;
+ZFKWalk.plan({ a, b, r, len, sA: len / 2 + GAP, sB: len * 1.5 - GAP, GAP, H1, HM, HW, DEP: R * ROW_D, R });
+const seats = [{ x: 0, z: 50, ring: 0 }], im = n => new THREE.InstancedMesh(new THREE.BoxGeometry(), new THREE.MeshBasicMaterial(), n);
+window.__zfkWall = { wall: im(272), n: 272, len };
+ZFKWalk.init({ THREE, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(), controls: { target: new THREE.Vector3(), enabled: true }, seats, PW, PH, ROW_D, ROW_H,
+  OUT_A: a, OUT_B: b, rrPoint, rrLen, steps: im(1), chairs: im(1), FAN_MESHES: Array.from({ length: 9 }, () => im(2)), fiSeat: [], MAP: null, TG: null, WORLD: 1200, homes: [], hq: [] });
+let t0 = performance.now(); (function f(t) { if (ZFKWalk.active) ZFKWalk.tick((t - t0) / 1000); t0 = t; requestAnimationFrame(f); })(t0);
+</script></body></html>
