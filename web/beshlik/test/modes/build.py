@@ -5,7 +5,7 @@ import sys,os,shutil,subprocess,gzip,hashlib
 S=os.path.abspath(sys.argv[1]);O=os.path.abspath(sys.argv[2]);D=os.path.dirname(os.path.abspath(__file__));B=os.path.abspath(D+'/../..');W=S+'/tm';G=W+'/beshlik'
 shutil.rmtree(W,ignore_errors=True);os.makedirs(G);shutil.copytree(B+'/match',G+'/match')
 for d in('models','ui','test','brand','cards','art'): os.symlink(f'{B}/{d}',f'{G}/{d}')
-for f in('logic.js','tmodes.js','pick.js','pickui.js','pickicons.js','jobs.js'): shutil.copy(D+'/'+f,G+'/match/'+f)
+for f in('logic.js','tmodes.js','pick.js','pickui.js','pickicons.js','jobs.js','newheroes.js'): shutil.copy(D+'/'+f,G+'/match/'+f)
 # the 2-second pick (user, 2026-12-30): three exact patches in the COPY of game.js, each must match once
 g=open(G+'/match/game.js').read()
 def patch(a,b):
@@ -28,6 +28,6 @@ for a,c in(("this.clock=this.rl.len||F.len","this.clock=F.len"),("len:90,extra:4
   ("tougher(){const n=this.score[0]-this.score[1]-2;","tougher(){const n=this.score[0]-this.score[1]-1;")):
     assert sm.count(a)==1,a; sm=sm.replace(a,c)
 open(G+'/match/sim.js','w').write(sm)
-open(G+'/match/game.js','w').write(g+"\nimport './tmodes.js';import './pick.js';import './jobs.js';\n"+SPD+"\n")
+open(G+'/match/game.js','w').write(g+"\nimport './tmodes.js';import './pick.js';import './jobs.js';import './newheroes.js';\n"+SPD+"\n")
 subprocess.run([sys.executable,D+'/tools/app.py',G,S,W+'/app.js'],check=True)
 js=open(W+'/app.js','rb').read();n=f'app-{hashlib.sha256(js).hexdigest()[:16]}.js';os.makedirs(O+'/p',exist_ok=True);open(f'{O}/p/{n}','wb').write(gzip.compress(js,9,mtime=0));open(O+'/app.txt','w').write(n);print(n,len(js))

@@ -8,9 +8,9 @@ Match.prototype.step=function(dt,i){const r=step0.call(this,dt,i);const P=this.p
 const LOG=typeof window!=='undefined'&&typeof fetch==='function';let lag=null;
 if(LOG&&typeof requestAnimationFrame==='function'){let last=0;const f=t=>{if(last&&lag){const d=t-last;lag.n++;if(d>50)lag.s50++;if(d>100)lag.s100++;if(d>250)lag.s250++;lag.max=Math.max(lag.max,d|0)}last=t;requestAnimationFrame(f)};requestAnimationFrame(f)}
 const r1=x=>Math.round(x*10)/10;
-function start(m){lag={n:0,s50:0,s100:0,s250:0,max:0};m.lg={t0:Date.now(),fps:[],h:{},pw:[],sent:false};for(const p of m.p)m.lg.h[p.team+p.k]={k:p.k,team:p.team,gk:!!p.gk,goals:0,shots:0,passes:0,got:0,done:0,wins:0,saves:0,pows:0,full:[],z:m.time}}
+function start(m){lag={n:0,s50:0,s100:0,s250:0,max:0};m.lg={t0:Date.now(),fps:[],h:{},pw:[],sent:false};for(const p of m.p)m.lg.h[p.team+p.k]={k:p.nk?p.nk+'('+p.k+')':p.k,team:p.team,gk:!!p.gk,goals:0,shots:0,passes:0,got:0,done:0,wins:0,saves:0,pows:0,full:[],z:m.time}}
 function note(m,t,o){const L=m.lg;if(!L)return;const p=o.p,h=p&&L.h[p.team+p.k];if(h){if(t==='kick')h.shots++;else if(t==='pass')h.passes++;else if(t==='done')h.done++;else if(t==='steal'||t==='nick')h.wins++;else if(t==='save')h.saves++;else if(t==='goal'&&!o.own)h.goals++;
-  else if(t==='pow'||t==='ice'||t==='armed'){h.pows++;h.z=m.time;L.pw.push({k:p.k,team:p.team,at:r1(m.time),c:r1(m.clock),g:null,b:null})}}
+  else if(t==='pow'||t==='ice'||t==='armed'||t==='npow'){h.pows++;h.z=m.time;L.pw.push({k:o.nk||p.k,team:p.team,at:r1(m.time),c:r1(m.clock),g:null,b:null})}}
   if(t==='goal')for(const e of L.pw)if(e.g===null&&m.time-e.at<6)e.g=e.team===o.team?1:-1}
 const sayL=Match.prototype.say;
 Match.prototype.say=function(t,o={}){sayL.call(this,t,o);if(LOG&&!this.auto)note(this,t,o)};
