@@ -22,7 +22,9 @@ assert q.count(A)==1 and q.count(B)==1
 open(G+'/match/quality.js','w').write(q.replace(A,"const slow=f>1/(this.cap?26:48);").replace(B,"if(this.level>0&&f<1/(this.cap?28.5:57))")) # lighter picture below 48 a second (was 33), back up above 57 (was 50)
 # 1-minute matches (user, 2026-12-31). Power charging is the same as the live game (user, 2026-12-31: "No changes on power charges, same as live game!")
 sm=open(G+'/match/sim.js').read()
-for a,c in(("this.clock=this.rl.len||F.len","this.clock=F.len"),("len:90,extra:45","len:60,extra:15"),
+# 5x faster power charging, same rules as live (user, 2026-12-31 "Yes, 5x faster": 1 minute was too short to fill a bar). 5x is a guess.
+for a,c in(("*(this.rl.charge||1));if(this.rl.nopow)","*(this.rl.charge||1)*5);if(this.rl.nopow)"),("p.en=Math.min(100,p.en+14)","p.en=Math.min(100,p.en+70)"),("q.en=Math.min(100,q.en+8)","q.en=Math.min(100,q.en+40)"),("sc.en=Math.min(100,sc.en+10)","sc.en=Math.min(100,sc.en+50)"),
+  ("this.clock=this.rl.len||F.len","this.clock=F.len"),("len:90,extra:45","len:60,extra:15"),
   # stronger rivals (user, 2026-12-31 "Yes, stronger rivals"; his last two were 7-1 and 9-1 on Easy): rivals always think at least at Hard, and they push harder from a 1-goal lead (was 2). Guesses.
   ("this.c=clips;this.rnd=rnd;this.level=level;","this.c=clips;this.rnd=rnd;this.lv0=level;level=Math.max(2,level);this.level=level;"),
   ("tougher(){const n=this.score[0]-this.score[1]-2;","tougher(){const n=this.score[0]-this.score[1]-1;")):
