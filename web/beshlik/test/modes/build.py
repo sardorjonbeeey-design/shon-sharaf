@@ -12,6 +12,14 @@ def patch(a,b):
     global g; assert g.count(a)==1,a; g=g.replace(a,b)
 patch("passHold(dt);if(slT>0)","dt=window.PK?window.PK.tick(m,inp,dt,rdt):dt;passHold(dt);if(slT>0)")
 patch("function look(p,g,f,dt,k=5){","function look(p,g,f,dt,k=5){{const w=window.PK&&mode==='match'?window.PK.w:0;if(w>.001){p=p.clone().sub(g).multiplyScalar(1+.6*w).add(g);p.z+=2.4*w;f+=6*w}}")
-open(G+'/match/game.js','w').write(g+"\nimport './tmodes.js';import './pick.js';\n")
+# speed check (user, 2026-12-31 "Start speed check"): test copy only
+CO="matchMedia('(pointer:coarse)').matches"
+patch("dpr=Math.min(devicePixelRatio||1,2);R.setPixelRatio(dpr);","dpr=Math.min(devicePixelRatio||1,"+CO+"?1.5:2);R.setPixelRatio(dpr);") # phones: 1.5 points per screen point, not 2 (44% fewer pixels to draw)
+patch("shF=sun.shadow.camera.far,shS=sun.shadow.mapSize.x;","shF=sun.shadow.camera.far,shS=("+CO+"?1024:sun.shadow.mapSize.x);") # phones: shadow picture 1024, not 2048 (4x fewer points)
+SPD="setInterval(()=>{let e=document.getElementById('spd');if(!e){e=document.createElement('div');e.id='spd';e.style.cssText='position:fixed;left:6px;top:calc(env(safe-area-inset-top,0px) + 2px);z-index:2147483647;font:700 11px/1.3 system-ui,sans-serif;color:#3f3;background:rgba(0,0,0,.6);padding:2px 6px;border-radius:5px;pointer-events:none';document.documentElement.appendChild(e)}e.textContent=Math.round(STAT.fps||0)+' fps  q'+QM.level+'  px '+R.getPixelRatio().toFixed(2)+'  sh '+sun.shadow.mapSize.x},500);"
+q=open(G+'/match/quality.js').read();A="const slow=f>1/(this.cap?26:33);";B="if(this.level>0&&f<1/(this.cap?28.5:50))"
+assert q.count(A)==1 and q.count(B)==1
+open(G+'/match/quality.js','w').write(q.replace(A,"const slow=f>1/(this.cap?26:48);").replace(B,"if(this.level>0&&f<1/(this.cap?28.5:57))")) # lighter picture below 48 a second (was 33), back up above 57 (was 50)
+open(G+'/match/game.js','w').write(g+"\nimport './tmodes.js';import './pick.js';\n"+SPD+"\n")
 subprocess.run([sys.executable,D+'/tools/app.py',G,S,W+'/app.js'],check=True)
 js=open(W+'/app.js','rb').read();n=f'app-{hashlib.sha256(js).hexdigest()[:16]}.js';os.makedirs(O+'/p',exist_ok=True);open(f'{O}/p/{n}','wb').write(gzip.compress(js,9,mtime=0));open(O+'/app.txt','w').write(n);print(n,len(js))
