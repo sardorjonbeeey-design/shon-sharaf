@@ -449,11 +449,18 @@
     for (const [k, a] of grid) grid.set(k, a.filter(s => !dynShapes.has(s)));
     dynShapes.clear();
     const b = new THREE.Box3();
-    for (const o of list) {
-      if (!o || !o.visible) continue;
-      b.setFromObject(o); if (b.isEmpty()) continue;
-      const sh = { kind: "poly", ring: [[b.min.x, b.min.z], [b.max.x, b.min.z], [b.max.x, b.max.z], [b.min.x, b.max.z]], top: b.max.y, bottom: Math.max(0, b.min.y), x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z };
-      dynShapes.add(sh); addShape(sh);
+    // one box per visible mesh, not per building group: a club plot with a crane must not become one 22 m block
+    for (const g of list) {
+      if (!g || !g.visible) continue;
+      g.updateMatrixWorld(true);
+      g.traverseVisible(o => {
+        if (!o.isMesh || o.isSprite || !o.geometry) return;
+        b.setFromObject(o); if (b.isEmpty()) return;
+        const h = b.max.y - b.min.y, w = b.max.x - b.min.x, d = b.max.z - b.min.z;
+        if (h < 0.25 || b.min.y > 2.1 || b.max.y < 0.3 || w * d > 900) return;     // flat slabs, signs and beams overhead
+        const sh = { kind: "poly", ring: [[b.min.x, b.min.z], [b.max.x, b.min.z], [b.max.x, b.max.z], [b.min.x, b.max.z]], top: b.max.y, bottom: Math.max(0, b.min.y), x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z };
+        dynShapes.add(sh); addShape(sh);
+      });
     }
     for (const { n, o } of props) {                // kaykit street props, loaded after the page
       b.setFromObject(o); if (b.isEmpty() || inStadium(o.position.x, o.position.z)) continue;
@@ -903,15 +910,20 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
       cam.position.copy(head).addScaledVector(V3().set(fx, 0, fz), 0.12);
       cam.lookAt(cam.position.clone().sub(dir));
     } else {
-      const shoulder = V3().set(rx, 0, rz).multiplyScalar(0.45);
+      let sh = 0.45;
+      while (sh > 0 && !pointFree(head.x + rx * sh, head.y, head.z + rz * sh)) sh -= 0.15;   // tight tunnel: keep the pivot out of the wall
+      const shoulder = V3().set(rx, 0, rz).multiplyScalar(Math.max(0, sh));
       const tgt = head.clone().add(shoulder);
       let allowed = camDist;                                   // pull the camera in when a wall is behind you
-      for (let i = 1; i <= 14; i++) { const t = camDist * i / 14, p = tgt.clone().addScaledVector(dir, t); if (!pointFree(p.x, p.y, p.z)) { allowed = Math.max(0.6, t - 0.35); break; } }
+      for (let i = 1; i <= 14; i++) {                               // the camera keeps 0.3 m from walls on both sides as well
+        const t = camDist * i / 14, p = tgt.clone().addScaledVector(dir, t);
+        if (!pointFree(p.x, p.y, p.z) || !pointFree(p.x + rx * 0.3, p.y, p.z + rz * 0.3) || !pointFree(p.x - rx * 0.3, p.y, p.z - rz * 0.3)) { allowed = Math.max(0.12, t - 0.35); break; }
+      }
       camCur += (allowed - camCur) * Math.min(1, dt * (allowed < camCur ? 18 : 3));
       const want = tgt.clone().addScaledVector(dir, camCur);
       if (!camPos) camPos = want.clone(); camPos.lerp(want, Math.min(1, dt * 16));
       cam.position.copy(camPos); cam.lookAt(tgt);
-      if (rig) rig.visible = camCur > 0.9;
+      if (rig) rig.visible = camCur > 1.1;
     }
     A.controls.target.copy(head);
     if ((mapT -= dt) < 0) { mapT = 0.12; drawMap(); }
