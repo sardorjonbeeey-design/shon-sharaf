@@ -5,7 +5,7 @@ dist/walk.html + dist/walk-mode.js. Rebuild after the live page changes:
     python3 build.py ...            # live page, as before
     python3 walk/build_walk.py      # this test copy
 Every patch must match exactly once, so a changed live page fails loudly instead of building something broken."""
-import os, shutil, sys
+import hashlib, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 STADIUM = os.path.dirname(HERE)
@@ -14,7 +14,7 @@ src = open(os.path.join(DIST, "index.html"), encoding="utf-8").read()
 
 PATCHES = [
     # 1. walk module loads before the page module
-    ('<script type="module">', '<script src="walk-mode.js?v=1"></script>\n<script type="module">'),
+    ('<script type="module">', '<script src="walk-mode.js?v=' + hashlib.sha1(open(os.path.join(HERE, "walk-mode.js"), "rb").read()).hexdigest()[:8] + '"></script>\n<script type="module">'),
     # 2. stadium plan: entrances and tunnel positions, before the facade and the terrace slab are swept
     ("const GAP = 17, sA = len / 2 + GAP, sB = len * 1.5 - GAP;",
      "const GAP = 17, sA = len / 2 + GAP, sB = len * 1.5 - GAP;\n"
@@ -62,6 +62,6 @@ def grab(name):
         elif src[k] == "}":
             d -= 1
             if not d: return src[i:k + 1]
-hud = open(os.path.join(HERE, "hud_preview.html"), encoding="utf-8").read().replace("__RR__", grab("rrLen") + "\n" + grab("rrPoint"))
+hud = open(os.path.join(HERE, "hud_preview.html"), encoding="utf-8").read().replace("__V__", hashlib.sha1(open(os.path.join(HERE, "walk-mode.js"), "rb").read()).hexdigest()[:8]).replace("__RR__", grab("rrLen") + "\n" + grab("rrPoint"))
 open(os.path.join(DIST, "walk-hud.html"), "w", encoding="utf-8").write(hud)
 print("dist/walk.html", round(len(out) / 1024), "KB")

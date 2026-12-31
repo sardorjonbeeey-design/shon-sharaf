@@ -460,7 +460,7 @@
         acts.run = mixer.clipAction(gl.animations[0]); acts.walk = mixer.clipAction(w.animations[0]);
         acts.idle = mixer.clipAction(w.animations[0].clone()); acts.idle.timeScale = 0; acts.idle.time = 0;
         for (const k in acts) { acts[k].play(); acts[k].setEffectiveWeight(k === "idle" ? 1 : 0); }
-        hint(null);
+        if (W.active) hint(T.hint);
       }, undefined, e => console.warn("walk anim:", e));
     }, undefined, e => console.warn("player model:", e));
   }
@@ -585,7 +585,10 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     const de = document.documentElement;
     try {
       const TG = A.TG;
-      if (TG) { TG.disableVerticalSwipes && TG.disableVerticalSwipes(); TG.requestFullscreen && TG.requestFullscreen(); }
+      if (TG) {
+        try { TG.disableVerticalSwipes && TG.disableVerticalSwipes(); } catch (e) {}
+        try { TG.requestFullscreen && TG.requestFullscreen(); } catch (e) {}
+      }
       else if (de.requestFullscreen) de.requestFullscreen({ navigationUI: "hide" }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});
     } catch (e) {}
     if (!rig) hint(T.load); else hint(T.hint);
