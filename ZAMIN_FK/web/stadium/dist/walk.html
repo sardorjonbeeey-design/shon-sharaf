@@ -269,7 +269,7 @@
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/RenderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/ShaderPass.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/postprocessing/UnrealBloomPass.js"></script>
-<script charset="utf-8" src="walk-mode.js?v=1f23ae2f"></script>
+<script charset="utf-8" src="walk-mode.js?v=126d7ac0"></script>
 <script type="module">
 // One project, two entrances:
 //   Instagram / web link  -> camera opens on the stadium (city visible around it)
@@ -771,7 +771,7 @@ const carPaths = [];                                    // polylines cars drive 
 const CBOX = new THREE.BoxGeometry(1, 1, 1);
 // instancing helpers
 const iM = new THREE.Matrix4(), iQ = new THREE.Quaternion(), iP = new THREE.Vector3(), iS = new THREE.Vector3(), iY = new THREE.Vector3(0, 1, 0), iC = new THREE.Color();
-function instanced(geo, mat, items, colors) {           // items: [x,y,z,sx,sy,sz,ry]
+function instanced(geo, mat, items, colors) { (window.__zfkInst = window.__zfkInst || []).push({ geo, items });           // items: [x,y,z,sx,sy,sz,ry]
   const m = new THREE.InstancedMesh(geo, mat, Math.max(1, items.length));
   items.forEach((t, i) => { iQ.setFromAxisAngle(iY, t[6] || 0); iM.compose(iP.set(t[0], t[1], t[2]), iQ, iS.set(t[3], t[4], t[5])); m.setMatrixAt(i, iM); if (colors) m.setColorAt(i, iC.set(colors[i])); });
   m.count = items.length; m.instanceMatrix.needsUpdate = true; if (m.instanceColor) m.instanceColor.needsUpdate = true;
@@ -1410,7 +1410,7 @@ function swapStreetsToKenney() {
 async function placeProps() {
   const names = ["trafficlight_A", "trafficlight_C", "firehydrant", "trash_A", "bush", "dumpster", "watertower", "box_A", "bench", "streetlight"];
   await Promise.all(names.map(n => loadModel("ky:" + n)));
-  const M = n => MODELS["ky:" + n], put = (n, x, z, ry, w, h) => { if (!M(n)) return; const o = fitModel(M(n).clone(), w, h); o.position.set(x, 0, z); o.rotation.y = ry || 0; scene.add(o); };
+  const M = n => MODELS["ky:" + n], put = (n, x, z, ry, w, h) => { if (!M(n)) return; const o = fitModel(M(n).clone(), w, h); o.position.set(x, 0, z); o.rotation.y = ry || 0; scene.add(o); (window.__zfkProps = window.__zfkProps || []).push({ n, o }); };
   const CL = (x, z) => Math.abs(x) < OUT_A + 52 && Math.abs(z) < OUT_B + 46;
   const xs = new Set(), zs = new Set();
   for (const ps of carPaths) { if (ps.length !== 2) continue; const [[x1, z1], [x2, z2]] = ps; if (x1 === x2) xs.add(x1); if (z1 === z2) zs.add(z1); }
@@ -1818,7 +1818,7 @@ const DN = (() => {
   return {
     tick(now) { if (now - lastCollect > 4000) { lastCollect = now; const n = glow.length; collect(); if (glow.length !== n) state = null; } update(false); },
     init() { setupBloom(); collect(); update(true); },
-    render() { if (composer) composer.render(); else renderer.render(scene, camera); },
+    render() { if (composer && !window.__zfkNoBloom) composer.render(); else renderer.render(scene, camera); },
     resize() { if (composer) composer.setSize(innerWidth, innerHeight); },
   };
 })();
@@ -2995,7 +2995,8 @@ function loop(now) {
 }
 try { DN.init(); } catch (e) { console.error("DN.init failed:", e); }
 try { window.ZFKWalk.init({ THREE, scene, camera, renderer, controls, canvas, seats, PW, PH, ROW_D, ROW_H, OUT_A, OUT_B, rrPoint, rrLen,
-  steps, chairs, chairBacks: typeof chairBacks !== 'undefined' ? chairBacks : null, chairArms: typeof chairArms !== 'undefined' ? chairArms : null, FAN_MESHES, fiSeat, MAP, TG, get WORLD() { return WORLD; }, get homes() { return homeObjs; }, get hq() { return HQ_OBJS; } }); }
+  steps, chairs, chairBacks: typeof chairBacks !== 'undefined' ? chairBacks : null, chairArms: typeof chairArms !== 'undefined' ? chairArms : null, FAN_MESHES, fiSeat, MAP, TG, get WORLD() { return WORLD; }, get homes() { return homeObjs; }, get hq() { return HQ_OBJS; },
+  makeRig, loadRig, RIG, TG_USER, get trees() { return TREE_SPOTS; }, get cars() { return CAR_CLONES; }, get walkers() { return WALKERS; }, get residents() { return RES; }, get squad() { return SQUAD; } }); }
 catch (e) { console.error("walk init failed:", e); }
 requestAnimationFrame(loop);
 if (new URLSearchParams(location.search).has("debug")) window.__zfk = { scene, camera, controls, flyTo, walkers: () => WALKERS, kenney: () => KENNEY, layoutHomes, homes: () => HOMES, selectLot, plots: () => plots, built: () => BUILT, hq: () => HQ_OBJS, kz: () => ({ cars: CAR_CLONES.length, trees: TREE_SPOTS && TREE_SPOTS.pop.length + TREE_SPOTS.round.length, kenney: Object.keys(KENNEY) }) };

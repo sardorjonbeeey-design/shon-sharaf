@@ -41,9 +41,18 @@ PATCHES = [
     ('try { DN.init(); } catch (e) { console.error("DN.init failed:", e); }',
      'try { DN.init(); } catch (e) { console.error("DN.init failed:", e); }\n'
      "try { window.ZFKWalk.init({ THREE, scene, camera, renderer, controls, canvas, seats, PW, PH, ROW_D, ROW_H, OUT_A, OUT_B, rrPoint, rrLen,\n"
-     "  steps, chairs, chairBacks: typeof chairBacks !== 'undefined' ? chairBacks : null, chairArms: typeof chairArms !== 'undefined' ? chairArms : null, FAN_MESHES, fiSeat, MAP, TG, get WORLD() { return WORLD; }, get homes() { return homeObjs; }, get hq() { return HQ_OBJS; } }); }\n"
+     "  steps, chairs, chairBacks: typeof chairBacks !== 'undefined' ? chairBacks : null, chairArms: typeof chairArms !== 'undefined' ? chairArms : null, FAN_MESHES, fiSeat, MAP, TG, get WORLD() { return WORLD; }, get homes() { return homeObjs; }, get hq() { return HQ_OBJS; },\n"
+     "  makeRig, loadRig, RIG, TG_USER, get trees() { return TREE_SPOTS; }, get cars() { return CAR_CLONES; }, get walkers() { return WALKERS; }, get residents() { return RES; }, get squad() { return SQUAD; } }); }\n"
      'catch (e) { console.error("walk init failed:", e); }'),
     ("<title>", "<title>3D TEST · "),
+    # 10. remember town items (trees, poles, benches, fences...) so the walk can collide with them
+    ("function instanced(geo, mat, items, colors) {",
+     "function instanced(geo, mat, items, colors) { (window.__zfkInst = window.__zfkInst || []).push({ geo, items });"),
+    ("o.rotation.y = ry || 0; scene.add(o); };",
+     "o.rotation.y = ry || 0; scene.add(o); (window.__zfkProps = window.__zfkProps || []).push({ n, o }); };"),
+    # 11. the walk can switch the bloom pass off on slow phones (it is almost invisible by day)
+    ("render() { if (composer) composer.render(); else renderer.render(scene, camera); },",
+     "render() { if (composer && !window.__zfkNoBloom) composer.render(); else renderer.render(scene, camera); },"),
 ]
 
 out = src

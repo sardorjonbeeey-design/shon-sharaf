@@ -185,12 +185,13 @@
   function hits(sh, x, z) { return sh.kind === "poly" ? inPoly(sh.ring, x, z) : sh.kind === "circ" ? Math.hypot(x - sh.cx, z - sh.cz) < sh.rr : segDist(sh, x, z) < sh.th; }
 
   // the open intervals at one point: stadium (analytic) + city solids cut out of them
+  const DYN = [];                              // moving people and cars near the player, rebuilt every frame
   function column(x, z) {
     if (Math.abs(x) > WORLD_LIM || Math.abs(z) > WORLD_LIM) return [];
     let col = stadiumCol(x, z) || OPEN0;
     const sh = shapesAt(x, z);
-    if (!sh.length) return col;
-    for (const s of sh) {
+    if (!sh.length && !DYN.length) return col;
+    for (const s of DYN.length ? sh.concat(DYN) : sh) {
       if (!hits(s, x, z)) continue;
       const out = [];
       for (const [f, c] of col) {             // remove [bottom, top] from each interval
@@ -346,6 +347,7 @@
       if (st.ring >= KV) return;
       const s = sOf(st.x, st.z), v = vomAt(st.x, st.z, s, 0.31);
       if (!v) return;
+      st.hiddenByTunnel = true;
       A.steps.setMatrixAt(i, Z); A.chairs.setMatrixAt(i, Z);
       if (A.chairBacks) A.chairBacks.setMatrixAt(i, Z);
       if (A.chairArms) { A.chairArms.setMatrixAt(i * 2, Z); A.chairArms.setMatrixAt(i * 2 + 1, Z); }
@@ -402,36 +404,47 @@
     if (dirty) leaves.instanceMatrix.needsUpdate = true;
   }
 
+  const inStadium = (x, z) => rhoOf(x, z) < P.rhoW + 6;
+  function circShape(cx, cz, rr, top, bottom = 0) { addShape({ kind: "circ", cx, cz, rr, top, bottom, x0: cx - rr, x1: cx + rr, z0: cz - rr, z1: cz + rr }); }
   function buildCityColliders() {
     const map = A.MAP;
     const CLR = (x, z) => Math.abs(x) < A.OUT_A + 48 && Math.abs(z) < A.OUT_B + 42;
-    if (map && map.buildings) {
-      map.buildings.forEach(([kind, lv, f]) => {
-        const ring = []; for (let i = 0; i < f.length; i += 2) ring.push([f[i], f[i + 1]]);
-        if (ring.some(([x, z]) => CLR(x, z))) return;
-        if (kind === "house" && lv <= 2) {                       // empty lot: low fence on every side (jump over it)
-          for (let i = 0; i < ring.length; i++) { const [x1, z1] = ring[i], [x2, z2] = ring[(i + 1) % ring.length]; segShape(x1, z1, x2, z2, 0.2, 0.95); }
-          return;
-        }
-        const H = lv ? lv * 3.1 : kind === "flat" ? 12.4 : kind === "school" ? 9.3 : kind === "mosque" ? 8 : kind === "house" ? 4 : 6.5;
-        polyShape(ring, H);
-      });
-      // plaza hedges and planters around the stadium district
-      const HX = A.OUT_A + 46, HZ = A.OUT_B + 40;
-      for (const sx of [-1, 1]) for (let x = -HX + 6; x <= HX - 6; x += 9) if (Math.abs(x) > 12) boxShape(x, sx * HZ, 3, 0.7, 1.2);
-      for (const sz of [-1, 1]) for (let z = -HZ + 6; z <= HZ - 6; z += 9) if (Math.abs(z) > 12) boxShape(sz * HX, z, 0.7, 3, 1.2);
-      for (const [x, z] of [[HX, HZ], [-HX, HZ], [HX, -HZ], [-HX, -HZ], [12, HZ], [-12, HZ], [12, -HZ], [-12, -HZ]]) boxShape(x, z, 1.2, 1.2, 0.8);
+    if (map && map.buildings) map.buildings.forEach(([kind, lv, f]) => {     // real buildings (houses on lots are drawn as fences, collided below)
+      const ring = []; for (let i = 0; i < f.length; i += 2) ring.push([f[i], f[i + 1]]);
+      if (ring.some(([x, z]) => CLR(x, z)) || (kind === "house" && lv <= 2)) return;
+      polyShape(ring, lv ? lv * 3.1 : kind === "flat" ? 12.4 : kind === "school" ? 9.3 : kind === "mosque" ? 8 : kind === "house" ? 4 : 6.5);
+    });
+    // every instanced town item (fences, hedges, trunks, poles, benches, bins, planters...) at its real size
+    let n = 0;
+    for (const { geo, items } of window.__zfkInst || []) {
+      if (!geo.boundingBox) geo.computeBoundingBox();
+      const bb = geo.boundingBox; if (!bb || bb.isEmpty()) continue;
+      for (const t of items) {
+        const sx = t[3] * (bb.max.x - bb.min.x), sy = t[4] * (bb.max.y - bb.min.y), sz = t[5] * (bb.max.z - bb.min.z);
+        const y0 = t[1] + t[4] * bb.min.y, y1 = t[1] + t[4] * bb.max.y;
+        if (sy < 0.25 || y0 > 2.1 || y1 < 0.3 || sx * sz > 300 || inStadium(t[0], t[2])) continue;   // flat paint, tree crowns, lamp heads, big pads
+        const cx = t[0] + t[3] * (bb.min.x + bb.max.x) / 2, cz = t[2] + t[5] * (bb.min.z + bb.max.z) / 2;
+        if (sx < 0.6 && sz < 0.6) circShape(cx, cz, Math.max(sx, sz) / 2 + 0.05, y1, Math.max(0, y0));
+        else boxShape(cx, cz, sx / 2, sz / 2, y1, Math.max(0, y0), t[6] || 0);
+        n++;
+      }
     }
-    // goal posts
-    for (const sx of [-1, 1]) for (const sz of [-1, 1]) addShape({ kind: "circ", cx: sx * A.PW / 2, cz: sz * 3.66, rr: 0.12 + RAD * 0.4, top: 2.52, bottom: 0, x0: sx * A.PW / 2 - 1, x1: sx * A.PW / 2 + 1, z0: sz * 3.66 - 1, z1: sz * 3.66 + 1 });
+    // tree trunks (the Kenney trees that replace the instanced ones stand on the same spots)
+    const tr = A.trees; if (tr) for (const [x, z] of [...(tr.pop || []), ...(tr.round || [])]) if (!inStadium(x, z)) circShape(x, z, 0.38, 3.2);
+    // fans standing in their seats: walk round them or step to the next row
+    for (const st of A.seats) if (st.fan && !st.hiddenByTunnel) circShape(st.x, st.z, 0.2, st.y + 1.5, st.y + 0.05);
+    // goal posts and crossbars
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) circShape(sx * A.PW / 2, sz * 3.66, 0.12, 2.52);
     for (const sx of [-1, 1]) addShape({ kind: "seg", ax: sx * A.PW / 2, az: -3.66, bx: sx * A.PW / 2, bz: 3.66, th: 0.1, top: 2.52, bottom: 2.36, x0: sx * A.PW / 2 - 1, x1: sx * A.PW / 2 + 1, z0: -5, z1: 5 });
+    return n;
   }
   const dynShapes = new Set();
   let dynSig = "";
   function refreshDynamic() {                        // fan homes and club buildings arrive from the server later
     let list = [];
     try { list = [...(A.homes || []), ...(A.hq || [])]; } catch (e) { return; }
-    const sig = list.length + ":" + list.map(o => o.uuid).join(",");
+    const props = window.__zfkProps || [];
+    const sig = list.length + ":" + props.length + ":" + list.map(o => o.uuid).join(",");
     if (sig === dynSig) return; dynSig = sig;
     for (const [k, a] of grid) grid.set(k, a.filter(s => !dynShapes.has(s)));
     dynShapes.clear();
@@ -442,17 +455,70 @@
       const sh = { kind: "poly", ring: [[b.min.x, b.min.z], [b.max.x, b.min.z], [b.max.x, b.max.z], [b.min.x, b.max.z]], top: b.max.y, bottom: Math.max(0, b.min.y), x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z };
       dynShapes.add(sh); addShape(sh);
     }
+    for (const { n, o } of props) {                // kaykit street props, loaded after the page
+      b.setFromObject(o); if (b.isEmpty() || inStadium(o.position.x, o.position.z)) continue;
+      const cx = (b.min.x + b.max.x) / 2, cz = (b.min.z + b.max.z) / 2, w = b.max.x - b.min.x, d = b.max.z - b.min.z;
+      let sh;
+      if (/light|hydrant|trash/.test(n)) sh = { kind: "circ", cx: o.position.x, cz: o.position.z, rr: /hydrant|trash/.test(n) ? 0.35 : 0.25 };
+      else if (n === "watertower") sh = { kind: "circ", cx, cz, rr: Math.min(w, d) * 0.4 };
+      else sh = { kind: "poly", ring: [[b.min.x, b.min.z], [b.max.x, b.min.z], [b.max.x, b.max.z], [b.min.x, b.max.z]] };
+      Object.assign(sh, { top: b.max.y, bottom: 0, x0: b.min.x, x1: b.max.x, z0: b.min.z, z1: b.max.z });
+      dynShapes.add(sh); addShape(sh);
+    }
+  }
+  // moving people and cars around the player (circles for people, capsules for cars)
+  const Bx = () => new THREE.Box3();
+  let carHalf = null;
+  function gatherMovers() {
+    DYN.length = 0;
+    const near = (o, r) => o && o.visible !== false && Math.abs(o.position.x - me.x) < r && Math.abs(o.position.z - me.z) < r;
+    const person = (x, z, rr, h) => DYN.push({ kind: "circ", cx: x, cz: z, rr, top: me.y + h, bottom: -1, mover: true });
+    const car = (o) => {
+      const ry = o.rotation.y, fx = Math.sin(ry), fz = Math.cos(ry), L = 1.55;    // Kenney cars are fitted to 4.4 m long, ~1.9 m wide
+      DYN.push({ kind: "seg", ax: o.position.x - fx * L, az: o.position.z - fz * L, bx: o.position.x + fx * L, bz: o.position.z + fz * L, th: 0.95, top: 1.6, bottom: -1, mover: true });
+    };
+    try {
+      for (const w of A.walkers || []) if (near(w.o, 12)) person(w.o.position.x, w.o.position.z, 0.3, 1.85);
+      for (const r of A.residents || []) if (near(r.o, 14)) { if (r.drive) car(r.o); else person(r.o.position.x, r.o.position.z, 0.32, 2); }
+      for (const q of A.squad || []) if (near(q.g, 12)) person(q.g.position.x, q.g.position.z, 0.42, 2.8);
+      for (const c of A.cars || []) if (near(c, 14)) car(c);
+    } catch (e) {}
+  }
+  function pushOut() {                              // if something moved into you, step aside instead of getting stuck
+    for (const s of DYN) {
+      let dx, dz, d, need;
+      if (s.kind === "circ") { dx = me.x - s.cx; dz = me.z - s.cz; d = Math.hypot(dx, dz); need = s.rr + RAD + 0.02; }
+      else { const ex = s.bx - s.ax, ez = s.bz - s.az, L2 = ex * ex + ez * ez || 1, t = Math.max(0, Math.min(1, ((me.x - s.ax) * ex + (me.z - s.az) * ez) / L2));
+        dx = me.x - (s.ax + ex * t); dz = me.z - (s.az + ez * t); d = Math.hypot(dx, dz); need = s.th + RAD + 0.02; }
+      if (d < need && d > 1e-4) { const k = (need - d) / d; const ox = me.x, oz = me.z; me.x += dx * k; me.z += dz * k; if (floorAt(me.x, me.z, me.y) === null) { me.x = ox; me.z = oz; } }
+    }
   }
 
   // ---------------------------------------------------------------- player
   let me = null;                                     // { x, y, z, vy, ground, face }
   let rig = null, mixer = null, acts = {};
+  let rigTries = 0;
   function loadPlayer() {
+    // prefer the page's own squad rig: same model, shirt printed with the player's name and number
+    const RIG = A.RIG;
+    if (RIG && A.makeRig) {
+      if (!RIG.base) { try { A.loadRig(); } catch (e) {} if (rigTries++ < 40) return setTimeout(loadPlayer, 500); }
+      else {
+        const u = A.TG_USER, name = String((u && (u.first_name || u.username)) || "ZAMIN").toUpperCase().slice(0, 12);
+        const r = A.makeRig(name, "10", false);
+        rig = new THREE.Group(); rig.add(r.root); A.scene.add(rig);
+        mixer = r.mx; acts.run = r.run; acts.walk = r.walk;
+        acts.idle = mixer.clipAction(RIG.walk.clone()); acts.idle.play(); acts.idle.timeScale = 0; acts.idle.time = 0;
+        acts.run.setEffectiveWeight(0); acts.walk.setEffectiveWeight(0); acts.idle.setEffectiveWeight(1);
+        if (W.active) hint(T.hint);
+        return;
+      }
+    }
     if (!THREE.GLTFLoader) return;
     const ld = new THREE.GLTFLoader();
     ld.load("models/player/player.glb", gl => {
       const root = gl.scene; let mesh = null;
-      root.traverse(o => { if (o.isSkinnedMesh) mesh = o; o.frustumCulled = false; o.castShadow = true; });
+      root.traverse(o => { if (o.isSkinnedMesh) mesh = o; o.frustumCulled = false; });
       if (mesh && mesh.material && mesh.material.emissive) { mesh.material = mesh.material.clone(); mesh.material.emissive.setScalar(0.85); }
       ld.load("models/player/player_walk.glb", w => {
         rig = new THREE.Group(); rig.add(root); A.scene.add(rig);
@@ -463,6 +529,146 @@
         if (W.active) hint(T.hint);
       }, undefined, e => console.warn("walk anim:", e));
     }, undefined, e => console.warn("player model:", e));
+  }
+
+  // ---------------------------------------------------------------- soft shadows under the player and the ball
+  let shadowMat = null;
+  function blob(size) {
+    if (!shadowMat) {
+      const c = document.createElement("canvas"); c.width = c.height = 64; const x = c.getContext("2d");
+      const g = x.createRadialGradient(32, 32, 2, 32, 32, 31); g.addColorStop(0, "rgba(0,0,0,.55)"); g.addColorStop(1, "rgba(0,0,0,0)");
+      x.fillStyle = g; x.fillRect(0, 0, 64, 64);
+      shadowMat = new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(c), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4 });
+    }
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(size, size), shadowMat); m.rotation.x = -Math.PI / 2; m.renderOrder = 3; A.scene.add(m); return m;
+  }
+
+  // ---------------------------------------------------------------- the ball: dribble, kick, score
+  const BR = 0.11;
+  let ball = null, ballShadow = null, goalT = 0;
+  const bv = { x: 0, y: 0, z: 0 };
+  function buildBall() {
+    const c = document.createElement("canvas"); c.width = 256; c.height = 128; const x = c.getContext("2d");
+    x.fillStyle = "#f4f4f4"; x.fillRect(0, 0, 256, 128); x.fillStyle = "#1a1d24";
+    for (let i = 0; i < 12; i++) { const px = (i % 6) * 43 + (i > 5 ? 21 : 0), py = i > 5 ? 88 : 36; x.beginPath(); for (let k = 0; k < 5; k++) { const a = k / 5 * Math.PI * 2 - Math.PI / 2; x.lineTo(px + Math.cos(a) * 12, py + Math.sin(a) * 15); } x.fill(); }
+    ball = new THREE.Mesh(new THREE.SphereGeometry(BR, 20, 14), new THREE.MeshLambertMaterial({ map: new THREE.CanvasTexture(c) }));
+    ball.position.set(0, BR, 0); A.scene.add(ball);
+    ballShadow = blob(0.5);
+    // goal nets so a goal looks like a goal
+    const net = new THREE.MeshBasicMaterial({ color: 0xffffff, wireframe: true, transparent: true, opacity: 0.45 });
+    for (const sx of [-1, 1]) {
+      const g = new THREE.Group(); g.position.x = sx * A.PW / 2;
+      const back = new THREE.Mesh(new THREE.PlaneGeometry(7.32, 2.44, 18, 6), net); back.position.set(sx * 2, 1.22, 0); back.rotation.y = Math.PI / 2; g.add(back);
+      const top = new THREE.Mesh(new THREE.PlaneGeometry(2, 7.32, 5, 18), net); top.rotation.x = -Math.PI / 2; top.position.set(sx * 1, 2.44, 0); g.add(top);
+      for (const sz of [-1, 1]) { const side = new THREE.Mesh(new THREE.PlaneGeometry(2, 2.44, 5, 6), net); side.position.set(sx * 1, 1.22, sz * 3.66); g.add(side); }
+      A.scene.add(g);
+    }
+  }
+  function ballFree(x, y, z) {                         // inside the goal nets the ball stops at the net
+    const gx = Math.abs(x) - A.PW / 2;
+    if (gx > 0 && gx < 2.4 && Math.abs(z) < 3.9 && y < 2.6) { if (gx > 2 || Math.abs(z) > 3.66 || y > 2.44) return false; return true; }
+    return pointFree(x, Math.max(y, 0.06), z);
+  }
+  function ballFloor(x, z, y) { const f = floorAt(x, z, y, 0.2); return f === null ? 0 : f; }
+  function tickBall(dt, mvx, mvz) {
+    if (!ball) return;
+    const sub = 3, h = dt / sub;
+    for (let k = 0; k < sub; k++) {
+      bv.y -= 9.8 * h;
+      const nx = ball.position.x + bv.x * h, nz = ball.position.z + bv.z * h, ny = ball.position.y + bv.y * h;
+      if (!ballFree(nx, ny, ball.position.z)) bv.x *= -0.55; else ball.position.x = nx;
+      if (!ballFree(ball.position.x, ny, nz)) bv.z *= -0.55; else ball.position.z = nz;
+      const fl = ballFloor(ball.position.x, ball.position.z, ball.position.y);
+      if (ny - BR <= fl) { ball.position.y = fl + BR; if (bv.y < -1.2) { bv.y *= -0.55; sound.bounce(Math.min(1, -bv.y / 8)); } else bv.y = 0; const fr = Math.exp(-1.6 * h); bv.x *= fr; bv.z *= fr; }
+      else ball.position.y = ny;
+    }
+    // roll
+    const sp = Math.hypot(bv.x, bv.z);
+    if (sp > 0.01) { const ax = new THREE.Vector3(bv.z, 0, -bv.x).normalize(); ball.rotateOnWorldAxis(ax, sp * dt / BR); }
+    // the player dribbles the ball by running into it
+    const dx = ball.position.x - me.x, dz = ball.position.z - me.z, d = Math.hypot(dx, dz);
+    if (d < RAD + BR + 0.12 && ball.position.y - me.y < 0.9 && d > 1e-4) {
+      const ux = dx / d, uz = dz / d, push = Math.max(0, mvx * ux + mvz * uz);
+      ball.position.x = me.x + ux * (RAD + BR + 0.12); ball.position.z = me.z + uz * (RAD + BR + 0.12);
+      if (push > 0.2) { bv.x = ux * push * 1.35 + mvx * 0.25; bv.z = uz * push * 1.35 + mvz * 0.25; }
+    }
+    if (ui.kick) ui.kick.classList.toggle("show", d < 2.2 && ball.position.y - me.y < 1.2);
+    // goal: the whole ball over the line, between the posts, under the bar
+    if (goalT <= 0 && Math.abs(ball.position.x) > A.PW / 2 + BR && Math.abs(ball.position.z) < 3.66 && ball.position.y < 2.44) { goalT = 3.2; goal(); }
+    if (goalT > 0 && (goalT -= dt) <= 0) { ball.position.set(0, BR + 0.5, 0); bv.x = bv.y = bv.z = 0; }
+    if (Math.abs(ball.position.x) > 400 || Math.abs(ball.position.z) > 400 || ball.position.y < -3) { ball.position.set(0, BR, 0); bv.x = bv.y = bv.z = 0; }
+    ballShadow.position.set(ball.position.x, ballFloor(ball.position.x, ball.position.z, ball.position.y) + 0.02, ball.position.z);
+  }
+  function kick() {
+    if (!ball) return;
+    const dx = ball.position.x - me.x, dz = ball.position.z - me.z, d = Math.hypot(dx, dz);
+    if (d > 2.2) return;
+    // shoot where the camera looks (aim with the right thumb), like mobile football games
+    const fx = -Math.sin(yaw), fz = -Math.cos(yaw), pow = (inp.run || inp.sprintLock) ? 24 : 17;
+    me.face = Math.atan2(fx, fz);
+    bv.x = fx * pow; bv.z = fz * pow; bv.y = pow * 0.32;
+    if (d < 0.9) { ball.position.x = me.x + fx * 0.6; ball.position.z = me.z + fz * 0.6; }
+    sound.kick();
+  }
+  function goal() {
+    sound.cheer();
+    if (!ui.goal) return;
+    ui.goal.classList.remove("show"); void ui.goal.offsetWidth; ui.goal.classList.add("show");
+  }
+
+  // ---------------------------------------------------------------- sound (made in the browser, no files)
+  const sound = (() => {
+    let ctx = null, master = null, crowd = null, noise = null, on = true;
+    try { on = localStorage.getItem("zfk_walk_snd") !== "0"; } catch (e) {}
+    const mkNoise = () => { const b = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate), d = b.getChannelData(0); let l = 0; for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; l = (l + 0.02 * w) / 1.02; d[i] = l * 3.5 + w * 0.08; } return b; };
+    function start() {
+      if (ctx) { if (ctx.state === "suspended") ctx.resume(); return; }
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+      ctx = new AC(); master = ctx.createGain(); master.gain.value = on ? 1 : 0; master.connect(ctx.destination);
+      noise = mkNoise();
+      const src = ctx.createBufferSource(); src.buffer = noise; src.loop = true;
+      const bp = ctx.createBiquadFilter(); bp.type = "bandpass"; bp.frequency.value = 650; bp.Q.value = 0.5;
+      crowd = ctx.createGain(); crowd.gain.value = 0;
+      src.connect(bp); bp.connect(crowd); crowd.connect(master); src.start();
+    }
+    function burst(dur, freq, gain, type = "lowpass") {
+      if (!ctx || !on) return;
+      const s = ctx.createBufferSource(); s.buffer = noise; const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq;
+      const g = ctx.createGain(), t = ctx.currentTime; g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      s.connect(f); f.connect(g); g.connect(master); s.start(t, Math.random() * 1.5, dur + 0.05);
+    }
+    function thump(freq, gain, dur) {
+      if (!ctx || !on) return;
+      const o = ctx.createOscillator(), g = ctx.createGain(), t = ctx.currentTime; o.frequency.setValueAtTime(freq, t); o.frequency.exponentialRampToValueAtTime(freq * 0.5, t + dur);
+      g.gain.setValueAtTime(gain, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur); o.connect(g); g.connect(master); o.start(t); o.stop(t + dur + 0.02);
+    }
+    return {
+      start,
+      toggle() { on = !on; try { localStorage.setItem("zfk_walk_snd", on ? "1" : "0"); } catch (e) {} if (master) master.gain.value = on ? 1 : 0; return on; },
+      get on() { return on; },
+      crowd(level) { if (crowd) crowd.gain.setTargetAtTime(level, ctx.currentTime, 0.4); },
+      step(hard, run) { burst(run ? 0.07 : 0.06, hard ? 1800 : 900, run ? 0.22 : 0.15); },
+      kick() { thump(140, 0.7, 0.14); burst(0.05, 2500, 0.25, "highpass"); },
+      bounce(k) { thump(110, 0.25 * k, 0.08); },
+      cheer() { if (!crowd || !on) return; const t = ctx.currentTime; crowd.gain.cancelScheduledValues(t); crowd.gain.setValueAtTime(crowd.gain.value, t); crowd.gain.linearRampToValueAtTime(1.1, t + 0.35); crowd.gain.setTargetAtTime(0.25, t + 1.2, 1.2); },
+      stop() { if (ctx && ctx.state === "running") ctx.suspend(); },
+    };
+  })();
+
+  // ---------------------------------------------------------------- automatic quality for the phone's speed
+  const Q = { levels: [], i: 0, acc: 0, n: 0, good: 0 };
+  function setupQuality() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    Q.levels = [Math.min(dpr, 1.5), Math.min(dpr, 1.25), Math.min(dpr, 1.0), 0.85, 0.7].filter((v, i, a) => a.indexOf(v) === i);
+    Q.i = 0; applyQuality();
+  }
+  function applyQuality() { try { A.renderer.setPixelRatio(Q.levels[Q.i]); A.renderer.setSize(innerWidth, innerHeight, false); } catch (e) {} }
+  function tickQuality(dt) {
+    Q.acc += dt; Q.n++;
+    if (Q.acc < 2) return;
+    const fps = Q.n / Q.acc; Q.acc = 0; Q.n = 0;
+    if (fps < 40 && Q.i < Q.levels.length - 1) { Q.i++; Q.good = 0; applyQuality(); }
+    else if (fps > 57 && Q.i > 0 && ++Q.good >= 3) { Q.i--; Q.good = 0; applyQuality(); }
   }
 
   // ---------------------------------------------------------------- input
@@ -506,6 +712,12 @@
 @media (orientation:portrait){#walk.playing #wrot{display:flex}}
 #whint{position:absolute;left:50%;top:calc(env(safe-area-inset-top) + 12px);transform:translateX(-50%);background:rgba(13,37,87,.75);border-radius:14px;padding:7px 14px;font-weight:700;font-size:12px;white-space:nowrap;pointer-events:none;transition:opacity .6s}
 #walk:not(.playing) .hud{display:none}
+#wkick{width:76px;height:76px;right:calc(env(safe-area-inset-right) + 122px);bottom:calc(env(safe-area-inset-bottom) + 104px);font-size:34px;display:none}
+#wkick.show{display:flex;animation:wpop .25s ease-out}
+@keyframes wpop{from{transform:scale(.6)}to{transform:scale(1)}}
+#wgoal{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%) scale(.4);font:900 64px Montserrat,Arial,sans-serif;color:#FFD23F;text-shadow:0 4px 0 #0D2557,0 0 30px rgba(255,210,63,.6);opacity:0;pointer-events:none;letter-spacing:4px}
+#wgoal.show{animation:wgoal 2.6s ease-out}
+@keyframes wgoal{0%{opacity:0;transform:translate(-50%,-50%) scale(.4)}12%{opacity:1;transform:translate(-50%,-50%) scale(1.15)}22%{transform:translate(-50%,-50%) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-60%) scale(1)}}
 body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     el("style", null, document.head, css);
     const root = el("div", "walk");
@@ -519,7 +731,10 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     ui.run = el("div", "wrun", root, "🏃"); ui.run.className = "wb hud";
     ui.cam = el("div", "wcam", root, "👁"); ui.cam.className = "wb hud";
     ui.top = el("div", "wtop", root); ui.top.className = "hud";
+    ui.snd = el("button", null, ui.top, sound.on ? "🔊" : "🔇");
     ui.exit = el("button", null, ui.top, "🗺 " + T.orbit);
+    ui.kick = el("div", "wkick", root, "⚽"); ui.kick.className = "wb hud";
+    ui.goal = el("div", "wgoal", root, "GOL!"); ui.goal.className = "hud";
     ui.hint = el("div", "whint", root, T.hint); ui.hint.className = "hud";
     ui.start = el("div", "wstart", root, `<h1>${T.title}</h1><p>${T.tip}</p><button id="wgo">${T.start}</button><p>${T.hint}</p>`);
     ui.rot = el("div", "wrot", root, `<div class="ph"></div><div>${T.rot}</div>`);
@@ -562,6 +777,8 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     for (const z of [ui.jz, ui.lz]) { z.addEventListener("pointermove", move); z.addEventListener("pointerup", up); z.addEventListener("pointercancel", up); }
     const tapBtn = (b, f) => b.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); f(); });
     tapBtn(ui.jump, () => { inp.jump = true; });
+    tapBtn(ui.kick, () => kick());
+    ui.snd.addEventListener("click", () => { ui.snd.textContent = sound.toggle() ? "🔊" : "🔇"; });
     tapBtn(ui.run, () => { inp.run = !inp.run; ui.run.classList.toggle("on", inp.run); });
     tapBtn(ui.cam, () => { camMode = camMode === "tps" ? "fps" : "tps"; ui.cam.classList.toggle("on", camMode === "fps"); if (rig) rig.visible = camMode === "tps"; });
     ui.exit.addEventListener("click", () => W.stop());
@@ -569,7 +786,7 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     ui.again.addEventListener("click", () => W.start());
     // keyboard for testing on a computer
     const K = {};
-    addEventListener("keydown", e => { if (!W.active) return; K[e.code] = true; if (e.code === "Space") inp.jump = true; if (e.code === "ShiftLeft") inp.run = true; if (e.code === "KeyV") ui.cam.dispatchEvent(new PointerEvent("pointerdown")); kb(); });
+    addEventListener("keydown", e => { if (!W.active) return; K[e.code] = true; if (e.code === "Space") inp.jump = true; if (e.code === "ShiftLeft") inp.run = true; if (e.code === "KeyF") kick(); if (e.code === "KeyV") ui.cam.dispatchEvent(new PointerEvent("pointerdown")); kb(); });
     addEventListener("keyup", e => { K[e.code] = false; if (e.code === "ShiftLeft") inp.run = false; kb(); });
     const kb = () => { if (J.id !== null) return; inp.jx = (K.KeyD || K.ArrowRight ? 1 : 0) - (K.KeyA || K.ArrowLeft ? 1 : 0); inp.jy = (K.KeyW || K.ArrowUp ? 1 : 0) - (K.KeyS || K.ArrowDown ? 1 : 0); const m = Math.hypot(inp.jx, inp.jy); if (m > 1) { inp.jx /= m; inp.jy /= m; } };
   }
@@ -592,6 +809,9 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
       else if (de.requestFullscreen) de.requestFullscreen({ navigationUI: "hide" }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock("landscape").catch(() => {})).catch(() => {});
     } catch (e) {}
     if (!rig) hint(T.load); else hint(T.hint);
+    sound.start();
+    window.__zfkNoBloom = !/[?&]time=night/.test(location.search);   // by day the bloom pass is almost invisible but costs a lot on phones
+    setupQuality();
   };
   W.stop = function () {
     W.active = false; document.body.classList.remove("walking"); ui.root.classList.remove("playing"); ui.root.classList.add("left");
@@ -599,6 +819,8 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     if (saved) { A.camera.near = saved.near; A.camera.fov = saved.fov; A.camera.updateProjectionMatrix(); }
     A.controls.target.set(me.x, 0, me.z); A.camera.position.set(me.x + 90, 70, me.z + 110);
     try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+    sound.stop(); window.__zfkNoBloom = false;
+    try { A.renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); A.renderer.setSize(innerWidth, innerHeight, false); } catch (e) {}
   };
 
   // ---------------------------------------------------------------- per-frame
@@ -622,12 +844,14 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     return 0;
   }
   const V3 = () => new THREE.Vector3();
-  let camPos = null, camLook = null, mapT = 0, dynT = 0, speedNow = 0;
+  let camPos = null, camLook = null, mapT = 0, dynT = 0, speedNow = 0, stepT = 0, pShadow = null;
   W.tick = function (dt) {
     if (!me) return;
     dt = Math.min(dt, 0.05);
     hintT -= dt; if (hintT < 0 && ui.hint) ui.hint.style.opacity = 0;
     if ((dynT -= dt) < 0) { dynT = 3; refreshDynamic(); }
+    gatherMovers(); pushOut();
+    tickQuality(dt);
     // movement relative to the camera
     const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
     const mag = Math.min(1, Math.hypot(inp.jx, inp.jy));
@@ -642,6 +866,7 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
       let d = want - me.face; d = Math.atan2(Math.sin(d), Math.cos(d)); me.face += d * Math.min(1, dt * 12);
     }
     speedNow += ((moved / dt) - speedNow) * Math.min(1, dt * 10);
+    tickBall(dt, sp > 0 ? mx * speedNow : 0, sp > 0 ? mz * speedNow : 0);
     // gravity, jump, ceilings
     const fl = floorAt(me.x, me.z, me.y, 0.05);
     const ground = fl !== null && me.y <= fl + 0.02;
@@ -665,6 +890,12 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
       mixer.update(dt);
     }
     updateDoors(dt);
+    // shadow, footsteps, crowd, sprint field of view
+    const gfl = floorAt(me.x, me.z, me.y, 0.05);
+    if (pShadow) { pShadow.position.set(me.x, (gfl === null ? me.y : gfl) + 0.02, me.z); const hk = Math.max(0.35, 1 - (me.y - (gfl || 0)) * 0.4); pShadow.scale.setScalar(hk); pShadow.visible = camMode === "tps"; }
+    if (ground && speedNow > 0.6) { stepT -= dt * speedNow; if (stepT < 0) { stepT = running ? 1.6 : 1.1; const d = rhoOf(me.x, me.z) - P.rhoW; sound.step(d > -30 && d < 4.6 && me.y > 0.3, running); } }
+    { const d = rhoOf(me.x, me.z) - P.rhoW; sound.crowd(d < 0 ? 0.28 : d < 4 ? 0.16 : Math.max(0.02, 0.12 - (d - 4) * 0.0015)); }
+    { const fov = 62 + (running && speedNow > 4 ? 7 : 0); if (Math.abs(A.camera.fov - fov) > 0.05) { A.camera.fov += (fov - A.camera.fov) * Math.min(1, dt * 5); A.camera.updateProjectionMatrix(); } }
     // camera
     const cam = A.camera, head = V3().set(me.x, me.y + 1.62, me.z);
     const dir = V3().set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch));
@@ -700,6 +931,7 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     if (!mapPolys) mapPolys = A.MAP && A.MAP.buildings ? A.MAP.buildings.filter(([k, lv]) => !(k === "house" && lv <= 2)).map(([, , f]) => f) : [];
     x.fillStyle = "rgba(230,220,200,.7)";
     for (const f of mapPolys) { if (Math.abs(f[0] - me.x) > 140 || Math.abs(f[1] - me.z) > 140) continue; x.beginPath(); for (let i = 0; i < f.length; i += 2) i ? x.lineTo(f[i], f[i + 1]) : x.moveTo(f[i], f[i + 1]); x.fill(); }
+    if (ball) { x.fillStyle = "#fff"; x.strokeStyle = "#000"; x.lineWidth = 0.6; x.beginPath(); x.arc(ball.position.x, ball.position.z, 1.6, 0, 7); x.fill(); x.stroke(); }
     x.restore();
     x.fillStyle = "#FFD23F"; x.strokeStyle = "#0D2557"; x.lineWidth = 3;
     x.beginPath(); x.moveTo(R, R - 14); x.lineTo(R + 9, R + 10); x.lineTo(R, R + 5); x.lineTo(R - 9, R + 10); x.closePath(); x.fill(); x.stroke();
@@ -725,8 +957,9 @@ body.walking > :not(#c):not(#walk):not(script){display:none !important}`;
     buildCityColliders();
     buildUI();
     me = spawn();
+    buildBall(); pShadow = blob(1.1);
     loadPlayer();
-    W.debug = { column, floorAt, stadiumCol, P: () => P, me: () => me, sOf, rhoOf, setMe: (x, z, y = 0) => Object.assign(me, { x, z, y }), setView: (y, p) => { yaw = y; pitch = p; }, input: inp };
+    W.debug = { column, floorAt, stadiumCol, P: () => P, me: () => me, sOf, rhoOf, setMe: (x, z, y = 0) => Object.assign(me, { x, z, y }), setView: (y, p) => { yaw = y; pitch = p; }, input: inp, ball: () => ball, bv, kick, dyn: () => DYN, quality: () => Q, api: () => A };
     if (/[?&]walk=go/.test(location.search)) W.start();
   };
 })();
