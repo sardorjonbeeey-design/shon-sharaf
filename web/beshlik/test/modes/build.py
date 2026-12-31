@@ -20,8 +20,12 @@ SPD="setInterval(()=>{let e=document.getElementById('spd');if(!e){e=document.cre
 q=open(G+'/match/quality.js').read();A="const slow=f>1/(this.cap?26:33);";B="if(this.level>0&&f<1/(this.cap?28.5:50))"
 assert q.count(A)==1 and q.count(B)==1
 open(G+'/match/quality.js','w').write(q.replace(A,"const slow=f>1/(this.cap?26:48);").replace(B,"if(this.level>0&&f<1/(this.cap?28.5:57))")) # lighter picture below 48 a second (was 33), back up above 57 (was 50)
-# power bars fill by each hero's job (user, 2026-12-31 "Start it"): time alone fills slower (Match.TR), jobs.js adds the rest
-sm=open(G+'/match/sim.js').read();A="*(this.rl.charge||1));if(this.rl.nopow)";assert sm.count(A)==1;open(G+'/match/sim.js','w').write(sm.replace(A,"*(this.rl.charge||1)*(Match.TR?Match.TR(p.k):1));if(this.rl.nopow)"))
+# 1-minute matches and power only by completed passes (user, 2026-12-31): jobs.js does the passes; here the copy of sim.js loses the other ways of filling
+sm=open(G+'/match/sim.js').read()
+for a,c in(("*(this.rl.charge||1));if(this.rl.nopow)","*(this.rl.charge||1)*(Match.TR?Match.TR(p.k):1));if(this.rl.nopow)"),("p.en=Math.min(100,p.en+14)","0"),("q.en=Math.min(100,q.en+8)","0"),("sc.en=Math.min(100,sc.en+10)","0"),
+  ("this.clock=this.rl.len||F.len","this.clock=F.len"),("len:90,extra:45","len:60,extra:15")):
+    assert sm.count(a)==1,a; sm=sm.replace(a,c)
+open(G+'/match/sim.js','w').write(sm)
 open(G+'/match/game.js','w').write(g+"\nimport './tmodes.js';import './pick.js';import './jobs.js';\n"+SPD+"\n")
 subprocess.run([sys.executable,D+'/tools/app.py',G,S,W+'/app.js'],check=True)
 js=open(W+'/app.js','rb').read();n=f'app-{hashlib.sha256(js).hexdigest()[:16]}.js';os.makedirs(O+'/p',exist_ok=True);open(f'{O}/p/{n}','wb').write(gzip.compress(js,9,mtime=0));open(O+'/app.txt','w').write(n);print(n,len(js))
