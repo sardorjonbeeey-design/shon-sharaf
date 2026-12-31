@@ -23,7 +23,10 @@ open(G+'/match/quality.js','w').write(q.replace(A,"const slow=f>1/(this.cap?26:4
 # 1-minute matches and power only by completed passes (user, 2026-12-31): jobs.js does the passes; here the copy of sim.js loses the other ways of filling
 sm=open(G+'/match/sim.js').read()
 for a,c in(("*(this.rl.charge||1));if(this.rl.nopow)","*(this.rl.charge||1)*(Match.TR?Match.TR(p.k):1));if(this.rl.nopow)"),("p.en=Math.min(100,p.en+14)","0"),("q.en=Math.min(100,q.en+8)","0"),("sc.en=Math.min(100,sc.en+10)","0"),
-  ("this.clock=this.rl.len||F.len","this.clock=F.len"),("len:90,extra:45","len:60,extra:15")):
+  ("this.clock=this.rl.len||F.len","this.clock=F.len"),("len:90,extra:45","len:60,extra:15"),
+  # stronger rivals (user, 2026-12-31 "Yes, stronger rivals"; his last two were 7-1 and 9-1 on Easy): rivals always think at least at Hard, and they push harder from a 1-goal lead (was 2). Guesses.
+  ("this.c=clips;this.rnd=rnd;this.level=level;","this.c=clips;this.rnd=rnd;this.lv0=level;level=Math.max(2,level);this.level=level;"),
+  ("tougher(){const n=this.score[0]-this.score[1]-2;","tougher(){const n=this.score[0]-this.score[1]-1;")):
     assert sm.count(a)==1,a; sm=sm.replace(a,c)
 open(G+'/match/sim.js','w').write(sm)
 open(G+'/match/game.js','w').write(g+"\nimport './tmodes.js';import './pick.js';import './jobs.js';\n"+SPD+"\n")
