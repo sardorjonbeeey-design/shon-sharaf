@@ -14,3 +14,5 @@
 .k_ .k_i .seg button{height:48px}.k_ .k_bk{width:50px;height:50px}.wide .k_i{gap:6px;padding:8px 14px 10px}
 .wide #kt{left:calc(14px + var(--sl));top:calc(64px + var(--st));transform:none;max-width:27%}
 .wide #kt{left:50%;top:auto;bottom:calc(10px + var(--sb));transform:translateX(-50%);max-width:74%;white-space:nowrap;font-size:14px}
+#kh,#kh *,.k_,.k_ *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#ks.kp{flex-direction:column;gap:0;padding:3px 9px 6px;min-width:84px;align-items:center}#ks.kp>b{height:38px;line-height:38px;font-size:32px}#ks.kp>i{margin:0;gap:3px}#ks.kp s{height:19px}
