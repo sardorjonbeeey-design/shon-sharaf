@@ -6,16 +6,19 @@ const gauss=r=>(r()+r()+r()+r()-2)*1.73;
 export const WIDE=1.8;
 // ------------------------------------------------------------ our kick. The ball flies exactly along the drawn line (user, 2027-01-01: "only last point matters"), so there is no luck in the aim: a miss is a badly drawn line
 // The price: a slow careful line gives the keeper time to read it and a slower ball, a quick one is hard to draw exactly
-export const P={D:8,read:[.04,.17,.28],slow:.30,habit:.28,reach:[1.95,2.20,2.42],T:p=>.56-.20*p};
+// PRESSURE (user's recording, 2027-01-01: four seconds of loops and still a goal): the touch starts the run-up, so there are only TIME seconds to draw; the line is one clean bend; the keeper walks along his line (WALK metres to each side)
+export const TIME=[1.0,.85,.72],WALK=[.45,.70,.95],BEND=.17;
+export const P={D:8,read:[.16,.30,.40],slow:.22,habit:.28,reach:[2.10,2.35,2.55],T:p=>.56-.20*p};
 // how far the rival keeper gets when he goes to the right side: a slow ball gives him time, a high one is further away
 export const gets=(level,z,T)=>P.reach[level]+(T-.42)*6-.25*Math.max(0,z-1);
-const chance=(level,y,z,T)=>cl(.5+(gets(level,z,T)-Math.abs(y)*WIDE)/1.9,.26,.74);
+const chance=(level,d,z,T)=>cl(.5+(gets(level,z,T)-d)/1.7,.36,.84);
 export const sideOf=y=>Math.abs(y)<.45?0:Math.sign(y);
+// ky: where the keeper is when the ball is kicked, metres to the right on the screen. Sides count from him, not from the middle of the goal
 // y,z: where the line ends, p: power 0..1, c: how much it bends (metres of the rules, with sign), early: the side its first part points to, len: longer than straight (1 = straight), hist: [side, bent] of the last kicks
-export function ours(level,{y,z,p,c=0,early=null,len=1},hist,r){const T=P.T(p)*Math.max(1,len),side=sideOf(y),H=hist.slice(-3),habit=H.length===3&&H.every(h=>h[0]===side),bends=hist.slice(-2).filter(h=>h[1]).length;
+export function ours(level,{y,z,p,c=0,early=null,len=1,ky=0},hist,r){const T=P.T(p)*Math.max(1,len),d=Math.abs(y*WIDE-ky),side=d<.75?0:Math.sign(y*WIDE-ky),H=hist.slice(-3),habit=H.length===3&&H.every(h=>h[0]===side),bends=hist.slice(-2).filter(h=>h[1]).length;
   const a=r(),b=r(),q=r(),read=P.read[level]+P.slow*(1-p)+(habit?P.habit:0)+(Math.abs(c)>.3?.09*bends:0);
   const k=a<read?side:b<.34&&early!=null?early:b<.34+.28?-1:b<.34+.56?1:0,w=G.w/2-G.br*.5/WIDE,h=G.h-G.br*.5;
-  let out='goal';if(Math.abs(y)>w||z>h)out=Math.abs(y)<w+.09&&z<h+.2?'post':'miss';else if(k===side&&q<(side?chance(level,y,z,T):.94))out='save';
+  let out='goal';if(Math.abs(y)>w||z>h)out=Math.abs(y)<w+.09&&z<h+.2?'post':'miss';else if(k===side&&q<(side?chance(level,d,z,T):.94))out='save';
   return{y,z,c,side,keeper:k,out,T,habit}}
 // ------------------------------------------------------------ a rival kicks. lead: he shows a side so long before the kick. fake: he shows the other side first
 const shot=(r,o)=>{const a=r(),side=a<.12?0:a<.56?-1:1,y=side?side*(o.y0+(o.y1-o.y0)*r()):(r()-.5)*.4,z=.3+1.25*r(),off=r()<o.off,q=r();return{side,y:off?side?side*(1.98+.3*r()):y:y,z:off&&!side?2.45+.4*r():z,off,lead:o.lead,T:o.T,show:side,fake:0,roll:q}};
