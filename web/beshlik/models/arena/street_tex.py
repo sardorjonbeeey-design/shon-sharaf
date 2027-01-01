@@ -5,7 +5,7 @@ def noise(h,w,c): return np.asarray(Image.fromarray(g.random((max(2,int(h/c)+2),
 def asphalt(out,L,W,gw,k=90,M=.62):
     """M metres of ground outside the lines; the centre: blue circle with the gold star of the approved picture"""
     TX,TY=L+2*M,W+2*M; w,h=round(TX*k),round(TY*k); y,x=np.mgrid[0:h,0:w]/k; x=x-TX/2; y=y-TY/2
-    v=.80+.16*noise(h,w,260)+.12*noise(h,w,60)+.10*noise(h,w,3)+.10*noise(h,w,1.4); c=np.array([66,68,84])*v[...,None]; r=np.hypot(x,y)
+    v=.80+.16*noise(h,w,260)+.12*noise(h,w,60)+.10*noise(h,w,3)+.10*noise(h,w,1.4); c=np.array([64,68,90])*v[...,None]; r=np.hypot(x,y)
     for _ in range(7): # repaired places, a little darker
         a,b=g.uniform(-L/2,L/2),g.uniform(-W/2,W/2); p,q=g.uniform(.5,1.5),g.uniform(.4,1.1); m=np.clip((1-np.maximum(abs(x-a)/p,abs(y-b)/q))*14,0,1)[...,None]; c=c*(1-.09*m)
     crack=np.ones((h,w)); im=Image.new('L',(w,h),0); d=ImageDraw.Draw(im)
@@ -16,11 +16,13 @@ def asphalt(out,L,W,gw,k=90,M=.62):
     c=c*(1-.55*np.asarray(im.filter(ImageFilter.GaussianBlur(.8)))[...,None]/255)
     wear=np.clip(.30+1.0*noise(h,w,26)*.8+.5*noise(h,w,5)-.25,0,1) # paint is worn by the boots
     def put(m,col,a=1.): nonlocal c; q=(np.clip(m,0,1)*np.clip(wear*1.25,.35,1)*a)[...,None]; c=c*(1-q)+np.array(col)*q*(.86+.14*noise(h,w,2)[...,None])
-    e=lambda dist,lw=.055:np.clip((lw-dist)*k*.7+.5,0,1); RC=2.1
-    put(np.clip((RC-r)*k*.5,0,1),(28,74,190),.80); an=np.arctan2(y,x)+np.pi/2; t=(an%(2*np.pi/5))-np.pi/5; rs=1.45*np.cos(np.pi/5*2)/np.cos((abs(t)-np.pi/5*0)%7*0+np.pi/5*2-(np.pi/5-abs(t))) ; put(np.clip((rs-r)*k*.5,0,1),(250,186,40),.95)
+    e=lambda dist,lw=.055:np.clip((lw-dist)*k*.7+.5,0,1); RC=2.6
+    c=c*(1-.16*np.clip((RC-r)*k*.5,0,1)[...,None])
     for s in(-1,1): X=L/2-x*s; z=np.hypot(X,y); put(np.clip((gw/2+1.5-z)*k*.5,0,1)*(X>0),(28,74,190) if s<0 else (196,40,52),.50)
     put(e(abs(r-RC)),(236,238,232)); ins=(abs(x)<=L/2+.055)&(abs(y)<=W/2+.055); put(e(np.minimum(abs(abs(x)-L/2),abs(abs(y)-W/2)))*ins,(236,238,232)); put(e(abs(x))*(abs(y)<W/2)*(r>RC),(236,238,232))
     for s in(-1,1): X=L/2-x*s; put(e(abs(np.hypot(X,y)-(gw/2+1.5)))*(X>0),(236,238,232))
+    # the logo of the game on the centre, 60% see-through (user, 2027-01-01)
+    lg=Image.open(R+'/web/beshlik/brand/logo.png').convert('RGBA'); lg=lg.crop(lg.getchannel('A').getbbox()); lw_=round(4.3*k); lg=np.asarray(lg.resize((lw_,round(lw_*lg.height/lg.width)),3)).astype(float); H_,W_=lg.shape[:2]; y0,x0=h//2-H_//2,w//2-W_//2; q=c[y0:y0+H_,x0:x0+W_]; al=lg[...,3:]/255*.40; c[y0:y0+H_,x0:x0+W_]=q*(1-al)+lg[...,:3]*al
     Image.fromarray(c.clip(0,255).astype('u1')).save(out+'/street_ground.png')
 def graffiti(out,w=4096,h=512):
     b=np.array([92,86,104])*(.82+.2*noise(h,w,200)+.10*noise(h,w,3))[...,None]; o=Image.fromarray(b.clip(0,255).astype('u1')).convert('RGB'); d=ImageDraw.Draw(o)
@@ -31,4 +33,4 @@ def graffiti(out,w=4096,h=512):
         f=F(s); n=ImageDraw.Draw(o).textlength(t,font=f); q=Image.new('RGBA',(int(n+s),int(s*1.7)),(0,0,0,0)); e=ImageDraw.Draw(q); e.text((s*.5+12,s*.85+12),t,font=f,anchor='lm',fill=(20,14,40,255),stroke_width=20,stroke_fill=(20,14,40,255)); e.text((s*.5,s*.85),t,font=f,anchor='lm',fill=(255,255,255,255),stroke_width=15,stroke_fill=(255,255,255,255)); m=Image.new('L',q.size,0); ImageDraw.Draw(m).text((s*.5,s*.85),t,font=f,anchor='lm',fill=255); yy=np.linspace(0,1,q.size[1])[:,None,None]; a=(np.array(c1)*(1-yy)+np.array(c2)*yy)*np.ones((1,q.size[0],1)); q.paste(Image.fromarray(a.astype('u1')).convert('RGBA'),(0,0),m); q=q.transform(q.size,Image.AFFINE,(1,.22,-s*.15,0,1,0),3).rotate(an,3,expand=True); o.paste(q,(int(x),int(h/2-q.size[1]/2)),q)
     for x,r,c in((330,300,(30,120,235)),(1240,330,(240,86,30)),(2040,340,(120,50,210)),(2920,330,(24,170,150)),(3750,300,(245,180,40))): spot(x,h*.5,r,c)
     tag('RIVAL',60,290,(255,222,70),(255,110,30)); tag('BALL',1070,290,(90,225,255),(30,90,240),3); tag('GOAL!',1985,225,(255,120,210),(130,60,235)); tag('STREET',2930,225,(170,255,120),(20,160,120),3); o.save(out+'/street_wall.png')
-if __name__=='__main__': o=sys.argv[1]; L,W=(float(v) for v in(sys.argv[2:4] or (22,14))); asphalt(o,L,W,2.4); graffiti(o)
+if __name__=='__main__': o=sys.argv[1]; L,W=(float(v) for v in(sys.argv[2:4] or (22,14))); asphalt(o,L,W,1.6); graffiti(o)

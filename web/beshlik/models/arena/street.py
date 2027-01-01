@@ -1,6 +1,6 @@
 """street.py <scratch> <out.png> <view> [w h spp] : the STREET COURT (user's choice 2v2 street and King of the street; approved look: art/modes/board_2.jpg). Court L x W metres, boards .45 m behind the line, no goalkeeper, small goals"""
 import sys,os,json; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import kit; from kit import *
-S,OUT,VIEW=sys.argv[1:4]; w_,h_,spp=(int(v) for v in(sys.argv[4:7] or (852,393,24))); L,W,GAP,M=22.,14.,.45,.62; X,Y=L/2+GAP,W/2+GAP
+S,OUT,VIEW=sys.argv[1:4]; w_,h_,spp=(int(v) for v in(sys.argv[4:7] or (852,393,24))); L,W,GAP,M=22.,14.,.45,.62; GW,GH=1.6,1.0; GX=GW/2+.38; X,Y=L/2+GAP,W/2+GAP
 sc=reset(); g=np.random.default_rng(11)
 def pic(n,f,r=.85,e=0.,bump=0.):
     M_=mat(n,r=r); N,K=M_.node_tree.nodes,M_.node_tree.links; B=next(q for q in N if q.type=='BSDF_PRINCIPLED').inputs; t=N.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(f); K.new(t.outputs[0],B['Base Color'])
@@ -26,9 +26,9 @@ def side(p0,p1,out):
     c=(p0+p1)/2
     for s,k in((-1,(36,96,226)),(1,(222,52,58))) if out[1] else ((1,(36,96,226) if out[0]<0 else (222,52,58)),): q=c+(p1-p0)*(s*.25 if out[1] else 0); box('Board_Rail',(ln*n*(.5 if out[1] else 1),.20,.07),(q[0]+out[0]*.08,q[1]+out[1]*.08,.95),mat('rail'+str(k),k,.42,coat=.3),rz if out[1] or 1 else 0,.02)
 side((-X,Y),(X,Y),(0,1)); side((-X,-Y),(X,-Y),(0,-1))
-for s in(-1,1): [side((s*X,y0),(s*X,y1),(s,0)) for y0,y1 in((-Y,-1.55),(1.55,Y))]
+for s in(-1,1): [side((s*X,y0),(s*X,y1),(s,0)) for y0,y1 in((-Y,-GX),(GX,Y))]
 # ---- small goals in the gap of the boards
-for s in(-1,1): goal(s*L/2,s,2.4,1.5,1.0,frame=(250,250,252) ,net=(225,230,240)); box('Goal_Back',(.07,3.1,.9),(s*(X+1.0),0,.45),MATS['w1'],0,.02); [box('Goal_Side',(1.0,.07,.9),(s*(X+.5),u*1.55,.45),MATS['w0'],0,.02) for u in(-1,1)]
+for s in(-1,1): goal(s*L/2,s,GW,GH,.85,frame=(250,250,252) ,net=(225,230,240)); box('Goal_Back',(.07,GX*2+.07,.9),(s*(X+1.0),0,.45),MATS['w1'],0,.02); [box('Goal_Side',(1.0,.07,.9),(s*(X+.5),u*GX,.45),MATS['w0'],0,.02) for u in(-1,1)]
 # ---- graffiti wall behind, chain-link above it, lamps
 wy=Y+3.6; card('Wall',[(-16,wy,0),(16,wy,0),(16,wy,3.0),(-16,wy,3.0)],pic('wallpic',S+'/str/street_wall.png',.8,e=.10),((0,0),(1,0),(1,.75),(0,.75)) if 0 else ((0,0),(1,0),(1,1),(0,1))); box('Wall_Body',(32.2,.4,3.0),(0,wy+.21,1.49),mat('brickdark',(74,66,84),.85),0,0); box('Wall_Cap',(32.5,.62,.16),(0,wy+.18,3.06),mat('capstone',(150,142,150),.7),0,.03); fence(line((-16,wy+.2),(16,wy+.2),(0,1)),0,1.9,3.1,.30,(150,160,190))
 # ---- houses with real windows, balconies, doors
@@ -73,7 +73,7 @@ for i,p in enumerate(('clap','cheer','one','scarf')):
     t=T[kd==i]; V,F,K=PEOPLE[p]; m=len(t); c=lambda O:np.array([lin(q) for q in O]); pal=np.zeros((m,6,3)); pal[:,0]=c(SK)[g.integers(0,5,m)]; pal[:,1]=c(HR)[g.integers(0,5,m)]; pal[:,2]=c([(40,104,230),(240,244,250),(228,60,54),(250,186,40),(60,170,130),(150,90,210)])[g.integers(0,6,m)]; pal[:,3]=c(TR)[g.integers(0,4,m)]; pal[:,4]=c([(236,238,242),(30,30,34)])[g.integers(0,2,m)]; pal[:,5]=c([(245,247,252),(255,205,50)])[g.integers(0,2,m)]
     o=many('Fans_'+p,V,F,t,mat('fanskin',attr=True,r=.62),None,True); a_=o.data.attributes.new('Col','FLOAT_COLOR','POINT'); a_.data.foreach_set('color',np.concatenate([pal[:,K].reshape(-1,3),np.ones((m*len(K),1))],1).astype('f4').ravel())
 # ---- light: cool moon, warm street, soft fill so the heroes read on a phone
-l=light(0,0,30,1.1,(.62,.72,1.),.05,'SUN'); l.rotation_euler=(.55,.35,0); area((0,-10,11),(0,0,0),9,1150,(1,.92,.82)); area((-9,2,8),(0,0,0),7,360,(1,.82,.6)); area((9,2,8),(0,0,0),7,360,(1,.82,.6))
+l=light(0,0,30,1.1,(.62,.72,1.),.05,'SUN'); l.rotation_euler=(.55,.35,0); area((0,-10,11),(0,0,0),9,1150,(1,.97,.95)); area((-9,2,8),(0,0,0),7,360,(1,.82,.6)); area((9,2,8),(0,0,0),7,360,(1,.82,.6))
 # ---- heroes of the game: light bodies in one frame of a real move
 def hero(k,x,y,a,mv,t,red=False,HS=.27):
     z=np.load(f'{S}/hb/{k}_web.npz',allow_pickle=True); me=json.loads(str(z['meta'])); par=me['par']; J=z['J'].astype(float); n=len(J); q=z['q_'+mv]; f=int(t*(len(q)-1)); q=q[f]/32767.; p=z['p_'+mv][f]
@@ -96,8 +96,8 @@ def hero(k,x,y,a,mv,t,red=False,HS=.27):
     Kk.new(col,B['Base Color']); gl_={'fire':.55,'ice':.22,'shadow':.35,'lightning':.15}.get(k,.05); Kk.new(col,B['Emission Color']); B['Emission Strength'].default_value=gl_
     c_=mat('ring'+str(red),(255,60,70) if red else (70,150,255),.5,e=1.6); an=np.linspace(0,2*PI,49); r0=.52; mesh('Ring',[(x+r*math.cos(t),y+r*math.sin(t),.045) for t in an for r in(r0,r0+.06)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(48)],c_)
 V0=np.array
-hero('ice',-3.0,-1.2,PI/2+(-.55 if VIEW=='low' else .25),'Run',.30); hero('sand',-1.4,3.4,PI/2-.5,'Run',.75); hero('shadow',3.6,2.3,-PI/2-.2,'Run',.15,True); hero('tree',1.6,-2.2,-PI/2+.15,'Run',.55,True)
-me_=mesh('Ball',*ball(.18,(-2.2,-1.55,.20),32,20),mat('ballw',(246,247,250),.3,coat=.6),True); me_2=many('Ball_Spots',*ball(.062,(0,0,0),10,8),[(-2.2+.145*a,-1.55+.145*b,.20+.145*c,0,1) for a,b,c in((0,-1,.1),(.85,-.45,.3),(-.8,-.5,.35),(.1,-.35,.95),(.45,-.75,-.5),(-.5,-.7,-.5))],mat('balld',(28,60,150),.3,coat=.6),None,True)
-views=dict(game=((0,-19.6,12.4),(0,.9,.1),35,.35),wide=((-8.5,-13.5,7.4),(.9,1.6,1.0),23,.4),low=((-.4,-4.1,1.0),(-3.2,2.6,1.5),25,.45))
-loc,to,lens,ex=views[VIEW]; shoot(OUT,loc,to,lens,w_,h_,spp,ex); print('faces',sum(len(o.data.polygons) for o in bpy.data.objects if o.type=='MESH' and not o.name.startswith(('Hero','Ring'))),'objects',len(bpy.data.objects))
+hero('ice',-4.4,-1.6,PI/2+(-.55 if VIEW=='low' else .25),'Run',.30); hero('sand',-1.4,3.4,PI/2-.5,'Run',.75); hero('shadow',3.6,2.3,-PI/2-.2,'Run',.15,True); hero('tree',4.4,-2.7,-PI/2+.15,'Run',.55,True)
+me_=mesh('Ball',*ball(.18,(-3.6,-1.95,.20),32,20),mat('ballw',(246,247,250),.3,coat=.6),True); me_2=many('Ball_Spots',*ball(.062,(0,0,0),10,8),[(-3.6+.145*a,-1.95+.145*b,.20+.145*c,0,1) for a,b,c in((0,-1,.1),(.85,-.45,.3),(-.8,-.5,.35),(.1,-.35,.95),(.45,-.75,-.5),(-.5,-.7,-.5))],mat('balld',(28,60,150),.3,coat=.6),None,True)
+EX=.45; views=dict(game=((0,-19.6,12.4),(0,.9,.1),35,.35),wide=((-8.5,-13.5,7.4),(.9,1.6,1.0),23,.4),low=((-1.8,-4.5,1.0),(-4.6,2.2,1.5),25,.45))
+loc,to,lens,ex=views[VIEW]; shoot(OUT,loc,to,lens,w_,h_,spp,ex-EX,'None','Standard'); print('faces',sum(len(o.data.polygons) for o in bpy.data.objects if o.type=='MESH' and not o.name.startswith(('Hero','Ring'))),'objects',len(bpy.data.objects))
 if len(sys.argv)>7: bpy.ops.wm.save_as_mainfile(filepath=sys.argv[7])

@@ -155,8 +155,8 @@ def sky(top,hor,e=1.,sun=None):
     if sun: (en,col,rot)=sun; l=bpy.data.lights.new('Sun','SUN'); l.energy=en; l.color=col; l.angle=.03; o=bpy.data.objects.new('Sun',l); sc.collection.objects.link(o); o.rotation_euler=[math.radians(q) for q in rot]
 def area(loc,to,size,en,col=(1,1,1)):
     l=bpy.data.lights.new('A','AREA'); l.size=size; l.energy=en; l.color=col; o=bpy.data.objects.new('A',l); bpy.context.scene.collection.objects.link(o); o.location=loc; o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler()
-def shoot(path,loc,to,lens=32,w=960,h=640,spp=32,exp=0.,look='AgX - Medium High Contrast'):
-    sc=bpy.context.scene; c=bpy.data.cameras.new('C'); c.lens=lens; c.clip_end=600; o=bpy.data.objects.new('C',c); sc.collection.objects.link(o); sc.camera=o; o.location=loc; o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); r=sc.render; r.engine='CYCLES'; sc.cycles.samples=spp; sc.cycles.use_denoising=True; sc.cycles.max_bounces=5; sc.cycles.transparent_max_bounces=48; sc.cycles.sample_clamp_indirect=4; r.resolution_x,r.resolution_y=w,h; sc.view_settings.view_transform='AgX'
+def shoot(path,loc,to,lens=32,w=960,h=640,spp=32,exp=0.,look='AgX - Medium High Contrast',view='AgX'):
+    sc=bpy.context.scene; c=bpy.data.cameras.new('C'); c.lens=lens; c.clip_end=600; o=bpy.data.objects.new('C',c); sc.collection.objects.link(o); sc.camera=o; o.location=loc; o.rotation_euler=(Vector(to)-Vector(loc)).to_track_quat('-Z','Y').to_euler(); r=sc.render; r.engine='CYCLES'; sc.cycles.samples=spp; sc.cycles.use_denoising=True; sc.cycles.max_bounces=5; sc.cycles.transparent_max_bounces=48; sc.cycles.sample_clamp_indirect=4; r.resolution_x,r.resolution_y=w,h; sc.view_settings.view_transform=view
     try: sc.view_settings.look=look
     except Exception: pass
     sc.view_settings.exposure=exp; r.filepath=path; bpy.ops.render.render(write_still=True)
