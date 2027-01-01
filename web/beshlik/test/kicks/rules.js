@@ -37,10 +37,13 @@ export class Duel{constructor(level,seed){this.level=level;this.r=rng(seed);this
   get score(){const n=L=>L.filter(x=>x).length;return[n(this.a),n(this.b)]}
   put(ok){(this.turn?this.b:this.a).push(ok?1:0);const[x,y]=this.score,la=Math.max(0,5-this.a.length),lb=Math.max(0,5-this.b.length);if(this.a.length<=5&&this.b.length<=5&&(la||lb)){if(x>y+lb)this.win=1;else if(y>x+la)this.win=0}else if(this.a.length===this.b.length&&x!==y)this.win=x>y?1:0;return this.win}
   // does this kick decide the duel (for the slow motion)
+  get last(){const q=Object.assign(Object.create(Duel.prototype),{a:[...this.a],b:[...this.b],win:null});return q.put(this.turn?0:1)===1}
   get hot(){if(this.turn)return false;const q=Object.assign(Object.create(Duel.prototype),{a:[...this.a],b:[...this.b],win:null});return q.put(1)!=null}}
 export class Hero{constructor(seed){this.r=rng(seed);this.n=0;this.saves=0;this.lives=K.lives;this.row=0;this.best=0}
-  next(){return wave(++this.n,this.r)}
-  put(ok){let up=0;if(ok){this.saves++;this.row++;this.best=Math.max(this.best,this.row);if(this.saves%K.up===0&&this.lives<K.lives){this.lives++;up=1}}else{this.lives--;this.row=0}return up}
+  // IMPOSSIBLE SAVE: after five saves in a row comes a ball of fire. Less time, no fake, counts 2
+  get fire(){return this.row>0&&this.row%6===5}
+  next(){const s=wave(++this.n,this.r);if(this.fire){s.fire=1;if(!s.side){s.side=s.show=this.n%2?1:-1;s.y=s.side*(Math.abs(s.y)>.9?Math.abs(s.y):1.25)}s.fake=0;s.show=s.side;s.lead*=.90;s.z=Math.max(.9,Math.min(1.5,s.z))}return s}
+  put(ok){let up=0;const big=this.fire;if(ok){const s0=this.saves;this.saves+=big?2:1;this.row++;this.best=Math.max(this.best,this.row);if(Math.floor(this.saves/K.up)>Math.floor(s0/K.up)&&this.lives<K.lives){this.lives++;up=1}}else{this.lives--;this.row=0}return up}
   get over(){return this.lives<=0}}
 // ------------------------------------------------------------ FREE KICKS: 5 kicks, each from a harder place, 1 point for a goal, 2 in a top corner; all five in = a bonus kick for 3
 // d: metres to the goal line, y: metres to the side (screen), n: men in the wall, side: the side of the goal the wall covers, L: how good the keeper is

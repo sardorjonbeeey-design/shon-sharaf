@@ -23,7 +23,7 @@ patch(M+'places.js',[("const PI=Math.PI,L=","import * as SB from './kickstreet.j
 s_=open(M+'sim.js').read();assert s_.count("if(this.score[0]===this.score[1]){this.golden=true")==1 and s_.count("return this.score[0]===this.score[1]?(this.golden=true")==1
 patch(M+'sim.js',[("if(this.score[0]===this.score[1]){this.golden=true","if(!this.rl.surv&&this.score[0]===this.score[1]){this.golden=true"),("return this.score[0]===this.score[1]?(this.golden=true","return !this.rl.surv&&this.score[0]===this.score[1]?(this.golden=true"),
  ("tougher(){","tougher(){if(this.rl.surv){this.q=Math.min(2.2,this.score[0]*.26);this.L=blend(Math.min(2,Math.floor(this.q)),this.q);return}"),
- ("this.phase='goal';this.pt=4.2;","this.phase='goal';this.pt=4.2;if(this.rl.surv){this.pt=t?1.5:1.9;this.add=t?-5:Math.max(8,16-this.score[0]);this.clock=Math.min(60,Math.max(0,this.clock)+this.add);if(this.clock<=0)this.clock=0}")])
+ ("this.phase='goal';this.pt=4.2;","this.phase='goal';this.pt=4.2;if(this.rl.surv){this.pt=t?1.5:1.9;this.lastsec=!t&&this.clock<3;this.add=t?-5:Math.max(8,16-this.score[0],this.lastsec?20-this.clock:0);this.clock=Math.min(60,Math.max(0,this.clock)+this.add);if(this.clock<=0)this.clock=0}")])
 patch(M+'game.js',[
  ("const lvl=()=>inCup?","const lvl=()=>AR.R.k?AR.power().l:inCup?"),("frm=()=>inCup?","frm=()=>AR.R.k?AR.power().f:inCup?"),("rule=()=>inDay||","rule=()=>AR.R.k?AR.rule():inDay||"),
  ("if(!nm){inCup=false;","if(!nm){AR.R.k=null;inCup=false;"),("function dayMatch(){","function dayMatch(){AR.R.k=null;"),
@@ -47,30 +47,32 @@ patch(M+'game.js',[
 patch(M+'venue.js',[("import * as T from 'three';","import * as T from 'three';import * as SG from './kicksuperview.js';"),("diffuseColor.rgb+=lc*(.52","${SG.GRASS}diffuseColor.rgb+=lc*(.52"),("uniform vec2 mood;'),f=m.on","uniform vec2 mood;uniform vec4 sup;uniform float supk;'),f=m.on"),("pc:U.pc,mood:U.mood});f(q)","pc:U.pc,mood:U.mood,...SG.G_});f(q)"),
  ("if(v.y>.01)o.color.lerp(cG,.65*v.y)","if(v.y>.01)o.color.lerp(cG,.65*v.y);const sa=SG.amount();if(sa>.01){o.color.lerp(cS.set(SG.colour()),.62*sa);o.intensity*=1-.18*sa}"),("cN=new T.Color(.80,.88,1);","cN=new T.Color(.80,.88,1),cS=new T.Color();"),
  ("U.show.value=show;","{const a=SG.amount();if(a>.3&&!on){show=Math.max(show,.8*a);joy=Math.max(joy,.55*a)}}U.show.value=show;")])
-patch(M+'game.js',[("function events(){const b=m.b;for(const e of m.ev){","function events(){const b=m.b;for(const e of m.ev){if(m.sup&&supEv(e))continue;"),
+patch(M+'game.js',[("function events(){const b=m.b;for(const e of m.ev){","function events(){const b=m.b;for(const e of m.ev){if((m.sup||m.arc)&&supEv(e))continue;"),
  ("m.bt+=dt;dt*=slowT(m.bt);if(m.bt>=1.0&&!m.bw)","m.bt+=dt;dt*=m.sg?SV.slow(m.bt):slowT(m.bt);if(m.bt>=1.0&&!m.bw)"),
- ("if(big){const p=m.scorer,","if(m.sup){SV.env(rdt);SV.ui(m)}if(m.sg&&m.phase==='goal'&&SV.busy())SV.scene(rdt);else if(big){const p=m.scorer,"),
+ ("if(big){const p=m.scorer,","if(m.sup||m.sg||SV.amount()>0)SV.env(rdt);if(m.sup)SV.ui(m);if(m.arc==='king')SV.crown(V,m.king_||(m.king_=KQ.S.king.w>0?m.p[0]:m.p[4]));if(m.sg&&m.phase==='goal'&&SV.busy())SV.scene(rdt);else if(big){const p=m.scorer,"),
  ("const g=4.2-m.pt-.55,D=LEN[p.k]","const g=(m.sg?m.bt-1.25:4.2-m.pt-.55),D=LEN[p.k]"),
  ("const place=k=>{","const place=k=>{if(AR.R.k==='sup')k='night';")])
 open(M+'game.js','a').write(r"""
 // ---------------------------------------------------------------- private test: Penalty duel, Keeper hero
-SV.setup({look,W,C,V,fx,sfx,buzz,tall,cut(){cam.on=0},shake(k){cam.sh=Math.max(cam.sh,k)}});
+SV.setup({shout:(w,c)=>vn.shout(w,c),look,W,C,V,fx,sfx,buzz,tall,cut(){cam.on=0},shake(k){cam.sh=Math.max(cam.sh,k)}});
 function supEv(e){const p=e.p;if(e.t==='sup'){const us=!e.team;m.sg=0;SV.begin(p.k,p.x,p.y);document.body.classList.add('sgt');document.body.classList.toggle('sgr',!us);slo(.28,us?.75:.4);cam.sh=1;buzz([30,40,60]);sfx.play('armed',1);sfx.play(p.k==='ice'?'ice':'comet',1);vn.shout('SUPER',SV.colour());vn.glowAt(p.x,p.y,SV.colour(),5,2,1.4);fx.boom(p.k,p.x,p.y,.5);H.msg('word',us?t('SUPER TIME!','СУПЕРВРЕМЯ!'):t('THEIR SUPER TIME!','ИХ СУПЕРВРЕМЯ!'),us?t('10 seconds: a goal counts 2','10 секунд: гол за 2'):t('10 seconds: stop them!','10 секунд: не дайте забить!'),1700);return true}
  if(e.t==='supend'){SV.stop();if(m.phase==='play'){H.msg('word',e.team?t('YOU HELD!','ВЫСТОЯЛИ!'):t('TOO LATE','ВРЕМЯ ВЫШЛО'),'',900);sfx.play('iceend',.8)}return true}
  if(e.t==='supgoal'){if(e.team===0){m.sg=1;m.bt=0;m.bw=1;m.goalNo=1;m.pt=9;sfx.hushSay&&0;H.msg('','','',0);vn.shout(t('SUPER GOAL','СУПЕРГОЛ'),SV.colour());SV.goal(m,true,p.k)}else{SV.stop();H.msg('lost',t('THEIR SUPER GOAL','ИХ СУПЕРГОЛ'),t('It counts 2','Считается за 2')+', '+m.score[0]+' : '+m.score[1],2050)}return true}
- if(e.t==='whistle')m.sg=0;return false}
+ if(e.t==='whistle')m.sg=0;if(e.t==='goal'&&!e.team&&!e.own){if(m.arc==='surv'&&m.lastsec)m.ev.push({t:'bigm',p:m.scorer,o:{title:t('LAST SECOND','ПОСЛЕДНЯЯ СЕКУНДА'),badge:'+'+Math.round(m.add)+t(' s',' с'),id:'sec',short:1}});else if(m.arc==='king'&&m.score[0]>=m.rl.to)m.ev.push({t:'bigm',p:m.scorer,o:{title:KQ.S.king.w?t('STILL THE KING','ВСЁ ЕЩЁ КОРОЛЬ'):t('NEW KING','НОВЫЙ КОРОЛЬ'),badge:t('CROWN','КОРОНА'),id:'crown',hit(){m.king_=m.scorer}}})}
+ if(e.t==='bigm'){m.sg=1;m.bt=0;m.bw=1;m.goalNo=1;m.pt=9;H.msg('','','',0);vn.shout(e.o.title,p.k==='ice'?0x46b8ff:0xff5a14);SV.moment({m,k:p.k,p,...e.o});return true}
+ return false}
 function supTeam(){const o=U.team.filter(k=>!['fire','ice','stone','tree'].includes(k));return['fire','ice',o[0]||'water',U.team[3]==='tree'?'tree':'stone']}
 let arcBack=0;
 // survival and king: real matches with other rules
 function arcGo(k){if(!ended&&mode==='kick')KQ.quit();paused=false;AR.R.k=k;inCup=false;inDay=null;if(k==='king'){AR.kingCheck();const q=AR.nextKing();foes=[...q.f];how=q.h;start(NAMES[q.n])}else{foes=AR.squad();how='';if(k==='sup'){const T_=supTeam();foes=AR.squad();teams=[T_,foes]}start(NAMES[Math.random()*NAMES.length|0])}}
 function arcHud(){if(m.arc==='sup')return SV.bars();const e=document.createElement('div');e.id='arc';e.innerHTML=`<b>${m.arc==='surv'?t('WAVE','ВОЛНА')+' '+((m.wv|0)+1):t('RIVAL','СОПЕРНИК')+' '+(KQ.S.king.w+1)}</b><i></i>`;$('#hud').append(e)}
-function arcStep(dt){if(m.phase==='play')m.alive=(m.alive||0)+dt;if(m.add){const i=$('#arc i');if(i){i.textContent=(m.add>0?'+':'')+m.add+t(' s',' с');i.className=m.add>0?'y':'n';void i.offsetWidth;i.classList.add('on')}m.add=0;if(m.arc==='surv'&&m.goalTeam===0&&m.score[0]%3===0){m.nf=AR.squad();m.nf.forEach((k,i)=>setTimeout(()=>body(k),80+i*120))}}if(m.nf&&m.phase==='play')wave()}
+function arcStep(dt){if(m.phase==='play')m.alive=(m.alive||0)+dt;if(m.add){const i=$('#arc i');if(i){i.textContent=(m.add>0?'+':'')+Math.round(m.add)+t(' s',' с');i.className=m.add>0?'y':'n';void i.offsetWidth;i.classList.add('on')}m.add=0;if(m.arc==='surv'&&m.goalTeam===0&&m.score[0]%3===0){m.nf=AR.squad();m.nf.forEach((k,i)=>setTimeout(()=>body(k),80+i*120))}}if(m.nf&&m.phase==='play')wave()}
 function wave(){const o=m,f=o.nf;foes=f;how=['','press','block'][((o.wv|0)+1)%3];const q=Math.min(2.2,o.score[0]*.26),l=Math.min(2,Math.floor(q));m=new Match(clips,{level:l,style:how,teams:sides(),up:[GR.kit(U.team,H.sOf),GR.rivals(foes,l,GR.mean(U.team.slice(0,3).map(H.sOf)))],form:0,rule:o.rl});Object.assign(m,{score:o.score,clock:o.clock,alive:o.alive,arc:o.arc,wv:(o.wv|0)+1,st:o.st,scorers:o.scorers,rv:o.rv,fl:o.fl,used:o.used,lv:o.lv});for(let i=0;i<4;i++)Object.assign(m.p[i],{en:o.p[i].en,goals:o.p[i].goals,stam:1});m.tougher();m.reset(1);m.phase='play';fit(m);ghosts();pf.clear();fx.clear();lb=null;reset();H.hud(true,m);arcHud();shot.k='';for(const k in V){V[k].key='';V[k].bt=9}H.msg('band',t('WAVE','ВОЛНА')+' '+(m.wv+1),t('New rivals, a little stronger','Новые соперники, чуть сильнее'),1500);sfx.play('ready')}
-function arcOff(){teams=null;SV.clean();H.msg('');ghost.value=0;H.hud(false);sfx.slow(1);document.body.classList.remove('cele');fx.clear();cam.on=0;shot.k='';arrow.visible=aim.visible=land.visible=false}
+function arcOff(){teams=null;SV.clean();SV.crown();H.msg('');ghost.value=0;H.hud(false);sfx.slow(1);document.body.classList.remove('cele');fx.clear();cam.on=0;shot.k='';arrow.visible=aim.visible=land.visible=false}
 function arcEnd(){const k=m.arc,o=m;arcOff();mode='modes';const r=k==='sup'?SV.end(o):k==='surv'?AR.survEnd(o):AR.kingEnd(o),w=k==='surv'?r:o.win===0;sfx.crowd(w?.6:.1);sfx.play(w?'win':k==='surv'?'end':'lose');if(w)sfx.say('win',4);setTimeout(()=>{if(mode==='modes'){sfx.crowd(0);sfx.music(true)}},window.SHOT?0:3500);tell('arc',k+' '+o.score.join(':'));m=null}
-function arcLeave(){if(mode==='match'&&m&&m.arc&&m.phase!=='end'){if(m.arc==='sup')SV.end(m,1);else if(m.arc==='surv')AR.survEnd(m,1);else AR.kingEnd(m,1)}teams=null;SV.clean();AR.R.k=null}
+function arcLeave(){if(mode==='match'&&m&&m.arc&&m.phase!=='end'){if(m.arc==='sup')SV.end(m,1);else if(m.arc==='surv')AR.survEnd(m,1);else AR.kingEnd(m,1)}teams=null;SV.clean();SV.crown();AR.R.k=null}
 function kickAct(k,v){if(k==='k_1v1'){if(mode==='kick'&&!ended)DV.quit();return DV.intro()}if(k==='k_1h')return DV.pick(v);if(k==='k_1l')return DV.level(v);if(k==='k_1go'||k==='k_again'&&DV.on()){if(DV.on())DV.quit();else if(!ended&&mode==='kick')KQ.quit();AR.R.k=null;ended=0;paused=false;sfx.hush(false);ST.close();sfx.music(false);sfx.crowd(.35);tell('kick_start','1v1');return DV.start()}
- if(k==='k_sup')return arcGo('sup');if(k==='k_surv')return arcGo('surv');if(k==='k_kgo')return arcGo('king');
+ if(k==='k_sup')return arcGo('sup');if(k==='k_book')return SV.book();if(k==='k_surv')return arcGo('surv');if(k==='k_kgo')return arcGo('king');
  if(k==='k_king'||k==='k_beat'){if(mode!=='modes')kickAct('cup');return k==='k_king'?AR.kingPage():AR.enterPage()}if(k==='k_team'){arcBack=1;return act('team')}
  if(k==='k_send'){const q=KQ.mine();return q&&AR.sendPage(q.k,q.seed,q.n)}
  if(k==='k_copy'){const e=$('#k_code');e.focus();e.select();e.setSelectionRange(0,99);const ok=()=>{b0.textContent=t('COPIED','СКОПИРОВАНО')};try{navigator.clipboard.writeText(e.value).then(ok,()=>document.execCommand('copy')&&ok())}catch(x){document.execCommand('copy')&&ok()}return}
@@ -97,7 +99,7 @@ b=b.replace("+open(D+'night.css').read()","+open(D+'night.css').read()+open(D+'k
 U=lambda p:'data:image/webp;base64,'+base64.b64encode(open(p,'rb').read()).decode()
 open(M+'kick.css','w').write((open(D+'/kick.css').read()+open(D+'/duel.css').read()+open(D+'/super.css').read()).replace('NIGHTBG',U(B+'/ui/night/pl_night.webp')))
 h0=open(S+'/ar/match.bin.gz','rb').read();subprocess.run([sys.executable,M+'build.py',S,W+'/test.html'],check=True);assert open(S+'/ar/match.bin.gz','rb').read()==h0
-h=open(W+'/test.html').read().replace('<script>window.LAZY','<script>window.KPIC='+json.dumps({k:U(f'{D}/{k}.webp') for k in('sup','1v1','pen','keep','free','tgt','surv','king','beat')})+'</script><script>window.LAZY',1);open(W+'/test.html','w').write(h)
+h=open(W+'/test.html').read().replace('<script>window.LAZY','<script>window.KPIC='+json.dumps({k:U(f'{D}/{k}.webp' if os.path.exists(f'{D}/{k}.webp') else f'{D}/sup.webp') for k in('m_sup_fire','m_sup_ice','m_ko_fire','m_ko_ice','m_last','m_save','m_wall','m_sec','m_crown','sup','1v1','pen','keep','free','tgt','surv','king','beat')})+'</script><script>window.LAZY',1);open(W+'/test.html','w').write(h)
 O=W+'/out';shutil.rmtree(O,ignore_errors=True);os.makedirs(O);tags=''
 for k in('KPIC','IMGS','NIGHT','PAINT','SND','DATA'):
     i=h.index(f'window.{k}=');e=[h.find(x,i) for x in(';window.','</script>')];j=min(x for x in e if x>0);open(f'{O}/{k.lower()}.js','w').write(h[i:j]+';');h=h[:i]+'0'+h[j:];tags+=f'<script src="{k.lower()}.js"></script>'
