@@ -2,17 +2,17 @@
  "seed": 20270101,
  "teams": [
   "ZAMIN FK",
-  "INSTA FC",
-  "LEGENDS FC",
-  "XUJUM FC",
-  "BLACK STAR",
-  "UNITED KIDS",
-  "MAROQAND FC",
-  "CLUB JUNIORS",
-  "GLADIATOR FC",
-  "BURGUT TEAM",
-  "UZBEK LIONS",
-  "VOIDRAX"
+  "ZARBDOR FC",
+  "BOYSUN RANGERS",
+  "TOMCHI UNITED",
+  "NAMUD FC",
+  "DOVUL FC",
+  "MERIDIAN 09",
+  "YALDO ATLETIKO",
+  "TUMAN CITY",
+  "GIRDOB FC",
+  "KAVSAR SC",
+  "SHAFAQ 1998"
  ],
  "season": [
   {
@@ -20,7 +20,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "VOIDRAX",
+     "away": "SHAFAQ 1998",
      "score": [
       3,
       3
@@ -28,13 +28,13 @@
      "goals": [
       {
        "min": 4,
-       "club": "VOIDRAX",
-       "u": "@saidakbar_10.24"
+       "club": "SHAFAQ 1998",
+       "u": "E. Mahmudov"
       },
       {
        "min": 21,
-       "club": "VOIDRAX",
-       "u": "@jamsh1dch1k_dee"
+       "club": "SHAFAQ 1998",
+       "u": "S. Mahmudov"
       },
       {
        "min": 55,
@@ -48,8 +48,8 @@
       },
       {
        "min": 78,
-       "club": "VOIDRAX",
-       "u": "@vip.rajabboyvv"
+       "club": "SHAFAQ 1998",
+       "u": "S. Mahmudov"
       },
       {
        "min": 80,
@@ -60,8 +60,8 @@
      "seed": 20270200
     },
     {
-     "home": "UZBEK LIONS",
-     "away": "INSTA FC",
+     "home": "KAVSAR SC",
+     "away": "ZARBDOR FC",
      "score": [
       2,
       0
@@ -69,20 +69,20 @@
      "goals": [
       {
        "min": 22,
-       "club": "UZBEK LIONS",
-       "u": "@ikromzhonov_"
+       "club": "KAVSAR SC",
+       "u": "L. Toshpulatov"
       },
       {
        "min": 74,
-       "club": "UZBEK LIONS",
-       "u": "@usa_001z"
+       "club": "KAVSAR SC",
+       "u": "U. Xolmatov"
       }
      ],
      "seed": 20270201
     },
     {
-     "home": "LEGENDS FC",
-     "away": "BURGUT TEAM",
+     "home": "BOYSUN RANGERS",
+     "away": "GIRDOB FC",
      "score": [
       4,
       1
@@ -90,35 +90,35 @@
      "goals": [
       {
        "min": 28,
-       "club": "BURGUT TEAM",
-       "u": "@xaliqovotabek"
+       "club": "GIRDOB FC",
+       "u": "X. Aliyev"
       },
       {
        "min": 30,
-       "club": "LEGENDS FC",
-       "u": "@uzb_.x9"
+       "club": "BOYSUN RANGERS",
+       "u": "Q. Mirzaev"
       },
       {
        "min": 60,
-       "club": "LEGENDS FC",
-       "u": "@hasanjon.me"
+       "club": "BOYSUN RANGERS",
+       "u": "U. Orifov"
       },
       {
        "min": 72,
-       "club": "LEGENDS FC",
-       "u": "@abduxolisov_fc"
+       "club": "BOYSUN RANGERS",
+       "u": "L. Mahmudov"
       },
       {
        "min": 86,
-       "club": "LEGENDS FC",
-       "u": "@hasanjon.me"
+       "club": "BOYSUN RANGERS",
+       "u": "D. Aliyev"
       }
      ],
      "seed": 20270202
     },
     {
-     "home": "GLADIATOR FC",
-     "away": "XUJUM FC",
+     "home": "TUMAN CITY",
+     "away": "TOMCHI UNITED",
      "score": [
       1,
       2
@@ -126,25 +126,25 @@
      "goals": [
       {
        "min": 12,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "M. Jurayev"
       },
       {
        "min": 14,
-       "club": "GLADIATOR FC",
-       "u": "@_komiljonov.01.09"
+       "club": "TUMAN CITY",
+       "u": "K. Tursunov"
       },
       {
        "min": 33,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "M. Jurayev"
       }
      ],
      "seed": 20270203
     },
     {
-     "home": "BLACK STAR",
-     "away": "CLUB JUNIORS",
+     "home": "NAMUD FC",
+     "away": "YALDO ATLETIKO",
      "score": [
       2,
       3
@@ -152,35 +152,35 @@
      "goals": [
       {
        "min": 14,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "U. Toshpulatov"
       },
       {
        "min": 59,
-       "club": "CLUB JUNIORS",
-       "u": "@baxrom_otamatov"
+       "club": "YALDO ATLETIKO",
+       "u": "T. Yusupov"
       },
       {
        "min": 80,
-       "club": "BLACK STAR",
-       "u": "@iaadgarovakbar"
+       "club": "NAMUD FC",
+       "u": "S. Orifov"
       },
       {
        "min": 81,
-       "club": "BLACK STAR",
-       "u": "@humoyun_2424"
+       "club": "NAMUD FC",
+       "u": "X. Rasulov"
       },
       {
        "min": 83,
-       "club": "CLUB JUNIORS",
-       "u": "@sultanovv__l7"
+       "club": "YALDO ATLETIKO",
+       "u": "I. Ismoilov"
       }
      ],
      "seed": 20270204
     },
     {
-     "home": "MAROQAND FC",
-     "away": "UNITED KIDS",
+     "home": "MERIDIAN 09",
+     "away": "DOVUL FC",
      "score": [
       4,
       1
@@ -188,28 +188,28 @@
      "goals": [
       {
        "min": 34,
-       "club": "UNITED KIDS",
-       "u": "@_abdubasirov_lvl"
+       "club": "DOVUL FC",
+       "u": "P. Ergashev"
       },
       {
        "min": 40,
-       "club": "MAROQAND FC",
-       "u": "@_elyorovic_12"
+       "club": "MERIDIAN 09",
+       "u": "Z. Mirzaev"
       },
       {
        "min": 57,
-       "club": "MAROQAND FC",
-       "u": "@_elyorovic_12"
+       "club": "MERIDIAN 09",
+       "u": "A. Ergashev"
       },
       {
        "min": 65,
-       "club": "MAROQAND FC",
-       "u": "@shamsbek_l7"
+       "club": "MERIDIAN 09",
+       "u": "P. Nazarov"
       },
       {
        "min": 70,
-       "club": "MAROQAND FC",
-       "u": "@_elyorovic_12"
+       "club": "MERIDIAN 09",
+       "u": "A. Ergashev"
       }
      ],
      "seed": 20270205
@@ -220,7 +220,7 @@
    "md": 2,
    "matches": [
     {
-     "home": "UZBEK LIONS",
+     "home": "KAVSAR SC",
      "away": "ZAMIN FK",
      "score": [
       1,
@@ -229,8 +229,8 @@
      "goals": [
       {
        "min": 1,
-       "club": "UZBEK LIONS",
-       "u": "@ikromzhonov_"
+       "club": "KAVSAR SC",
+       "u": "A. Toshpulatov"
       },
       {
        "min": 71,
@@ -241,8 +241,8 @@
      "seed": 20270300
     },
     {
-     "home": "VOIDRAX",
-     "away": "BURGUT TEAM",
+     "home": "SHAFAQ 1998",
+     "away": "GIRDOB FC",
      "score": [
       1,
       1
@@ -250,20 +250,20 @@
      "goals": [
       {
        "min": 5,
-       "club": "BURGUT TEAM",
-       "u": "@xaliqovotabek"
+       "club": "GIRDOB FC",
+       "u": "X. Aliyev"
       },
       {
        "min": 86,
-       "club": "VOIDRAX",
-       "u": "@saidjalolg"
+       "club": "SHAFAQ 1998",
+       "u": "B. Xolmatov"
       }
      ],
      "seed": 20270301
     },
     {
-     "home": "GLADIATOR FC",
-     "away": "INSTA FC",
+     "home": "TUMAN CITY",
+     "away": "ZARBDOR FC",
      "score": [
       0,
       0
@@ -272,8 +272,8 @@
      "seed": 20270302
     },
     {
-     "home": "LEGENDS FC",
-     "away": "CLUB JUNIORS",
+     "home": "BOYSUN RANGERS",
+     "away": "YALDO ATLETIKO",
      "score": [
       1,
       0
@@ -281,15 +281,15 @@
      "goals": [
       {
        "min": 68,
-       "club": "LEGENDS FC",
-       "u": "@iqboljonsaydahmadov"
+       "club": "BOYSUN RANGERS",
+       "u": "D. Aliyev"
       }
      ],
      "seed": 20270303
     },
     {
-     "home": "MAROQAND FC",
-     "away": "XUJUM FC",
+     "home": "MERIDIAN 09",
+     "away": "TOMCHI UNITED",
      "score": [
       1,
       2
@@ -297,25 +297,25 @@
      "goals": [
       {
        "min": 23,
-       "club": "XUJUM FC",
-       "u": "@only10u"
+       "club": "TOMCHI UNITED",
+       "u": "P. Orifov"
       },
       {
        "min": 80,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "M. Jurayev"
       },
       {
        "min": 87,
-       "club": "MAROQAND FC",
-       "u": "@_elyorovic_12"
+       "club": "MERIDIAN 09",
+       "u": "A. Ergashev"
       }
      ],
      "seed": 20270304
     },
     {
-     "home": "BLACK STAR",
-     "away": "UNITED KIDS",
+     "home": "NAMUD FC",
+     "away": "DOVUL FC",
      "score": [
       3,
       1
@@ -323,23 +323,23 @@
      "goals": [
       {
        "min": 13,
-       "club": "BLACK STAR",
-       "u": "@_zohid_be_12"
+       "club": "NAMUD FC",
+       "u": "G. Mirzaev"
       },
       {
        "min": 42,
-       "club": "BLACK STAR",
-       "u": "@_zohid_be_12"
+       "club": "NAMUD FC",
+       "u": "G. Mirzaev"
       },
       {
        "min": 49,
-       "club": "UNITED KIDS",
-       "u": "@sirojiddin.004_"
+       "club": "DOVUL FC",
+       "u": "T. Ergashev"
       },
       {
        "min": 82,
-       "club": "BLACK STAR",
-       "u": "@humoyun_2424"
+       "club": "NAMUD FC",
+       "u": "X. Rasulov"
       }
      ],
      "seed": 20270305
@@ -351,7 +351,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "BURGUT TEAM",
+     "away": "GIRDOB FC",
      "score": [
       0,
       0
@@ -360,8 +360,8 @@
      "seed": 20270400
     },
     {
-     "home": "GLADIATOR FC",
-     "away": "UZBEK LIONS",
+     "home": "TUMAN CITY",
+     "away": "KAVSAR SC",
      "score": [
       1,
       3
@@ -369,30 +369,30 @@
      "goals": [
       {
        "min": 4,
-       "club": "GLADIATOR FC",
-       "u": "@hoji.akbar3163"
+       "club": "TUMAN CITY",
+       "u": "P. Umarov"
       },
       {
        "min": 25,
-       "club": "UZBEK LIONS",
-       "u": "@_abdunazarov.me"
+       "club": "KAVSAR SC",
+       "u": "L. Toshpulatov"
       },
       {
        "min": 33,
-       "club": "UZBEK LIONS",
-       "u": "@ikromzhonov_"
+       "club": "KAVSAR SC",
+       "u": "A. Toshpulatov"
       },
       {
        "min": 49,
-       "club": "UZBEK LIONS",
-       "u": "@hayitboyev.76"
+       "club": "KAVSAR SC",
+       "u": "G. Xolmatov"
       }
      ],
      "seed": 20270401
     },
     {
-     "home": "VOIDRAX",
-     "away": "CLUB JUNIORS",
+     "home": "SHAFAQ 1998",
+     "away": "YALDO ATLETIKO",
      "score": [
       0,
       2
@@ -400,20 +400,20 @@
      "goals": [
       {
        "min": 43,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "U. Toshpulatov"
       },
       {
        "min": 86,
-       "club": "CLUB JUNIORS",
-       "u": "@sho_hokey.07"
+       "club": "YALDO ATLETIKO",
+       "u": "U. Toshpulatov"
       }
      ],
      "seed": 20270402
     },
     {
-     "home": "MAROQAND FC",
-     "away": "INSTA FC",
+     "home": "MERIDIAN 09",
+     "away": "ZARBDOR FC",
      "score": [
       2,
       4
@@ -421,40 +421,40 @@
      "goals": [
       {
        "min": 5,
-       "club": "INSTA FC",
-       "u": "@murodjon.mahamadjonov"
+       "club": "ZARBDOR FC",
+       "u": "R. Toshpulatov"
       },
       {
        "min": 6,
-       "club": "INSTA FC",
-       "u": "@laziz_.100k"
+       "club": "ZARBDOR FC",
+       "u": "R. Toshpulatov"
       },
       {
        "min": 17,
-       "club": "MAROQAND FC",
-       "u": "@khulb_aev_777"
+       "club": "MERIDIAN 09",
+       "u": "A. Ergashev"
       },
       {
        "min": 23,
-       "club": "MAROQAND FC",
-       "u": "@elbekjon__17_01"
+       "club": "MERIDIAN 09",
+       "u": "R. Yusupov"
       },
       {
        "min": 67,
-       "club": "INSTA FC",
-       "u": "@laziz_.100k"
+       "club": "ZARBDOR FC",
+       "u": "R. Toshpulatov"
       },
       {
        "min": 79,
-       "club": "INSTA FC",
-       "u": "@muhammadali_.509"
+       "club": "ZARBDOR FC",
+       "u": "U. Qodirov"
       }
      ],
      "seed": 20270403
     },
     {
-     "home": "LEGENDS FC",
-     "away": "UNITED KIDS",
+     "home": "BOYSUN RANGERS",
+     "away": "DOVUL FC",
      "score": [
       1,
       4
@@ -462,35 +462,35 @@
      "goals": [
       {
        "min": 16,
-       "club": "UNITED KIDS",
-       "u": "@f.zohirshox_777"
+       "club": "DOVUL FC",
+       "u": "P. Sobirov"
       },
       {
        "min": 36,
-       "club": "UNITED KIDS",
-       "u": "@dinamo_fan_27_72"
+       "club": "DOVUL FC",
+       "u": "P. Ergashev"
       },
       {
        "min": 37,
-       "club": "UNITED KIDS",
-       "u": "@f.zohirshox_777"
+       "club": "DOVUL FC",
+       "u": "P. Sobirov"
       },
       {
        "min": 64,
-       "club": "UNITED KIDS",
-       "u": "@_abdubasirov_lvl"
+       "club": "DOVUL FC",
+       "u": "P. Ergashev"
       },
       {
        "min": 73,
-       "club": "LEGENDS FC",
-       "u": "@uzb_.x9"
+       "club": "BOYSUN RANGERS",
+       "u": "Q. Mirzaev"
       }
      ],
      "seed": 20270404
     },
     {
-     "home": "BLACK STAR",
-     "away": "XUJUM FC",
+     "home": "NAMUD FC",
+     "away": "TOMCHI UNITED",
      "score": [
       3,
       2
@@ -498,28 +498,28 @@
      "goals": [
       {
        "min": 32,
-       "club": "BLACK STAR",
-       "u": "@_zohid_be_12"
+       "club": "NAMUD FC",
+       "u": "G. Mirzaev"
       },
       {
        "min": 53,
-       "club": "BLACK STAR",
-       "u": "@_zohid_be_12"
+       "club": "NAMUD FC",
+       "u": "G. Mirzaev"
       },
       {
        "min": 53,
-       "club": "XUJUM FC",
-       "u": "@melinorov10"
+       "club": "TOMCHI UNITED",
+       "u": "X. Tursunov"
       },
       {
        "min": 55,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "M. Jurayev"
       },
       {
        "min": 74,
-       "club": "BLACK STAR",
-       "u": "@otabek_xn"
+       "club": "NAMUD FC",
+       "u": "J. Mirzaev"
       }
      ],
      "seed": 20270405
@@ -530,7 +530,7 @@
    "md": 4,
    "matches": [
     {
-     "home": "GLADIATOR FC",
+     "home": "TUMAN CITY",
      "away": "ZAMIN FK",
      "score": [
       1,
@@ -539,8 +539,8 @@
      "goals": [
       {
        "min": 6,
-       "club": "GLADIATOR FC",
-       "u": "@_komiljonov.01.09"
+       "club": "TUMAN CITY",
+       "u": "P. Umarov"
       },
       {
        "min": 19,
@@ -566,8 +566,8 @@
      "seed": 20270500
     },
     {
-     "home": "BURGUT TEAM",
-     "away": "CLUB JUNIORS",
+     "home": "GIRDOB FC",
+     "away": "YALDO ATLETIKO",
      "score": [
       2,
       1
@@ -575,25 +575,25 @@
      "goals": [
       {
        "min": 11,
-       "club": "CLUB JUNIORS",
-       "u": "@baxrom_otamatov"
+       "club": "YALDO ATLETIKO",
+       "u": "T. Yusupov"
       },
       {
        "min": 16,
-       "club": "BURGUT TEAM",
-       "u": "@abdurauf___mma"
+       "club": "GIRDOB FC",
+       "u": "P. Mirzaev"
       },
       {
        "min": 83,
-       "club": "BURGUT TEAM",
-       "u": "@xaliqovotabek"
+       "club": "GIRDOB FC",
+       "u": "J. Ismoilov"
       }
      ],
      "seed": 20270501
     },
     {
-     "home": "MAROQAND FC",
-     "away": "UZBEK LIONS",
+     "home": "MERIDIAN 09",
+     "away": "KAVSAR SC",
      "score": [
       1,
       3
@@ -601,30 +601,30 @@
      "goals": [
       {
        "min": 1,
-       "club": "UZBEK LIONS",
-       "u": "@ikromzhonov_"
+       "club": "KAVSAR SC",
+       "u": "A. Toshpulatov"
       },
       {
        "min": 4,
-       "club": "UZBEK LIONS",
-       "u": "@_abdunazarov.me"
+       "club": "KAVSAR SC",
+       "u": "L. Toshpulatov"
       },
       {
        "min": 30,
-       "club": "UZBEK LIONS",
-       "u": "@hayitboyev.76"
+       "club": "KAVSAR SC",
+       "u": "G. Xolmatov"
       },
       {
        "min": 47,
-       "club": "MAROQAND FC",
-       "u": "@taxirbek_012"
+       "club": "MERIDIAN 09",
+       "u": "F. Umarov"
       }
      ],
      "seed": 20270502
     },
     {
-     "home": "VOIDRAX",
-     "away": "UNITED KIDS",
+     "home": "SHAFAQ 1998",
+     "away": "DOVUL FC",
      "score": [
       0,
       2
@@ -632,20 +632,20 @@
      "goals": [
       {
        "min": 31,
-       "club": "UNITED KIDS",
-       "u": "@_abdubasirov_lvl"
+       "club": "DOVUL FC",
+       "u": "R. Nazarov"
       },
       {
        "min": 68,
-       "club": "UNITED KIDS",
-       "u": "@_abdubasirov_lvl"
+       "club": "DOVUL FC",
+       "u": "P. Ergashev"
       }
      ],
      "seed": 20270503
     },
     {
-     "home": "BLACK STAR",
-     "away": "INSTA FC",
+     "home": "NAMUD FC",
+     "away": "ZARBDOR FC",
      "score": [
       1,
       1
@@ -653,20 +653,20 @@
      "goals": [
       {
        "min": 5,
-       "club": "INSTA FC",
-       "u": "@murodjon.mahamadjonov"
+       "club": "ZARBDOR FC",
+       "u": "R. Toshpulatov"
       },
       {
        "min": 31,
-       "club": "BLACK STAR",
-       "u": "@ahmadov._.1"
+       "club": "NAMUD FC",
+       "u": "G. Mirzaev"
       }
      ],
      "seed": 20270504
     },
     {
-     "home": "LEGENDS FC",
-     "away": "XUJUM FC",
+     "home": "BOYSUN RANGERS",
+     "away": "TOMCHI UNITED",
      "score": [
       1,
       0
@@ -674,8 +674,8 @@
      "goals": [
       {
        "min": 7,
-       "club": "LEGENDS FC",
-       "u": "@abduxolisov_fc"
+       "club": "BOYSUN RANGERS",
+       "u": "G. Umarov"
       }
      ],
      "seed": 20270505
@@ -687,7 +687,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "CLUB JUNIORS",
+     "away": "YALDO ATLETIKO",
      "score": [
       1,
       3
@@ -695,18 +695,18 @@
      "goals": [
       {
        "min": 26,
-       "club": "CLUB JUNIORS",
-       "u": "@tavakkilov1111"
+       "club": "YALDO ATLETIKO",
+       "u": "I. Qodirov"
       },
       {
        "min": 60,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "U. Toshpulatov"
       },
       {
        "min": 72,
-       "club": "CLUB JUNIORS",
-       "u": "@aralovamahsuda"
+       "club": "YALDO ATLETIKO",
+       "u": "K. Yusupov"
       },
       {
        "min": 78,
@@ -717,8 +717,8 @@
      "seed": 20270600
     },
     {
-     "home": "MAROQAND FC",
-     "away": "GLADIATOR FC",
+     "home": "MERIDIAN 09",
+     "away": "TUMAN CITY",
      "score": [
       3,
       1
@@ -726,30 +726,30 @@
      "goals": [
       {
        "min": 8,
-       "club": "MAROQAND FC",
-       "u": "@_elyorovic_12"
+       "club": "MERIDIAN 09",
+       "u": "A. Ergashev"
       },
       {
        "min": 18,
-       "club": "MAROQAND FC",
-       "u": "@khulb_aev_777"
+       "club": "MERIDIAN 09",
+       "u": "A. Ergashev"
       },
       {
        "min": 36,
-       "club": "MAROQAND FC",
-       "u": "@_elyorovic_12"
+       "club": "MERIDIAN 09",
+       "u": "A. Ergashev"
       },
       {
        "min": 61,
-       "club": "GLADIATOR FC",
-       "u": "@sobirov._303"
+       "club": "TUMAN CITY",
+       "u": "A. Mirzaev"
       }
      ],
      "seed": 20270601
     },
     {
-     "home": "BURGUT TEAM",
-     "away": "UNITED KIDS",
+     "home": "GIRDOB FC",
+     "away": "DOVUL FC",
      "score": [
       0,
       1
@@ -757,15 +757,15 @@
      "goals": [
       {
        "min": 5,
-       "club": "UNITED KIDS",
-       "u": "@abdurasul_323"
+       "club": "DOVUL FC",
+       "u": "G. Orifov"
       }
      ],
      "seed": 20270602
     },
     {
-     "home": "BLACK STAR",
-     "away": "UZBEK LIONS",
+     "home": "NAMUD FC",
+     "away": "KAVSAR SC",
      "score": [
       1,
       1
@@ -773,20 +773,20 @@
      "goals": [
       {
        "min": 26,
-       "club": "BLACK STAR",
-       "u": "@iaadgarovakbar"
+       "club": "NAMUD FC",
+       "u": "S. Orifov"
       },
       {
        "min": 51,
-       "club": "UZBEK LIONS",
-       "u": "@_abdunazarov.me"
+       "club": "KAVSAR SC",
+       "u": "L. Toshpulatov"
       }
      ],
      "seed": 20270603
     },
     {
-     "home": "VOIDRAX",
-     "away": "XUJUM FC",
+     "home": "SHAFAQ 1998",
+     "away": "TOMCHI UNITED",
      "score": [
       3,
       0
@@ -794,25 +794,25 @@
      "goals": [
       {
        "min": 3,
-       "club": "VOIDRAX",
-       "u": "@saidakbar_10.24"
+       "club": "SHAFAQ 1998",
+       "u": "E. Mahmudov"
       },
       {
        "min": 9,
-       "club": "VOIDRAX",
-       "u": "@vip.rajabboyvv"
+       "club": "SHAFAQ 1998",
+       "u": "H. Toshpulatov"
       },
       {
        "min": 26,
-       "club": "VOIDRAX",
-       "u": "@jamsh1dch1k_dee"
+       "club": "SHAFAQ 1998",
+       "u": "S. Mahmudov"
       }
      ],
      "seed": 20270604
     },
     {
-     "home": "LEGENDS FC",
-     "away": "INSTA FC",
+     "home": "BOYSUN RANGERS",
+     "away": "ZARBDOR FC",
      "score": [
       1,
       0
@@ -820,8 +820,8 @@
      "goals": [
       {
        "min": 11,
-       "club": "LEGENDS FC",
-       "u": "@hasanjon.me"
+       "club": "BOYSUN RANGERS",
+       "u": "U. Orifov"
       }
      ],
      "seed": 20270605
@@ -832,7 +832,7 @@
    "md": 6,
    "matches": [
     {
-     "home": "MAROQAND FC",
+     "home": "MERIDIAN 09",
      "away": "ZAMIN FK",
      "score": [
       0,
@@ -863,8 +863,8 @@
      "seed": 20270700
     },
     {
-     "home": "CLUB JUNIORS",
-     "away": "UNITED KIDS",
+     "home": "YALDO ATLETIKO",
+     "away": "DOVUL FC",
      "score": [
       3,
       1
@@ -872,30 +872,30 @@
      "goals": [
       {
        "min": 23,
-       "club": "CLUB JUNIORS",
-       "u": "@aralovamahsuda"
+       "club": "YALDO ATLETIKO",
+       "u": "K. Yusupov"
       },
       {
        "min": 53,
-       "club": "UNITED KIDS",
-       "u": "@sirojiddin.004_"
+       "club": "DOVUL FC",
+       "u": "T. Ergashev"
       },
       {
        "min": 84,
-       "club": "CLUB JUNIORS",
-       "u": "@tavakkilov1111"
+       "club": "YALDO ATLETIKO",
+       "u": "I. Qodirov"
       },
       {
        "min": 89,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "U. Toshpulatov"
       }
      ],
      "seed": 20270701
     },
     {
-     "home": "BLACK STAR",
-     "away": "GLADIATOR FC",
+     "home": "NAMUD FC",
+     "away": "TUMAN CITY",
      "score": [
       4,
       1
@@ -903,35 +903,35 @@
      "goals": [
       {
        "min": 29,
-       "club": "BLACK STAR",
-       "u": "@iaadgarovakbar"
+       "club": "NAMUD FC",
+       "u": "X. Rasulov"
       },
       {
        "min": 35,
-       "club": "BLACK STAR",
-       "u": "@iaadgarovakbar"
+       "club": "NAMUD FC",
+       "u": "S. Orifov"
       },
       {
        "min": 55,
-       "club": "BLACK STAR",
-       "u": "@iaadgarovakbar"
+       "club": "NAMUD FC",
+       "u": "S. Orifov"
       },
       {
        "min": 85,
-       "club": "GLADIATOR FC",
-       "u": "@hoji.akbar3163"
+       "club": "TUMAN CITY",
+       "u": "P. Umarov"
       },
       {
        "min": 86,
-       "club": "BLACK STAR",
-       "u": "@_zohid_be_12"
+       "club": "NAMUD FC",
+       "u": "G. Mirzaev"
       }
      ],
      "seed": 20270702
     },
     {
-     "home": "BURGUT TEAM",
-     "away": "XUJUM FC",
+     "home": "GIRDOB FC",
+     "away": "TOMCHI UNITED",
      "score": [
       1,
       2
@@ -939,25 +939,25 @@
      "goals": [
       {
        "min": 10,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "G. Qodirov"
       },
       {
        "min": 64,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "M. Jurayev"
       },
       {
        "min": 84,
-       "club": "BURGUT TEAM",
-       "u": "@_erkinboyevich_012"
+       "club": "GIRDOB FC",
+       "u": "X. Aliyev"
       }
      ],
      "seed": 20270703
     },
     {
-     "home": "LEGENDS FC",
-     "away": "UZBEK LIONS",
+     "home": "BOYSUN RANGERS",
+     "away": "KAVSAR SC",
      "score": [
       0,
       2
@@ -965,20 +965,20 @@
      "goals": [
       {
        "min": 21,
-       "club": "UZBEK LIONS",
-       "u": "@ikromzhonov_"
+       "club": "KAVSAR SC",
+       "u": "L. Toshpulatov"
       },
       {
        "min": 66,
-       "club": "UZBEK LIONS",
-       "u": "@ikromzhonov_"
+       "club": "KAVSAR SC",
+       "u": "L. Toshpulatov"
       }
      ],
      "seed": 20270704
     },
     {
-     "home": "VOIDRAX",
-     "away": "INSTA FC",
+     "home": "SHAFAQ 1998",
+     "away": "ZARBDOR FC",
      "score": [
       2,
       1
@@ -986,18 +986,18 @@
      "goals": [
       {
        "min": 21,
-       "club": "INSTA FC",
-       "u": "@1spts"
+       "club": "ZARBDOR FC",
+       "u": "M. Saidov"
       },
       {
        "min": 34,
-       "club": "VOIDRAX",
-       "u": "@continental_oo1"
+       "club": "SHAFAQ 1998",
+       "u": "F. Rasulov"
       },
       {
        "min": 43,
-       "club": "VOIDRAX",
-       "u": "@continental_oo1"
+       "club": "SHAFAQ 1998",
+       "u": "F. Rasulov"
       }
      ],
      "seed": 20270705
@@ -1009,7 +1009,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "UNITED KIDS",
+     "away": "DOVUL FC",
      "score": [
       2,
       1
@@ -1027,15 +1027,15 @@
       },
       {
        "min": 24,
-       "club": "UNITED KIDS",
-       "u": "@ahmadqulov_n8"
+       "club": "DOVUL FC",
+       "u": "L. Ismoilov"
       }
      ],
      "seed": 20270800
     },
     {
-     "home": "BLACK STAR",
-     "away": "MAROQAND FC",
+     "home": "NAMUD FC",
+     "away": "MERIDIAN 09",
      "score": [
       2,
       4
@@ -1043,40 +1043,40 @@
      "goals": [
       {
        "min": 8,
-       "club": "MAROQAND FC",
-       "u": "@maxkamov._777"
+       "club": "MERIDIAN 09",
+       "u": "O. Toshpulatov"
       },
       {
        "min": 23,
-       "club": "BLACK STAR",
-       "u": "@_zohid_be_12"
+       "club": "NAMUD FC",
+       "u": "G. Mirzaev"
       },
       {
        "min": 30,
-       "club": "MAROQAND FC",
-       "u": "@khulb_aev_777"
+       "club": "MERIDIAN 09",
+       "u": "A. Ergashev"
       },
       {
        "min": 36,
-       "club": "MAROQAND FC",
-       "u": "@_elyorovic_12"
+       "club": "MERIDIAN 09",
+       "u": "Z. Mirzaev"
       },
       {
        "min": 56,
-       "club": "BLACK STAR",
-       "u": "@otabek_xn"
+       "club": "NAMUD FC",
+       "u": "J. Mirzaev"
       },
       {
        "min": 66,
-       "club": "MAROQAND FC",
-       "u": "@_elyorovic_12"
+       "club": "MERIDIAN 09",
+       "u": "Z. Mirzaev"
       }
      ],
      "seed": 20270801
     },
     {
-     "home": "CLUB JUNIORS",
-     "away": "XUJUM FC",
+     "home": "YALDO ATLETIKO",
+     "away": "TOMCHI UNITED",
      "score": [
       3,
       3
@@ -1084,40 +1084,40 @@
      "goals": [
       {
        "min": 38,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "G. Qodirov"
       },
       {
        "min": 60,
-       "club": "CLUB JUNIORS",
-       "u": "@eldorbek__.2o14"
+       "club": "YALDO ATLETIKO",
+       "u": "T. Saidov"
       },
       {
        "min": 60,
-       "club": "CLUB JUNIORS",
-       "u": "@baxrom_otamatov"
+       "club": "YALDO ATLETIKO",
+       "u": "T. Yusupov"
       },
       {
        "min": 62,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "G. Qodirov"
       },
       {
        "min": 77,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "U. Toshpulatov"
       },
       {
        "min": 79,
-       "club": "XUJUM FC",
-       "u": "@melinorov10"
+       "club": "TOMCHI UNITED",
+       "u": "X. Tursunov"
       }
      ],
      "seed": 20270802
     },
     {
-     "home": "LEGENDS FC",
-     "away": "GLADIATOR FC",
+     "home": "BOYSUN RANGERS",
+     "away": "TUMAN CITY",
      "score": [
       2,
       1
@@ -1125,25 +1125,25 @@
      "goals": [
       {
        "min": 33,
-       "club": "LEGENDS FC",
-       "u": "@abduxolisov_fc"
+       "club": "BOYSUN RANGERS",
+       "u": "G. Umarov"
       },
       {
        "min": 44,
-       "club": "LEGENDS FC",
-       "u": "@hasanjon.me"
+       "club": "BOYSUN RANGERS",
+       "u": "U. Orifov"
       },
       {
        "min": 83,
-       "club": "GLADIATOR FC",
-       "u": "@jumaniyozuvonigora"
+       "club": "TUMAN CITY",
+       "u": "F. Rahimov"
       }
      ],
      "seed": 20270803
     },
     {
-     "home": "BURGUT TEAM",
-     "away": "INSTA FC",
+     "home": "GIRDOB FC",
+     "away": "ZARBDOR FC",
      "score": [
       2,
       1
@@ -1151,25 +1151,25 @@
      "goals": [
       {
        "min": 14,
-       "club": "BURGUT TEAM",
-       "u": "@akbarovv_170"
+       "club": "GIRDOB FC",
+       "u": "Y. Ismoilov"
       },
       {
        "min": 22,
-       "club": "BURGUT TEAM",
-       "u": "@xaliqovotabek"
+       "club": "GIRDOB FC",
+       "u": "X. Aliyev"
       },
       {
        "min": 68,
-       "club": "INSTA FC",
-       "u": "@laziz_.100k"
+       "club": "ZARBDOR FC",
+       "u": "R. Toshpulatov"
       }
      ],
      "seed": 20270804
     },
     {
-     "home": "VOIDRAX",
-     "away": "UZBEK LIONS",
+     "home": "SHAFAQ 1998",
+     "away": "KAVSAR SC",
      "score": [
       0,
       1
@@ -1177,8 +1177,8 @@
      "goals": [
       {
        "min": 84,
-       "club": "UZBEK LIONS",
-       "u": "@real_erkinov"
+       "club": "KAVSAR SC",
+       "u": "D. Rahimov"
       }
      ],
      "seed": 20270805
@@ -1189,7 +1189,7 @@
    "md": 8,
    "matches": [
     {
-     "home": "BLACK STAR",
+     "home": "NAMUD FC",
      "away": "ZAMIN FK",
      "score": [
       2,
@@ -1198,8 +1198,8 @@
      "goals": [
       {
        "min": 42,
-       "club": "BLACK STAR",
-       "u": "@ahmadov._.1"
+       "club": "NAMUD FC",
+       "u": "G. Mirzaev"
       },
       {
        "min": 44,
@@ -1208,8 +1208,8 @@
       },
       {
        "min": 50,
-       "club": "BLACK STAR",
-       "u": "@iaadgarovakbar"
+       "club": "NAMUD FC",
+       "u": "S. Orifov"
       },
       {
        "min": 82,
@@ -1220,8 +1220,8 @@
      "seed": 20270900
     },
     {
-     "home": "UNITED KIDS",
-     "away": "XUJUM FC",
+     "home": "DOVUL FC",
+     "away": "TOMCHI UNITED",
      "score": [
       0,
       3
@@ -1229,25 +1229,25 @@
      "goals": [
       {
        "min": 13,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "M. Jurayev"
       },
       {
        "min": 28,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "M. Jurayev"
       },
       {
        "min": 59,
-       "club": "XUJUM FC",
-       "u": "@madsadjon5"
+       "club": "TOMCHI UNITED",
+       "u": "M. Jurayev"
       }
      ],
      "seed": 20270901
     },
     {
-     "home": "LEGENDS FC",
-     "away": "MAROQAND FC",
+     "home": "BOYSUN RANGERS",
+     "away": "MERIDIAN 09",
      "score": [
       1,
       1
@@ -1255,20 +1255,20 @@
      "goals": [
       {
        "min": 29,
-       "club": "LEGENDS FC",
-       "u": "@leopard.5216593"
+       "club": "BOYSUN RANGERS",
+       "u": "G. Umarov"
       },
       {
        "min": 55,
-       "club": "MAROQAND FC",
-       "u": "@_elyorovic_12"
+       "club": "MERIDIAN 09",
+       "u": "A. Ergashev"
       }
      ],
      "seed": 20270902
     },
     {
-     "home": "CLUB JUNIORS",
-     "away": "INSTA FC",
+     "home": "YALDO ATLETIKO",
+     "away": "ZARBDOR FC",
      "score": [
       2,
       2
@@ -1276,30 +1276,30 @@
      "goals": [
       {
        "min": 3,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "L. Mirzaev"
       },
       {
        "min": 8,
-       "club": "CLUB JUNIORS",
-       "u": "@sho_hokey.07"
+       "club": "YALDO ATLETIKO",
+       "u": "U. Toshpulatov"
       },
       {
        "min": 76,
-       "club": "INSTA FC",
-       "u": "@laziz_.100k"
+       "club": "ZARBDOR FC",
+       "u": "R. Toshpulatov"
       },
       {
        "min": 89,
-       "club": "INSTA FC",
-       "u": "@murodjon.mahamadjonov"
+       "club": "ZARBDOR FC",
+       "u": "L. Karimov"
       }
      ],
      "seed": 20270903
     },
     {
-     "home": "VOIDRAX",
-     "away": "GLADIATOR FC",
+     "home": "SHAFAQ 1998",
+     "away": "TUMAN CITY",
      "score": [
       2,
       1
@@ -1307,25 +1307,25 @@
      "goals": [
       {
        "min": 24,
-       "club": "VOIDRAX",
-       "u": "@jamsh1dch1k_dee"
+       "club": "SHAFAQ 1998",
+       "u": "S. Mahmudov"
       },
       {
        "min": 42,
-       "club": "VOIDRAX",
-       "u": "@umarshax_0502"
+       "club": "SHAFAQ 1998",
+       "u": "O. Ergashev"
       },
       {
        "min": 56,
-       "club": "GLADIATOR FC",
-       "u": "@mirzokirov_1202"
+       "club": "TUMAN CITY",
+       "u": "O. Aliyev"
       }
      ],
      "seed": 20270904
     },
     {
-     "home": "BURGUT TEAM",
-     "away": "UZBEK LIONS",
+     "home": "GIRDOB FC",
+     "away": "KAVSAR SC",
      "score": [
       1,
       1
@@ -1333,13 +1333,13 @@
      "goals": [
       {
        "min": 55,
-       "club": "BURGUT TEAM",
-       "u": "@xaliqovotabek"
+       "club": "GIRDOB FC",
+       "u": "J. Ismoilov"
       },
       {
        "min": 74,
-       "club": "UZBEK LIONS",
-       "u": "@ikromzhonov_"
+       "club": "KAVSAR SC",
+       "u": "L. Toshpulatov"
       }
      ],
      "seed": 20270905
@@ -1351,7 +1351,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "XUJUM FC",
+     "away": "TOMCHI UNITED",
      "score": [
       0,
       3
@@ -1359,25 +1359,25 @@
      "goals": [
       {
        "min": 3,
-       "club": "XUJUM FC",
-       "u": "@melinorov10"
+       "club": "TOMCHI UNITED",
+       "u": "X. Tursunov"
       },
       {
        "min": 42,
-       "club": "XUJUM FC",
-       "u": "@melinorov10"
+       "club": "TOMCHI UNITED",
+       "u": "X. Tursunov"
       },
       {
        "min": 56,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "G. Qodirov"
       }
      ],
      "seed": 20271000
     },
     {
-     "home": "LEGENDS FC",
-     "away": "BLACK STAR",
+     "home": "BOYSUN RANGERS",
+     "away": "NAMUD FC",
      "score": [
       2,
       1
@@ -1385,25 +1385,25 @@
      "goals": [
       {
        "min": 45,
-       "club": "LEGENDS FC",
-       "u": "@uzb_.x9"
+       "club": "BOYSUN RANGERS",
+       "u": "Q. Mirzaev"
       },
       {
        "min": 48,
-       "club": "LEGENDS FC",
-       "u": "@iqboljonsaydahmadov"
+       "club": "BOYSUN RANGERS",
+       "u": "D. Aliyev"
       },
       {
        "min": 80,
-       "club": "BLACK STAR",
-       "u": "@humoyun_2424"
+       "club": "NAMUD FC",
+       "u": "X. Rasulov"
       }
      ],
      "seed": 20271001
     },
     {
-     "home": "UNITED KIDS",
-     "away": "INSTA FC",
+     "home": "DOVUL FC",
+     "away": "ZARBDOR FC",
      "score": [
       1,
       0
@@ -1411,15 +1411,15 @@
      "goals": [
       {
        "min": 17,
-       "club": "UNITED KIDS",
-       "u": "@azizbek_fc_barselona_muxlisi"
+       "club": "DOVUL FC",
+       "u": "Z. Rahimov"
       }
      ],
      "seed": 20271002
     },
     {
-     "home": "VOIDRAX",
-     "away": "MAROQAND FC",
+     "home": "SHAFAQ 1998",
+     "away": "MERIDIAN 09",
      "score": [
       2,
       2
@@ -1427,30 +1427,30 @@
      "goals": [
       {
        "min": 26,
-       "club": "MAROQAND FC",
-       "u": "@maxkamov._777"
+       "club": "MERIDIAN 09",
+       "u": "O. Toshpulatov"
       },
       {
        "min": 35,
-       "club": "VOIDRAX",
-       "u": "@continental_oo1"
+       "club": "SHAFAQ 1998",
+       "u": "F. Rasulov"
       },
       {
        "min": 42,
-       "club": "VOIDRAX",
-       "u": "@vip.rajabboyvv"
+       "club": "SHAFAQ 1998",
+       "u": "S. Mahmudov"
       },
       {
        "min": 82,
-       "club": "MAROQAND FC",
-       "u": "@shamsbek_l7"
+       "club": "MERIDIAN 09",
+       "u": "P. Nazarov"
       }
      ],
      "seed": 20271003
     },
     {
-     "home": "CLUB JUNIORS",
-     "away": "UZBEK LIONS",
+     "home": "YALDO ATLETIKO",
+     "away": "KAVSAR SC",
      "score": [
       4,
       0
@@ -1458,30 +1458,30 @@
      "goals": [
       {
        "min": 18,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "U. Toshpulatov"
       },
       {
        "min": 28,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "L. Mirzaev"
       },
       {
        "min": 53,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "U. Toshpulatov"
       },
       {
        "min": 82,
-       "club": "CLUB JUNIORS",
-       "u": "@sang1novv___"
+       "club": "YALDO ATLETIKO",
+       "u": "J. Toshpulatov"
       }
      ],
      "seed": 20271004
     },
     {
-     "home": "BURGUT TEAM",
-     "away": "GLADIATOR FC",
+     "home": "GIRDOB FC",
+     "away": "TUMAN CITY",
      "score": [
       1,
       3
@@ -1489,23 +1489,23 @@
      "goals": [
       {
        "min": 4,
-       "club": "BURGUT TEAM",
-       "u": "@abdurauf___mma"
+       "club": "GIRDOB FC",
+       "u": "P. Mirzaev"
       },
       {
        "min": 64,
-       "club": "GLADIATOR FC",
-       "u": "@shar1pov_515_419"
+       "club": "TUMAN CITY",
+       "u": "I. Bobomurodov"
       },
       {
        "min": 68,
-       "club": "GLADIATOR FC",
-       "u": "@jumaniyozuvonigora"
+       "club": "TUMAN CITY",
+       "u": "F. Rahimov"
       },
       {
        "min": 81,
-       "club": "GLADIATOR FC",
-       "u": "@hoji.akbar3163"
+       "club": "TUMAN CITY",
+       "u": "P. Umarov"
       }
      ],
      "seed": 20271005
@@ -1516,7 +1516,7 @@
    "md": 10,
    "matches": [
     {
-     "home": "LEGENDS FC",
+     "home": "BOYSUN RANGERS",
      "away": "ZAMIN FK",
      "score": [
       3,
@@ -1525,18 +1525,18 @@
      "goals": [
       {
        "min": 41,
-       "club": "LEGENDS FC",
-       "u": "@hasanjon.me"
+       "club": "BOYSUN RANGERS",
+       "u": "U. Orifov"
       },
       {
        "min": 48,
-       "club": "LEGENDS FC",
-       "u": "@iqboljonsaydahmadov"
+       "club": "BOYSUN RANGERS",
+       "u": "D. Aliyev"
       },
       {
        "min": 49,
-       "club": "LEGENDS FC",
-       "u": "@iqboljonsaydahmadov"
+       "club": "BOYSUN RANGERS",
+       "u": "D. Aliyev"
       },
       {
        "min": 58,
@@ -1547,8 +1547,8 @@
      "seed": 20271100
     },
     {
-     "home": "XUJUM FC",
-     "away": "INSTA FC",
+     "home": "TOMCHI UNITED",
+     "away": "ZARBDOR FC",
      "score": [
       2,
       2
@@ -1556,30 +1556,30 @@
      "goals": [
       {
        "min": 42,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "M. Jurayev"
       },
       {
        "min": 55,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "M. Jurayev"
       },
       {
        "min": 70,
-       "club": "INSTA FC",
-       "u": "@_gayratovicc_1"
+       "club": "ZARBDOR FC",
+       "u": "P. Qodirov"
       },
       {
        "min": 78,
-       "club": "INSTA FC",
-       "u": "@murodjon.mahamadjonov"
+       "club": "ZARBDOR FC",
+       "u": "L. Karimov"
       }
      ],
      "seed": 20271101
     },
     {
-     "home": "VOIDRAX",
-     "away": "BLACK STAR",
+     "home": "SHAFAQ 1998",
+     "away": "NAMUD FC",
      "score": [
       3,
       0
@@ -1587,25 +1587,25 @@
      "goals": [
       {
        "min": 4,
-       "club": "VOIDRAX",
-       "u": "@beh_ruz00111"
+       "club": "SHAFAQ 1998",
+       "u": "Y. Bobomurodov"
       },
       {
        "min": 25,
-       "club": "VOIDRAX",
-       "u": "@beh_ruz00111"
+       "club": "SHAFAQ 1998",
+       "u": "Y. Bobomurodov"
       },
       {
        "min": 39,
-       "club": "VOIDRAX",
-       "u": "@vip.rajabboyvv"
+       "club": "SHAFAQ 1998",
+       "u": "S. Mahmudov"
       }
      ],
      "seed": 20271102
     },
     {
-     "home": "UNITED KIDS",
-     "away": "UZBEK LIONS",
+     "home": "DOVUL FC",
+     "away": "KAVSAR SC",
      "score": [
       0,
       1
@@ -1613,15 +1613,15 @@
      "goals": [
       {
        "min": 17,
-       "club": "UZBEK LIONS",
-       "u": "@ikromzhonov_"
+       "club": "KAVSAR SC",
+       "u": "L. Toshpulatov"
       }
      ],
      "seed": 20271103
     },
     {
-     "home": "BURGUT TEAM",
-     "away": "MAROQAND FC",
+     "home": "GIRDOB FC",
+     "away": "MERIDIAN 09",
      "score": [
       2,
       1
@@ -1629,25 +1629,25 @@
      "goals": [
       {
        "min": 18,
-       "club": "BURGUT TEAM",
-       "u": "@_erkinboyevich_012"
+       "club": "GIRDOB FC",
+       "u": "X. Aliyev"
       },
       {
        "min": 28,
-       "club": "BURGUT TEAM",
-       "u": "@xaliqovotabek"
+       "club": "GIRDOB FC",
+       "u": "J. Ismoilov"
       },
       {
        "min": 69,
-       "club": "MAROQAND FC",
-       "u": "@khulb_aev_777"
+       "club": "MERIDIAN 09",
+       "u": "A. Ergashev"
       }
      ],
      "seed": 20271104
     },
     {
-     "home": "CLUB JUNIORS",
-     "away": "GLADIATOR FC",
+     "home": "YALDO ATLETIKO",
+     "away": "TUMAN CITY",
      "score": [
       1,
       1
@@ -1655,13 +1655,13 @@
      "goals": [
       {
        "min": 62,
-       "club": "GLADIATOR FC",
-       "u": "@sobirov._303"
+       "club": "TUMAN CITY",
+       "u": "A. Mirzaev"
       },
       {
        "min": 64,
-       "club": "CLUB JUNIORS",
-       "u": "@baxrom_otamatov"
+       "club": "YALDO ATLETIKO",
+       "u": "T. Yusupov"
       }
      ],
      "seed": 20271105
@@ -1673,7 +1673,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "INSTA FC",
+     "away": "ZARBDOR FC",
      "score": [
       4,
       1
@@ -1686,8 +1686,8 @@
       },
       {
        "min": 47,
-       "club": "INSTA FC",
-       "u": "@laziz_.100k"
+       "club": "ZARBDOR FC",
+       "u": "R. Toshpulatov"
       },
       {
        "min": 63,
@@ -1708,8 +1708,8 @@
      "seed": 20271200
     },
     {
-     "home": "VOIDRAX",
-     "away": "LEGENDS FC",
+     "home": "SHAFAQ 1998",
+     "away": "BOYSUN RANGERS",
      "score": [
       2,
       3
@@ -1717,35 +1717,35 @@
      "goals": [
       {
        "min": 6,
-       "club": "LEGENDS FC",
-       "u": "@abduxolisov_fc"
+       "club": "BOYSUN RANGERS",
+       "u": "L. Mahmudov"
       },
       {
        "min": 14,
-       "club": "VOIDRAX",
-       "u": "@jamsh1dch1k_dee"
+       "club": "SHAFAQ 1998",
+       "u": "S. Mahmudov"
       },
       {
        "min": 17,
-       "club": "VOIDRAX",
-       "u": "@vip.rajabboyvv"
+       "club": "SHAFAQ 1998",
+       "u": "H. Toshpulatov"
       },
       {
        "min": 25,
-       "club": "LEGENDS FC",
-       "u": "@leopard.5216593"
+       "club": "BOYSUN RANGERS",
+       "u": "G. Umarov"
       },
       {
        "min": 66,
-       "club": "LEGENDS FC",
-       "u": "@uzb_.x9"
+       "club": "BOYSUN RANGERS",
+       "u": "Q. Mirzaev"
       }
      ],
      "seed": 20271201
     },
     {
-     "home": "XUJUM FC",
-     "away": "UZBEK LIONS",
+     "home": "TOMCHI UNITED",
+     "away": "KAVSAR SC",
      "score": [
       3,
       4
@@ -1753,45 +1753,45 @@
      "goals": [
       {
        "min": 12,
-       "club": "UZBEK LIONS",
-       "u": "@_abdunazarov.me"
+       "club": "KAVSAR SC",
+       "u": "L. Toshpulatov"
       },
       {
        "min": 22,
-       "club": "UZBEK LIONS",
-       "u": "@hayitboyev.76"
+       "club": "KAVSAR SC",
+       "u": "D. Rahimov"
       },
       {
        "min": 31,
-       "club": "UZBEK LIONS",
-       "u": "@usa_001z"
+       "club": "KAVSAR SC",
+       "u": "U. Xolmatov"
       },
       {
        "min": 43,
-       "club": "XUJUM FC",
-       "u": "@melinorov10"
+       "club": "TOMCHI UNITED",
+       "u": "X. Tursunov"
       },
       {
        "min": 51,
-       "club": "XUJUM FC",
-       "u": "@13_.new"
+       "club": "TOMCHI UNITED",
+       "u": "G. Qodirov"
       },
       {
        "min": 74,
-       "club": "UZBEK LIONS",
-       "u": "@ikromzhonov_"
+       "club": "KAVSAR SC",
+       "u": "A. Toshpulatov"
       },
       {
        "min": 81,
-       "club": "XUJUM FC",
-       "u": "@abdurashid0798"
+       "club": "TOMCHI UNITED",
+       "u": "V. Saidov"
       }
      ],
      "seed": 20271202
     },
     {
-     "home": "BURGUT TEAM",
-     "away": "BLACK STAR",
+     "home": "GIRDOB FC",
+     "away": "NAMUD FC",
      "score": [
       3,
       3
@@ -1799,40 +1799,40 @@
      "goals": [
       {
        "min": 13,
-       "club": "BURGUT TEAM",
-       "u": "@xaliqovotabek"
+       "club": "GIRDOB FC",
+       "u": "J. Ismoilov"
       },
       {
        "min": 14,
-       "club": "BURGUT TEAM",
-       "u": "@akbarovv_170"
+       "club": "GIRDOB FC",
+       "u": "Y. Ismoilov"
       },
       {
        "min": 21,
-       "club": "BURGUT TEAM",
-       "u": "@abdurauf___mma"
+       "club": "GIRDOB FC",
+       "u": "P. Mirzaev"
       },
       {
        "min": 25,
-       "club": "BLACK STAR",
-       "u": "@_zohid_be_12"
+       "club": "NAMUD FC",
+       "u": "S. Aliyev"
       },
       {
        "min": 64,
-       "club": "BLACK STAR",
-       "u": "@ahmadov._.1"
+       "club": "NAMUD FC",
+       "u": "G. Mirzaev"
       },
       {
        "min": 89,
-       "club": "BLACK STAR",
-       "u": "@humoyun_2424"
+       "club": "NAMUD FC",
+       "u": "X. Rasulov"
       }
      ],
      "seed": 20271203
     },
     {
-     "home": "UNITED KIDS",
-     "away": "GLADIATOR FC",
+     "home": "DOVUL FC",
+     "away": "TUMAN CITY",
      "score": [
       0,
       1
@@ -1840,15 +1840,15 @@
      "goals": [
       {
        "min": 12,
-       "club": "GLADIATOR FC",
-       "u": "@mirzokirov_1202"
+       "club": "TUMAN CITY",
+       "u": "O. Aliyev"
       }
      ],
      "seed": 20271204
     },
     {
-     "home": "CLUB JUNIORS",
-     "away": "MAROQAND FC",
+     "home": "YALDO ATLETIKO",
+     "away": "MERIDIAN 09",
      "score": [
       2,
       0
@@ -1856,13 +1856,13 @@
      "goals": [
       {
        "min": 38,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "U. Toshpulatov"
       },
       {
        "min": 81,
-       "club": "CLUB JUNIORS",
-       "u": "@7akbar0"
+       "club": "YALDO ATLETIKO",
+       "u": "L. Mirzaev"
       }
      ],
      "seed": 20271205
@@ -1876,7 +1876,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1889,7 +1889,7 @@
     },
     {
      "pos": 2,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1902,7 +1902,7 @@
     },
     {
      "pos": 3,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1915,7 +1915,7 @@
     },
     {
      "pos": 4,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1928,7 +1928,7 @@
     },
     {
      "pos": 5,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1941,7 +1941,7 @@
     },
     {
      "pos": 6,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 1,
      "W": 0,
      "D": 1,
@@ -1967,7 +1967,7 @@
     },
     {
      "pos": 8,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -1980,7 +1980,7 @@
     },
     {
      "pos": 9,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -1993,7 +1993,7 @@
     },
     {
      "pos": 10,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -2006,7 +2006,7 @@
     },
     {
      "pos": 11,
-     "name": "BURGUT TEAM",
+     "name": "DOVUL FC",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -2019,7 +2019,7 @@
     },
     {
      "pos": 12,
-     "name": "UNITED KIDS",
+     "name": "GIRDOB FC",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -2037,7 +2037,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 2,
      "W": 2,
      "D": 0,
@@ -2050,7 +2050,7 @@
     },
     {
      "pos": 2,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 2,
      "W": 2,
      "D": 0,
@@ -2063,7 +2063,7 @@
     },
     {
      "pos": 3,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 2,
      "W": 1,
      "D": 1,
@@ -2076,7 +2076,7 @@
     },
     {
      "pos": 4,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 2,
      "W": 1,
      "D": 0,
@@ -2089,7 +2089,7 @@
     },
     {
      "pos": 5,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 2,
      "W": 1,
      "D": 0,
@@ -2102,7 +2102,7 @@
     },
     {
      "pos": 6,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 2,
      "W": 1,
      "D": 0,
@@ -2115,7 +2115,7 @@
     },
     {
      "pos": 7,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 2,
      "W": 0,
      "D": 2,
@@ -2141,7 +2141,7 @@
     },
     {
      "pos": 9,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 2,
      "W": 0,
      "D": 1,
@@ -2154,7 +2154,7 @@
     },
     {
      "pos": 10,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 2,
      "W": 0,
      "D": 1,
@@ -2167,7 +2167,7 @@
     },
     {
      "pos": 11,
-     "name": "BURGUT TEAM",
+     "name": "GIRDOB FC",
      "P": 2,
      "W": 0,
      "D": 1,
@@ -2180,7 +2180,7 @@
     },
     {
      "pos": 12,
-     "name": "UNITED KIDS",
+     "name": "DOVUL FC",
      "P": 2,
      "W": 0,
      "D": 0,
@@ -2198,7 +2198,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 3,
      "W": 2,
      "D": 1,
@@ -2211,7 +2211,7 @@
     },
     {
      "pos": 2,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2224,7 +2224,7 @@
     },
     {
      "pos": 3,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2237,7 +2237,7 @@
     },
     {
      "pos": 4,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2250,7 +2250,7 @@
     },
     {
      "pos": 5,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2263,7 +2263,7 @@
     },
     {
      "pos": 6,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 3,
      "W": 1,
      "D": 1,
@@ -2276,7 +2276,7 @@
     },
     {
      "pos": 7,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 3,
      "W": 1,
      "D": 0,
@@ -2302,7 +2302,7 @@
     },
     {
      "pos": 9,
-     "name": "UNITED KIDS",
+     "name": "DOVUL FC",
      "P": 3,
      "W": 1,
      "D": 0,
@@ -2315,7 +2315,7 @@
     },
     {
      "pos": 10,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 3,
      "W": 0,
      "D": 2,
@@ -2328,7 +2328,7 @@
     },
     {
      "pos": 11,
-     "name": "BURGUT TEAM",
+     "name": "GIRDOB FC",
      "P": 3,
      "W": 0,
      "D": 2,
@@ -2341,7 +2341,7 @@
     },
     {
      "pos": 12,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 3,
      "W": 0,
      "D": 1,
@@ -2359,7 +2359,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 4,
      "W": 3,
      "D": 1,
@@ -2372,7 +2372,7 @@
     },
     {
      "pos": 2,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 4,
      "W": 3,
      "D": 0,
@@ -2385,7 +2385,7 @@
     },
     {
      "pos": 3,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 4,
      "W": 2,
      "D": 1,
@@ -2411,7 +2411,7 @@
     },
     {
      "pos": 5,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 4,
      "W": 2,
      "D": 0,
@@ -2424,7 +2424,7 @@
     },
     {
      "pos": 6,
-     "name": "UNITED KIDS",
+     "name": "DOVUL FC",
      "P": 4,
      "W": 2,
      "D": 0,
@@ -2437,7 +2437,7 @@
     },
     {
      "pos": 7,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 4,
      "W": 2,
      "D": 0,
@@ -2450,7 +2450,7 @@
     },
     {
      "pos": 8,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 4,
      "W": 1,
      "D": 2,
@@ -2463,7 +2463,7 @@
     },
     {
      "pos": 9,
-     "name": "BURGUT TEAM",
+     "name": "GIRDOB FC",
      "P": 4,
      "W": 1,
      "D": 2,
@@ -2476,7 +2476,7 @@
     },
     {
      "pos": 10,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 4,
      "W": 1,
      "D": 0,
@@ -2489,7 +2489,7 @@
     },
     {
      "pos": 11,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 4,
      "W": 0,
      "D": 2,
@@ -2502,7 +2502,7 @@
     },
     {
      "pos": 12,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 4,
      "W": 0,
      "D": 1,
@@ -2520,7 +2520,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 5,
      "W": 4,
      "D": 0,
@@ -2533,7 +2533,7 @@
     },
     {
      "pos": 2,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 5,
      "W": 3,
      "D": 2,
@@ -2546,7 +2546,7 @@
     },
     {
      "pos": 3,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 5,
      "W": 3,
      "D": 0,
@@ -2559,7 +2559,7 @@
     },
     {
      "pos": 4,
-     "name": "UNITED KIDS",
+     "name": "DOVUL FC",
      "P": 5,
      "W": 3,
      "D": 0,
@@ -2572,7 +2572,7 @@
     },
     {
      "pos": 5,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 5,
      "W": 2,
      "D": 2,
@@ -2598,7 +2598,7 @@
     },
     {
      "pos": 7,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 5,
      "W": 2,
      "D": 0,
@@ -2611,7 +2611,7 @@
     },
     {
      "pos": 8,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 5,
      "W": 2,
      "D": 0,
@@ -2624,7 +2624,7 @@
     },
     {
      "pos": 9,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 5,
      "W": 1,
      "D": 2,
@@ -2637,7 +2637,7 @@
     },
     {
      "pos": 10,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 5,
      "W": 1,
      "D": 2,
@@ -2650,7 +2650,7 @@
     },
     {
      "pos": 11,
-     "name": "BURGUT TEAM",
+     "name": "GIRDOB FC",
      "P": 5,
      "W": 1,
      "D": 2,
@@ -2663,7 +2663,7 @@
     },
     {
      "pos": 12,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 5,
      "W": 0,
      "D": 1,
@@ -2681,7 +2681,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 6,
      "W": 4,
      "D": 2,
@@ -2694,7 +2694,7 @@
     },
     {
      "pos": 2,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 6,
      "W": 4,
      "D": 0,
@@ -2707,7 +2707,7 @@
     },
     {
      "pos": 3,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 6,
      "W": 4,
      "D": 0,
@@ -2720,7 +2720,7 @@
     },
     {
      "pos": 4,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 6,
      "W": 3,
      "D": 2,
@@ -2746,7 +2746,7 @@
     },
     {
      "pos": 6,
-     "name": "UNITED KIDS",
+     "name": "DOVUL FC",
      "P": 6,
      "W": 3,
      "D": 0,
@@ -2759,7 +2759,7 @@
     },
     {
      "pos": 7,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 6,
      "W": 3,
      "D": 0,
@@ -2772,7 +2772,7 @@
     },
     {
      "pos": 8,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 6,
      "W": 2,
      "D": 2,
@@ -2785,7 +2785,7 @@
     },
     {
      "pos": 9,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 6,
      "W": 2,
      "D": 0,
@@ -2798,7 +2798,7 @@
     },
     {
      "pos": 10,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 6,
      "W": 1,
      "D": 2,
@@ -2811,7 +2811,7 @@
     },
     {
      "pos": 11,
-     "name": "BURGUT TEAM",
+     "name": "GIRDOB FC",
      "P": 6,
      "W": 1,
      "D": 2,
@@ -2824,7 +2824,7 @@
     },
     {
      "pos": 12,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 6,
      "W": 0,
      "D": 1,
@@ -2842,7 +2842,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 7,
      "W": 5,
      "D": 2,
@@ -2855,7 +2855,7 @@
     },
     {
      "pos": 2,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 7,
      "W": 5,
      "D": 0,
@@ -2868,7 +2868,7 @@
     },
     {
      "pos": 3,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 7,
      "W": 4,
      "D": 1,
@@ -2894,7 +2894,7 @@
     },
     {
      "pos": 5,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 7,
      "W": 3,
      "D": 2,
@@ -2907,7 +2907,7 @@
     },
     {
      "pos": 6,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 7,
      "W": 3,
      "D": 1,
@@ -2920,7 +2920,7 @@
     },
     {
      "pos": 7,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 7,
      "W": 3,
      "D": 0,
@@ -2933,7 +2933,7 @@
     },
     {
      "pos": 8,
-     "name": "UNITED KIDS",
+     "name": "DOVUL FC",
      "P": 7,
      "W": 3,
      "D": 0,
@@ -2946,7 +2946,7 @@
     },
     {
      "pos": 9,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 7,
      "W": 2,
      "D": 2,
@@ -2959,7 +2959,7 @@
     },
     {
      "pos": 10,
-     "name": "BURGUT TEAM",
+     "name": "GIRDOB FC",
      "P": 7,
      "W": 2,
      "D": 2,
@@ -2972,7 +2972,7 @@
     },
     {
      "pos": 11,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 7,
      "W": 1,
      "D": 2,
@@ -2985,7 +2985,7 @@
     },
     {
      "pos": 12,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 7,
      "W": 0,
      "D": 1,
@@ -3003,7 +3003,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 8,
      "W": 5,
      "D": 3,
@@ -3016,7 +3016,7 @@
     },
     {
      "pos": 2,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 8,
      "W": 5,
      "D": 1,
@@ -3029,7 +3029,7 @@
     },
     {
      "pos": 3,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 8,
      "W": 4,
      "D": 2,
@@ -3055,7 +3055,7 @@
     },
     {
      "pos": 5,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 8,
      "W": 4,
      "D": 1,
@@ -3068,7 +3068,7 @@
     },
     {
      "pos": 6,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 8,
      "W": 3,
      "D": 3,
@@ -3081,7 +3081,7 @@
     },
     {
      "pos": 7,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 8,
      "W": 3,
      "D": 2,
@@ -3094,7 +3094,7 @@
     },
     {
      "pos": 8,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 8,
      "W": 3,
      "D": 1,
@@ -3107,7 +3107,7 @@
     },
     {
      "pos": 9,
-     "name": "BURGUT TEAM",
+     "name": "GIRDOB FC",
      "P": 8,
      "W": 2,
      "D": 3,
@@ -3120,7 +3120,7 @@
     },
     {
      "pos": 10,
-     "name": "UNITED KIDS",
+     "name": "DOVUL FC",
      "P": 8,
      "W": 3,
      "D": 0,
@@ -3133,7 +3133,7 @@
     },
     {
      "pos": 11,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 8,
      "W": 1,
      "D": 3,
@@ -3146,7 +3146,7 @@
     },
     {
      "pos": 12,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 8,
      "W": 0,
      "D": 1,
@@ -3164,7 +3164,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 9,
      "W": 6,
      "D": 1,
@@ -3177,7 +3177,7 @@
     },
     {
      "pos": 2,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 9,
      "W": 5,
      "D": 3,
@@ -3190,7 +3190,7 @@
     },
     {
      "pos": 3,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 9,
      "W": 5,
      "D": 2,
@@ -3203,7 +3203,7 @@
     },
     {
      "pos": 4,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 9,
      "W": 5,
      "D": 1,
@@ -3229,7 +3229,7 @@
     },
     {
      "pos": 6,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 9,
      "W": 3,
      "D": 3,
@@ -3242,7 +3242,7 @@
     },
     {
      "pos": 7,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 9,
      "W": 3,
      "D": 3,
@@ -3255,7 +3255,7 @@
     },
     {
      "pos": 8,
-     "name": "UNITED KIDS",
+     "name": "DOVUL FC",
      "P": 9,
      "W": 4,
      "D": 0,
@@ -3268,7 +3268,7 @@
     },
     {
      "pos": 9,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 9,
      "W": 3,
      "D": 2,
@@ -3281,7 +3281,7 @@
     },
     {
      "pos": 10,
-     "name": "BURGUT TEAM",
+     "name": "GIRDOB FC",
      "P": 9,
      "W": 2,
      "D": 3,
@@ -3294,7 +3294,7 @@
     },
     {
      "pos": 11,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 9,
      "W": 1,
      "D": 3,
@@ -3307,7 +3307,7 @@
     },
     {
      "pos": 12,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 9,
      "W": 1,
      "D": 1,
@@ -3325,7 +3325,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 10,
      "W": 7,
      "D": 1,
@@ -3338,7 +3338,7 @@
     },
     {
      "pos": 2,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 10,
      "W": 6,
      "D": 3,
@@ -3351,7 +3351,7 @@
     },
     {
      "pos": 3,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 10,
      "W": 5,
      "D": 3,
@@ -3364,7 +3364,7 @@
     },
     {
      "pos": 4,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 10,
      "W": 5,
      "D": 2,
@@ -3377,7 +3377,7 @@
     },
     {
      "pos": 5,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 10,
      "W": 4,
      "D": 3,
@@ -3403,7 +3403,7 @@
     },
     {
      "pos": 7,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 10,
      "W": 3,
      "D": 3,
@@ -3416,7 +3416,7 @@
     },
     {
      "pos": 8,
-     "name": "BURGUT TEAM",
+     "name": "GIRDOB FC",
      "P": 10,
      "W": 3,
      "D": 3,
@@ -3429,7 +3429,7 @@
     },
     {
      "pos": 9,
-     "name": "UNITED KIDS",
+     "name": "DOVUL FC",
      "P": 10,
      "W": 4,
      "D": 0,
@@ -3442,7 +3442,7 @@
     },
     {
      "pos": 10,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 10,
      "W": 3,
      "D": 2,
@@ -3455,7 +3455,7 @@
     },
     {
      "pos": 11,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 10,
      "W": 1,
      "D": 4,
@@ -3468,7 +3468,7 @@
     },
     {
      "pos": 12,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 10,
      "W": 1,
      "D": 2,
@@ -3486,7 +3486,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "LEGENDS FC",
+     "name": "BOYSUN RANGERS",
      "P": 11,
      "W": 8,
      "D": 1,
@@ -3499,7 +3499,7 @@
     },
     {
      "pos": 2,
-     "name": "UZBEK LIONS",
+     "name": "KAVSAR SC",
      "P": 11,
      "W": 7,
      "D": 3,
@@ -3512,7 +3512,7 @@
     },
     {
      "pos": 3,
-     "name": "CLUB JUNIORS",
+     "name": "YALDO ATLETIKO",
      "P": 11,
      "W": 6,
      "D": 3,
@@ -3525,7 +3525,7 @@
     },
     {
      "pos": 4,
-     "name": "XUJUM FC",
+     "name": "TOMCHI UNITED",
      "P": 11,
      "W": 5,
      "D": 2,
@@ -3551,7 +3551,7 @@
     },
     {
      "pos": 6,
-     "name": "VOIDRAX",
+     "name": "SHAFAQ 1998",
      "P": 11,
      "W": 4,
      "D": 3,
@@ -3564,7 +3564,7 @@
     },
     {
      "pos": 7,
-     "name": "BLACK STAR",
+     "name": "NAMUD FC",
      "P": 11,
      "W": 3,
      "D": 4,
@@ -3577,7 +3577,7 @@
     },
     {
      "pos": 8,
-     "name": "BURGUT TEAM",
+     "name": "GIRDOB FC",
      "P": 11,
      "W": 3,
      "D": 4,
@@ -3590,7 +3590,7 @@
     },
     {
      "pos": 9,
-     "name": "UNITED KIDS",
+     "name": "DOVUL FC",
      "P": 11,
      "W": 4,
      "D": 0,
@@ -3603,7 +3603,7 @@
     },
     {
      "pos": 10,
-     "name": "MAROQAND FC",
+     "name": "MERIDIAN 09",
      "P": 11,
      "W": 3,
      "D": 2,
@@ -3616,7 +3616,7 @@
     },
     {
      "pos": 11,
-     "name": "GLADIATOR FC",
+     "name": "TUMAN CITY",
      "P": 11,
      "W": 2,
      "D": 2,
@@ -3629,7 +3629,7 @@
     },
     {
      "pos": 12,
-     "name": "INSTA FC",
+     "name": "ZARBDOR FC",
      "P": 11,
      "W": 1,
      "D": 4,
