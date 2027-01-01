@@ -1,0 +1,3646 @@
+{
+ "seed": 20270101,
+ "teams": [
+  "ZAMIN FK",
+  "INSTA FC",
+  "LEGENDS FC",
+  "XUJUM FC",
+  "BLACK STAR",
+  "UNITED KIDS",
+  "MAROQAND FC",
+  "CLUB JUNIORS",
+  "GLADIATOR FC",
+  "BURGUT TEAM",
+  "UZBEK LIONS",
+  "VOIDRAX"
+ ],
+ "season": [
+  {
+   "md": 1,
+   "matches": [
+    {
+     "home": "ZAMIN FK",
+     "away": "VOIDRAX",
+     "score": [
+      3,
+      3
+     ],
+     "goals": [
+      {
+       "min": 4,
+       "club": "VOIDRAX",
+       "u": "@saidakbar_10.24"
+      },
+      {
+       "min": 21,
+       "club": "VOIDRAX",
+       "u": "@jamsh1dch1k_dee"
+      },
+      {
+       "min": 55,
+       "club": "ZAMIN FK",
+       "u": "@l71o1"
+      },
+      {
+       "min": 67,
+       "club": "ZAMIN FK",
+       "u": "@qodirov_701w"
+      },
+      {
+       "min": 78,
+       "club": "VOIDRAX",
+       "u": "@vip.rajabboyvv"
+      },
+      {
+       "min": 80,
+       "club": "ZAMIN FK",
+       "u": "@muhammad_sobir_x7"
+      }
+     ],
+     "seed": 20270200
+    },
+    {
+     "home": "UZBEK LIONS",
+     "away": "INSTA FC",
+     "score": [
+      2,
+      0
+     ],
+     "goals": [
+      {
+       "min": 22,
+       "club": "UZBEK LIONS",
+       "u": "@ikromzhonov_"
+      },
+      {
+       "min": 74,
+       "club": "UZBEK LIONS",
+       "u": "@usa_001z"
+      }
+     ],
+     "seed": 20270201
+    },
+    {
+     "home": "LEGENDS FC",
+     "away": "BURGUT TEAM",
+     "score": [
+      4,
+      1
+     ],
+     "goals": [
+      {
+       "min": 28,
+       "club": "BURGUT TEAM",
+       "u": "@xaliqovotabek"
+      },
+      {
+       "min": 30,
+       "club": "LEGENDS FC",
+       "u": "@uzb_.x9"
+      },
+      {
+       "min": 60,
+       "club": "LEGENDS FC",
+       "u": "@hasanjon.me"
+      },
+      {
+       "min": 72,
+       "club": "LEGENDS FC",
+       "u": "@abduxolisov_fc"
+      },
+      {
+       "min": 86,
+       "club": "LEGENDS FC",
+       "u": "@hasanjon.me"
+      }
+     ],
+     "seed": 20270202
+    },
+    {
+     "home": "GLADIATOR FC",
+     "away": "XUJUM FC",
+     "score": [
+      1,
+      2
+     ],
+     "goals": [
+      {
+       "min": 12,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 14,
+       "club": "GLADIATOR FC",
+       "u": "@_komiljonov.01.09"
+      },
+      {
+       "min": 33,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      }
+     ],
+     "seed": 20270203
+    },
+    {
+     "home": "BLACK STAR",
+     "away": "CLUB JUNIORS",
+     "score": [
+      2,
+      3
+     ],
+     "goals": [
+      {
+       "min": 14,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      },
+      {
+       "min": 59,
+       "club": "CLUB JUNIORS",
+       "u": "@baxrom_otamatov"
+      },
+      {
+       "min": 80,
+       "club": "BLACK STAR",
+       "u": "@iaadgarovakbar"
+      },
+      {
+       "min": 81,
+       "club": "BLACK STAR",
+       "u": "@humoyun_2424"
+      },
+      {
+       "min": 83,
+       "club": "CLUB JUNIORS",
+       "u": "@sultanovv__l7"
+      }
+     ],
+     "seed": 20270204
+    },
+    {
+     "home": "MAROQAND FC",
+     "away": "UNITED KIDS",
+     "score": [
+      4,
+      1
+     ],
+     "goals": [
+      {
+       "min": 34,
+       "club": "UNITED KIDS",
+       "u": "@_abdubasirov_lvl"
+      },
+      {
+       "min": 40,
+       "club": "MAROQAND FC",
+       "u": "@_elyorovic_12"
+      },
+      {
+       "min": 57,
+       "club": "MAROQAND FC",
+       "u": "@_elyorovic_12"
+      },
+      {
+       "min": 65,
+       "club": "MAROQAND FC",
+       "u": "@shamsbek_l7"
+      },
+      {
+       "min": 70,
+       "club": "MAROQAND FC",
+       "u": "@_elyorovic_12"
+      }
+     ],
+     "seed": 20270205
+    }
+   ]
+  },
+  {
+   "md": 2,
+   "matches": [
+    {
+     "home": "UZBEK LIONS",
+     "away": "ZAMIN FK",
+     "score": [
+      1,
+      1
+     ],
+     "goals": [
+      {
+       "min": 1,
+       "club": "UZBEK LIONS",
+       "u": "@ikromzhonov_"
+      },
+      {
+       "min": 71,
+       "club": "ZAMIN FK",
+       "u": "@muhammad_sobir_x7"
+      }
+     ],
+     "seed": 20270300
+    },
+    {
+     "home": "VOIDRAX",
+     "away": "BURGUT TEAM",
+     "score": [
+      1,
+      1
+     ],
+     "goals": [
+      {
+       "min": 5,
+       "club": "BURGUT TEAM",
+       "u": "@xaliqovotabek"
+      },
+      {
+       "min": 86,
+       "club": "VOIDRAX",
+       "u": "@saidjalolg"
+      }
+     ],
+     "seed": 20270301
+    },
+    {
+     "home": "GLADIATOR FC",
+     "away": "INSTA FC",
+     "score": [
+      0,
+      0
+     ],
+     "goals": [],
+     "seed": 20270302
+    },
+    {
+     "home": "LEGENDS FC",
+     "away": "CLUB JUNIORS",
+     "score": [
+      1,
+      0
+     ],
+     "goals": [
+      {
+       "min": 68,
+       "club": "LEGENDS FC",
+       "u": "@iqboljonsaydahmadov"
+      }
+     ],
+     "seed": 20270303
+    },
+    {
+     "home": "MAROQAND FC",
+     "away": "XUJUM FC",
+     "score": [
+      1,
+      2
+     ],
+     "goals": [
+      {
+       "min": 23,
+       "club": "XUJUM FC",
+       "u": "@only10u"
+      },
+      {
+       "min": 80,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 87,
+       "club": "MAROQAND FC",
+       "u": "@_elyorovic_12"
+      }
+     ],
+     "seed": 20270304
+    },
+    {
+     "home": "BLACK STAR",
+     "away": "UNITED KIDS",
+     "score": [
+      3,
+      1
+     ],
+     "goals": [
+      {
+       "min": 13,
+       "club": "BLACK STAR",
+       "u": "@_zohid_be_12"
+      },
+      {
+       "min": 42,
+       "club": "BLACK STAR",
+       "u": "@_zohid_be_12"
+      },
+      {
+       "min": 49,
+       "club": "UNITED KIDS",
+       "u": "@sirojiddin.004_"
+      },
+      {
+       "min": 82,
+       "club": "BLACK STAR",
+       "u": "@humoyun_2424"
+      }
+     ],
+     "seed": 20270305
+    }
+   ]
+  },
+  {
+   "md": 3,
+   "matches": [
+    {
+     "home": "ZAMIN FK",
+     "away": "BURGUT TEAM",
+     "score": [
+      0,
+      0
+     ],
+     "goals": [],
+     "seed": 20270400
+    },
+    {
+     "home": "GLADIATOR FC",
+     "away": "UZBEK LIONS",
+     "score": [
+      1,
+      3
+     ],
+     "goals": [
+      {
+       "min": 4,
+       "club": "GLADIATOR FC",
+       "u": "@hoji.akbar3163"
+      },
+      {
+       "min": 25,
+       "club": "UZBEK LIONS",
+       "u": "@_abdunazarov.me"
+      },
+      {
+       "min": 33,
+       "club": "UZBEK LIONS",
+       "u": "@ikromzhonov_"
+      },
+      {
+       "min": 49,
+       "club": "UZBEK LIONS",
+       "u": "@hayitboyev.76"
+      }
+     ],
+     "seed": 20270401
+    },
+    {
+     "home": "VOIDRAX",
+     "away": "CLUB JUNIORS",
+     "score": [
+      0,
+      2
+     ],
+     "goals": [
+      {
+       "min": 43,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      },
+      {
+       "min": 86,
+       "club": "CLUB JUNIORS",
+       "u": "@sho_hokey.07"
+      }
+     ],
+     "seed": 20270402
+    },
+    {
+     "home": "MAROQAND FC",
+     "away": "INSTA FC",
+     "score": [
+      2,
+      4
+     ],
+     "goals": [
+      {
+       "min": 5,
+       "club": "INSTA FC",
+       "u": "@murodjon.mahamadjonov"
+      },
+      {
+       "min": 6,
+       "club": "INSTA FC",
+       "u": "@laziz_.100k"
+      },
+      {
+       "min": 17,
+       "club": "MAROQAND FC",
+       "u": "@khulb_aev_777"
+      },
+      {
+       "min": 23,
+       "club": "MAROQAND FC",
+       "u": "@elbekjon__17_01"
+      },
+      {
+       "min": 67,
+       "club": "INSTA FC",
+       "u": "@laziz_.100k"
+      },
+      {
+       "min": 79,
+       "club": "INSTA FC",
+       "u": "@muhammadali_.509"
+      }
+     ],
+     "seed": 20270403
+    },
+    {
+     "home": "LEGENDS FC",
+     "away": "UNITED KIDS",
+     "score": [
+      1,
+      4
+     ],
+     "goals": [
+      {
+       "min": 16,
+       "club": "UNITED KIDS",
+       "u": "@f.zohirshox_777"
+      },
+      {
+       "min": 36,
+       "club": "UNITED KIDS",
+       "u": "@dinamo_fan_27_72"
+      },
+      {
+       "min": 37,
+       "club": "UNITED KIDS",
+       "u": "@f.zohirshox_777"
+      },
+      {
+       "min": 64,
+       "club": "UNITED KIDS",
+       "u": "@_abdubasirov_lvl"
+      },
+      {
+       "min": 73,
+       "club": "LEGENDS FC",
+       "u": "@uzb_.x9"
+      }
+     ],
+     "seed": 20270404
+    },
+    {
+     "home": "BLACK STAR",
+     "away": "XUJUM FC",
+     "score": [
+      3,
+      2
+     ],
+     "goals": [
+      {
+       "min": 32,
+       "club": "BLACK STAR",
+       "u": "@_zohid_be_12"
+      },
+      {
+       "min": 53,
+       "club": "BLACK STAR",
+       "u": "@_zohid_be_12"
+      },
+      {
+       "min": 53,
+       "club": "XUJUM FC",
+       "u": "@melinorov10"
+      },
+      {
+       "min": 55,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 74,
+       "club": "BLACK STAR",
+       "u": "@otabek_xn"
+      }
+     ],
+     "seed": 20270405
+    }
+   ]
+  },
+  {
+   "md": 4,
+   "matches": [
+    {
+     "home": "GLADIATOR FC",
+     "away": "ZAMIN FK",
+     "score": [
+      1,
+      4
+     ],
+     "goals": [
+      {
+       "min": 6,
+       "club": "GLADIATOR FC",
+       "u": "@_komiljonov.01.09"
+      },
+      {
+       "min": 19,
+       "club": "ZAMIN FK",
+       "u": "@x7zm__"
+      },
+      {
+       "min": 25,
+       "club": "ZAMIN FK",
+       "u": "@giyosbek_1nomjonov"
+      },
+      {
+       "min": 55,
+       "club": "ZAMIN FK",
+       "u": "@muhammad_sobir_x7"
+      },
+      {
+       "min": 76,
+       "club": "ZAMIN FK",
+       "u": "@muhammad_sobir_x7"
+      }
+     ],
+     "seed": 20270500
+    },
+    {
+     "home": "BURGUT TEAM",
+     "away": "CLUB JUNIORS",
+     "score": [
+      2,
+      1
+     ],
+     "goals": [
+      {
+       "min": 11,
+       "club": "CLUB JUNIORS",
+       "u": "@baxrom_otamatov"
+      },
+      {
+       "min": 16,
+       "club": "BURGUT TEAM",
+       "u": "@abdurauf___mma"
+      },
+      {
+       "min": 83,
+       "club": "BURGUT TEAM",
+       "u": "@xaliqovotabek"
+      }
+     ],
+     "seed": 20270501
+    },
+    {
+     "home": "MAROQAND FC",
+     "away": "UZBEK LIONS",
+     "score": [
+      1,
+      3
+     ],
+     "goals": [
+      {
+       "min": 1,
+       "club": "UZBEK LIONS",
+       "u": "@ikromzhonov_"
+      },
+      {
+       "min": 4,
+       "club": "UZBEK LIONS",
+       "u": "@_abdunazarov.me"
+      },
+      {
+       "min": 30,
+       "club": "UZBEK LIONS",
+       "u": "@hayitboyev.76"
+      },
+      {
+       "min": 47,
+       "club": "MAROQAND FC",
+       "u": "@taxirbek_012"
+      }
+     ],
+     "seed": 20270502
+    },
+    {
+     "home": "VOIDRAX",
+     "away": "UNITED KIDS",
+     "score": [
+      0,
+      2
+     ],
+     "goals": [
+      {
+       "min": 31,
+       "club": "UNITED KIDS",
+       "u": "@_abdubasirov_lvl"
+      },
+      {
+       "min": 68,
+       "club": "UNITED KIDS",
+       "u": "@_abdubasirov_lvl"
+      }
+     ],
+     "seed": 20270503
+    },
+    {
+     "home": "BLACK STAR",
+     "away": "INSTA FC",
+     "score": [
+      1,
+      1
+     ],
+     "goals": [
+      {
+       "min": 5,
+       "club": "INSTA FC",
+       "u": "@murodjon.mahamadjonov"
+      },
+      {
+       "min": 31,
+       "club": "BLACK STAR",
+       "u": "@ahmadov._.1"
+      }
+     ],
+     "seed": 20270504
+    },
+    {
+     "home": "LEGENDS FC",
+     "away": "XUJUM FC",
+     "score": [
+      1,
+      0
+     ],
+     "goals": [
+      {
+       "min": 7,
+       "club": "LEGENDS FC",
+       "u": "@abduxolisov_fc"
+      }
+     ],
+     "seed": 20270505
+    }
+   ]
+  },
+  {
+   "md": 5,
+   "matches": [
+    {
+     "home": "ZAMIN FK",
+     "away": "CLUB JUNIORS",
+     "score": [
+      1,
+      3
+     ],
+     "goals": [
+      {
+       "min": 26,
+       "club": "CLUB JUNIORS",
+       "u": "@tavakkilov1111"
+      },
+      {
+       "min": 60,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      },
+      {
+       "min": 72,
+       "club": "CLUB JUNIORS",
+       "u": "@aralovamahsuda"
+      },
+      {
+       "min": 78,
+       "club": "ZAMIN FK",
+       "u": "@muhammad_sobir_x7"
+      }
+     ],
+     "seed": 20270600
+    },
+    {
+     "home": "MAROQAND FC",
+     "away": "GLADIATOR FC",
+     "score": [
+      3,
+      1
+     ],
+     "goals": [
+      {
+       "min": 8,
+       "club": "MAROQAND FC",
+       "u": "@_elyorovic_12"
+      },
+      {
+       "min": 18,
+       "club": "MAROQAND FC",
+       "u": "@khulb_aev_777"
+      },
+      {
+       "min": 36,
+       "club": "MAROQAND FC",
+       "u": "@_elyorovic_12"
+      },
+      {
+       "min": 61,
+       "club": "GLADIATOR FC",
+       "u": "@sobirov._303"
+      }
+     ],
+     "seed": 20270601
+    },
+    {
+     "home": "BURGUT TEAM",
+     "away": "UNITED KIDS",
+     "score": [
+      0,
+      1
+     ],
+     "goals": [
+      {
+       "min": 5,
+       "club": "UNITED KIDS",
+       "u": "@abdurasul_323"
+      }
+     ],
+     "seed": 20270602
+    },
+    {
+     "home": "BLACK STAR",
+     "away": "UZBEK LIONS",
+     "score": [
+      1,
+      1
+     ],
+     "goals": [
+      {
+       "min": 26,
+       "club": "BLACK STAR",
+       "u": "@iaadgarovakbar"
+      },
+      {
+       "min": 51,
+       "club": "UZBEK LIONS",
+       "u": "@_abdunazarov.me"
+      }
+     ],
+     "seed": 20270603
+    },
+    {
+     "home": "VOIDRAX",
+     "away": "XUJUM FC",
+     "score": [
+      3,
+      0
+     ],
+     "goals": [
+      {
+       "min": 3,
+       "club": "VOIDRAX",
+       "u": "@saidakbar_10.24"
+      },
+      {
+       "min": 9,
+       "club": "VOIDRAX",
+       "u": "@vip.rajabboyvv"
+      },
+      {
+       "min": 26,
+       "club": "VOIDRAX",
+       "u": "@jamsh1dch1k_dee"
+      }
+     ],
+     "seed": 20270604
+    },
+    {
+     "home": "LEGENDS FC",
+     "away": "INSTA FC",
+     "score": [
+      1,
+      0
+     ],
+     "goals": [
+      {
+       "min": 11,
+       "club": "LEGENDS FC",
+       "u": "@hasanjon.me"
+      }
+     ],
+     "seed": 20270605
+    }
+   ]
+  },
+  {
+   "md": 6,
+   "matches": [
+    {
+     "home": "MAROQAND FC",
+     "away": "ZAMIN FK",
+     "score": [
+      0,
+      4
+     ],
+     "goals": [
+      {
+       "min": 40,
+       "club": "ZAMIN FK",
+       "u": "@qodirov_701w"
+      },
+      {
+       "min": 53,
+       "club": "ZAMIN FK",
+       "u": "@giyosbek_1nomjonov"
+      },
+      {
+       "min": 61,
+       "club": "ZAMIN FK",
+       "u": "@muhammad_sobir_x7"
+      },
+      {
+       "min": 86,
+       "club": "ZAMIN FK",
+       "u": "@_yuldashev_.019"
+      }
+     ],
+     "seed": 20270700
+    },
+    {
+     "home": "CLUB JUNIORS",
+     "away": "UNITED KIDS",
+     "score": [
+      3,
+      1
+     ],
+     "goals": [
+      {
+       "min": 23,
+       "club": "CLUB JUNIORS",
+       "u": "@aralovamahsuda"
+      },
+      {
+       "min": 53,
+       "club": "UNITED KIDS",
+       "u": "@sirojiddin.004_"
+      },
+      {
+       "min": 84,
+       "club": "CLUB JUNIORS",
+       "u": "@tavakkilov1111"
+      },
+      {
+       "min": 89,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      }
+     ],
+     "seed": 20270701
+    },
+    {
+     "home": "BLACK STAR",
+     "away": "GLADIATOR FC",
+     "score": [
+      4,
+      1
+     ],
+     "goals": [
+      {
+       "min": 29,
+       "club": "BLACK STAR",
+       "u": "@iaadgarovakbar"
+      },
+      {
+       "min": 35,
+       "club": "BLACK STAR",
+       "u": "@iaadgarovakbar"
+      },
+      {
+       "min": 55,
+       "club": "BLACK STAR",
+       "u": "@iaadgarovakbar"
+      },
+      {
+       "min": 85,
+       "club": "GLADIATOR FC",
+       "u": "@hoji.akbar3163"
+      },
+      {
+       "min": 86,
+       "club": "BLACK STAR",
+       "u": "@_zohid_be_12"
+      }
+     ],
+     "seed": 20270702
+    },
+    {
+     "home": "BURGUT TEAM",
+     "away": "XUJUM FC",
+     "score": [
+      1,
+      2
+     ],
+     "goals": [
+      {
+       "min": 10,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 64,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 84,
+       "club": "BURGUT TEAM",
+       "u": "@_erkinboyevich_012"
+      }
+     ],
+     "seed": 20270703
+    },
+    {
+     "home": "LEGENDS FC",
+     "away": "UZBEK LIONS",
+     "score": [
+      0,
+      2
+     ],
+     "goals": [
+      {
+       "min": 21,
+       "club": "UZBEK LIONS",
+       "u": "@ikromzhonov_"
+      },
+      {
+       "min": 66,
+       "club": "UZBEK LIONS",
+       "u": "@ikromzhonov_"
+      }
+     ],
+     "seed": 20270704
+    },
+    {
+     "home": "VOIDRAX",
+     "away": "INSTA FC",
+     "score": [
+      2,
+      1
+     ],
+     "goals": [
+      {
+       "min": 21,
+       "club": "INSTA FC",
+       "u": "@1spts"
+      },
+      {
+       "min": 34,
+       "club": "VOIDRAX",
+       "u": "@continental_oo1"
+      },
+      {
+       "min": 43,
+       "club": "VOIDRAX",
+       "u": "@continental_oo1"
+      }
+     ],
+     "seed": 20270705
+    }
+   ]
+  },
+  {
+   "md": 7,
+   "matches": [
+    {
+     "home": "ZAMIN FK",
+     "away": "UNITED KIDS",
+     "score": [
+      2,
+      1
+     ],
+     "goals": [
+      {
+       "min": 11,
+       "club": "ZAMIN FK",
+       "u": "@sherozbek0072026"
+      },
+      {
+       "min": 23,
+       "club": "ZAMIN FK",
+       "u": "@_yuldashev_.019"
+      },
+      {
+       "min": 24,
+       "club": "UNITED KIDS",
+       "u": "@ahmadqulov_n8"
+      }
+     ],
+     "seed": 20270800
+    },
+    {
+     "home": "BLACK STAR",
+     "away": "MAROQAND FC",
+     "score": [
+      2,
+      4
+     ],
+     "goals": [
+      {
+       "min": 8,
+       "club": "MAROQAND FC",
+       "u": "@maxkamov._777"
+      },
+      {
+       "min": 23,
+       "club": "BLACK STAR",
+       "u": "@_zohid_be_12"
+      },
+      {
+       "min": 30,
+       "club": "MAROQAND FC",
+       "u": "@khulb_aev_777"
+      },
+      {
+       "min": 36,
+       "club": "MAROQAND FC",
+       "u": "@_elyorovic_12"
+      },
+      {
+       "min": 56,
+       "club": "BLACK STAR",
+       "u": "@otabek_xn"
+      },
+      {
+       "min": 66,
+       "club": "MAROQAND FC",
+       "u": "@_elyorovic_12"
+      }
+     ],
+     "seed": 20270801
+    },
+    {
+     "home": "CLUB JUNIORS",
+     "away": "XUJUM FC",
+     "score": [
+      3,
+      3
+     ],
+     "goals": [
+      {
+       "min": 38,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 60,
+       "club": "CLUB JUNIORS",
+       "u": "@eldorbek__.2o14"
+      },
+      {
+       "min": 60,
+       "club": "CLUB JUNIORS",
+       "u": "@baxrom_otamatov"
+      },
+      {
+       "min": 62,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 77,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      },
+      {
+       "min": 79,
+       "club": "XUJUM FC",
+       "u": "@melinorov10"
+      }
+     ],
+     "seed": 20270802
+    },
+    {
+     "home": "LEGENDS FC",
+     "away": "GLADIATOR FC",
+     "score": [
+      2,
+      1
+     ],
+     "goals": [
+      {
+       "min": 33,
+       "club": "LEGENDS FC",
+       "u": "@abduxolisov_fc"
+      },
+      {
+       "min": 44,
+       "club": "LEGENDS FC",
+       "u": "@hasanjon.me"
+      },
+      {
+       "min": 83,
+       "club": "GLADIATOR FC",
+       "u": "@jumaniyozuvonigora"
+      }
+     ],
+     "seed": 20270803
+    },
+    {
+     "home": "BURGUT TEAM",
+     "away": "INSTA FC",
+     "score": [
+      2,
+      1
+     ],
+     "goals": [
+      {
+       "min": 14,
+       "club": "BURGUT TEAM",
+       "u": "@akbarovv_170"
+      },
+      {
+       "min": 22,
+       "club": "BURGUT TEAM",
+       "u": "@xaliqovotabek"
+      },
+      {
+       "min": 68,
+       "club": "INSTA FC",
+       "u": "@laziz_.100k"
+      }
+     ],
+     "seed": 20270804
+    },
+    {
+     "home": "VOIDRAX",
+     "away": "UZBEK LIONS",
+     "score": [
+      0,
+      1
+     ],
+     "goals": [
+      {
+       "min": 84,
+       "club": "UZBEK LIONS",
+       "u": "@real_erkinov"
+      }
+     ],
+     "seed": 20270805
+    }
+   ]
+  },
+  {
+   "md": 8,
+   "matches": [
+    {
+     "home": "BLACK STAR",
+     "away": "ZAMIN FK",
+     "score": [
+      2,
+      2
+     ],
+     "goals": [
+      {
+       "min": 42,
+       "club": "BLACK STAR",
+       "u": "@ahmadov._.1"
+      },
+      {
+       "min": 44,
+       "club": "ZAMIN FK",
+       "u": "@_yuldashev_.019"
+      },
+      {
+       "min": 50,
+       "club": "BLACK STAR",
+       "u": "@iaadgarovakbar"
+      },
+      {
+       "min": 82,
+       "club": "ZAMIN FK",
+       "u": "@giyosbek_1nomjonov"
+      }
+     ],
+     "seed": 20270900
+    },
+    {
+     "home": "UNITED KIDS",
+     "away": "XUJUM FC",
+     "score": [
+      0,
+      3
+     ],
+     "goals": [
+      {
+       "min": 13,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 28,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 59,
+       "club": "XUJUM FC",
+       "u": "@madsadjon5"
+      }
+     ],
+     "seed": 20270901
+    },
+    {
+     "home": "LEGENDS FC",
+     "away": "MAROQAND FC",
+     "score": [
+      1,
+      1
+     ],
+     "goals": [
+      {
+       "min": 29,
+       "club": "LEGENDS FC",
+       "u": "@leopard.5216593"
+      },
+      {
+       "min": 55,
+       "club": "MAROQAND FC",
+       "u": "@_elyorovic_12"
+      }
+     ],
+     "seed": 20270902
+    },
+    {
+     "home": "CLUB JUNIORS",
+     "away": "INSTA FC",
+     "score": [
+      2,
+      2
+     ],
+     "goals": [
+      {
+       "min": 3,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      },
+      {
+       "min": 8,
+       "club": "CLUB JUNIORS",
+       "u": "@sho_hokey.07"
+      },
+      {
+       "min": 76,
+       "club": "INSTA FC",
+       "u": "@laziz_.100k"
+      },
+      {
+       "min": 89,
+       "club": "INSTA FC",
+       "u": "@murodjon.mahamadjonov"
+      }
+     ],
+     "seed": 20270903
+    },
+    {
+     "home": "VOIDRAX",
+     "away": "GLADIATOR FC",
+     "score": [
+      2,
+      1
+     ],
+     "goals": [
+      {
+       "min": 24,
+       "club": "VOIDRAX",
+       "u": "@jamsh1dch1k_dee"
+      },
+      {
+       "min": 42,
+       "club": "VOIDRAX",
+       "u": "@umarshax_0502"
+      },
+      {
+       "min": 56,
+       "club": "GLADIATOR FC",
+       "u": "@mirzokirov_1202"
+      }
+     ],
+     "seed": 20270904
+    },
+    {
+     "home": "BURGUT TEAM",
+     "away": "UZBEK LIONS",
+     "score": [
+      1,
+      1
+     ],
+     "goals": [
+      {
+       "min": 55,
+       "club": "BURGUT TEAM",
+       "u": "@xaliqovotabek"
+      },
+      {
+       "min": 74,
+       "club": "UZBEK LIONS",
+       "u": "@ikromzhonov_"
+      }
+     ],
+     "seed": 20270905
+    }
+   ]
+  },
+  {
+   "md": 9,
+   "matches": [
+    {
+     "home": "ZAMIN FK",
+     "away": "XUJUM FC",
+     "score": [
+      0,
+      3
+     ],
+     "goals": [
+      {
+       "min": 3,
+       "club": "XUJUM FC",
+       "u": "@melinorov10"
+      },
+      {
+       "min": 42,
+       "club": "XUJUM FC",
+       "u": "@melinorov10"
+      },
+      {
+       "min": 56,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      }
+     ],
+     "seed": 20271000
+    },
+    {
+     "home": "LEGENDS FC",
+     "away": "BLACK STAR",
+     "score": [
+      2,
+      1
+     ],
+     "goals": [
+      {
+       "min": 45,
+       "club": "LEGENDS FC",
+       "u": "@uzb_.x9"
+      },
+      {
+       "min": 48,
+       "club": "LEGENDS FC",
+       "u": "@iqboljonsaydahmadov"
+      },
+      {
+       "min": 80,
+       "club": "BLACK STAR",
+       "u": "@humoyun_2424"
+      }
+     ],
+     "seed": 20271001
+    },
+    {
+     "home": "UNITED KIDS",
+     "away": "INSTA FC",
+     "score": [
+      1,
+      0
+     ],
+     "goals": [
+      {
+       "min": 17,
+       "club": "UNITED KIDS",
+       "u": "@azizbek_fc_barselona_muxlisi"
+      }
+     ],
+     "seed": 20271002
+    },
+    {
+     "home": "VOIDRAX",
+     "away": "MAROQAND FC",
+     "score": [
+      2,
+      2
+     ],
+     "goals": [
+      {
+       "min": 26,
+       "club": "MAROQAND FC",
+       "u": "@maxkamov._777"
+      },
+      {
+       "min": 35,
+       "club": "VOIDRAX",
+       "u": "@continental_oo1"
+      },
+      {
+       "min": 42,
+       "club": "VOIDRAX",
+       "u": "@vip.rajabboyvv"
+      },
+      {
+       "min": 82,
+       "club": "MAROQAND FC",
+       "u": "@shamsbek_l7"
+      }
+     ],
+     "seed": 20271003
+    },
+    {
+     "home": "CLUB JUNIORS",
+     "away": "UZBEK LIONS",
+     "score": [
+      4,
+      0
+     ],
+     "goals": [
+      {
+       "min": 18,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      },
+      {
+       "min": 28,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      },
+      {
+       "min": 53,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      },
+      {
+       "min": 82,
+       "club": "CLUB JUNIORS",
+       "u": "@sang1novv___"
+      }
+     ],
+     "seed": 20271004
+    },
+    {
+     "home": "BURGUT TEAM",
+     "away": "GLADIATOR FC",
+     "score": [
+      1,
+      3
+     ],
+     "goals": [
+      {
+       "min": 4,
+       "club": "BURGUT TEAM",
+       "u": "@abdurauf___mma"
+      },
+      {
+       "min": 64,
+       "club": "GLADIATOR FC",
+       "u": "@shar1pov_515_419"
+      },
+      {
+       "min": 68,
+       "club": "GLADIATOR FC",
+       "u": "@jumaniyozuvonigora"
+      },
+      {
+       "min": 81,
+       "club": "GLADIATOR FC",
+       "u": "@hoji.akbar3163"
+      }
+     ],
+     "seed": 20271005
+    }
+   ]
+  },
+  {
+   "md": 10,
+   "matches": [
+    {
+     "home": "LEGENDS FC",
+     "away": "ZAMIN FK",
+     "score": [
+      3,
+      1
+     ],
+     "goals": [
+      {
+       "min": 41,
+       "club": "LEGENDS FC",
+       "u": "@hasanjon.me"
+      },
+      {
+       "min": 48,
+       "club": "LEGENDS FC",
+       "u": "@iqboljonsaydahmadov"
+      },
+      {
+       "min": 49,
+       "club": "LEGENDS FC",
+       "u": "@iqboljonsaydahmadov"
+      },
+      {
+       "min": 58,
+       "club": "ZAMIN FK",
+       "u": "@x7zm__"
+      }
+     ],
+     "seed": 20271100
+    },
+    {
+     "home": "XUJUM FC",
+     "away": "INSTA FC",
+     "score": [
+      2,
+      2
+     ],
+     "goals": [
+      {
+       "min": 42,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 55,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 70,
+       "club": "INSTA FC",
+       "u": "@_gayratovicc_1"
+      },
+      {
+       "min": 78,
+       "club": "INSTA FC",
+       "u": "@murodjon.mahamadjonov"
+      }
+     ],
+     "seed": 20271101
+    },
+    {
+     "home": "VOIDRAX",
+     "away": "BLACK STAR",
+     "score": [
+      3,
+      0
+     ],
+     "goals": [
+      {
+       "min": 4,
+       "club": "VOIDRAX",
+       "u": "@beh_ruz00111"
+      },
+      {
+       "min": 25,
+       "club": "VOIDRAX",
+       "u": "@beh_ruz00111"
+      },
+      {
+       "min": 39,
+       "club": "VOIDRAX",
+       "u": "@vip.rajabboyvv"
+      }
+     ],
+     "seed": 20271102
+    },
+    {
+     "home": "UNITED KIDS",
+     "away": "UZBEK LIONS",
+     "score": [
+      0,
+      1
+     ],
+     "goals": [
+      {
+       "min": 17,
+       "club": "UZBEK LIONS",
+       "u": "@ikromzhonov_"
+      }
+     ],
+     "seed": 20271103
+    },
+    {
+     "home": "BURGUT TEAM",
+     "away": "MAROQAND FC",
+     "score": [
+      2,
+      1
+     ],
+     "goals": [
+      {
+       "min": 18,
+       "club": "BURGUT TEAM",
+       "u": "@_erkinboyevich_012"
+      },
+      {
+       "min": 28,
+       "club": "BURGUT TEAM",
+       "u": "@xaliqovotabek"
+      },
+      {
+       "min": 69,
+       "club": "MAROQAND FC",
+       "u": "@khulb_aev_777"
+      }
+     ],
+     "seed": 20271104
+    },
+    {
+     "home": "CLUB JUNIORS",
+     "away": "GLADIATOR FC",
+     "score": [
+      1,
+      1
+     ],
+     "goals": [
+      {
+       "min": 62,
+       "club": "GLADIATOR FC",
+       "u": "@sobirov._303"
+      },
+      {
+       "min": 64,
+       "club": "CLUB JUNIORS",
+       "u": "@baxrom_otamatov"
+      }
+     ],
+     "seed": 20271105
+    }
+   ]
+  },
+  {
+   "md": 11,
+   "matches": [
+    {
+     "home": "ZAMIN FK",
+     "away": "INSTA FC",
+     "score": [
+      4,
+      1
+     ],
+     "goals": [
+      {
+       "min": 46,
+       "club": "ZAMIN FK",
+       "u": "@qodirov_701w"
+      },
+      {
+       "min": 47,
+       "club": "INSTA FC",
+       "u": "@laziz_.100k"
+      },
+      {
+       "min": 63,
+       "club": "ZAMIN FK",
+       "u": "@sherozbek0072026"
+      },
+      {
+       "min": 77,
+       "club": "ZAMIN FK",
+       "u": "@x7zm__"
+      },
+      {
+       "min": 83,
+       "club": "ZAMIN FK",
+       "u": "@muhammad_sobir_x7"
+      }
+     ],
+     "seed": 20271200
+    },
+    {
+     "home": "VOIDRAX",
+     "away": "LEGENDS FC",
+     "score": [
+      2,
+      3
+     ],
+     "goals": [
+      {
+       "min": 6,
+       "club": "LEGENDS FC",
+       "u": "@abduxolisov_fc"
+      },
+      {
+       "min": 14,
+       "club": "VOIDRAX",
+       "u": "@jamsh1dch1k_dee"
+      },
+      {
+       "min": 17,
+       "club": "VOIDRAX",
+       "u": "@vip.rajabboyvv"
+      },
+      {
+       "min": 25,
+       "club": "LEGENDS FC",
+       "u": "@leopard.5216593"
+      },
+      {
+       "min": 66,
+       "club": "LEGENDS FC",
+       "u": "@uzb_.x9"
+      }
+     ],
+     "seed": 20271201
+    },
+    {
+     "home": "XUJUM FC",
+     "away": "UZBEK LIONS",
+     "score": [
+      3,
+      4
+     ],
+     "goals": [
+      {
+       "min": 12,
+       "club": "UZBEK LIONS",
+       "u": "@_abdunazarov.me"
+      },
+      {
+       "min": 22,
+       "club": "UZBEK LIONS",
+       "u": "@hayitboyev.76"
+      },
+      {
+       "min": 31,
+       "club": "UZBEK LIONS",
+       "u": "@usa_001z"
+      },
+      {
+       "min": 43,
+       "club": "XUJUM FC",
+       "u": "@melinorov10"
+      },
+      {
+       "min": 51,
+       "club": "XUJUM FC",
+       "u": "@13_.new"
+      },
+      {
+       "min": 74,
+       "club": "UZBEK LIONS",
+       "u": "@ikromzhonov_"
+      },
+      {
+       "min": 81,
+       "club": "XUJUM FC",
+       "u": "@abdurashid0798"
+      }
+     ],
+     "seed": 20271202
+    },
+    {
+     "home": "BURGUT TEAM",
+     "away": "BLACK STAR",
+     "score": [
+      3,
+      3
+     ],
+     "goals": [
+      {
+       "min": 13,
+       "club": "BURGUT TEAM",
+       "u": "@xaliqovotabek"
+      },
+      {
+       "min": 14,
+       "club": "BURGUT TEAM",
+       "u": "@akbarovv_170"
+      },
+      {
+       "min": 21,
+       "club": "BURGUT TEAM",
+       "u": "@abdurauf___mma"
+      },
+      {
+       "min": 25,
+       "club": "BLACK STAR",
+       "u": "@_zohid_be_12"
+      },
+      {
+       "min": 64,
+       "club": "BLACK STAR",
+       "u": "@ahmadov._.1"
+      },
+      {
+       "min": 89,
+       "club": "BLACK STAR",
+       "u": "@humoyun_2424"
+      }
+     ],
+     "seed": 20271203
+    },
+    {
+     "home": "UNITED KIDS",
+     "away": "GLADIATOR FC",
+     "score": [
+      0,
+      1
+     ],
+     "goals": [
+      {
+       "min": 12,
+       "club": "GLADIATOR FC",
+       "u": "@mirzokirov_1202"
+      }
+     ],
+     "seed": 20271204
+    },
+    {
+     "home": "CLUB JUNIORS",
+     "away": "MAROQAND FC",
+     "score": [
+      2,
+      0
+     ],
+     "goals": [
+      {
+       "min": 38,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      },
+      {
+       "min": 81,
+       "club": "CLUB JUNIORS",
+       "u": "@7akbar0"
+      }
+     ],
+     "seed": 20271205
+    }
+   ]
+  }
+ ],
+ "tables": [
+  {
+   "md": 1,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "LEGENDS FC",
+     "P": 1,
+     "W": 1,
+     "D": 0,
+     "L": 0,
+     "GF": 4,
+     "GA": 1,
+     "GD": 3,
+     "Pts": 3,
+     "form": "W"
+    },
+    {
+     "pos": 2,
+     "name": "MAROQAND FC",
+     "P": 1,
+     "W": 1,
+     "D": 0,
+     "L": 0,
+     "GF": 4,
+     "GA": 1,
+     "GD": 3,
+     "Pts": 3,
+     "form": "W"
+    },
+    {
+     "pos": 3,
+     "name": "UZBEK LIONS",
+     "P": 1,
+     "W": 1,
+     "D": 0,
+     "L": 0,
+     "GF": 2,
+     "GA": 0,
+     "GD": 2,
+     "Pts": 3,
+     "form": "W"
+    },
+    {
+     "pos": 4,
+     "name": "CLUB JUNIORS",
+     "P": 1,
+     "W": 1,
+     "D": 0,
+     "L": 0,
+     "GF": 3,
+     "GA": 2,
+     "GD": 1,
+     "Pts": 3,
+     "form": "W"
+    },
+    {
+     "pos": 5,
+     "name": "XUJUM FC",
+     "P": 1,
+     "W": 1,
+     "D": 0,
+     "L": 0,
+     "GF": 2,
+     "GA": 1,
+     "GD": 1,
+     "Pts": 3,
+     "form": "W"
+    },
+    {
+     "pos": 6,
+     "name": "VOIDRAX",
+     "P": 1,
+     "W": 0,
+     "D": 1,
+     "L": 0,
+     "GF": 3,
+     "GA": 3,
+     "GD": 0,
+     "Pts": 1,
+     "form": "D"
+    },
+    {
+     "pos": 7,
+     "name": "ZAMIN FK",
+     "P": 1,
+     "W": 0,
+     "D": 1,
+     "L": 0,
+     "GF": 3,
+     "GA": 3,
+     "GD": 0,
+     "Pts": 1,
+     "form": "D"
+    },
+    {
+     "pos": 8,
+     "name": "BLACK STAR",
+     "P": 1,
+     "W": 0,
+     "D": 0,
+     "L": 1,
+     "GF": 2,
+     "GA": 3,
+     "GD": -1,
+     "Pts": 0,
+     "form": "L"
+    },
+    {
+     "pos": 9,
+     "name": "GLADIATOR FC",
+     "P": 1,
+     "W": 0,
+     "D": 0,
+     "L": 1,
+     "GF": 1,
+     "GA": 2,
+     "GD": -1,
+     "Pts": 0,
+     "form": "L"
+    },
+    {
+     "pos": 10,
+     "name": "INSTA FC",
+     "P": 1,
+     "W": 0,
+     "D": 0,
+     "L": 1,
+     "GF": 0,
+     "GA": 2,
+     "GD": -2,
+     "Pts": 0,
+     "form": "L"
+    },
+    {
+     "pos": 11,
+     "name": "BURGUT TEAM",
+     "P": 1,
+     "W": 0,
+     "D": 0,
+     "L": 1,
+     "GF": 1,
+     "GA": 4,
+     "GD": -3,
+     "Pts": 0,
+     "form": "L"
+    },
+    {
+     "pos": 12,
+     "name": "UNITED KIDS",
+     "P": 1,
+     "W": 0,
+     "D": 0,
+     "L": 1,
+     "GF": 1,
+     "GA": 4,
+     "GD": -3,
+     "Pts": 0,
+     "form": "L"
+    }
+   ]
+  },
+  {
+   "md": 2,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "LEGENDS FC",
+     "P": 2,
+     "W": 2,
+     "D": 0,
+     "L": 0,
+     "GF": 5,
+     "GA": 1,
+     "GD": 4,
+     "Pts": 6,
+     "form": "WW"
+    },
+    {
+     "pos": 2,
+     "name": "XUJUM FC",
+     "P": 2,
+     "W": 2,
+     "D": 0,
+     "L": 0,
+     "GF": 4,
+     "GA": 2,
+     "GD": 2,
+     "Pts": 6,
+     "form": "WW"
+    },
+    {
+     "pos": 3,
+     "name": "UZBEK LIONS",
+     "P": 2,
+     "W": 1,
+     "D": 1,
+     "L": 0,
+     "GF": 3,
+     "GA": 1,
+     "GD": 2,
+     "Pts": 4,
+     "form": "WD"
+    },
+    {
+     "pos": 4,
+     "name": "MAROQAND FC",
+     "P": 2,
+     "W": 1,
+     "D": 0,
+     "L": 1,
+     "GF": 5,
+     "GA": 3,
+     "GD": 2,
+     "Pts": 3,
+     "form": "WL"
+    },
+    {
+     "pos": 5,
+     "name": "BLACK STAR",
+     "P": 2,
+     "W": 1,
+     "D": 0,
+     "L": 1,
+     "GF": 5,
+     "GA": 4,
+     "GD": 1,
+     "Pts": 3,
+     "form": "LW"
+    },
+    {
+     "pos": 6,
+     "name": "CLUB JUNIORS",
+     "P": 2,
+     "W": 1,
+     "D": 0,
+     "L": 1,
+     "GF": 3,
+     "GA": 3,
+     "GD": 0,
+     "Pts": 3,
+     "form": "WL"
+    },
+    {
+     "pos": 7,
+     "name": "VOIDRAX",
+     "P": 2,
+     "W": 0,
+     "D": 2,
+     "L": 0,
+     "GF": 4,
+     "GA": 4,
+     "GD": 0,
+     "Pts": 2,
+     "form": "DD"
+    },
+    {
+     "pos": 8,
+     "name": "ZAMIN FK",
+     "P": 2,
+     "W": 0,
+     "D": 2,
+     "L": 0,
+     "GF": 4,
+     "GA": 4,
+     "GD": 0,
+     "Pts": 2,
+     "form": "DD"
+    },
+    {
+     "pos": 9,
+     "name": "GLADIATOR FC",
+     "P": 2,
+     "W": 0,
+     "D": 1,
+     "L": 1,
+     "GF": 1,
+     "GA": 2,
+     "GD": -1,
+     "Pts": 1,
+     "form": "LD"
+    },
+    {
+     "pos": 10,
+     "name": "INSTA FC",
+     "P": 2,
+     "W": 0,
+     "D": 1,
+     "L": 1,
+     "GF": 0,
+     "GA": 2,
+     "GD": -2,
+     "Pts": 1,
+     "form": "LD"
+    },
+    {
+     "pos": 11,
+     "name": "BURGUT TEAM",
+     "P": 2,
+     "W": 0,
+     "D": 1,
+     "L": 1,
+     "GF": 2,
+     "GA": 5,
+     "GD": -3,
+     "Pts": 1,
+     "form": "LD"
+    },
+    {
+     "pos": 12,
+     "name": "UNITED KIDS",
+     "P": 2,
+     "W": 0,
+     "D": 0,
+     "L": 2,
+     "GF": 2,
+     "GA": 7,
+     "GD": -5,
+     "Pts": 0,
+     "form": "LL"
+    }
+   ]
+  },
+  {
+   "md": 3,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "UZBEK LIONS",
+     "P": 3,
+     "W": 2,
+     "D": 1,
+     "L": 0,
+     "GF": 6,
+     "GA": 2,
+     "GD": 4,
+     "Pts": 7,
+     "form": "WDW"
+    },
+    {
+     "pos": 2,
+     "name": "BLACK STAR",
+     "P": 3,
+     "W": 2,
+     "D": 0,
+     "L": 1,
+     "GF": 8,
+     "GA": 6,
+     "GD": 2,
+     "Pts": 6,
+     "form": "LWW"
+    },
+    {
+     "pos": 3,
+     "name": "CLUB JUNIORS",
+     "P": 3,
+     "W": 2,
+     "D": 0,
+     "L": 1,
+     "GF": 5,
+     "GA": 3,
+     "GD": 2,
+     "Pts": 6,
+     "form": "WLW"
+    },
+    {
+     "pos": 4,
+     "name": "LEGENDS FC",
+     "P": 3,
+     "W": 2,
+     "D": 0,
+     "L": 1,
+     "GF": 6,
+     "GA": 5,
+     "GD": 1,
+     "Pts": 6,
+     "form": "WWL"
+    },
+    {
+     "pos": 5,
+     "name": "XUJUM FC",
+     "P": 3,
+     "W": 2,
+     "D": 0,
+     "L": 1,
+     "GF": 6,
+     "GA": 5,
+     "GD": 1,
+     "Pts": 6,
+     "form": "WWL"
+    },
+    {
+     "pos": 6,
+     "name": "INSTA FC",
+     "P": 3,
+     "W": 1,
+     "D": 1,
+     "L": 1,
+     "GF": 4,
+     "GA": 4,
+     "GD": 0,
+     "Pts": 4,
+     "form": "LDW"
+    },
+    {
+     "pos": 7,
+     "name": "MAROQAND FC",
+     "P": 3,
+     "W": 1,
+     "D": 0,
+     "L": 2,
+     "GF": 7,
+     "GA": 7,
+     "GD": 0,
+     "Pts": 3,
+     "form": "WLL"
+    },
+    {
+     "pos": 8,
+     "name": "ZAMIN FK",
+     "P": 3,
+     "W": 0,
+     "D": 3,
+     "L": 0,
+     "GF": 4,
+     "GA": 4,
+     "GD": 0,
+     "Pts": 3,
+     "form": "DDD"
+    },
+    {
+     "pos": 9,
+     "name": "UNITED KIDS",
+     "P": 3,
+     "W": 1,
+     "D": 0,
+     "L": 2,
+     "GF": 6,
+     "GA": 8,
+     "GD": -2,
+     "Pts": 3,
+     "form": "LLW"
+    },
+    {
+     "pos": 10,
+     "name": "VOIDRAX",
+     "P": 3,
+     "W": 0,
+     "D": 2,
+     "L": 1,
+     "GF": 4,
+     "GA": 6,
+     "GD": -2,
+     "Pts": 2,
+     "form": "DDL"
+    },
+    {
+     "pos": 11,
+     "name": "BURGUT TEAM",
+     "P": 3,
+     "W": 0,
+     "D": 2,
+     "L": 1,
+     "GF": 2,
+     "GA": 5,
+     "GD": -3,
+     "Pts": 2,
+     "form": "LDD"
+    },
+    {
+     "pos": 12,
+     "name": "GLADIATOR FC",
+     "P": 3,
+     "W": 0,
+     "D": 1,
+     "L": 2,
+     "GF": 2,
+     "GA": 5,
+     "GD": -3,
+     "Pts": 1,
+     "form": "LDL"
+    }
+   ]
+  },
+  {
+   "md": 4,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "UZBEK LIONS",
+     "P": 4,
+     "W": 3,
+     "D": 1,
+     "L": 0,
+     "GF": 9,
+     "GA": 3,
+     "GD": 6,
+     "Pts": 10,
+     "form": "WDWW"
+    },
+    {
+     "pos": 2,
+     "name": "LEGENDS FC",
+     "P": 4,
+     "W": 3,
+     "D": 0,
+     "L": 1,
+     "GF": 7,
+     "GA": 5,
+     "GD": 2,
+     "Pts": 9,
+     "form": "WWLW"
+    },
+    {
+     "pos": 3,
+     "name": "BLACK STAR",
+     "P": 4,
+     "W": 2,
+     "D": 1,
+     "L": 1,
+     "GF": 9,
+     "GA": 7,
+     "GD": 2,
+     "Pts": 7,
+     "form": "LWWD"
+    },
+    {
+     "pos": 4,
+     "name": "ZAMIN FK",
+     "P": 4,
+     "W": 1,
+     "D": 3,
+     "L": 0,
+     "GF": 8,
+     "GA": 5,
+     "GD": 3,
+     "Pts": 6,
+     "form": "DDDW"
+    },
+    {
+     "pos": 5,
+     "name": "CLUB JUNIORS",
+     "P": 4,
+     "W": 2,
+     "D": 0,
+     "L": 2,
+     "GF": 6,
+     "GA": 5,
+     "GD": 1,
+     "Pts": 6,
+     "form": "WLWL"
+    },
+    {
+     "pos": 6,
+     "name": "UNITED KIDS",
+     "P": 4,
+     "W": 2,
+     "D": 0,
+     "L": 2,
+     "GF": 8,
+     "GA": 8,
+     "GD": 0,
+     "Pts": 6,
+     "form": "LLWW"
+    },
+    {
+     "pos": 7,
+     "name": "XUJUM FC",
+     "P": 4,
+     "W": 2,
+     "D": 0,
+     "L": 2,
+     "GF": 6,
+     "GA": 6,
+     "GD": 0,
+     "Pts": 6,
+     "form": "WWLL"
+    },
+    {
+     "pos": 8,
+     "name": "INSTA FC",
+     "P": 4,
+     "W": 1,
+     "D": 2,
+     "L": 1,
+     "GF": 5,
+     "GA": 5,
+     "GD": 0,
+     "Pts": 5,
+     "form": "LDWD"
+    },
+    {
+     "pos": 9,
+     "name": "BURGUT TEAM",
+     "P": 4,
+     "W": 1,
+     "D": 2,
+     "L": 1,
+     "GF": 4,
+     "GA": 6,
+     "GD": -2,
+     "Pts": 5,
+     "form": "LDDW"
+    },
+    {
+     "pos": 10,
+     "name": "MAROQAND FC",
+     "P": 4,
+     "W": 1,
+     "D": 0,
+     "L": 3,
+     "GF": 8,
+     "GA": 10,
+     "GD": -2,
+     "Pts": 3,
+     "form": "WLLL"
+    },
+    {
+     "pos": 11,
+     "name": "VOIDRAX",
+     "P": 4,
+     "W": 0,
+     "D": 2,
+     "L": 2,
+     "GF": 4,
+     "GA": 8,
+     "GD": -4,
+     "Pts": 2,
+     "form": "DDLL"
+    },
+    {
+     "pos": 12,
+     "name": "GLADIATOR FC",
+     "P": 4,
+     "W": 0,
+     "D": 1,
+     "L": 3,
+     "GF": 3,
+     "GA": 9,
+     "GD": -6,
+     "Pts": 1,
+     "form": "LDLL"
+    }
+   ]
+  },
+  {
+   "md": 5,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "LEGENDS FC",
+     "P": 5,
+     "W": 4,
+     "D": 0,
+     "L": 1,
+     "GF": 8,
+     "GA": 5,
+     "GD": 3,
+     "Pts": 12,
+     "form": "WWLWW"
+    },
+    {
+     "pos": 2,
+     "name": "UZBEK LIONS",
+     "P": 5,
+     "W": 3,
+     "D": 2,
+     "L": 0,
+     "GF": 10,
+     "GA": 4,
+     "GD": 6,
+     "Pts": 11,
+     "form": "WDWWD"
+    },
+    {
+     "pos": 3,
+     "name": "CLUB JUNIORS",
+     "P": 5,
+     "W": 3,
+     "D": 0,
+     "L": 2,
+     "GF": 9,
+     "GA": 6,
+     "GD": 3,
+     "Pts": 9,
+     "form": "WLWLW"
+    },
+    {
+     "pos": 4,
+     "name": "UNITED KIDS",
+     "P": 5,
+     "W": 3,
+     "D": 0,
+     "L": 2,
+     "GF": 9,
+     "GA": 8,
+     "GD": 1,
+     "Pts": 9,
+     "form": "LLWWW"
+    },
+    {
+     "pos": 5,
+     "name": "BLACK STAR",
+     "P": 5,
+     "W": 2,
+     "D": 2,
+     "L": 1,
+     "GF": 10,
+     "GA": 8,
+     "GD": 2,
+     "Pts": 8,
+     "form": "LWWDD"
+    },
+    {
+     "pos": 6,
+     "name": "ZAMIN FK",
+     "P": 5,
+     "W": 1,
+     "D": 3,
+     "L": 1,
+     "GF": 9,
+     "GA": 8,
+     "GD": 1,
+     "Pts": 6,
+     "form": "DDDWL"
+    },
+    {
+     "pos": 7,
+     "name": "MAROQAND FC",
+     "P": 5,
+     "W": 2,
+     "D": 0,
+     "L": 3,
+     "GF": 11,
+     "GA": 11,
+     "GD": 0,
+     "Pts": 6,
+     "form": "WLLLW"
+    },
+    {
+     "pos": 8,
+     "name": "XUJUM FC",
+     "P": 5,
+     "W": 2,
+     "D": 0,
+     "L": 3,
+     "GF": 6,
+     "GA": 9,
+     "GD": -3,
+     "Pts": 6,
+     "form": "WWLLL"
+    },
+    {
+     "pos": 9,
+     "name": "VOIDRAX",
+     "P": 5,
+     "W": 1,
+     "D": 2,
+     "L": 2,
+     "GF": 7,
+     "GA": 8,
+     "GD": -1,
+     "Pts": 5,
+     "form": "DDLLW"
+    },
+    {
+     "pos": 10,
+     "name": "INSTA FC",
+     "P": 5,
+     "W": 1,
+     "D": 2,
+     "L": 2,
+     "GF": 5,
+     "GA": 6,
+     "GD": -1,
+     "Pts": 5,
+     "form": "LDWDL"
+    },
+    {
+     "pos": 11,
+     "name": "BURGUT TEAM",
+     "P": 5,
+     "W": 1,
+     "D": 2,
+     "L": 2,
+     "GF": 4,
+     "GA": 7,
+     "GD": -3,
+     "Pts": 5,
+     "form": "LDDWL"
+    },
+    {
+     "pos": 12,
+     "name": "GLADIATOR FC",
+     "P": 5,
+     "W": 0,
+     "D": 1,
+     "L": 4,
+     "GF": 4,
+     "GA": 12,
+     "GD": -8,
+     "Pts": 1,
+     "form": "LDLLL"
+    }
+   ]
+  },
+  {
+   "md": 6,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "UZBEK LIONS",
+     "P": 6,
+     "W": 4,
+     "D": 2,
+     "L": 0,
+     "GF": 12,
+     "GA": 4,
+     "GD": 8,
+     "Pts": 14,
+     "form": "DWWDW"
+    },
+    {
+     "pos": 2,
+     "name": "CLUB JUNIORS",
+     "P": 6,
+     "W": 4,
+     "D": 0,
+     "L": 2,
+     "GF": 12,
+     "GA": 7,
+     "GD": 5,
+     "Pts": 12,
+     "form": "LWLWW"
+    },
+    {
+     "pos": 3,
+     "name": "LEGENDS FC",
+     "P": 6,
+     "W": 4,
+     "D": 0,
+     "L": 2,
+     "GF": 8,
+     "GA": 7,
+     "GD": 1,
+     "Pts": 12,
+     "form": "WLWWL"
+    },
+    {
+     "pos": 4,
+     "name": "BLACK STAR",
+     "P": 6,
+     "W": 3,
+     "D": 2,
+     "L": 1,
+     "GF": 14,
+     "GA": 9,
+     "GD": 5,
+     "Pts": 11,
+     "form": "WWDDW"
+    },
+    {
+     "pos": 5,
+     "name": "ZAMIN FK",
+     "P": 6,
+     "W": 2,
+     "D": 3,
+     "L": 1,
+     "GF": 13,
+     "GA": 8,
+     "GD": 5,
+     "Pts": 9,
+     "form": "DDWLW"
+    },
+    {
+     "pos": 6,
+     "name": "UNITED KIDS",
+     "P": 6,
+     "W": 3,
+     "D": 0,
+     "L": 3,
+     "GF": 10,
+     "GA": 11,
+     "GD": -1,
+     "Pts": 9,
+     "form": "LWWWL"
+    },
+    {
+     "pos": 7,
+     "name": "XUJUM FC",
+     "P": 6,
+     "W": 3,
+     "D": 0,
+     "L": 3,
+     "GF": 8,
+     "GA": 10,
+     "GD": -2,
+     "Pts": 9,
+     "form": "WLLLW"
+    },
+    {
+     "pos": 8,
+     "name": "VOIDRAX",
+     "P": 6,
+     "W": 2,
+     "D": 2,
+     "L": 2,
+     "GF": 9,
+     "GA": 9,
+     "GD": 0,
+     "Pts": 8,
+     "form": "DLLWW"
+    },
+    {
+     "pos": 9,
+     "name": "MAROQAND FC",
+     "P": 6,
+     "W": 2,
+     "D": 0,
+     "L": 4,
+     "GF": 11,
+     "GA": 15,
+     "GD": -4,
+     "Pts": 6,
+     "form": "LLLWL"
+    },
+    {
+     "pos": 10,
+     "name": "INSTA FC",
+     "P": 6,
+     "W": 1,
+     "D": 2,
+     "L": 3,
+     "GF": 6,
+     "GA": 8,
+     "GD": -2,
+     "Pts": 5,
+     "form": "DWDLL"
+    },
+    {
+     "pos": 11,
+     "name": "BURGUT TEAM",
+     "P": 6,
+     "W": 1,
+     "D": 2,
+     "L": 3,
+     "GF": 5,
+     "GA": 9,
+     "GD": -4,
+     "Pts": 5,
+     "form": "DDWLL"
+    },
+    {
+     "pos": 12,
+     "name": "GLADIATOR FC",
+     "P": 6,
+     "W": 0,
+     "D": 1,
+     "L": 5,
+     "GF": 5,
+     "GA": 16,
+     "GD": -11,
+     "Pts": 1,
+     "form": "DLLLL"
+    }
+   ]
+  },
+  {
+   "md": 7,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "UZBEK LIONS",
+     "P": 7,
+     "W": 5,
+     "D": 2,
+     "L": 0,
+     "GF": 13,
+     "GA": 4,
+     "GD": 9,
+     "Pts": 17,
+     "form": "WWDWW"
+    },
+    {
+     "pos": 2,
+     "name": "LEGENDS FC",
+     "P": 7,
+     "W": 5,
+     "D": 0,
+     "L": 2,
+     "GF": 10,
+     "GA": 8,
+     "GD": 2,
+     "Pts": 15,
+     "form": "LWWLW"
+    },
+    {
+     "pos": 3,
+     "name": "CLUB JUNIORS",
+     "P": 7,
+     "W": 4,
+     "D": 1,
+     "L": 2,
+     "GF": 15,
+     "GA": 10,
+     "GD": 5,
+     "Pts": 13,
+     "form": "WLWWD"
+    },
+    {
+     "pos": 4,
+     "name": "ZAMIN FK",
+     "P": 7,
+     "W": 3,
+     "D": 3,
+     "L": 1,
+     "GF": 15,
+     "GA": 9,
+     "GD": 6,
+     "Pts": 12,
+     "form": "DWLWW"
+    },
+    {
+     "pos": 5,
+     "name": "BLACK STAR",
+     "P": 7,
+     "W": 3,
+     "D": 2,
+     "L": 2,
+     "GF": 16,
+     "GA": 13,
+     "GD": 3,
+     "Pts": 11,
+     "form": "WDDWL"
+    },
+    {
+     "pos": 6,
+     "name": "XUJUM FC",
+     "P": 7,
+     "W": 3,
+     "D": 1,
+     "L": 3,
+     "GF": 11,
+     "GA": 13,
+     "GD": -2,
+     "Pts": 10,
+     "form": "LLLWD"
+    },
+    {
+     "pos": 7,
+     "name": "MAROQAND FC",
+     "P": 7,
+     "W": 3,
+     "D": 0,
+     "L": 4,
+     "GF": 15,
+     "GA": 17,
+     "GD": -2,
+     "Pts": 9,
+     "form": "LLWLW"
+    },
+    {
+     "pos": 8,
+     "name": "UNITED KIDS",
+     "P": 7,
+     "W": 3,
+     "D": 0,
+     "L": 4,
+     "GF": 11,
+     "GA": 13,
+     "GD": -2,
+     "Pts": 9,
+     "form": "WWWLL"
+    },
+    {
+     "pos": 9,
+     "name": "VOIDRAX",
+     "P": 7,
+     "W": 2,
+     "D": 2,
+     "L": 3,
+     "GF": 9,
+     "GA": 10,
+     "GD": -1,
+     "Pts": 8,
+     "form": "LLWWL"
+    },
+    {
+     "pos": 10,
+     "name": "BURGUT TEAM",
+     "P": 7,
+     "W": 2,
+     "D": 2,
+     "L": 3,
+     "GF": 7,
+     "GA": 10,
+     "GD": -3,
+     "Pts": 8,
+     "form": "DWLLW"
+    },
+    {
+     "pos": 11,
+     "name": "INSTA FC",
+     "P": 7,
+     "W": 1,
+     "D": 2,
+     "L": 4,
+     "GF": 7,
+     "GA": 10,
+     "GD": -3,
+     "Pts": 5,
+     "form": "WDLLL"
+    },
+    {
+     "pos": 12,
+     "name": "GLADIATOR FC",
+     "P": 7,
+     "W": 0,
+     "D": 1,
+     "L": 6,
+     "GF": 6,
+     "GA": 18,
+     "GD": -12,
+     "Pts": 1,
+     "form": "LLLLL"
+    }
+   ]
+  },
+  {
+   "md": 8,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "UZBEK LIONS",
+     "P": 8,
+     "W": 5,
+     "D": 3,
+     "L": 0,
+     "GF": 14,
+     "GA": 5,
+     "GD": 9,
+     "Pts": 18,
+     "form": "WDWWD"
+    },
+    {
+     "pos": 2,
+     "name": "LEGENDS FC",
+     "P": 8,
+     "W": 5,
+     "D": 1,
+     "L": 2,
+     "GF": 11,
+     "GA": 9,
+     "GD": 2,
+     "Pts": 16,
+     "form": "WWLWD"
+    },
+    {
+     "pos": 3,
+     "name": "CLUB JUNIORS",
+     "P": 8,
+     "W": 4,
+     "D": 2,
+     "L": 2,
+     "GF": 17,
+     "GA": 12,
+     "GD": 5,
+     "Pts": 14,
+     "form": "LWWDD"
+    },
+    {
+     "pos": 4,
+     "name": "ZAMIN FK",
+     "P": 8,
+     "W": 3,
+     "D": 4,
+     "L": 1,
+     "GF": 17,
+     "GA": 11,
+     "GD": 6,
+     "Pts": 13,
+     "form": "WLWWD"
+    },
+    {
+     "pos": 5,
+     "name": "XUJUM FC",
+     "P": 8,
+     "W": 4,
+     "D": 1,
+     "L": 3,
+     "GF": 14,
+     "GA": 13,
+     "GD": 1,
+     "Pts": 13,
+     "form": "LLWDW"
+    },
+    {
+     "pos": 6,
+     "name": "BLACK STAR",
+     "P": 8,
+     "W": 3,
+     "D": 3,
+     "L": 2,
+     "GF": 18,
+     "GA": 15,
+     "GD": 3,
+     "Pts": 12,
+     "form": "DDWLD"
+    },
+    {
+     "pos": 7,
+     "name": "VOIDRAX",
+     "P": 8,
+     "W": 3,
+     "D": 2,
+     "L": 3,
+     "GF": 11,
+     "GA": 11,
+     "GD": 0,
+     "Pts": 11,
+     "form": "LWWLW"
+    },
+    {
+     "pos": 8,
+     "name": "MAROQAND FC",
+     "P": 8,
+     "W": 3,
+     "D": 1,
+     "L": 4,
+     "GF": 16,
+     "GA": 18,
+     "GD": -2,
+     "Pts": 10,
+     "form": "LWLWD"
+    },
+    {
+     "pos": 9,
+     "name": "BURGUT TEAM",
+     "P": 8,
+     "W": 2,
+     "D": 3,
+     "L": 3,
+     "GF": 8,
+     "GA": 11,
+     "GD": -3,
+     "Pts": 9,
+     "form": "WLLWD"
+    },
+    {
+     "pos": 10,
+     "name": "UNITED KIDS",
+     "P": 8,
+     "W": 3,
+     "D": 0,
+     "L": 5,
+     "GF": 11,
+     "GA": 16,
+     "GD": -5,
+     "Pts": 9,
+     "form": "WWLLL"
+    },
+    {
+     "pos": 11,
+     "name": "INSTA FC",
+     "P": 8,
+     "W": 1,
+     "D": 3,
+     "L": 4,
+     "GF": 9,
+     "GA": 12,
+     "GD": -3,
+     "Pts": 6,
+     "form": "DLLLD"
+    },
+    {
+     "pos": 12,
+     "name": "GLADIATOR FC",
+     "P": 8,
+     "W": 0,
+     "D": 1,
+     "L": 7,
+     "GF": 7,
+     "GA": 20,
+     "GD": -13,
+     "Pts": 1,
+     "form": "LLLLL"
+    }
+   ]
+  },
+  {
+   "md": 9,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "LEGENDS FC",
+     "P": 9,
+     "W": 6,
+     "D": 1,
+     "L": 2,
+     "GF": 13,
+     "GA": 10,
+     "GD": 3,
+     "Pts": 19,
+     "form": "WLWDW"
+    },
+    {
+     "pos": 2,
+     "name": "UZBEK LIONS",
+     "P": 9,
+     "W": 5,
+     "D": 3,
+     "L": 1,
+     "GF": 14,
+     "GA": 9,
+     "GD": 5,
+     "Pts": 18,
+     "form": "DWWDL"
+    },
+    {
+     "pos": 3,
+     "name": "CLUB JUNIORS",
+     "P": 9,
+     "W": 5,
+     "D": 2,
+     "L": 2,
+     "GF": 21,
+     "GA": 12,
+     "GD": 9,
+     "Pts": 17,
+     "form": "WWDDW"
+    },
+    {
+     "pos": 4,
+     "name": "XUJUM FC",
+     "P": 9,
+     "W": 5,
+     "D": 1,
+     "L": 3,
+     "GF": 17,
+     "GA": 13,
+     "GD": 4,
+     "Pts": 16,
+     "form": "LWDWW"
+    },
+    {
+     "pos": 5,
+     "name": "ZAMIN FK",
+     "P": 9,
+     "W": 3,
+     "D": 4,
+     "L": 2,
+     "GF": 17,
+     "GA": 14,
+     "GD": 3,
+     "Pts": 13,
+     "form": "LWWDL"
+    },
+    {
+     "pos": 6,
+     "name": "BLACK STAR",
+     "P": 9,
+     "W": 3,
+     "D": 3,
+     "L": 3,
+     "GF": 19,
+     "GA": 17,
+     "GD": 2,
+     "Pts": 12,
+     "form": "DWLDL"
+    },
+    {
+     "pos": 7,
+     "name": "VOIDRAX",
+     "P": 9,
+     "W": 3,
+     "D": 3,
+     "L": 3,
+     "GF": 13,
+     "GA": 13,
+     "GD": 0,
+     "Pts": 12,
+     "form": "WWLWD"
+    },
+    {
+     "pos": 8,
+     "name": "UNITED KIDS",
+     "P": 9,
+     "W": 4,
+     "D": 0,
+     "L": 5,
+     "GF": 12,
+     "GA": 16,
+     "GD": -4,
+     "Pts": 12,
+     "form": "WLLLW"
+    },
+    {
+     "pos": 9,
+     "name": "MAROQAND FC",
+     "P": 9,
+     "W": 3,
+     "D": 2,
+     "L": 4,
+     "GF": 18,
+     "GA": 20,
+     "GD": -2,
+     "Pts": 11,
+     "form": "WLWDD"
+    },
+    {
+     "pos": 10,
+     "name": "BURGUT TEAM",
+     "P": 9,
+     "W": 2,
+     "D": 3,
+     "L": 4,
+     "GF": 9,
+     "GA": 14,
+     "GD": -5,
+     "Pts": 9,
+     "form": "LLWDL"
+    },
+    {
+     "pos": 11,
+     "name": "INSTA FC",
+     "P": 9,
+     "W": 1,
+     "D": 3,
+     "L": 5,
+     "GF": 9,
+     "GA": 13,
+     "GD": -4,
+     "Pts": 6,
+     "form": "LLLDL"
+    },
+    {
+     "pos": 12,
+     "name": "GLADIATOR FC",
+     "P": 9,
+     "W": 1,
+     "D": 1,
+     "L": 7,
+     "GF": 10,
+     "GA": 21,
+     "GD": -11,
+     "Pts": 4,
+     "form": "LLLLW"
+    }
+   ]
+  },
+  {
+   "md": 10,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "LEGENDS FC",
+     "P": 10,
+     "W": 7,
+     "D": 1,
+     "L": 2,
+     "GF": 16,
+     "GA": 11,
+     "GD": 5,
+     "Pts": 22,
+     "form": "LWDWW"
+    },
+    {
+     "pos": 2,
+     "name": "UZBEK LIONS",
+     "P": 10,
+     "W": 6,
+     "D": 3,
+     "L": 1,
+     "GF": 15,
+     "GA": 9,
+     "GD": 6,
+     "Pts": 21,
+     "form": "WWDLW"
+    },
+    {
+     "pos": 3,
+     "name": "CLUB JUNIORS",
+     "P": 10,
+     "W": 5,
+     "D": 3,
+     "L": 2,
+     "GF": 22,
+     "GA": 13,
+     "GD": 9,
+     "Pts": 18,
+     "form": "WDDWD"
+    },
+    {
+     "pos": 4,
+     "name": "XUJUM FC",
+     "P": 10,
+     "W": 5,
+     "D": 2,
+     "L": 3,
+     "GF": 19,
+     "GA": 15,
+     "GD": 4,
+     "Pts": 17,
+     "form": "WDWWD"
+    },
+    {
+     "pos": 5,
+     "name": "VOIDRAX",
+     "P": 10,
+     "W": 4,
+     "D": 3,
+     "L": 3,
+     "GF": 16,
+     "GA": 13,
+     "GD": 3,
+     "Pts": 15,
+     "form": "WLWDW"
+    },
+    {
+     "pos": 6,
+     "name": "ZAMIN FK",
+     "P": 10,
+     "W": 3,
+     "D": 4,
+     "L": 3,
+     "GF": 18,
+     "GA": 17,
+     "GD": 1,
+     "Pts": 13,
+     "form": "WWDLL"
+    },
+    {
+     "pos": 7,
+     "name": "BLACK STAR",
+     "P": 10,
+     "W": 3,
+     "D": 3,
+     "L": 4,
+     "GF": 19,
+     "GA": 20,
+     "GD": -1,
+     "Pts": 12,
+     "form": "WLDLL"
+    },
+    {
+     "pos": 8,
+     "name": "BURGUT TEAM",
+     "P": 10,
+     "W": 3,
+     "D": 3,
+     "L": 4,
+     "GF": 11,
+     "GA": 15,
+     "GD": -4,
+     "Pts": 12,
+     "form": "LWDLW"
+    },
+    {
+     "pos": 9,
+     "name": "UNITED KIDS",
+     "P": 10,
+     "W": 4,
+     "D": 0,
+     "L": 6,
+     "GF": 12,
+     "GA": 17,
+     "GD": -5,
+     "Pts": 12,
+     "form": "LLLWL"
+    },
+    {
+     "pos": 10,
+     "name": "MAROQAND FC",
+     "P": 10,
+     "W": 3,
+     "D": 2,
+     "L": 5,
+     "GF": 19,
+     "GA": 22,
+     "GD": -3,
+     "Pts": 11,
+     "form": "LWDDL"
+    },
+    {
+     "pos": 11,
+     "name": "INSTA FC",
+     "P": 10,
+     "W": 1,
+     "D": 4,
+     "L": 5,
+     "GF": 11,
+     "GA": 15,
+     "GD": -4,
+     "Pts": 7,
+     "form": "LLDLD"
+    },
+    {
+     "pos": 12,
+     "name": "GLADIATOR FC",
+     "P": 10,
+     "W": 1,
+     "D": 2,
+     "L": 7,
+     "GF": 11,
+     "GA": 22,
+     "GD": -11,
+     "Pts": 5,
+     "form": "LLLWD"
+    }
+   ]
+  },
+  {
+   "md": 11,
+   "rows": [
+    {
+     "pos": 1,
+     "name": "LEGENDS FC",
+     "P": 11,
+     "W": 8,
+     "D": 1,
+     "L": 2,
+     "GF": 19,
+     "GA": 13,
+     "GD": 6,
+     "Pts": 25,
+     "form": "WDWWW"
+    },
+    {
+     "pos": 2,
+     "name": "UZBEK LIONS",
+     "P": 11,
+     "W": 7,
+     "D": 3,
+     "L": 1,
+     "GF": 19,
+     "GA": 12,
+     "GD": 7,
+     "Pts": 24,
+     "form": "WDLWW"
+    },
+    {
+     "pos": 3,
+     "name": "CLUB JUNIORS",
+     "P": 11,
+     "W": 6,
+     "D": 3,
+     "L": 2,
+     "GF": 24,
+     "GA": 13,
+     "GD": 11,
+     "Pts": 21,
+     "form": "DDWDW"
+    },
+    {
+     "pos": 4,
+     "name": "XUJUM FC",
+     "P": 11,
+     "W": 5,
+     "D": 2,
+     "L": 4,
+     "GF": 22,
+     "GA": 19,
+     "GD": 3,
+     "Pts": 17,
+     "form": "DWWDL"
+    },
+    {
+     "pos": 5,
+     "name": "ZAMIN FK",
+     "P": 11,
+     "W": 4,
+     "D": 4,
+     "L": 3,
+     "GF": 22,
+     "GA": 18,
+     "GD": 4,
+     "Pts": 16,
+     "form": "WDLLW"
+    },
+    {
+     "pos": 6,
+     "name": "VOIDRAX",
+     "P": 11,
+     "W": 4,
+     "D": 3,
+     "L": 4,
+     "GF": 18,
+     "GA": 16,
+     "GD": 2,
+     "Pts": 15,
+     "form": "LWDWL"
+    },
+    {
+     "pos": 7,
+     "name": "BLACK STAR",
+     "P": 11,
+     "W": 3,
+     "D": 4,
+     "L": 4,
+     "GF": 22,
+     "GA": 23,
+     "GD": -1,
+     "Pts": 13,
+     "form": "LDLLD"
+    },
+    {
+     "pos": 8,
+     "name": "BURGUT TEAM",
+     "P": 11,
+     "W": 3,
+     "D": 4,
+     "L": 4,
+     "GF": 14,
+     "GA": 18,
+     "GD": -4,
+     "Pts": 13,
+     "form": "WDLWD"
+    },
+    {
+     "pos": 9,
+     "name": "UNITED KIDS",
+     "P": 11,
+     "W": 4,
+     "D": 0,
+     "L": 7,
+     "GF": 12,
+     "GA": 18,
+     "GD": -6,
+     "Pts": 12,
+     "form": "LLWLL"
+    },
+    {
+     "pos": 10,
+     "name": "MAROQAND FC",
+     "P": 11,
+     "W": 3,
+     "D": 2,
+     "L": 6,
+     "GF": 19,
+     "GA": 24,
+     "GD": -5,
+     "Pts": 11,
+     "form": "WDDLL"
+    },
+    {
+     "pos": 11,
+     "name": "GLADIATOR FC",
+     "P": 11,
+     "W": 2,
+     "D": 2,
+     "L": 7,
+     "GF": 12,
+     "GA": 22,
+     "GD": -10,
+     "Pts": 8,
+     "form": "LLWDW"
+    },
+    {
+     "pos": 12,
+     "name": "INSTA FC",
+     "P": 11,
+     "W": 1,
+     "D": 4,
+     "L": 6,
+     "GF": 12,
+     "GA": 19,
+     "GD": -7,
+     "Pts": 7,
+     "form": "LDLDL"
+    }
+   ]
+  }
+ ]
+}
