@@ -3,12 +3,13 @@ export const G={w:3.6,h:2.1,br:.18,g:11.5},cl=(x,a=0,b=1)=>x<a?a:x>b?b:x;
 export const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
 const gauss=r=>(r()+r()+r()+r()-2)*1.73;
 // ------------------------------------------------------------ our kick
-export const P={D:8,read:[.03,.14,.32],habit:.35,sig:p=>.06+.24*p*p,T:p=>8/(15.2+.045*80+3.2*p),need:.28};
-const chance=(y,z,p)=>cl(1.02-.50*Math.max(0,Math.abs(y)-.6)-.30*Math.max(0,z-.6)/1.2-.22*(p-.5),.08,.95); // he is at the right side
+export const P={D:8,read:[.03,.14,.32],habit:.35,sig:p=>.05+.36*p*p,T:p=>8/(15.2+.045*80+3.2*p),need:.28};
+// he is at the right side: power beats him anywhere in the goal, a weak ball is saved even near the corner (user, 2027-01-01: "only corner is possible to score")
+export const chance=(y,z,p)=>cl(.88-.42*Math.max(0,Math.abs(y)-.6)-.18*Math.max(0,z-.6)/1.2-.60*(p-.5),.08,.92);
 export const sideOf=y=>Math.abs(y)<.5?0:Math.sign(y);
 // y,z: where the person aims, p: power 0..1, hist: sides of the last kicks
 export function ours(level,{y,z,p},hist,r){const e=P.sig(p),Y=y+gauss(r)*e,Z=Math.max(G.br,z+gauss(r)*e*.8),side=sideOf(Y),H=hist.slice(-3),habit=H.length===3&&H.every(s=>s===side);
-  const a=r(),b=r(),c=r(),k=a<P.read[level]+(habit?P.habit:0)?side:b<.42?-1:b<.84?1:0,w=G.w/2-G.br*.5,h=G.h-G.br*.5;
+  const a=r(),b=r(),c=r(),k=a<P.read[level]+(habit?P.habit:0)+.45*Math.max(0,1-p/.4)/* a slow ball: he sees where it goes */?side:b<.42?-1:b<.84?1:0,w=G.w/2-G.br*.5,h=G.h-G.br*.5;
   let out='goal';if(Math.abs(Y)>w||Z>h)out=Math.abs(Y)<w+.20&&Z<h+.2?'post':'miss';else if(k===side&&c<(side?chance(Y,Z,p):.92))out='save';else if(k!==side&&!side&&c<.15)out='save';
   return{y:Y,z:Z,side,keeper:k,out,T:P.T(p),habit}}
 // ------------------------------------------------------------ a rival kicks. lead: he shows a side so long before the kick. fake: he shows the other side first
