@@ -2,17 +2,17 @@
  "seed": 20270101,
  "teams": [
   "ZAMIN FK",
-  "ZARBDOR FC",
-  "BOYSUN RANGERS",
-  "TOMCHI UNITED",
-  "NAMUD FC",
-  "DOVUL FC",
-  "MERIDIAN 09",
-  "YALDO ATLETIKO",
-  "TUMAN CITY",
-  "GIRDOB FC",
-  "KAVSAR SC",
-  "SHAFAQ 1998"
+  "CHAQMOQ",
+  "BO‘RON",
+  "TULPOR",
+  "ARSLON",
+  "OLMOS",
+  "BURKUT",
+  "QAHRAMON",
+  "MUSTAQIL",
+  "SHIDDAT",
+  "JASORAT",
+  "G‘URUR"
  ],
  "season": [
   {
@@ -20,7 +20,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "SHAFAQ 1998",
+     "away": "G‘URUR",
      "score": [
       3,
       3
@@ -28,13 +28,13 @@
      "goals": [
       {
        "min": 4,
-       "club": "SHAFAQ 1998",
-       "u": "E. Mahmudov"
+       "club": "G‘URUR",
+       "u": "CB #5"
       },
       {
        "min": 21,
-       "club": "SHAFAQ 1998",
-       "u": "S. Mahmudov"
+       "club": "G‘URUR",
+       "u": "ST #9"
       },
       {
        "min": 55,
@@ -48,8 +48,8 @@
       },
       {
        "min": 78,
-       "club": "SHAFAQ 1998",
-       "u": "S. Mahmudov"
+       "club": "G‘URUR",
+       "u": "ST #9"
       },
       {
        "min": 80,
@@ -60,8 +60,8 @@
      "seed": 20270200
     },
     {
-     "home": "KAVSAR SC",
-     "away": "ZARBDOR FC",
+     "home": "JASORAT",
+     "away": "CHAQMOQ",
      "score": [
       2,
       0
@@ -69,20 +69,20 @@
      "goals": [
       {
        "min": 22,
-       "club": "KAVSAR SC",
-       "u": "L. Toshpulatov"
+       "club": "JASORAT",
+       "u": "ST #9"
       },
       {
        "min": 74,
-       "club": "KAVSAR SC",
-       "u": "U. Xolmatov"
+       "club": "JASORAT",
+       "u": "CM #8"
       }
      ],
      "seed": 20270201
     },
     {
-     "home": "BOYSUN RANGERS",
-     "away": "GIRDOB FC",
+     "home": "BO‘RON",
+     "away": "SHIDDAT",
      "score": [
       4,
       1
@@ -90,35 +90,35 @@
      "goals": [
       {
        "min": 28,
-       "club": "GIRDOB FC",
-       "u": "X. Aliyev"
+       "club": "SHIDDAT",
+       "u": "ST #9"
       },
       {
        "min": 30,
-       "club": "BOYSUN RANGERS",
-       "u": "Q. Mirzaev"
+       "club": "BO‘RON",
+       "u": "CM #6"
       },
       {
        "min": 60,
-       "club": "BOYSUN RANGERS",
-       "u": "U. Orifov"
+       "club": "BO‘RON",
+       "u": "CAM #10"
       },
       {
        "min": 72,
-       "club": "BOYSUN RANGERS",
-       "u": "L. Mahmudov"
+       "club": "BO‘RON",
+       "u": "RW #7"
       },
       {
        "min": 86,
-       "club": "BOYSUN RANGERS",
-       "u": "D. Aliyev"
+       "club": "BO‘RON",
+       "u": "LW #11"
       }
      ],
      "seed": 20270202
     },
     {
-     "home": "TUMAN CITY",
-     "away": "TOMCHI UNITED",
+     "home": "MUSTAQIL",
+     "away": "TULPOR",
      "score": [
       1,
       2
@@ -126,25 +126,25 @@
      "goals": [
       {
        "min": 12,
-       "club": "TOMCHI UNITED",
-       "u": "M. Jurayev"
+       "club": "TULPOR",
+       "u": "ST #9"
       },
       {
        "min": 14,
-       "club": "TUMAN CITY",
-       "u": "K. Tursunov"
+       "club": "MUSTAQIL",
+       "u": "RW #7"
       },
       {
        "min": 33,
-       "club": "TOMCHI UNITED",
-       "u": "M. Jurayev"
+       "club": "TULPOR",
+       "u": "ST #9"
       }
      ],
      "seed": 20270203
     },
     {
-     "home": "NAMUD FC",
-     "away": "YALDO ATLETIKO",
+     "home": "ARSLON",
+     "away": "QAHRAMON",
      "score": [
       2,
       3
@@ -152,35 +152,35 @@
      "goals": [
       {
        "min": 14,
-       "club": "YALDO ATLETIKO",
-       "u": "U. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "ST #9"
       },
       {
        "min": 59,
-       "club": "YALDO ATLETIKO",
-       "u": "T. Yusupov"
+       "club": "QAHRAMON",
+       "u": "LW #11"
       },
       {
        "min": 80,
-       "club": "NAMUD FC",
-       "u": "S. Orifov"
+       "club": "ARSLON",
+       "u": "CAM #10"
       },
       {
        "min": 81,
-       "club": "NAMUD FC",
-       "u": "X. Rasulov"
+       "club": "ARSLON",
+       "u": "LW #11"
       },
       {
        "min": 83,
-       "club": "YALDO ATLETIKO",
-       "u": "I. Ismoilov"
+       "club": "QAHRAMON",
+       "u": "CB #4"
       }
      ],
      "seed": 20270204
     },
     {
-     "home": "MERIDIAN 09",
-     "away": "DOVUL FC",
+     "home": "BURKUT",
+     "away": "OLMOS",
      "score": [
       4,
       1
@@ -188,28 +188,28 @@
      "goals": [
       {
        "min": 34,
-       "club": "DOVUL FC",
-       "u": "P. Ergashev"
+       "club": "OLMOS",
+       "u": "ST #9"
       },
       {
        "min": 40,
-       "club": "MERIDIAN 09",
-       "u": "Z. Mirzaev"
+       "club": "BURKUT",
+       "u": "RW #7"
       },
       {
        "min": 57,
-       "club": "MERIDIAN 09",
-       "u": "A. Ergashev"
+       "club": "BURKUT",
+       "u": "ST #9"
       },
       {
        "min": 65,
-       "club": "MERIDIAN 09",
-       "u": "P. Nazarov"
+       "club": "BURKUT",
+       "u": "LW #11"
       },
       {
        "min": 70,
-       "club": "MERIDIAN 09",
-       "u": "A. Ergashev"
+       "club": "BURKUT",
+       "u": "ST #9"
       }
      ],
      "seed": 20270205
@@ -220,7 +220,7 @@
    "md": 2,
    "matches": [
     {
-     "home": "KAVSAR SC",
+     "home": "JASORAT",
      "away": "ZAMIN FK",
      "score": [
       1,
@@ -229,8 +229,8 @@
      "goals": [
       {
        "min": 1,
-       "club": "KAVSAR SC",
-       "u": "A. Toshpulatov"
+       "club": "JASORAT",
+       "u": "RW #7"
       },
       {
        "min": 71,
@@ -241,8 +241,8 @@
      "seed": 20270300
     },
     {
-     "home": "SHAFAQ 1998",
-     "away": "GIRDOB FC",
+     "home": "G‘URUR",
+     "away": "SHIDDAT",
      "score": [
       1,
       1
@@ -250,20 +250,20 @@
      "goals": [
       {
        "min": 5,
-       "club": "GIRDOB FC",
-       "u": "X. Aliyev"
+       "club": "SHIDDAT",
+       "u": "ST #9"
       },
       {
        "min": 86,
-       "club": "SHAFAQ 1998",
-       "u": "B. Xolmatov"
+       "club": "G‘URUR",
+       "u": "CM #6"
       }
      ],
      "seed": 20270301
     },
     {
-     "home": "TUMAN CITY",
-     "away": "ZARBDOR FC",
+     "home": "MUSTAQIL",
+     "away": "CHAQMOQ",
      "score": [
       0,
       0
@@ -272,8 +272,8 @@
      "seed": 20270302
     },
     {
-     "home": "BOYSUN RANGERS",
-     "away": "YALDO ATLETIKO",
+     "home": "BO‘RON",
+     "away": "QAHRAMON",
      "score": [
       1,
       0
@@ -281,15 +281,15 @@
      "goals": [
       {
        "min": 68,
-       "club": "BOYSUN RANGERS",
-       "u": "D. Aliyev"
+       "club": "BO‘RON",
+       "u": "LW #11"
       }
      ],
      "seed": 20270303
     },
     {
-     "home": "MERIDIAN 09",
-     "away": "TOMCHI UNITED",
+     "home": "BURKUT",
+     "away": "TULPOR",
      "score": [
       1,
       2
@@ -297,25 +297,25 @@
      "goals": [
       {
        "min": 23,
-       "club": "TOMCHI UNITED",
-       "u": "P. Orifov"
+       "club": "TULPOR",
+       "u": "CM #8"
       },
       {
        "min": 80,
-       "club": "TOMCHI UNITED",
-       "u": "M. Jurayev"
+       "club": "TULPOR",
+       "u": "ST #9"
       },
       {
        "min": 87,
-       "club": "MERIDIAN 09",
-       "u": "A. Ergashev"
+       "club": "BURKUT",
+       "u": "ST #9"
       }
      ],
      "seed": 20270304
     },
     {
-     "home": "NAMUD FC",
-     "away": "DOVUL FC",
+     "home": "ARSLON",
+     "away": "OLMOS",
      "score": [
       3,
       1
@@ -323,23 +323,23 @@
      "goals": [
       {
        "min": 13,
-       "club": "NAMUD FC",
-       "u": "G. Mirzaev"
+       "club": "ARSLON",
+       "u": "ST #9"
       },
       {
        "min": 42,
-       "club": "NAMUD FC",
-       "u": "G. Mirzaev"
+       "club": "ARSLON",
+       "u": "ST #9"
       },
       {
        "min": 49,
-       "club": "DOVUL FC",
-       "u": "T. Ergashev"
+       "club": "OLMOS",
+       "u": "LW #11"
       },
       {
        "min": 82,
-       "club": "NAMUD FC",
-       "u": "X. Rasulov"
+       "club": "ARSLON",
+       "u": "LW #11"
       }
      ],
      "seed": 20270305
@@ -351,7 +351,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "GIRDOB FC",
+     "away": "SHIDDAT",
      "score": [
       0,
       0
@@ -360,8 +360,8 @@
      "seed": 20270400
     },
     {
-     "home": "TUMAN CITY",
-     "away": "KAVSAR SC",
+     "home": "MUSTAQIL",
+     "away": "JASORAT",
      "score": [
       1,
       3
@@ -369,30 +369,30 @@
      "goals": [
       {
        "min": 4,
-       "club": "TUMAN CITY",
-       "u": "P. Umarov"
+       "club": "MUSTAQIL",
+       "u": "ST #9"
       },
       {
        "min": 25,
-       "club": "KAVSAR SC",
-       "u": "L. Toshpulatov"
+       "club": "JASORAT",
+       "u": "ST #9"
       },
       {
        "min": 33,
-       "club": "KAVSAR SC",
-       "u": "A. Toshpulatov"
+       "club": "JASORAT",
+       "u": "RW #7"
       },
       {
        "min": 49,
-       "club": "KAVSAR SC",
-       "u": "G. Xolmatov"
+       "club": "JASORAT",
+       "u": "CAM #10"
       }
      ],
      "seed": 20270401
     },
     {
-     "home": "SHAFAQ 1998",
-     "away": "YALDO ATLETIKO",
+     "home": "G‘URUR",
+     "away": "QAHRAMON",
      "score": [
       0,
       2
@@ -400,20 +400,20 @@
      "goals": [
       {
        "min": 43,
-       "club": "YALDO ATLETIKO",
-       "u": "U. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "ST #9"
       },
       {
        "min": 86,
-       "club": "YALDO ATLETIKO",
-       "u": "U. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "ST #9"
       }
      ],
      "seed": 20270402
     },
     {
-     "home": "MERIDIAN 09",
-     "away": "ZARBDOR FC",
+     "home": "BURKUT",
+     "away": "CHAQMOQ",
      "score": [
       2,
       4
@@ -421,40 +421,40 @@
      "goals": [
       {
        "min": 5,
-       "club": "ZARBDOR FC",
-       "u": "R. Toshpulatov"
+       "club": "CHAQMOQ",
+       "u": "ST #9"
       },
       {
        "min": 6,
-       "club": "ZARBDOR FC",
-       "u": "R. Toshpulatov"
+       "club": "CHAQMOQ",
+       "u": "ST #9"
       },
       {
        "min": 17,
-       "club": "MERIDIAN 09",
-       "u": "A. Ergashev"
+       "club": "BURKUT",
+       "u": "ST #9"
       },
       {
        "min": 23,
-       "club": "MERIDIAN 09",
-       "u": "R. Yusupov"
+       "club": "BURKUT",
+       "u": "CM #8"
       },
       {
        "min": 67,
-       "club": "ZARBDOR FC",
-       "u": "R. Toshpulatov"
+       "club": "CHAQMOQ",
+       "u": "ST #9"
       },
       {
        "min": 79,
-       "club": "ZARBDOR FC",
-       "u": "U. Qodirov"
+       "club": "CHAQMOQ",
+       "u": "CM #8"
       }
      ],
      "seed": 20270403
     },
     {
-     "home": "BOYSUN RANGERS",
-     "away": "DOVUL FC",
+     "home": "BO‘RON",
+     "away": "OLMOS",
      "score": [
       1,
       4
@@ -462,35 +462,35 @@
      "goals": [
       {
        "min": 16,
-       "club": "DOVUL FC",
-       "u": "P. Sobirov"
+       "club": "OLMOS",
+       "u": "CAM #10"
       },
       {
        "min": 36,
-       "club": "DOVUL FC",
-       "u": "P. Ergashev"
+       "club": "OLMOS",
+       "u": "ST #9"
       },
       {
        "min": 37,
-       "club": "DOVUL FC",
-       "u": "P. Sobirov"
+       "club": "OLMOS",
+       "u": "CAM #10"
       },
       {
        "min": 64,
-       "club": "DOVUL FC",
-       "u": "P. Ergashev"
+       "club": "OLMOS",
+       "u": "ST #9"
       },
       {
        "min": 73,
-       "club": "BOYSUN RANGERS",
-       "u": "Q. Mirzaev"
+       "club": "BO‘RON",
+       "u": "CM #6"
       }
      ],
      "seed": 20270404
     },
     {
-     "home": "NAMUD FC",
-     "away": "TOMCHI UNITED",
+     "home": "ARSLON",
+     "away": "TULPOR",
      "score": [
       3,
       2
@@ -498,28 +498,28 @@
      "goals": [
       {
        "min": 32,
-       "club": "NAMUD FC",
-       "u": "G. Mirzaev"
+       "club": "ARSLON",
+       "u": "ST #9"
       },
       {
        "min": 53,
-       "club": "NAMUD FC",
-       "u": "G. Mirzaev"
+       "club": "ARSLON",
+       "u": "ST #9"
       },
       {
        "min": 53,
-       "club": "TOMCHI UNITED",
-       "u": "X. Tursunov"
+       "club": "TULPOR",
+       "u": "LW #11"
       },
       {
        "min": 55,
-       "club": "TOMCHI UNITED",
-       "u": "M. Jurayev"
+       "club": "TULPOR",
+       "u": "ST #9"
       },
       {
        "min": 74,
-       "club": "NAMUD FC",
-       "u": "J. Mirzaev"
+       "club": "ARSLON",
+       "u": "CM #8"
       }
      ],
      "seed": 20270405
@@ -530,7 +530,7 @@
    "md": 4,
    "matches": [
     {
-     "home": "TUMAN CITY",
+     "home": "MUSTAQIL",
      "away": "ZAMIN FK",
      "score": [
       1,
@@ -539,8 +539,8 @@
      "goals": [
       {
        "min": 6,
-       "club": "TUMAN CITY",
-       "u": "P. Umarov"
+       "club": "MUSTAQIL",
+       "u": "ST #9"
       },
       {
        "min": 19,
@@ -566,8 +566,8 @@
      "seed": 20270500
     },
     {
-     "home": "GIRDOB FC",
-     "away": "YALDO ATLETIKO",
+     "home": "SHIDDAT",
+     "away": "QAHRAMON",
      "score": [
       2,
       1
@@ -575,25 +575,25 @@
      "goals": [
       {
        "min": 11,
-       "club": "YALDO ATLETIKO",
-       "u": "T. Yusupov"
+       "club": "QAHRAMON",
+       "u": "LW #11"
       },
       {
        "min": 16,
-       "club": "GIRDOB FC",
-       "u": "P. Mirzaev"
+       "club": "SHIDDAT",
+       "u": "CM #6"
       },
       {
        "min": 83,
-       "club": "GIRDOB FC",
-       "u": "J. Ismoilov"
+       "club": "SHIDDAT",
+       "u": "RW #7"
       }
      ],
      "seed": 20270501
     },
     {
-     "home": "MERIDIAN 09",
-     "away": "KAVSAR SC",
+     "home": "BURKUT",
+     "away": "JASORAT",
      "score": [
       1,
       3
@@ -601,30 +601,30 @@
      "goals": [
       {
        "min": 1,
-       "club": "KAVSAR SC",
-       "u": "A. Toshpulatov"
+       "club": "JASORAT",
+       "u": "RW #7"
       },
       {
        "min": 4,
-       "club": "KAVSAR SC",
-       "u": "L. Toshpulatov"
+       "club": "JASORAT",
+       "u": "ST #9"
       },
       {
        "min": 30,
-       "club": "KAVSAR SC",
-       "u": "G. Xolmatov"
+       "club": "JASORAT",
+       "u": "CAM #10"
       },
       {
        "min": 47,
-       "club": "MERIDIAN 09",
-       "u": "F. Umarov"
+       "club": "BURKUT",
+       "u": "RB #2"
       }
      ],
      "seed": 20270502
     },
     {
-     "home": "SHAFAQ 1998",
-     "away": "DOVUL FC",
+     "home": "G‘URUR",
+     "away": "OLMOS",
      "score": [
       0,
       2
@@ -632,20 +632,20 @@
      "goals": [
       {
        "min": 31,
-       "club": "DOVUL FC",
-       "u": "R. Nazarov"
+       "club": "OLMOS",
+       "u": "RW #7"
       },
       {
        "min": 68,
-       "club": "DOVUL FC",
-       "u": "P. Ergashev"
+       "club": "OLMOS",
+       "u": "ST #9"
       }
      ],
      "seed": 20270503
     },
     {
-     "home": "NAMUD FC",
-     "away": "ZARBDOR FC",
+     "home": "ARSLON",
+     "away": "CHAQMOQ",
      "score": [
       1,
       1
@@ -653,20 +653,20 @@
      "goals": [
       {
        "min": 5,
-       "club": "ZARBDOR FC",
-       "u": "R. Toshpulatov"
+       "club": "CHAQMOQ",
+       "u": "ST #9"
       },
       {
        "min": 31,
-       "club": "NAMUD FC",
-       "u": "G. Mirzaev"
+       "club": "ARSLON",
+       "u": "ST #9"
       }
      ],
      "seed": 20270504
     },
     {
-     "home": "BOYSUN RANGERS",
-     "away": "TOMCHI UNITED",
+     "home": "BO‘RON",
+     "away": "TULPOR",
      "score": [
       1,
       0
@@ -674,8 +674,8 @@
      "goals": [
       {
        "min": 7,
-       "club": "BOYSUN RANGERS",
-       "u": "G. Umarov"
+       "club": "BO‘RON",
+       "u": "ST #9"
       }
      ],
      "seed": 20270505
@@ -687,7 +687,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "YALDO ATLETIKO",
+     "away": "QAHRAMON",
      "score": [
       1,
       3
@@ -695,18 +695,18 @@
      "goals": [
       {
        "min": 26,
-       "club": "YALDO ATLETIKO",
-       "u": "I. Qodirov"
+       "club": "QAHRAMON",
+       "u": "CAM #10"
       },
       {
        "min": 60,
-       "club": "YALDO ATLETIKO",
-       "u": "U. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "ST #9"
       },
       {
        "min": 72,
-       "club": "YALDO ATLETIKO",
-       "u": "K. Yusupov"
+       "club": "QAHRAMON",
+       "u": "CM #8"
       },
       {
        "min": 78,
@@ -717,8 +717,8 @@
      "seed": 20270600
     },
     {
-     "home": "MERIDIAN 09",
-     "away": "TUMAN CITY",
+     "home": "BURKUT",
+     "away": "MUSTAQIL",
      "score": [
       3,
       1
@@ -726,30 +726,30 @@
      "goals": [
       {
        "min": 8,
-       "club": "MERIDIAN 09",
-       "u": "A. Ergashev"
+       "club": "BURKUT",
+       "u": "ST #9"
       },
       {
        "min": 18,
-       "club": "MERIDIAN 09",
-       "u": "A. Ergashev"
+       "club": "BURKUT",
+       "u": "ST #9"
       },
       {
        "min": 36,
-       "club": "MERIDIAN 09",
-       "u": "A. Ergashev"
+       "club": "BURKUT",
+       "u": "ST #9"
       },
       {
        "min": 61,
-       "club": "TUMAN CITY",
-       "u": "A. Mirzaev"
+       "club": "MUSTAQIL",
+       "u": "LW #11"
       }
      ],
      "seed": 20270601
     },
     {
-     "home": "GIRDOB FC",
-     "away": "DOVUL FC",
+     "home": "SHIDDAT",
+     "away": "OLMOS",
      "score": [
       0,
       1
@@ -757,15 +757,15 @@
      "goals": [
       {
        "min": 5,
-       "club": "DOVUL FC",
-       "u": "G. Orifov"
+       "club": "OLMOS",
+       "u": "CM #8"
       }
      ],
      "seed": 20270602
     },
     {
-     "home": "NAMUD FC",
-     "away": "KAVSAR SC",
+     "home": "ARSLON",
+     "away": "JASORAT",
      "score": [
       1,
       1
@@ -773,20 +773,20 @@
      "goals": [
       {
        "min": 26,
-       "club": "NAMUD FC",
-       "u": "S. Orifov"
+       "club": "ARSLON",
+       "u": "CAM #10"
       },
       {
        "min": 51,
-       "club": "KAVSAR SC",
-       "u": "L. Toshpulatov"
+       "club": "JASORAT",
+       "u": "ST #9"
       }
      ],
      "seed": 20270603
     },
     {
-     "home": "SHAFAQ 1998",
-     "away": "TOMCHI UNITED",
+     "home": "G‘URUR",
+     "away": "TULPOR",
      "score": [
       3,
       0
@@ -794,25 +794,25 @@
      "goals": [
       {
        "min": 3,
-       "club": "SHAFAQ 1998",
-       "u": "E. Mahmudov"
+       "club": "G‘URUR",
+       "u": "CB #5"
       },
       {
        "min": 9,
-       "club": "SHAFAQ 1998",
-       "u": "H. Toshpulatov"
+       "club": "G‘URUR",
+       "u": "RW #7"
       },
       {
        "min": 26,
-       "club": "SHAFAQ 1998",
-       "u": "S. Mahmudov"
+       "club": "G‘URUR",
+       "u": "ST #9"
       }
      ],
      "seed": 20270604
     },
     {
-     "home": "BOYSUN RANGERS",
-     "away": "ZARBDOR FC",
+     "home": "BO‘RON",
+     "away": "CHAQMOQ",
      "score": [
       1,
       0
@@ -820,8 +820,8 @@
      "goals": [
       {
        "min": 11,
-       "club": "BOYSUN RANGERS",
-       "u": "U. Orifov"
+       "club": "BO‘RON",
+       "u": "CAM #10"
       }
      ],
      "seed": 20270605
@@ -832,7 +832,7 @@
    "md": 6,
    "matches": [
     {
-     "home": "MERIDIAN 09",
+     "home": "BURKUT",
      "away": "ZAMIN FK",
      "score": [
       0,
@@ -863,8 +863,8 @@
      "seed": 20270700
     },
     {
-     "home": "YALDO ATLETIKO",
-     "away": "DOVUL FC",
+     "home": "QAHRAMON",
+     "away": "OLMOS",
      "score": [
       3,
       1
@@ -872,30 +872,30 @@
      "goals": [
       {
        "min": 23,
-       "club": "YALDO ATLETIKO",
-       "u": "K. Yusupov"
+       "club": "QAHRAMON",
+       "u": "CM #8"
       },
       {
        "min": 53,
-       "club": "DOVUL FC",
-       "u": "T. Ergashev"
+       "club": "OLMOS",
+       "u": "LW #11"
       },
       {
        "min": 84,
-       "club": "YALDO ATLETIKO",
-       "u": "I. Qodirov"
+       "club": "QAHRAMON",
+       "u": "CAM #10"
       },
       {
        "min": 89,
-       "club": "YALDO ATLETIKO",
-       "u": "U. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "ST #9"
       }
      ],
      "seed": 20270701
     },
     {
-     "home": "NAMUD FC",
-     "away": "TUMAN CITY",
+     "home": "ARSLON",
+     "away": "MUSTAQIL",
      "score": [
       4,
       1
@@ -903,35 +903,35 @@
      "goals": [
       {
        "min": 29,
-       "club": "NAMUD FC",
-       "u": "X. Rasulov"
+       "club": "ARSLON",
+       "u": "LW #11"
       },
       {
        "min": 35,
-       "club": "NAMUD FC",
-       "u": "S. Orifov"
+       "club": "ARSLON",
+       "u": "CAM #10"
       },
       {
        "min": 55,
-       "club": "NAMUD FC",
-       "u": "S. Orifov"
+       "club": "ARSLON",
+       "u": "CAM #10"
       },
       {
        "min": 85,
-       "club": "TUMAN CITY",
-       "u": "P. Umarov"
+       "club": "MUSTAQIL",
+       "u": "ST #9"
       },
       {
        "min": 86,
-       "club": "NAMUD FC",
-       "u": "G. Mirzaev"
+       "club": "ARSLON",
+       "u": "ST #9"
       }
      ],
      "seed": 20270702
     },
     {
-     "home": "GIRDOB FC",
-     "away": "TOMCHI UNITED",
+     "home": "SHIDDAT",
+     "away": "TULPOR",
      "score": [
       1,
       2
@@ -939,25 +939,25 @@
      "goals": [
       {
        "min": 10,
-       "club": "TOMCHI UNITED",
-       "u": "G. Qodirov"
+       "club": "TULPOR",
+       "u": "RW #7"
       },
       {
        "min": 64,
-       "club": "TOMCHI UNITED",
-       "u": "M. Jurayev"
+       "club": "TULPOR",
+       "u": "ST #9"
       },
       {
        "min": 84,
-       "club": "GIRDOB FC",
-       "u": "X. Aliyev"
+       "club": "SHIDDAT",
+       "u": "ST #9"
       }
      ],
      "seed": 20270703
     },
     {
-     "home": "BOYSUN RANGERS",
-     "away": "KAVSAR SC",
+     "home": "BO‘RON",
+     "away": "JASORAT",
      "score": [
       0,
       2
@@ -965,20 +965,20 @@
      "goals": [
       {
        "min": 21,
-       "club": "KAVSAR SC",
-       "u": "L. Toshpulatov"
+       "club": "JASORAT",
+       "u": "ST #9"
       },
       {
        "min": 66,
-       "club": "KAVSAR SC",
-       "u": "L. Toshpulatov"
+       "club": "JASORAT",
+       "u": "ST #9"
       }
      ],
      "seed": 20270704
     },
     {
-     "home": "SHAFAQ 1998",
-     "away": "ZARBDOR FC",
+     "home": "G‘URUR",
+     "away": "CHAQMOQ",
      "score": [
       2,
       1
@@ -986,18 +986,18 @@
      "goals": [
       {
        "min": 21,
-       "club": "ZARBDOR FC",
-       "u": "M. Saidov"
+       "club": "CHAQMOQ",
+       "u": "CAM #10"
       },
       {
        "min": 34,
-       "club": "SHAFAQ 1998",
-       "u": "F. Rasulov"
+       "club": "G‘URUR",
+       "u": "LW #11"
       },
       {
        "min": 43,
-       "club": "SHAFAQ 1998",
-       "u": "F. Rasulov"
+       "club": "G‘URUR",
+       "u": "LW #11"
       }
      ],
      "seed": 20270705
@@ -1009,7 +1009,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "DOVUL FC",
+     "away": "OLMOS",
      "score": [
       2,
       1
@@ -1027,15 +1027,15 @@
       },
       {
        "min": 24,
-       "club": "DOVUL FC",
-       "u": "L. Ismoilov"
+       "club": "OLMOS",
+       "u": "CB #5"
       }
      ],
      "seed": 20270800
     },
     {
-     "home": "NAMUD FC",
-     "away": "MERIDIAN 09",
+     "home": "ARSLON",
+     "away": "BURKUT",
      "score": [
       2,
       4
@@ -1043,40 +1043,40 @@
      "goals": [
       {
        "min": 8,
-       "club": "MERIDIAN 09",
-       "u": "O. Toshpulatov"
+       "club": "BURKUT",
+       "u": "CAM #10"
       },
       {
        "min": 23,
-       "club": "NAMUD FC",
-       "u": "G. Mirzaev"
+       "club": "ARSLON",
+       "u": "ST #9"
       },
       {
        "min": 30,
-       "club": "MERIDIAN 09",
-       "u": "A. Ergashev"
+       "club": "BURKUT",
+       "u": "ST #9"
       },
       {
        "min": 36,
-       "club": "MERIDIAN 09",
-       "u": "Z. Mirzaev"
+       "club": "BURKUT",
+       "u": "RW #7"
       },
       {
        "min": 56,
-       "club": "NAMUD FC",
-       "u": "J. Mirzaev"
+       "club": "ARSLON",
+       "u": "CM #8"
       },
       {
        "min": 66,
-       "club": "MERIDIAN 09",
-       "u": "Z. Mirzaev"
+       "club": "BURKUT",
+       "u": "RW #7"
       }
      ],
      "seed": 20270801
     },
     {
-     "home": "YALDO ATLETIKO",
-     "away": "TOMCHI UNITED",
+     "home": "QAHRAMON",
+     "away": "TULPOR",
      "score": [
       3,
       3
@@ -1084,40 +1084,40 @@
      "goals": [
       {
        "min": 38,
-       "club": "TOMCHI UNITED",
-       "u": "G. Qodirov"
+       "club": "TULPOR",
+       "u": "RW #7"
       },
       {
        "min": 60,
-       "club": "YALDO ATLETIKO",
-       "u": "T. Saidov"
+       "club": "QAHRAMON",
+       "u": "CM #6"
       },
       {
        "min": 60,
-       "club": "YALDO ATLETIKO",
-       "u": "T. Yusupov"
+       "club": "QAHRAMON",
+       "u": "LW #11"
       },
       {
        "min": 62,
-       "club": "TOMCHI UNITED",
-       "u": "G. Qodirov"
+       "club": "TULPOR",
+       "u": "RW #7"
       },
       {
        "min": 77,
-       "club": "YALDO ATLETIKO",
-       "u": "U. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "ST #9"
       },
       {
        "min": 79,
-       "club": "TOMCHI UNITED",
-       "u": "X. Tursunov"
+       "club": "TULPOR",
+       "u": "LW #11"
       }
      ],
      "seed": 20270802
     },
     {
-     "home": "BOYSUN RANGERS",
-     "away": "TUMAN CITY",
+     "home": "BO‘RON",
+     "away": "MUSTAQIL",
      "score": [
       2,
       1
@@ -1125,25 +1125,25 @@
      "goals": [
       {
        "min": 33,
-       "club": "BOYSUN RANGERS",
-       "u": "G. Umarov"
+       "club": "BO‘RON",
+       "u": "ST #9"
       },
       {
        "min": 44,
-       "club": "BOYSUN RANGERS",
-       "u": "U. Orifov"
+       "club": "BO‘RON",
+       "u": "CAM #10"
       },
       {
        "min": 83,
-       "club": "TUMAN CITY",
-       "u": "F. Rahimov"
+       "club": "MUSTAQIL",
+       "u": "CAM #10"
       }
      ],
      "seed": 20270803
     },
     {
-     "home": "GIRDOB FC",
-     "away": "ZARBDOR FC",
+     "home": "SHIDDAT",
+     "away": "CHAQMOQ",
      "score": [
       2,
       1
@@ -1151,25 +1151,25 @@
      "goals": [
       {
        "min": 14,
-       "club": "GIRDOB FC",
-       "u": "Y. Ismoilov"
+       "club": "SHIDDAT",
+       "u": "LW #11"
       },
       {
        "min": 22,
-       "club": "GIRDOB FC",
-       "u": "X. Aliyev"
+       "club": "SHIDDAT",
+       "u": "ST #9"
       },
       {
        "min": 68,
-       "club": "ZARBDOR FC",
-       "u": "R. Toshpulatov"
+       "club": "CHAQMOQ",
+       "u": "ST #9"
       }
      ],
      "seed": 20270804
     },
     {
-     "home": "SHAFAQ 1998",
-     "away": "KAVSAR SC",
+     "home": "G‘URUR",
+     "away": "JASORAT",
      "score": [
       0,
       1
@@ -1177,8 +1177,8 @@
      "goals": [
       {
        "min": 84,
-       "club": "KAVSAR SC",
-       "u": "D. Rahimov"
+       "club": "JASORAT",
+       "u": "LW #11"
       }
      ],
      "seed": 20270805
@@ -1189,7 +1189,7 @@
    "md": 8,
    "matches": [
     {
-     "home": "NAMUD FC",
+     "home": "ARSLON",
      "away": "ZAMIN FK",
      "score": [
       2,
@@ -1198,8 +1198,8 @@
      "goals": [
       {
        "min": 42,
-       "club": "NAMUD FC",
-       "u": "G. Mirzaev"
+       "club": "ARSLON",
+       "u": "ST #9"
       },
       {
        "min": 44,
@@ -1208,8 +1208,8 @@
       },
       {
        "min": 50,
-       "club": "NAMUD FC",
-       "u": "S. Orifov"
+       "club": "ARSLON",
+       "u": "CAM #10"
       },
       {
        "min": 82,
@@ -1220,8 +1220,8 @@
      "seed": 20270900
     },
     {
-     "home": "DOVUL FC",
-     "away": "TOMCHI UNITED",
+     "home": "OLMOS",
+     "away": "TULPOR",
      "score": [
       0,
       3
@@ -1229,25 +1229,25 @@
      "goals": [
       {
        "min": 13,
-       "club": "TOMCHI UNITED",
-       "u": "M. Jurayev"
+       "club": "TULPOR",
+       "u": "ST #9"
       },
       {
        "min": 28,
-       "club": "TOMCHI UNITED",
-       "u": "M. Jurayev"
+       "club": "TULPOR",
+       "u": "ST #9"
       },
       {
        "min": 59,
-       "club": "TOMCHI UNITED",
-       "u": "M. Jurayev"
+       "club": "TULPOR",
+       "u": "ST #9"
       }
      ],
      "seed": 20270901
     },
     {
-     "home": "BOYSUN RANGERS",
-     "away": "MERIDIAN 09",
+     "home": "BO‘RON",
+     "away": "BURKUT",
      "score": [
       1,
       1
@@ -1255,20 +1255,20 @@
      "goals": [
       {
        "min": 29,
-       "club": "BOYSUN RANGERS",
-       "u": "G. Umarov"
+       "club": "BO‘RON",
+       "u": "ST #9"
       },
       {
        "min": 55,
-       "club": "MERIDIAN 09",
-       "u": "A. Ergashev"
+       "club": "BURKUT",
+       "u": "ST #9"
       }
      ],
      "seed": 20270902
     },
     {
-     "home": "YALDO ATLETIKO",
-     "away": "ZARBDOR FC",
+     "home": "QAHRAMON",
+     "away": "CHAQMOQ",
      "score": [
       2,
       2
@@ -1276,30 +1276,30 @@
      "goals": [
       {
        "min": 3,
-       "club": "YALDO ATLETIKO",
-       "u": "L. Mirzaev"
+       "club": "QAHRAMON",
+       "u": "RW #7"
       },
       {
        "min": 8,
-       "club": "YALDO ATLETIKO",
-       "u": "U. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "ST #9"
       },
       {
        "min": 76,
-       "club": "ZARBDOR FC",
-       "u": "R. Toshpulatov"
+       "club": "CHAQMOQ",
+       "u": "ST #9"
       },
       {
        "min": 89,
-       "club": "ZARBDOR FC",
-       "u": "L. Karimov"
+       "club": "CHAQMOQ",
+       "u": "RW #7"
       }
      ],
      "seed": 20270903
     },
     {
-     "home": "SHAFAQ 1998",
-     "away": "TUMAN CITY",
+     "home": "G‘URUR",
+     "away": "MUSTAQIL",
      "score": [
       2,
       1
@@ -1307,25 +1307,25 @@
      "goals": [
       {
        "min": 24,
-       "club": "SHAFAQ 1998",
-       "u": "S. Mahmudov"
+       "club": "G‘URUR",
+       "u": "ST #9"
       },
       {
        "min": 42,
-       "club": "SHAFAQ 1998",
-       "u": "O. Ergashev"
+       "club": "G‘URUR",
+       "u": "CM #8"
       },
       {
        "min": 56,
-       "club": "TUMAN CITY",
-       "u": "O. Aliyev"
+       "club": "MUSTAQIL",
+       "u": "CM #6"
       }
      ],
      "seed": 20270904
     },
     {
-     "home": "GIRDOB FC",
-     "away": "KAVSAR SC",
+     "home": "SHIDDAT",
+     "away": "JASORAT",
      "score": [
       1,
       1
@@ -1333,13 +1333,13 @@
      "goals": [
       {
        "min": 55,
-       "club": "GIRDOB FC",
-       "u": "J. Ismoilov"
+       "club": "SHIDDAT",
+       "u": "RW #7"
       },
       {
        "min": 74,
-       "club": "KAVSAR SC",
-       "u": "L. Toshpulatov"
+       "club": "JASORAT",
+       "u": "ST #9"
       }
      ],
      "seed": 20270905
@@ -1351,7 +1351,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "TOMCHI UNITED",
+     "away": "TULPOR",
      "score": [
       0,
       3
@@ -1359,25 +1359,25 @@
      "goals": [
       {
        "min": 3,
-       "club": "TOMCHI UNITED",
-       "u": "X. Tursunov"
+       "club": "TULPOR",
+       "u": "LW #11"
       },
       {
        "min": 42,
-       "club": "TOMCHI UNITED",
-       "u": "X. Tursunov"
+       "club": "TULPOR",
+       "u": "LW #11"
       },
       {
        "min": 56,
-       "club": "TOMCHI UNITED",
-       "u": "G. Qodirov"
+       "club": "TULPOR",
+       "u": "RW #7"
       }
      ],
      "seed": 20271000
     },
     {
-     "home": "BOYSUN RANGERS",
-     "away": "NAMUD FC",
+     "home": "BO‘RON",
+     "away": "ARSLON",
      "score": [
       2,
       1
@@ -1385,25 +1385,25 @@
      "goals": [
       {
        "min": 45,
-       "club": "BOYSUN RANGERS",
-       "u": "Q. Mirzaev"
+       "club": "BO‘RON",
+       "u": "CM #6"
       },
       {
        "min": 48,
-       "club": "BOYSUN RANGERS",
-       "u": "D. Aliyev"
+       "club": "BO‘RON",
+       "u": "LW #11"
       },
       {
        "min": 80,
-       "club": "NAMUD FC",
-       "u": "X. Rasulov"
+       "club": "ARSLON",
+       "u": "LW #11"
       }
      ],
      "seed": 20271001
     },
     {
-     "home": "DOVUL FC",
-     "away": "ZARBDOR FC",
+     "home": "OLMOS",
+     "away": "CHAQMOQ",
      "score": [
       1,
       0
@@ -1411,15 +1411,15 @@
      "goals": [
       {
        "min": 17,
-       "club": "DOVUL FC",
-       "u": "Z. Rahimov"
+       "club": "OLMOS",
+       "u": "CM #6"
       }
      ],
      "seed": 20271002
     },
     {
-     "home": "SHAFAQ 1998",
-     "away": "MERIDIAN 09",
+     "home": "G‘URUR",
+     "away": "BURKUT",
      "score": [
       2,
       2
@@ -1427,30 +1427,30 @@
      "goals": [
       {
        "min": 26,
-       "club": "MERIDIAN 09",
-       "u": "O. Toshpulatov"
+       "club": "BURKUT",
+       "u": "CAM #10"
       },
       {
        "min": 35,
-       "club": "SHAFAQ 1998",
-       "u": "F. Rasulov"
+       "club": "G‘URUR",
+       "u": "LW #11"
       },
       {
        "min": 42,
-       "club": "SHAFAQ 1998",
-       "u": "S. Mahmudov"
+       "club": "G‘URUR",
+       "u": "ST #9"
       },
       {
        "min": 82,
-       "club": "MERIDIAN 09",
-       "u": "P. Nazarov"
+       "club": "BURKUT",
+       "u": "LW #11"
       }
      ],
      "seed": 20271003
     },
     {
-     "home": "YALDO ATLETIKO",
-     "away": "KAVSAR SC",
+     "home": "QAHRAMON",
+     "away": "JASORAT",
      "score": [
       4,
       0
@@ -1458,30 +1458,30 @@
      "goals": [
       {
        "min": 18,
-       "club": "YALDO ATLETIKO",
-       "u": "U. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "ST #9"
       },
       {
        "min": 28,
-       "club": "YALDO ATLETIKO",
-       "u": "L. Mirzaev"
+       "club": "QAHRAMON",
+       "u": "RW #7"
       },
       {
        "min": 53,
-       "club": "YALDO ATLETIKO",
-       "u": "U. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "ST #9"
       },
       {
        "min": 82,
-       "club": "YALDO ATLETIKO",
-       "u": "J. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "RB #2"
       }
      ],
      "seed": 20271004
     },
     {
-     "home": "GIRDOB FC",
-     "away": "TUMAN CITY",
+     "home": "SHIDDAT",
+     "away": "MUSTAQIL",
      "score": [
       1,
       3
@@ -1489,23 +1489,23 @@
      "goals": [
       {
        "min": 4,
-       "club": "GIRDOB FC",
-       "u": "P. Mirzaev"
+       "club": "SHIDDAT",
+       "u": "CM #6"
       },
       {
        "min": 64,
-       "club": "TUMAN CITY",
-       "u": "I. Bobomurodov"
+       "club": "MUSTAQIL",
+       "u": "CB #5"
       },
       {
        "min": 68,
-       "club": "TUMAN CITY",
-       "u": "F. Rahimov"
+       "club": "MUSTAQIL",
+       "u": "CAM #10"
       },
       {
        "min": 81,
-       "club": "TUMAN CITY",
-       "u": "P. Umarov"
+       "club": "MUSTAQIL",
+       "u": "ST #9"
       }
      ],
      "seed": 20271005
@@ -1516,7 +1516,7 @@
    "md": 10,
    "matches": [
     {
-     "home": "BOYSUN RANGERS",
+     "home": "BO‘RON",
      "away": "ZAMIN FK",
      "score": [
       3,
@@ -1525,18 +1525,18 @@
      "goals": [
       {
        "min": 41,
-       "club": "BOYSUN RANGERS",
-       "u": "U. Orifov"
+       "club": "BO‘RON",
+       "u": "CAM #10"
       },
       {
        "min": 48,
-       "club": "BOYSUN RANGERS",
-       "u": "D. Aliyev"
+       "club": "BO‘RON",
+       "u": "LW #11"
       },
       {
        "min": 49,
-       "club": "BOYSUN RANGERS",
-       "u": "D. Aliyev"
+       "club": "BO‘RON",
+       "u": "LW #11"
       },
       {
        "min": 58,
@@ -1547,8 +1547,8 @@
      "seed": 20271100
     },
     {
-     "home": "TOMCHI UNITED",
-     "away": "ZARBDOR FC",
+     "home": "TULPOR",
+     "away": "CHAQMOQ",
      "score": [
       2,
       2
@@ -1556,30 +1556,30 @@
      "goals": [
       {
        "min": 42,
-       "club": "TOMCHI UNITED",
-       "u": "M. Jurayev"
+       "club": "TULPOR",
+       "u": "ST #9"
       },
       {
        "min": 55,
-       "club": "TOMCHI UNITED",
-       "u": "M. Jurayev"
+       "club": "TULPOR",
+       "u": "ST #9"
       },
       {
        "min": 70,
-       "club": "ZARBDOR FC",
-       "u": "P. Qodirov"
+       "club": "CHAQMOQ",
+       "u": "RB #2"
       },
       {
        "min": 78,
-       "club": "ZARBDOR FC",
-       "u": "L. Karimov"
+       "club": "CHAQMOQ",
+       "u": "RW #7"
       }
      ],
      "seed": 20271101
     },
     {
-     "home": "SHAFAQ 1998",
-     "away": "NAMUD FC",
+     "home": "G‘URUR",
+     "away": "ARSLON",
      "score": [
       3,
       0
@@ -1587,25 +1587,25 @@
      "goals": [
       {
        "min": 4,
-       "club": "SHAFAQ 1998",
-       "u": "Y. Bobomurodov"
+       "club": "G‘URUR",
+       "u": "CAM #10"
       },
       {
        "min": 25,
-       "club": "SHAFAQ 1998",
-       "u": "Y. Bobomurodov"
+       "club": "G‘URUR",
+       "u": "CAM #10"
       },
       {
        "min": 39,
-       "club": "SHAFAQ 1998",
-       "u": "S. Mahmudov"
+       "club": "G‘URUR",
+       "u": "ST #9"
       }
      ],
      "seed": 20271102
     },
     {
-     "home": "DOVUL FC",
-     "away": "KAVSAR SC",
+     "home": "OLMOS",
+     "away": "JASORAT",
      "score": [
       0,
       1
@@ -1613,15 +1613,15 @@
      "goals": [
       {
        "min": 17,
-       "club": "KAVSAR SC",
-       "u": "L. Toshpulatov"
+       "club": "JASORAT",
+       "u": "ST #9"
       }
      ],
      "seed": 20271103
     },
     {
-     "home": "GIRDOB FC",
-     "away": "MERIDIAN 09",
+     "home": "SHIDDAT",
+     "away": "BURKUT",
      "score": [
       2,
       1
@@ -1629,25 +1629,25 @@
      "goals": [
       {
        "min": 18,
-       "club": "GIRDOB FC",
-       "u": "X. Aliyev"
+       "club": "SHIDDAT",
+       "u": "ST #9"
       },
       {
        "min": 28,
-       "club": "GIRDOB FC",
-       "u": "J. Ismoilov"
+       "club": "SHIDDAT",
+       "u": "RW #7"
       },
       {
        "min": 69,
-       "club": "MERIDIAN 09",
-       "u": "A. Ergashev"
+       "club": "BURKUT",
+       "u": "ST #9"
       }
      ],
      "seed": 20271104
     },
     {
-     "home": "YALDO ATLETIKO",
-     "away": "TUMAN CITY",
+     "home": "QAHRAMON",
+     "away": "MUSTAQIL",
      "score": [
       1,
       1
@@ -1655,13 +1655,13 @@
      "goals": [
       {
        "min": 62,
-       "club": "TUMAN CITY",
-       "u": "A. Mirzaev"
+       "club": "MUSTAQIL",
+       "u": "LW #11"
       },
       {
        "min": 64,
-       "club": "YALDO ATLETIKO",
-       "u": "T. Yusupov"
+       "club": "QAHRAMON",
+       "u": "LW #11"
       }
      ],
      "seed": 20271105
@@ -1673,7 +1673,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "ZARBDOR FC",
+     "away": "CHAQMOQ",
      "score": [
       4,
       1
@@ -1686,8 +1686,8 @@
       },
       {
        "min": 47,
-       "club": "ZARBDOR FC",
-       "u": "R. Toshpulatov"
+       "club": "CHAQMOQ",
+       "u": "ST #9"
       },
       {
        "min": 63,
@@ -1708,8 +1708,8 @@
      "seed": 20271200
     },
     {
-     "home": "SHAFAQ 1998",
-     "away": "BOYSUN RANGERS",
+     "home": "G‘URUR",
+     "away": "BO‘RON",
      "score": [
       2,
       3
@@ -1717,35 +1717,35 @@
      "goals": [
       {
        "min": 6,
-       "club": "BOYSUN RANGERS",
-       "u": "L. Mahmudov"
+       "club": "BO‘RON",
+       "u": "RW #7"
       },
       {
        "min": 14,
-       "club": "SHAFAQ 1998",
-       "u": "S. Mahmudov"
+       "club": "G‘URUR",
+       "u": "ST #9"
       },
       {
        "min": 17,
-       "club": "SHAFAQ 1998",
-       "u": "H. Toshpulatov"
+       "club": "G‘URUR",
+       "u": "RW #7"
       },
       {
        "min": 25,
-       "club": "BOYSUN RANGERS",
-       "u": "G. Umarov"
+       "club": "BO‘RON",
+       "u": "ST #9"
       },
       {
        "min": 66,
-       "club": "BOYSUN RANGERS",
-       "u": "Q. Mirzaev"
+       "club": "BO‘RON",
+       "u": "CM #6"
       }
      ],
      "seed": 20271201
     },
     {
-     "home": "TOMCHI UNITED",
-     "away": "KAVSAR SC",
+     "home": "TULPOR",
+     "away": "JASORAT",
      "score": [
       3,
       4
@@ -1753,45 +1753,45 @@
      "goals": [
       {
        "min": 12,
-       "club": "KAVSAR SC",
-       "u": "L. Toshpulatov"
+       "club": "JASORAT",
+       "u": "ST #9"
       },
       {
        "min": 22,
-       "club": "KAVSAR SC",
-       "u": "D. Rahimov"
+       "club": "JASORAT",
+       "u": "LW #11"
       },
       {
        "min": 31,
-       "club": "KAVSAR SC",
-       "u": "U. Xolmatov"
+       "club": "JASORAT",
+       "u": "CM #8"
       },
       {
        "min": 43,
-       "club": "TOMCHI UNITED",
-       "u": "X. Tursunov"
+       "club": "TULPOR",
+       "u": "LW #11"
       },
       {
        "min": 51,
-       "club": "TOMCHI UNITED",
-       "u": "G. Qodirov"
+       "club": "TULPOR",
+       "u": "RW #7"
       },
       {
        "min": 74,
-       "club": "KAVSAR SC",
-       "u": "A. Toshpulatov"
+       "club": "JASORAT",
+       "u": "RW #7"
       },
       {
        "min": 81,
-       "club": "TOMCHI UNITED",
-       "u": "V. Saidov"
+       "club": "TULPOR",
+       "u": "CAM #10"
       }
      ],
      "seed": 20271202
     },
     {
-     "home": "GIRDOB FC",
-     "away": "NAMUD FC",
+     "home": "SHIDDAT",
+     "away": "ARSLON",
      "score": [
       3,
       3
@@ -1799,40 +1799,40 @@
      "goals": [
       {
        "min": 13,
-       "club": "GIRDOB FC",
-       "u": "J. Ismoilov"
+       "club": "SHIDDAT",
+       "u": "RW #7"
       },
       {
        "min": 14,
-       "club": "GIRDOB FC",
-       "u": "Y. Ismoilov"
+       "club": "SHIDDAT",
+       "u": "LW #11"
       },
       {
        "min": 21,
-       "club": "GIRDOB FC",
-       "u": "P. Mirzaev"
+       "club": "SHIDDAT",
+       "u": "CM #6"
       },
       {
        "min": 25,
-       "club": "NAMUD FC",
-       "u": "S. Aliyev"
+       "club": "ARSLON",
+       "u": "RW #7"
       },
       {
        "min": 64,
-       "club": "NAMUD FC",
-       "u": "G. Mirzaev"
+       "club": "ARSLON",
+       "u": "ST #9"
       },
       {
        "min": 89,
-       "club": "NAMUD FC",
-       "u": "X. Rasulov"
+       "club": "ARSLON",
+       "u": "LW #11"
       }
      ],
      "seed": 20271203
     },
     {
-     "home": "DOVUL FC",
-     "away": "TUMAN CITY",
+     "home": "OLMOS",
+     "away": "MUSTAQIL",
      "score": [
       0,
       1
@@ -1840,15 +1840,15 @@
      "goals": [
       {
        "min": 12,
-       "club": "TUMAN CITY",
-       "u": "O. Aliyev"
+       "club": "MUSTAQIL",
+       "u": "CM #6"
       }
      ],
      "seed": 20271204
     },
     {
-     "home": "YALDO ATLETIKO",
-     "away": "MERIDIAN 09",
+     "home": "QAHRAMON",
+     "away": "BURKUT",
      "score": [
       2,
       0
@@ -1856,13 +1856,13 @@
      "goals": [
       {
        "min": 38,
-       "club": "YALDO ATLETIKO",
-       "u": "U. Toshpulatov"
+       "club": "QAHRAMON",
+       "u": "ST #9"
       },
       {
        "min": 81,
-       "club": "YALDO ATLETIKO",
-       "u": "L. Mirzaev"
+       "club": "QAHRAMON",
+       "u": "RW #7"
       }
      ],
      "seed": 20271205
@@ -1876,7 +1876,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1889,7 +1889,7 @@
     },
     {
      "pos": 2,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1902,7 +1902,7 @@
     },
     {
      "pos": 3,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1915,7 +1915,7 @@
     },
     {
      "pos": 4,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1928,7 +1928,7 @@
     },
     {
      "pos": 5,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1941,7 +1941,7 @@
     },
     {
      "pos": 6,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 1,
      "W": 0,
      "D": 1,
@@ -1967,7 +1967,7 @@
     },
     {
      "pos": 8,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -1980,7 +1980,7 @@
     },
     {
      "pos": 9,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -1993,7 +1993,7 @@
     },
     {
      "pos": 10,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -2006,7 +2006,7 @@
     },
     {
      "pos": 11,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -2019,7 +2019,7 @@
     },
     {
      "pos": 12,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -2037,7 +2037,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 2,
      "W": 2,
      "D": 0,
@@ -2050,7 +2050,7 @@
     },
     {
      "pos": 2,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 2,
      "W": 2,
      "D": 0,
@@ -2063,7 +2063,7 @@
     },
     {
      "pos": 3,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 2,
      "W": 1,
      "D": 1,
@@ -2076,7 +2076,7 @@
     },
     {
      "pos": 4,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 2,
      "W": 1,
      "D": 0,
@@ -2089,7 +2089,7 @@
     },
     {
      "pos": 5,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 2,
      "W": 1,
      "D": 0,
@@ -2102,7 +2102,7 @@
     },
     {
      "pos": 6,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 2,
      "W": 1,
      "D": 0,
@@ -2115,7 +2115,7 @@
     },
     {
      "pos": 7,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 2,
      "W": 0,
      "D": 2,
@@ -2141,7 +2141,7 @@
     },
     {
      "pos": 9,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 2,
      "W": 0,
      "D": 1,
@@ -2154,7 +2154,7 @@
     },
     {
      "pos": 10,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 2,
      "W": 0,
      "D": 1,
@@ -2167,7 +2167,7 @@
     },
     {
      "pos": 11,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 2,
      "W": 0,
      "D": 1,
@@ -2180,7 +2180,7 @@
     },
     {
      "pos": 12,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 2,
      "W": 0,
      "D": 0,
@@ -2198,7 +2198,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 3,
      "W": 2,
      "D": 1,
@@ -2211,7 +2211,7 @@
     },
     {
      "pos": 2,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2224,7 +2224,7 @@
     },
     {
      "pos": 3,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2237,7 +2237,7 @@
     },
     {
      "pos": 4,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2250,7 +2250,7 @@
     },
     {
      "pos": 5,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2263,7 +2263,7 @@
     },
     {
      "pos": 6,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 3,
      "W": 1,
      "D": 1,
@@ -2276,7 +2276,7 @@
     },
     {
      "pos": 7,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 3,
      "W": 1,
      "D": 0,
@@ -2302,7 +2302,7 @@
     },
     {
      "pos": 9,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 3,
      "W": 1,
      "D": 0,
@@ -2315,7 +2315,7 @@
     },
     {
      "pos": 10,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 3,
      "W": 0,
      "D": 2,
@@ -2328,7 +2328,7 @@
     },
     {
      "pos": 11,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 3,
      "W": 0,
      "D": 2,
@@ -2341,7 +2341,7 @@
     },
     {
      "pos": 12,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 3,
      "W": 0,
      "D": 1,
@@ -2359,7 +2359,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 4,
      "W": 3,
      "D": 1,
@@ -2372,7 +2372,7 @@
     },
     {
      "pos": 2,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 4,
      "W": 3,
      "D": 0,
@@ -2385,7 +2385,7 @@
     },
     {
      "pos": 3,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 4,
      "W": 2,
      "D": 1,
@@ -2411,7 +2411,7 @@
     },
     {
      "pos": 5,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 4,
      "W": 2,
      "D": 0,
@@ -2424,7 +2424,7 @@
     },
     {
      "pos": 6,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 4,
      "W": 2,
      "D": 0,
@@ -2437,7 +2437,7 @@
     },
     {
      "pos": 7,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 4,
      "W": 2,
      "D": 0,
@@ -2450,7 +2450,7 @@
     },
     {
      "pos": 8,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 4,
      "W": 1,
      "D": 2,
@@ -2463,7 +2463,7 @@
     },
     {
      "pos": 9,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 4,
      "W": 1,
      "D": 2,
@@ -2476,7 +2476,7 @@
     },
     {
      "pos": 10,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 4,
      "W": 1,
      "D": 0,
@@ -2489,7 +2489,7 @@
     },
     {
      "pos": 11,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 4,
      "W": 0,
      "D": 2,
@@ -2502,7 +2502,7 @@
     },
     {
      "pos": 12,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 4,
      "W": 0,
      "D": 1,
@@ -2520,7 +2520,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 5,
      "W": 4,
      "D": 0,
@@ -2533,7 +2533,7 @@
     },
     {
      "pos": 2,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 5,
      "W": 3,
      "D": 2,
@@ -2546,7 +2546,7 @@
     },
     {
      "pos": 3,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 5,
      "W": 3,
      "D": 0,
@@ -2559,7 +2559,7 @@
     },
     {
      "pos": 4,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 5,
      "W": 3,
      "D": 0,
@@ -2572,7 +2572,7 @@
     },
     {
      "pos": 5,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 5,
      "W": 2,
      "D": 2,
@@ -2598,7 +2598,7 @@
     },
     {
      "pos": 7,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 5,
      "W": 2,
      "D": 0,
@@ -2611,7 +2611,7 @@
     },
     {
      "pos": 8,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 5,
      "W": 2,
      "D": 0,
@@ -2624,7 +2624,7 @@
     },
     {
      "pos": 9,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 5,
      "W": 1,
      "D": 2,
@@ -2637,7 +2637,7 @@
     },
     {
      "pos": 10,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 5,
      "W": 1,
      "D": 2,
@@ -2650,7 +2650,7 @@
     },
     {
      "pos": 11,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 5,
      "W": 1,
      "D": 2,
@@ -2663,7 +2663,7 @@
     },
     {
      "pos": 12,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 5,
      "W": 0,
      "D": 1,
@@ -2681,7 +2681,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 6,
      "W": 4,
      "D": 2,
@@ -2694,7 +2694,7 @@
     },
     {
      "pos": 2,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 6,
      "W": 4,
      "D": 0,
@@ -2707,7 +2707,7 @@
     },
     {
      "pos": 3,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 6,
      "W": 4,
      "D": 0,
@@ -2720,7 +2720,7 @@
     },
     {
      "pos": 4,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 6,
      "W": 3,
      "D": 2,
@@ -2746,7 +2746,7 @@
     },
     {
      "pos": 6,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 6,
      "W": 3,
      "D": 0,
@@ -2759,7 +2759,7 @@
     },
     {
      "pos": 7,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 6,
      "W": 3,
      "D": 0,
@@ -2772,7 +2772,7 @@
     },
     {
      "pos": 8,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 6,
      "W": 2,
      "D": 2,
@@ -2785,7 +2785,7 @@
     },
     {
      "pos": 9,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 6,
      "W": 2,
      "D": 0,
@@ -2798,7 +2798,7 @@
     },
     {
      "pos": 10,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 6,
      "W": 1,
      "D": 2,
@@ -2811,7 +2811,7 @@
     },
     {
      "pos": 11,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 6,
      "W": 1,
      "D": 2,
@@ -2824,7 +2824,7 @@
     },
     {
      "pos": 12,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 6,
      "W": 0,
      "D": 1,
@@ -2842,7 +2842,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 7,
      "W": 5,
      "D": 2,
@@ -2855,7 +2855,7 @@
     },
     {
      "pos": 2,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 7,
      "W": 5,
      "D": 0,
@@ -2868,7 +2868,7 @@
     },
     {
      "pos": 3,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 7,
      "W": 4,
      "D": 1,
@@ -2894,7 +2894,7 @@
     },
     {
      "pos": 5,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 7,
      "W": 3,
      "D": 2,
@@ -2907,7 +2907,7 @@
     },
     {
      "pos": 6,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 7,
      "W": 3,
      "D": 1,
@@ -2920,7 +2920,7 @@
     },
     {
      "pos": 7,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 7,
      "W": 3,
      "D": 0,
@@ -2933,7 +2933,7 @@
     },
     {
      "pos": 8,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 7,
      "W": 3,
      "D": 0,
@@ -2946,7 +2946,7 @@
     },
     {
      "pos": 9,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 7,
      "W": 2,
      "D": 2,
@@ -2959,7 +2959,7 @@
     },
     {
      "pos": 10,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 7,
      "W": 2,
      "D": 2,
@@ -2972,7 +2972,7 @@
     },
     {
      "pos": 11,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 7,
      "W": 1,
      "D": 2,
@@ -2985,7 +2985,7 @@
     },
     {
      "pos": 12,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 7,
      "W": 0,
      "D": 1,
@@ -3003,7 +3003,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 8,
      "W": 5,
      "D": 3,
@@ -3016,7 +3016,7 @@
     },
     {
      "pos": 2,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 8,
      "W": 5,
      "D": 1,
@@ -3029,7 +3029,7 @@
     },
     {
      "pos": 3,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 8,
      "W": 4,
      "D": 2,
@@ -3055,7 +3055,7 @@
     },
     {
      "pos": 5,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 8,
      "W": 4,
      "D": 1,
@@ -3068,7 +3068,7 @@
     },
     {
      "pos": 6,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 8,
      "W": 3,
      "D": 3,
@@ -3081,7 +3081,7 @@
     },
     {
      "pos": 7,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 8,
      "W": 3,
      "D": 2,
@@ -3094,7 +3094,7 @@
     },
     {
      "pos": 8,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 8,
      "W": 3,
      "D": 1,
@@ -3107,7 +3107,7 @@
     },
     {
      "pos": 9,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 8,
      "W": 2,
      "D": 3,
@@ -3120,7 +3120,7 @@
     },
     {
      "pos": 10,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 8,
      "W": 3,
      "D": 0,
@@ -3133,7 +3133,7 @@
     },
     {
      "pos": 11,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 8,
      "W": 1,
      "D": 3,
@@ -3146,7 +3146,7 @@
     },
     {
      "pos": 12,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 8,
      "W": 0,
      "D": 1,
@@ -3164,7 +3164,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 9,
      "W": 6,
      "D": 1,
@@ -3177,7 +3177,7 @@
     },
     {
      "pos": 2,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 9,
      "W": 5,
      "D": 3,
@@ -3190,7 +3190,7 @@
     },
     {
      "pos": 3,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 9,
      "W": 5,
      "D": 2,
@@ -3203,7 +3203,7 @@
     },
     {
      "pos": 4,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 9,
      "W": 5,
      "D": 1,
@@ -3229,7 +3229,7 @@
     },
     {
      "pos": 6,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 9,
      "W": 3,
      "D": 3,
@@ -3242,7 +3242,7 @@
     },
     {
      "pos": 7,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 9,
      "W": 3,
      "D": 3,
@@ -3255,7 +3255,7 @@
     },
     {
      "pos": 8,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 9,
      "W": 4,
      "D": 0,
@@ -3268,7 +3268,7 @@
     },
     {
      "pos": 9,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 9,
      "W": 3,
      "D": 2,
@@ -3281,7 +3281,7 @@
     },
     {
      "pos": 10,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 9,
      "W": 2,
      "D": 3,
@@ -3294,7 +3294,7 @@
     },
     {
      "pos": 11,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 9,
      "W": 1,
      "D": 3,
@@ -3307,7 +3307,7 @@
     },
     {
      "pos": 12,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 9,
      "W": 1,
      "D": 1,
@@ -3325,7 +3325,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 10,
      "W": 7,
      "D": 1,
@@ -3338,7 +3338,7 @@
     },
     {
      "pos": 2,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 10,
      "W": 6,
      "D": 3,
@@ -3351,7 +3351,7 @@
     },
     {
      "pos": 3,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 10,
      "W": 5,
      "D": 3,
@@ -3364,7 +3364,7 @@
     },
     {
      "pos": 4,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 10,
      "W": 5,
      "D": 2,
@@ -3377,7 +3377,7 @@
     },
     {
      "pos": 5,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 10,
      "W": 4,
      "D": 3,
@@ -3403,7 +3403,7 @@
     },
     {
      "pos": 7,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 10,
      "W": 3,
      "D": 3,
@@ -3416,7 +3416,7 @@
     },
     {
      "pos": 8,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 10,
      "W": 3,
      "D": 3,
@@ -3429,7 +3429,7 @@
     },
     {
      "pos": 9,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 10,
      "W": 4,
      "D": 0,
@@ -3442,7 +3442,7 @@
     },
     {
      "pos": 10,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 10,
      "W": 3,
      "D": 2,
@@ -3455,7 +3455,7 @@
     },
     {
      "pos": 11,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 10,
      "W": 1,
      "D": 4,
@@ -3468,7 +3468,7 @@
     },
     {
      "pos": 12,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 10,
      "W": 1,
      "D": 2,
@@ -3486,7 +3486,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "BOYSUN RANGERS",
+     "name": "BO‘RON",
      "P": 11,
      "W": 8,
      "D": 1,
@@ -3499,7 +3499,7 @@
     },
     {
      "pos": 2,
-     "name": "KAVSAR SC",
+     "name": "JASORAT",
      "P": 11,
      "W": 7,
      "D": 3,
@@ -3512,7 +3512,7 @@
     },
     {
      "pos": 3,
-     "name": "YALDO ATLETIKO",
+     "name": "QAHRAMON",
      "P": 11,
      "W": 6,
      "D": 3,
@@ -3525,7 +3525,7 @@
     },
     {
      "pos": 4,
-     "name": "TOMCHI UNITED",
+     "name": "TULPOR",
      "P": 11,
      "W": 5,
      "D": 2,
@@ -3551,7 +3551,7 @@
     },
     {
      "pos": 6,
-     "name": "SHAFAQ 1998",
+     "name": "G‘URUR",
      "P": 11,
      "W": 4,
      "D": 3,
@@ -3564,7 +3564,7 @@
     },
     {
      "pos": 7,
-     "name": "NAMUD FC",
+     "name": "ARSLON",
      "P": 11,
      "W": 3,
      "D": 4,
@@ -3577,7 +3577,7 @@
     },
     {
      "pos": 8,
-     "name": "GIRDOB FC",
+     "name": "SHIDDAT",
      "P": 11,
      "W": 3,
      "D": 4,
@@ -3590,7 +3590,7 @@
     },
     {
      "pos": 9,
-     "name": "DOVUL FC",
+     "name": "OLMOS",
      "P": 11,
      "W": 4,
      "D": 0,
@@ -3603,7 +3603,7 @@
     },
     {
      "pos": 10,
-     "name": "MERIDIAN 09",
+     "name": "BURKUT",
      "P": 11,
      "W": 3,
      "D": 2,
@@ -3616,7 +3616,7 @@
     },
     {
      "pos": 11,
-     "name": "TUMAN CITY",
+     "name": "MUSTAQIL",
      "P": 11,
      "W": 2,
      "D": 2,
@@ -3629,7 +3629,7 @@
     },
     {
      "pos": 12,
-     "name": "ZARBDOR FC",
+     "name": "CHAQMOQ",
      "P": 11,
      "W": 1,
      "D": 4,

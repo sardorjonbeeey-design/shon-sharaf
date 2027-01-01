@@ -1,15 +1,12 @@
 // node league.js  -> data/{season.json,fixtures.csv,tables.csv,final_table.csv}, LEAGUE.md   (deterministic, seed 20270101)
 const fs=require("fs");
-// 3-LIGA = virtual liga (ZAMIN FK taklif qilingan). 11 ta xayoliy klub va xayoliy futbolchilar — arxivdagi muxlis klublari EMAS.
-const CLUBS=["ZARBDOR FC","BOYSUN RANGERS","TOMCHI UNITED","NAMUD FC","DOVUL FC","MERIDIAN 09","YALDO ATLETIKO","TUMAN CITY","GIRDOB FC","KAVSAR SC","SHAFAQ 1998"];
+// 3-LIGA = virtual liga (ZAMIN FK taklif qilingan). 11 ta xayoliy klub (futbolchilar ismsiz: pozitsiya + raqam) — arxivdagi muxlis klublari EMAS.
+const CLUBS=["CHAQMOQ","BO‘RON","TULPOR","ARSLON","OLMOS","BURKUT","QAHRAMON","MUSTAQIL","SHIDDAT","JASORAT","G‘URUR"];
 const ZAMIN={name:"ZAMIN FK",fans:true,xi:[["GK","@rahkmatovgk_"],["LB","@kamronbek746556"],["CB","@_lochinbek_4_"],["CB","@mr7nvv"],["RB","@l71o1"],["CM","@sherozbek0072026"],["CM","@giyosbek_1nomjonov"],["CM","@_yuldashev_.019"],["LW","@x7zm__"],["ST","@muhammad_sobir_x7"],["RW","@qodirov_701w"]].map(([pos,username])=>({pos,username}))};
-const FN=["Aziz","Bexruz","Davron","Eldor","Farrux","G‘ayrat","Hasan","Ilhom","Jasur","Komil","Lochin","Mansur","Nodir","Otabek","Pulat","Qobil","Rustam","Sardor","Temur","Umid","Valijon","Xurshid","Yusuf","Zafar"];
-const LN=["Karimov","Tursunov","Aliyev","Rahimov","Saidov","Normatov","Ergashev","Yusupov","Mirzaev","Qodirov","Xolmatov","Jurayev","Bobomurodov","Nazarov","Sobirov","Abdullaev","Ismoilov","Hamidov","Orifov","Zokirov","Rasulov","Toshpulatov","Mahmudov","Umarov"];
-const POS=["GK","RB","CB","CB","LB","CM","CM","CAM","LW","ST","RW"];
-const used=new Set();
-const virt=(i)=>{let s=(20270101+i*7919)>>>0;const r=()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296};
-  return POS.map(pos=>{let n;do{n=FN[Math.floor(r()*FN.length)][0]+". "+LN[Math.floor(r()*LN.length)]}while(used.has(n));used.add(n);return{pos,username:n}})};
-const teams=[ZAMIN,...CLUBS.map((n,i)=>({name:n,fans:false,xi:virt(i+1)}))];
+const POS=["GK","RB","CB","CB","LB","CM","CM","CAM","LW","ST","RW"],NUM=[1,2,4,5,3,6,8,10,11,9,7];
+// boshqa klub futbolchilari — ismsiz: faqat pozitsiya va raqam (ST #9)
+const virt=()=>POS.map((pos,i)=>({pos,username:pos+" #"+NUM[i]}));
+const teams=[ZAMIN,...CLUBS.map((n,i)=>({name:n,fans:false,xi:virt()}))];
 const W={ST:34,LW:16,RW:16,CAM:14,CM:7,LB:2,RB:2,CB:1,GK:0};
 const mk=seed=>{let s=(seed*2654435761)>>>0;return()=>{s=(s+0x6D2B79F5)>>>0;let t=s;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296}};
 function sim(seed,A,B){const r=mk(seed);
@@ -39,7 +36,7 @@ tables.forEach((t,i)=>{const d=season[i],zm=d.matches.find(m=>m.home===Z||m.away
   const big=[...d.matches].sort((a,b)=>(b.score[0]+b.score[1])-(a.score[0]+a.score[1]))[0];
   const mv=prev?(prev>zr.pos?`▲ ${prev}→${zr.pos}`:prev<zr.pos?`▼ ${prev}→${zr.pos}`:`= ${zr.pos}`):`${zr.pos}`;
   story.push({md:t.md,z:`${zm.home} ${zm.score[0]}–${zm.score[1]} ${zm.away} (${res}), ZAMIN FK ${zr.pos}-o‘rin (${zr.Pts} ochko, ${mv})`,lead:`${lead.name} ${lead.Pts} ochko bilan yetakchi`,big:`Eng gollisi: ${big.home} ${big.score[0]}–${big.score[1]} ${big.away}`,opp})});
-let md=`# 3-LIGA · 1-mavsum — jadval, o‘yinlar, ssenariylar\n\n> Seed 20270101 (\`node league.js\` — har safar bir xil). 12 klub, bir doirali (11 tur). Mavsum boshlanishi: **mashq stadioni 3 000 muxlisda ochilgach** (va'da). Natijalar oldindan simulyatsiya qilingan — videoda faqat o‘sha kuni ochiladi. Bu **virtual liga** (muxlislar ligasi emas): 11 klub va ularning futbolchilari xayoliy; faqat ZAMIN FK tarkibida haqiqiy muxlislar o‘ynaydi va gol muallifi shulardan (pozitsiya og‘irligi: ST/LW/RW ko‘proq).\n\n## Klublar\n${teams.map((t,i)=>`${i+1}. ${t.name}`).join("\n")}\n\n## Turlar va jadvallar\n`;
+let md=`# 3-LIGA · 1-mavsum — jadval, o‘yinlar, ssenariylar\n\n> Seed 20270101 (\`node league.js\` — har safar bir xil). 12 klub, bir doirali (11 tur). Mavsum boshlanishi: **mashq stadioni 3 000 muxlisda ochilgach** (va'da). Natijalar oldindan simulyatsiya qilingan — videoda faqat o‘sha kuni ochiladi. Bu **virtual liga** (muxlislar ligasi emas): 11 klub xayoliy, ularning futbolchilari ismsiz (pozitsiya + raqam); faqat ZAMIN FK tarkibida haqiqiy muxlislar o‘ynaydi va gol muallifi shulardan (pozitsiya og‘irligi: ST/LW/RW ko‘proq).\n\n## Klublar\n${teams.map((t,i)=>`${i+1}. ${t.name}`).join("\n")}\n\n## Turlar va jadvallar\n`;
 season.forEach((d,i)=>{md+=`\n### ${d.md}-tur\n${d.matches.map(m=>`- ${m.home===Z||m.away===Z?"**":""}${m.home} ${m.score[0]}–${m.score[1]} ${m.away}${m.home===Z||m.away===Z?"**":""}`).join("\n")}\n\n| # | Klub | O | G | D | M | To‘p | +/- | Ochko |\n|---|---|---|---|---|---|---|---|---|\n${tables[i].rows.map(r=>`| ${r.pos} | ${r.name===Z?"**"+r.name+"**":r.name} | ${r.P} | ${r.W} | ${r.D} | ${r.L} | ${r.GF}:${r.GA} | ${r.GD>0?"+":""}${r.GD} | ${r.Pts} |`).join("\n")}\n\n_Ssenariy:_ ${story[i].z}. ${story[i].lead}. ${story[i].big}.\n`});
 const fin=tables.at(-1).rows,zf=fin.find(r=>r.name===Z);
 md+=`\n## Mavsum yakuni\nChempion: **${fin[0].name}** (${fin[0].Pts}). ZAMIN FK: ${zf.pos}-o‘rin, ${zf.Pts} ochko (${zf.W}G ${zf.D}D ${zf.L}M, ${zf.GF}:${zf.GA}). Quyi 2 klub: ${fin.slice(-2).map(r=>r.name).join(", ")}.\n`;
