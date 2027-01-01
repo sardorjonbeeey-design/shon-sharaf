@@ -8,6 +8,7 @@ def patch(f,L):
 shutil.rmtree(GM,ignore_errors=True);os.makedirs(GM+'/models');shutil.copytree(B+'/match',GM+'/match');shutil.copytree(B+'/models/arena',GM+'/models/arena')
 for d in('ui','brand','cards','art'): os.symlink(f'{B}/{d}',f'{GM}/{d}')
 for a,b in(('rules.js','kickrules.js'),('view.js','kickview.js'),('rec.js','kickrec.js')): shutil.copy(D+'/'+a,M+b)
+patch(M+'venue.js',[('gap:1.98','gap:3.45')])
 patch(M+'hud.js',[("['cup','trophy','Cup','Кубок'","['cup','trophy','Modes','Режимы'")])
 patch(M+'game.js',[
  ("import {TINT,NUM,vars} from './heropage.js';","import {TINT,NUM,vars} from './heropage.js';import * as KQ from './kickview.js';import {report} from './kickrec.js';"),
@@ -22,14 +23,15 @@ patch(M+'game.js',[
 ])
 open(M+'game.js','a').write(r"""
 // ---------------------------------------------------------------- private test: Penalty duel, Keeper hero
-function kickAct(k,v){if(k==='cup'||k==='k_out'){KQ.quit();ST.close();paused=false;ghost.value=0;m=null;H.hud(false);H.msg('');fx.clear();sfx.slow(1);sfx.crowd(0);sfx.music(true);arrow.visible=aim.visible=land.visible=false;mode='modes';cam.on=0;shot.k='';KQ.menu()}
+function kickAct(k,v){if(k==='cup'||k==='k_out'){KQ.quit();ST.close();paused=false;ghost.value=0;m=null;H.hud(false);H.msg('');fx.clear();sfx.slow(1);sfx.crowd(0);sfx.music(true);arrow.visible=aim.visible=land.visible=false;mode='modes';goals(1);cam.on=0;shot.k='';KQ.menu()}
  else if(k==='k_lv'){KQ.S.lv=+v;KQ.menu()}else if(k==='k_pause'){if(mode==='kick'&&!paused){paused=true;KQ.pause();sfx.hush(true)}}else if(k==='k_go'){paused=false;KQ.cleanPage();sfx.hush(false)}
  else if(k==='k_again'||k==='k_pen'||k==='k_keep'){const q=k==='k_again'?KQ.kind():k.slice(2),ag=mode==='kick';if(!ended)KQ.quit();ended=0;paused=false;sfx.hush(false);ST.close();sfx.music(false);sfx.crowd(.5);tell('kick_start',q);KQ.start(q,ag)}}
-let ended=0;const near0=C.near;
+const GY=new Map(),goals=k=>{/* posts move out, the bar and the net become longer; nothing gets thicker or higher */for(const o of Z.children)if(/^(goal|cloth)/.test(o.name)){const p=o.geometry.attributes.position;if(!GY.has(o)){const a=new Float32Array(p.count);for(let i=0;i<p.count;i++)a[i]=p.getY(i);GY.set(o,a)}const a=GY.get(o),net=o.name.startsWith('cloth'),d=1.8*(k-1);for(let i=0;i<p.count;i++)p.setY(i,net||Math.abs(a[i])<1.5?a[i]*k:a[i]+Math.sign(a[i])*d);p.needsUpdate=true;o.geometry.computeBoundingSphere();o.frustumCulled=false}};
+let cutB=false;const CUT=new T.Plane(new T.Vector3(1,0,0),17.2);let ended=0;const near0=C.near;
 KQ.setup({T,Z,V,W,C,ball,fx,sfx,EL,ghost,look,hero,buzz,tell,report,get clips(){return clips},get m(){return m},paused:()=>paused,on:()=>mode==='kick',
- open(A,B,go){const L=[...A,...B],t0=performance.now(),q={};[...new Set(L)].forEach(body);const w=()=>{const ok=L.every(k=>V[k]&&V[k].painted());if(!ok&&performance.now()-t0<5000)return setTimeout(w,40);fade(()=>{ST.close();place(mine_());sh.forget();m=new Match(clips,{level:1,teams:[A,B]});mode='kick';fit(m);ghosts();pf.clear();fx.clear();lb=null;hole.visible=aim.visible=land.visible=arrow.visible=false;for(const a of ask)a.visible=false;H.hud(false);H.msg('');for(const k in V){V[k].key='';V[k].bt=9}cam.on=0;shot.k='kick';go()})};w()},
- cut(){cam.on=0},near(v){v=v<.2?near0:v;if(C.near!==v){C.near=v;C.updateProjectionMatrix()}},shake(k){cam.sh=Math.max(cam.sh,k)},hideHero(p){const h=V[p.v_];h.G.visible=h.rg.visible=h.gl.visible=false},ringOf:p=>V[p.v_].rg,shadows:L=>sh.shadows(L),
- jolt(p,k){sh.jolt(V[p.v_],Math.sin(p.a),-Math.cos(p.a),k,1.5)},goal(b,us,w){vn.goal(b,us,w);cam.sh=.9},say:(n,p)=>sfx.say(n,p),
+ open(A,B,go){const L=[...A,...B],t0=performance.now(),q={};[...new Set(L)].forEach(body);const w=()=>{const ok=L.every(k=>V[k]&&V[k].painted());if(!ok&&performance.now()-t0<5000)return setTimeout(w,40);fade(()=>{ST.close();place(mine_());sh.forget();m=new Match(clips,{level:1,teams:[A,B]});mode='kick';goals(1.8);fit(m);ghosts();pf.clear();fx.clear();lb=null;hole.visible=aim.visible=land.visible=arrow.visible=false;for(const a of ask)a.visible=false;H.hud(false);H.msg('');for(const k in V){V[k].key='';V[k].bt=9}cam.on=0;shot.k='kick';go()})};w()},
+ cut(){cam.on=0},near(v){v=v<.2?near0:v;/* the boards beside our own goal would be black blocks in front of the keeper */const cut=v>5;if(cut!==cutB){cutB=cut;R.localClippingEnabled=true;for(const o of Z.children)if(/^(LED_|camblack|lensglass|pole|flagred)/.test(o.name)){o.material.clippingPlanes=cut?[CUT]:null;o.material.needsUpdate=true}}if(C.near!==v){C.near=v;C.updateProjectionMatrix()}},shake(k){cam.sh=Math.max(cam.sh,k)},hideHero(p){const h=V[p.v_];h.G.visible=h.rg.visible=h.gl.visible=false},ringOf:p=>V[p.v_].rg,shadows:L=>sh.shadows(L),
+ jolt(p,k){sh.jolt(V[p.v_],Math.sin(p.a),-Math.cos(p.a),k,1.5)},goal(b,us,w){vn.goal({...b,x:b.x,y:b.y/1.8,z:b.z},us,w);cam.sh=.9},say:(n,p)=>sfx.say(n,p),
  roll(b){if(lb){const dx=b.x-lb[0],dy=b.y-lb[1],L=hy(dx,dy);if(L>1e-4&&L<1.5){va.set(-dy/L,dx/L,0);qa.setFromAxisAngle(va,L/BR);ball.quaternion.premultiply(qa)}}lb=[b.x,b.y]},
  // a caught ball stays between his hands
  hand(p,b){const h=V[p.v_],q=[0,0,0];let n=0;for(const s of['hand_L','hand_R']){const i=h.ix[s];if(i==null)continue;h.B[i].getWorldPosition(vc);Z.worldToLocal(vc);q[0]+=vc.x;q[1]+=vc.y;q[2]+=vc.z;n++}if(n){b.x+=(q[0]/n-b.x)*.35;b.y+=(q[1]/n-b.y)*.35;b.z+=(Math.max(.18,q[2]/n)-b.z)*.35}},
