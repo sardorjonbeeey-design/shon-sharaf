@@ -44,12 +44,17 @@ export class Hero{constructor(seed){this.r=rng(seed);this.n=0;this.saves=0;this.
   get over(){return this.lives<=0}}
 // ------------------------------------------------------------ FREE KICKS: 5 kicks, each from a harder place, 1 point for a goal, 2 in a top corner; all five in = a bonus kick for 3
 // d: metres to the goal line, y: metres to the side (screen), n: men in the wall, side: the side of the goal the wall covers, L: how good the keeper is
-export const FREE={at:[{d:11,y:0,n:2,side:-1,L:0},{d:12,y:3.2,n:2,side:1,L:0},{d:13,y:-3.6,n:2,side:-1,L:1},{d:14,y:2.2,n:3,side:1,L:1},{d:15,y:-1.2,n:3,side:-1,L:2},{d:17,y:0,n:3,side:1,L:2}],time:1.5,bend:.30,wall:4.6,man:.31,tall:1.52,walk:.35};
+export const FREE={at:[{d:11,y:0,n:2,side:-1,L:0},{d:12,y:3.2,n:2,side:-1,L:0},{d:13,y:-3.6,n:2,side:1,L:1},{d:14,y:2.2,n:3,side:1,L:1},{d:15,y:-1.2,n:3,side:1,L:2},{d:17,y:0,n:3,side:-1,L:2}],bend:.30,wall:4.6,man:.31,tall:1.52,walk:0};
 export const wallHit=(w,y,z)=>!!w&&Math.abs(y-w.y)<w.n*FREE.man+.16&&z<FREE.tall+.10;
 export const topCorner=a=>Math.abs(a.y)>1.15&&a.z>1.30;
-// where the keeper stands (metres, + = the free side): he starts beside the wall, and comes to the wall side when the kicks keep going there. w: list of +1 wall side, -1 free side
-export const stand=w=>{let n=0;for(let i=w.length-1;i>=0&&w[i]===w[w.length-1];i--)n++;return!n?1.05:w[w.length-1]>0?[1.05,.45,-.25,-.7][Math.min(3,n)]:1.05+.25*Math.min(2,n-1)};
-export function free(i,a,hist,r,wall){const q=FREE.at[i],k=Math.pow(q.d/8,.75),o=ours(q.L,a,hist,r);o.T*=k;if(wall)o.out='wall';o.pts=o.out==='goal'?i===5?3:topCorner(a)?2:1:0;return o}
+// where the keeper stands (metres on the screen, + = right): beside the wall, and closer to the side of the goal that was used in the last kicks. w: list of +1 right, -1 left
+export const stand=(w,side=1)=>{let n=0;const l=w[w.length-1];for(let i=w.length-1;i>=0&&w[i]===l;i--)n++;return cl(-side*1.0+(n?l*[0,1.5,1.9,2.3][Math.min(3,n)]:0),-1.7,1.7)};
+// NO LUCK (user, 2027-01-01: "hard by chance"; the same shots gave 0 and then 8 points). The keeper reaches a zone that everybody can see on the goal: inside = saved, outside = goal. A harder ball makes it smaller, high balls too
+// ENDLESS (user: "feeling easy doesn't make user come back"): 3 misses end it, every kick is a little harder than the last, a good player always finds his limit. The places come from the seed, so a friend with the code gets the same kicks
+FREE.zone=i=>1.7+1.15*(1-Math.exp(-i/11));FREE.time=i=>.80+.8*Math.exp(-i/9);
+export const place=(seed,i)=>{if(i<5)return FREE.at[i];const r=rng((seed%1e6+i*7919)%2147483646+1);r();r();const d=13+4*r();return{d,y:(r()*2-1)*3.6,n:3,side:r()<.5?-1:1}};
+export const half=(i,z,p)=>FREE.zone(i)+.7*(1-p)-.25*Math.max(0,z-1); // metres to each side of the keeper
+export function free(q,i,a,wall){const k=Math.pow(q.d/8,.75),T=P.T(a.p)*k*Math.max(1,a.len||1),w=G.w/2-G.br*.5/WIDE,h=G.h-G.br*.5,d=a.y*WIDE-a.ky,side=Math.abs(d)<.75?0:Math.sign(d),off=Math.abs(a.y)>w||a.z>h,out=off?Math.abs(a.y)<w+.09&&a.z<h+.2?'post':'miss':wall?'wall':Math.abs(d)<half(i,a.z,a.p)?'save':'goal';return{y:a.y,z:a.z,c:a.c||0,side,keeper:side,out,T,pts:out==='goal'?topCorner(a)?2:1:0}}
 // ------------------------------------------------------------ TARGET SHOTS: 60 seconds, no keeper. r: metres, from: seconds after which it moves, v: metres a second
 export const TGT={d:9.5,time:60,kinds:{10:{r:.60,c:'#2F6BFF'},25:{r:.45,c:'#1FA84F'},50:{r:.31,c:'#FF8A1F'},100:{r:.28,c:'#9A3DF0'}},back:1.0,x2:4,x3:8,draw:1.3};
 export const mult=n=>n>=TGT.x3?3:n>=TGT.x2?2:1;
