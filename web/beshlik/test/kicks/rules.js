@@ -42,3 +42,18 @@ export class Hero{constructor(seed){this.r=rng(seed);this.n=0;this.saves=0;this.
   next(){return wave(++this.n,this.r)}
   put(ok){let up=0;if(ok){this.saves++;this.row++;this.best=Math.max(this.best,this.row);if(this.saves%K.up===0&&this.lives<K.lives){this.lives++;up=1}}else{this.lives--;this.row=0}return up}
   get over(){return this.lives<=0}}
+// ------------------------------------------------------------ FREE KICKS: 5 kicks, each from a harder place, 1 point for a goal, 2 in a top corner; all five in = a bonus kick for 3
+// d: metres to the goal line, y: metres to the side (screen), n: men in the wall, side: the side of the goal the wall covers, L: how good the keeper is
+export const FREE={at:[{d:11,y:0,n:2,side:-1,L:0},{d:12,y:3.2,n:2,side:1,L:0},{d:13,y:-3.6,n:2,side:-1,L:1},{d:14,y:2.2,n:3,side:1,L:1},{d:15,y:-1.2,n:3,side:-1,L:2},{d:17,y:0,n:3,side:1,L:2}],time:1.5,bend:.30,wall:4.6,man:.31,tall:1.52,walk:.35};
+export const wallHit=(w,y,z)=>!!w&&Math.abs(y-w.y)<w.n*FREE.man+.16&&z<FREE.tall+.10;
+export const topCorner=a=>Math.abs(a.y)>1.15&&a.z>1.30;
+// where the keeper stands (metres, + = the free side): he starts beside the wall, and comes to the wall side when the kicks keep going there. w: list of +1 wall side, -1 free side
+export const stand=w=>{let n=0;for(let i=w.length-1;i>=0&&w[i]===w[w.length-1];i--)n++;return!n?1.05:w[w.length-1]>0?[1.05,.45,-.25,-.7][Math.min(3,n)]:1.05+.25*Math.min(2,n-1)};
+export function free(i,a,hist,r,wall){const q=FREE.at[i],k=Math.pow(q.d/8,.75),o=ours(q.L,a,hist,r);o.T*=k;if(wall)o.out='wall';o.pts=o.out==='goal'?i===5?3:topCorner(a)?2:1:0;return o}
+// ------------------------------------------------------------ TARGET SHOTS: 60 seconds, no keeper. r: metres, from: seconds after which it moves, v: metres a second
+export const TGT={d:9.5,time:60,kinds:{10:{r:.60,c:'#2F6BFF'},25:{r:.45,c:'#1FA84F'},50:{r:.31,c:'#FF8A1F'},100:{r:.28,c:'#9A3DF0'}},back:1.0,x2:4,x3:8,draw:1.3};
+export const mult=n=>n>=TGT.x3?3:n>=TGT.x2?2:1;
+// what hangs in the goal at the start; 100 comes for 4.5 seconds every 9 seconds and always moves
+export const SET=[10,25,25,50];
+export function spot(list,p,r){const R=TGT.kinds[p].r;for(let i=0;i<60;i++){const q={p,y:(r()*2-1)*(G.w/2*WIDE-R-.12),z:R+.12+r()*(G.h-2*R-.2),s:r()<.5?-1:1};if(list.every(o=>Math.hypot(o.y-q.y,o.z-q.z)>TGT.kinds[o.p].r+R+.10))return q}return null}
+export function move(q,t,dt){const v=q.p===100?1.1+.5*Math.min(1,t/40):q.p===50?t>20?.7:.35:t>40?.45:0;if(!v)return;const L=G.w/2*WIDE-TGT.kinds[q.p].r-.1;q.y+=q.s*v*dt;if(Math.abs(q.y)>L){q.y=Math.sign(q.y)*L;q.s*=-1}}
