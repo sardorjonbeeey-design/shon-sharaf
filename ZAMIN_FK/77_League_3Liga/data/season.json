@@ -2,17 +2,17 @@
  "seed": 20270101,
  "teams": [
   "ZAMIN FK",
-  "CHIRCHIQ FK",
-  "OHANGARON FK",
-  "PARKENT SC",
-  "BEKABOD UNITED",
-  "ZANGIOTA ATLETIK",
-  "QIBRAY FC",
-  "TOYTEPA SPORT",
-  "ANGREN CITY",
-  "BO‘STONLIQ FK",
-  "YANGIYO‘L 1990",
-  "PISKENT FC"
+  "ZARAFSHON UNITED",
+  "BEKOBOD METALLURG",
+  "SHAHRISABZ FK",
+  "QO‘QON YOSHLARI",
+  "SIRDARYO ATHLETIC",
+  "G‘IJDUVON FC",
+  "ANGREN SPARTAK",
+  "DENOV EAGLES",
+  "CHUST NAVBAHOR",
+  "JIZZAX WARRIORS",
+  "KARMANA FOOTBALL CLUB"
  ],
  "season": [
   {
@@ -20,7 +20,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "PISKENT FC",
+     "away": "KARMANA FOOTBALL CLUB",
      "score": [
       3,
       3
@@ -28,12 +28,12 @@
      "goals": [
       {
        "min": 4,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "CB #5"
       },
       {
        "min": 21,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "ST #9"
       },
       {
@@ -48,7 +48,7 @@
       },
       {
        "min": 78,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "ST #9"
       },
       {
@@ -60,8 +60,8 @@
      "seed": 20270200
     },
     {
-     "home": "YANGIYO‘L 1990",
-     "away": "CHIRCHIQ FK",
+     "home": "JIZZAX WARRIORS",
+     "away": "ZARAFSHON UNITED",
      "score": [
       2,
       0
@@ -69,20 +69,20 @@
      "goals": [
       {
        "min": 22,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "ST #9"
       },
       {
        "min": 74,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "CM #8"
       }
      ],
      "seed": 20270201
     },
     {
-     "home": "OHANGARON FK",
-     "away": "BO‘STONLIQ FK",
+     "home": "BEKOBOD METALLURG",
+     "away": "CHUST NAVBAHOR",
      "score": [
       4,
       1
@@ -90,35 +90,35 @@
      "goals": [
       {
        "min": 28,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "ST #9"
       },
       {
        "min": 30,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "CM #6"
       },
       {
        "min": 60,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "CAM #10"
       },
       {
        "min": 72,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "RW #7"
       },
       {
        "min": 86,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "LW #11"
       }
      ],
      "seed": 20270202
     },
     {
-     "home": "ANGREN CITY",
-     "away": "PARKENT SC",
+     "home": "DENOV EAGLES",
+     "away": "SHAHRISABZ FK",
      "score": [
       1,
       2
@@ -126,25 +126,25 @@
      "goals": [
       {
        "min": 12,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "ST #9"
       },
       {
        "min": 14,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "RW #7"
       },
       {
        "min": 33,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "ST #9"
       }
      ],
      "seed": 20270203
     },
     {
-     "home": "BEKABOD UNITED",
-     "away": "TOYTEPA SPORT",
+     "home": "QO‘QON YOSHLARI",
+     "away": "ANGREN SPARTAK",
      "score": [
       2,
       3
@@ -152,35 +152,35 @@
      "goals": [
       {
        "min": 14,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "ST #9"
       },
       {
        "min": 59,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "LW #11"
       },
       {
        "min": 80,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "CAM #10"
       },
       {
        "min": 81,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "LW #11"
       },
       {
        "min": 83,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "CB #4"
       }
      ],
      "seed": 20270204
     },
     {
-     "home": "QIBRAY FC",
-     "away": "ZANGIOTA ATLETIK",
+     "home": "G‘IJDUVON FC",
+     "away": "SIRDARYO ATHLETIC",
      "score": [
       4,
       1
@@ -188,27 +188,27 @@
      "goals": [
       {
        "min": 34,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "ST #9"
       },
       {
        "min": 40,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "RW #7"
       },
       {
        "min": 57,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "ST #9"
       },
       {
        "min": 65,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "LW #11"
       },
       {
        "min": 70,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "ST #9"
       }
      ],
@@ -220,7 +220,7 @@
    "md": 2,
    "matches": [
     {
-     "home": "YANGIYO‘L 1990",
+     "home": "JIZZAX WARRIORS",
      "away": "ZAMIN FK",
      "score": [
       1,
@@ -229,7 +229,7 @@
      "goals": [
       {
        "min": 1,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "RW #7"
       },
       {
@@ -241,8 +241,8 @@
      "seed": 20270300
     },
     {
-     "home": "PISKENT FC",
-     "away": "BO‘STONLIQ FK",
+     "home": "KARMANA FOOTBALL CLUB",
+     "away": "CHUST NAVBAHOR",
      "score": [
       1,
       1
@@ -250,20 +250,20 @@
      "goals": [
       {
        "min": 5,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "ST #9"
       },
       {
        "min": 86,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "CM #6"
       }
      ],
      "seed": 20270301
     },
     {
-     "home": "ANGREN CITY",
-     "away": "CHIRCHIQ FK",
+     "home": "DENOV EAGLES",
+     "away": "ZARAFSHON UNITED",
      "score": [
       0,
       0
@@ -272,8 +272,8 @@
      "seed": 20270302
     },
     {
-     "home": "OHANGARON FK",
-     "away": "TOYTEPA SPORT",
+     "home": "BEKOBOD METALLURG",
+     "away": "ANGREN SPARTAK",
      "score": [
       1,
       0
@@ -281,15 +281,15 @@
      "goals": [
       {
        "min": 68,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "LW #11"
       }
      ],
      "seed": 20270303
     },
     {
-     "home": "QIBRAY FC",
-     "away": "PARKENT SC",
+     "home": "G‘IJDUVON FC",
+     "away": "SHAHRISABZ FK",
      "score": [
       1,
       2
@@ -297,25 +297,25 @@
      "goals": [
       {
        "min": 23,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "CM #8"
       },
       {
        "min": 80,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "ST #9"
       },
       {
        "min": 87,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "ST #9"
       }
      ],
      "seed": 20270304
     },
     {
-     "home": "BEKABOD UNITED",
-     "away": "ZANGIOTA ATLETIK",
+     "home": "QO‘QON YOSHLARI",
+     "away": "SIRDARYO ATHLETIC",
      "score": [
       3,
       1
@@ -323,22 +323,22 @@
      "goals": [
       {
        "min": 13,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "ST #9"
       },
       {
        "min": 42,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "ST #9"
       },
       {
        "min": 49,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "LW #11"
       },
       {
        "min": 82,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "LW #11"
       }
      ],
@@ -351,7 +351,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "BO‘STONLIQ FK",
+     "away": "CHUST NAVBAHOR",
      "score": [
       0,
       0
@@ -360,8 +360,8 @@
      "seed": 20270400
     },
     {
-     "home": "ANGREN CITY",
-     "away": "YANGIYO‘L 1990",
+     "home": "DENOV EAGLES",
+     "away": "JIZZAX WARRIORS",
      "score": [
       1,
       3
@@ -369,30 +369,30 @@
      "goals": [
       {
        "min": 4,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "ST #9"
       },
       {
        "min": 25,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "ST #9"
       },
       {
        "min": 33,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "RW #7"
       },
       {
        "min": 49,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "CAM #10"
       }
      ],
      "seed": 20270401
     },
     {
-     "home": "PISKENT FC",
-     "away": "TOYTEPA SPORT",
+     "home": "KARMANA FOOTBALL CLUB",
+     "away": "ANGREN SPARTAK",
      "score": [
       0,
       2
@@ -400,20 +400,20 @@
      "goals": [
       {
        "min": 43,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "ST #9"
       },
       {
        "min": 86,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "ST #9"
       }
      ],
      "seed": 20270402
     },
     {
-     "home": "QIBRAY FC",
-     "away": "CHIRCHIQ FK",
+     "home": "G‘IJDUVON FC",
+     "away": "ZARAFSHON UNITED",
      "score": [
       2,
       4
@@ -421,40 +421,40 @@
      "goals": [
       {
        "min": 5,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "ST #9"
       },
       {
        "min": 6,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "ST #9"
       },
       {
        "min": 17,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "ST #9"
       },
       {
        "min": 23,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "CM #8"
       },
       {
        "min": 67,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "ST #9"
       },
       {
        "min": 79,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "CM #8"
       }
      ],
      "seed": 20270403
     },
     {
-     "home": "OHANGARON FK",
-     "away": "ZANGIOTA ATLETIK",
+     "home": "BEKOBOD METALLURG",
+     "away": "SIRDARYO ATHLETIC",
      "score": [
       1,
       4
@@ -462,35 +462,35 @@
      "goals": [
       {
        "min": 16,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "CAM #10"
       },
       {
        "min": 36,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "ST #9"
       },
       {
        "min": 37,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "CAM #10"
       },
       {
        "min": 64,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "ST #9"
       },
       {
        "min": 73,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "CM #6"
       }
      ],
      "seed": 20270404
     },
     {
-     "home": "BEKABOD UNITED",
-     "away": "PARKENT SC",
+     "home": "QO‘QON YOSHLARI",
+     "away": "SHAHRISABZ FK",
      "score": [
       3,
       2
@@ -498,27 +498,27 @@
      "goals": [
       {
        "min": 32,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "ST #9"
       },
       {
        "min": 53,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "ST #9"
       },
       {
        "min": 53,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "LW #11"
       },
       {
        "min": 55,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "ST #9"
       },
       {
        "min": 74,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "CM #8"
       }
      ],
@@ -530,7 +530,7 @@
    "md": 4,
    "matches": [
     {
-     "home": "ANGREN CITY",
+     "home": "DENOV EAGLES",
      "away": "ZAMIN FK",
      "score": [
       1,
@@ -539,7 +539,7 @@
      "goals": [
       {
        "min": 6,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "ST #9"
       },
       {
@@ -566,8 +566,8 @@
      "seed": 20270500
     },
     {
-     "home": "BO‘STONLIQ FK",
-     "away": "TOYTEPA SPORT",
+     "home": "CHUST NAVBAHOR",
+     "away": "ANGREN SPARTAK",
      "score": [
       2,
       1
@@ -575,25 +575,25 @@
      "goals": [
       {
        "min": 11,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "LW #11"
       },
       {
        "min": 16,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "CM #6"
       },
       {
        "min": 83,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "RW #7"
       }
      ],
      "seed": 20270501
     },
     {
-     "home": "QIBRAY FC",
-     "away": "YANGIYO‘L 1990",
+     "home": "G‘IJDUVON FC",
+     "away": "JIZZAX WARRIORS",
      "score": [
       1,
       3
@@ -601,30 +601,30 @@
      "goals": [
       {
        "min": 1,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "RW #7"
       },
       {
        "min": 4,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "ST #9"
       },
       {
        "min": 30,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "CAM #10"
       },
       {
        "min": 47,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "RB #2"
       }
      ],
      "seed": 20270502
     },
     {
-     "home": "PISKENT FC",
-     "away": "ZANGIOTA ATLETIK",
+     "home": "KARMANA FOOTBALL CLUB",
+     "away": "SIRDARYO ATHLETIC",
      "score": [
       0,
       2
@@ -632,20 +632,20 @@
      "goals": [
       {
        "min": 31,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "RW #7"
       },
       {
        "min": 68,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "ST #9"
       }
      ],
      "seed": 20270503
     },
     {
-     "home": "BEKABOD UNITED",
-     "away": "CHIRCHIQ FK",
+     "home": "QO‘QON YOSHLARI",
+     "away": "ZARAFSHON UNITED",
      "score": [
       1,
       1
@@ -653,20 +653,20 @@
      "goals": [
       {
        "min": 5,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "ST #9"
       },
       {
        "min": 31,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "ST #9"
       }
      ],
      "seed": 20270504
     },
     {
-     "home": "OHANGARON FK",
-     "away": "PARKENT SC",
+     "home": "BEKOBOD METALLURG",
+     "away": "SHAHRISABZ FK",
      "score": [
       1,
       0
@@ -674,7 +674,7 @@
      "goals": [
       {
        "min": 7,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "ST #9"
       }
      ],
@@ -687,7 +687,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "TOYTEPA SPORT",
+     "away": "ANGREN SPARTAK",
      "score": [
       1,
       3
@@ -695,17 +695,17 @@
      "goals": [
       {
        "min": 26,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "CAM #10"
       },
       {
        "min": 60,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "ST #9"
       },
       {
        "min": 72,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "CM #8"
       },
       {
@@ -717,8 +717,8 @@
      "seed": 20270600
     },
     {
-     "home": "QIBRAY FC",
-     "away": "ANGREN CITY",
+     "home": "G‘IJDUVON FC",
+     "away": "DENOV EAGLES",
      "score": [
       3,
       1
@@ -726,30 +726,30 @@
      "goals": [
       {
        "min": 8,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "ST #9"
       },
       {
        "min": 18,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "ST #9"
       },
       {
        "min": 36,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "ST #9"
       },
       {
        "min": 61,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "LW #11"
       }
      ],
      "seed": 20270601
     },
     {
-     "home": "BO‘STONLIQ FK",
-     "away": "ZANGIOTA ATLETIK",
+     "home": "CHUST NAVBAHOR",
+     "away": "SIRDARYO ATHLETIC",
      "score": [
       0,
       1
@@ -757,15 +757,15 @@
      "goals": [
       {
        "min": 5,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "CM #8"
       }
      ],
      "seed": 20270602
     },
     {
-     "home": "BEKABOD UNITED",
-     "away": "YANGIYO‘L 1990",
+     "home": "QO‘QON YOSHLARI",
+     "away": "JIZZAX WARRIORS",
      "score": [
       1,
       1
@@ -773,20 +773,20 @@
      "goals": [
       {
        "min": 26,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "CAM #10"
       },
       {
        "min": 51,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "ST #9"
       }
      ],
      "seed": 20270603
     },
     {
-     "home": "PISKENT FC",
-     "away": "PARKENT SC",
+     "home": "KARMANA FOOTBALL CLUB",
+     "away": "SHAHRISABZ FK",
      "score": [
       3,
       0
@@ -794,25 +794,25 @@
      "goals": [
       {
        "min": 3,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "CB #5"
       },
       {
        "min": 9,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "RW #7"
       },
       {
        "min": 26,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "ST #9"
       }
      ],
      "seed": 20270604
     },
     {
-     "home": "OHANGARON FK",
-     "away": "CHIRCHIQ FK",
+     "home": "BEKOBOD METALLURG",
+     "away": "ZARAFSHON UNITED",
      "score": [
       1,
       0
@@ -820,7 +820,7 @@
      "goals": [
       {
        "min": 11,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "CAM #10"
       }
      ],
@@ -832,7 +832,7 @@
    "md": 6,
    "matches": [
     {
-     "home": "QIBRAY FC",
+     "home": "G‘IJDUVON FC",
      "away": "ZAMIN FK",
      "score": [
       0,
@@ -863,8 +863,8 @@
      "seed": 20270700
     },
     {
-     "home": "TOYTEPA SPORT",
-     "away": "ZANGIOTA ATLETIK",
+     "home": "ANGREN SPARTAK",
+     "away": "SIRDARYO ATHLETIC",
      "score": [
       3,
       1
@@ -872,30 +872,30 @@
      "goals": [
       {
        "min": 23,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "CM #8"
       },
       {
        "min": 53,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "LW #11"
       },
       {
        "min": 84,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "CAM #10"
       },
       {
        "min": 89,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "ST #9"
       }
      ],
      "seed": 20270701
     },
     {
-     "home": "BEKABOD UNITED",
-     "away": "ANGREN CITY",
+     "home": "QO‘QON YOSHLARI",
+     "away": "DENOV EAGLES",
      "score": [
       4,
       1
@@ -903,35 +903,35 @@
      "goals": [
       {
        "min": 29,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "LW #11"
       },
       {
        "min": 35,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "CAM #10"
       },
       {
        "min": 55,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "CAM #10"
       },
       {
        "min": 85,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "ST #9"
       },
       {
        "min": 86,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "ST #9"
       }
      ],
      "seed": 20270702
     },
     {
-     "home": "BO‘STONLIQ FK",
-     "away": "PARKENT SC",
+     "home": "CHUST NAVBAHOR",
+     "away": "SHAHRISABZ FK",
      "score": [
       1,
       2
@@ -939,25 +939,25 @@
      "goals": [
       {
        "min": 10,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "RW #7"
       },
       {
        "min": 64,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "ST #9"
       },
       {
        "min": 84,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "ST #9"
       }
      ],
      "seed": 20270703
     },
     {
-     "home": "OHANGARON FK",
-     "away": "YANGIYO‘L 1990",
+     "home": "BEKOBOD METALLURG",
+     "away": "JIZZAX WARRIORS",
      "score": [
       0,
       2
@@ -965,20 +965,20 @@
      "goals": [
       {
        "min": 21,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "ST #9"
       },
       {
        "min": 66,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "ST #9"
       }
      ],
      "seed": 20270704
     },
     {
-     "home": "PISKENT FC",
-     "away": "CHIRCHIQ FK",
+     "home": "KARMANA FOOTBALL CLUB",
+     "away": "ZARAFSHON UNITED",
      "score": [
       2,
       1
@@ -986,17 +986,17 @@
      "goals": [
       {
        "min": 21,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "CAM #10"
       },
       {
        "min": 34,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "LW #11"
       },
       {
        "min": 43,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "LW #11"
       }
      ],
@@ -1009,7 +1009,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "ZANGIOTA ATLETIK",
+     "away": "SIRDARYO ATHLETIC",
      "score": [
       2,
       1
@@ -1027,15 +1027,15 @@
       },
       {
        "min": 24,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "CB #5"
       }
      ],
      "seed": 20270800
     },
     {
-     "home": "BEKABOD UNITED",
-     "away": "QIBRAY FC",
+     "home": "QO‘QON YOSHLARI",
+     "away": "G‘IJDUVON FC",
      "score": [
       2,
       4
@@ -1043,40 +1043,40 @@
      "goals": [
       {
        "min": 8,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "CAM #10"
       },
       {
        "min": 23,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "ST #9"
       },
       {
        "min": 30,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "ST #9"
       },
       {
        "min": 36,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "RW #7"
       },
       {
        "min": 56,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "CM #8"
       },
       {
        "min": 66,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "RW #7"
       }
      ],
      "seed": 20270801
     },
     {
-     "home": "TOYTEPA SPORT",
-     "away": "PARKENT SC",
+     "home": "ANGREN SPARTAK",
+     "away": "SHAHRISABZ FK",
      "score": [
       3,
       3
@@ -1084,40 +1084,40 @@
      "goals": [
       {
        "min": 38,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "RW #7"
       },
       {
        "min": 60,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "CM #6"
       },
       {
        "min": 60,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "LW #11"
       },
       {
        "min": 62,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "RW #7"
       },
       {
        "min": 77,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "ST #9"
       },
       {
        "min": 79,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "LW #11"
       }
      ],
      "seed": 20270802
     },
     {
-     "home": "OHANGARON FK",
-     "away": "ANGREN CITY",
+     "home": "BEKOBOD METALLURG",
+     "away": "DENOV EAGLES",
      "score": [
       2,
       1
@@ -1125,25 +1125,25 @@
      "goals": [
       {
        "min": 33,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "ST #9"
       },
       {
        "min": 44,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "CAM #10"
       },
       {
        "min": 83,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "CAM #10"
       }
      ],
      "seed": 20270803
     },
     {
-     "home": "BO‘STONLIQ FK",
-     "away": "CHIRCHIQ FK",
+     "home": "CHUST NAVBAHOR",
+     "away": "ZARAFSHON UNITED",
      "score": [
       2,
       1
@@ -1151,25 +1151,25 @@
      "goals": [
       {
        "min": 14,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "LW #11"
       },
       {
        "min": 22,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "ST #9"
       },
       {
        "min": 68,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "ST #9"
       }
      ],
      "seed": 20270804
     },
     {
-     "home": "PISKENT FC",
-     "away": "YANGIYO‘L 1990",
+     "home": "KARMANA FOOTBALL CLUB",
+     "away": "JIZZAX WARRIORS",
      "score": [
       0,
       1
@@ -1177,7 +1177,7 @@
      "goals": [
       {
        "min": 84,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "LW #11"
       }
      ],
@@ -1189,7 +1189,7 @@
    "md": 8,
    "matches": [
     {
-     "home": "BEKABOD UNITED",
+     "home": "QO‘QON YOSHLARI",
      "away": "ZAMIN FK",
      "score": [
       2,
@@ -1198,7 +1198,7 @@
      "goals": [
       {
        "min": 42,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "ST #9"
       },
       {
@@ -1208,7 +1208,7 @@
       },
       {
        "min": 50,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "CAM #10"
       },
       {
@@ -1220,8 +1220,8 @@
      "seed": 20270900
     },
     {
-     "home": "ZANGIOTA ATLETIK",
-     "away": "PARKENT SC",
+     "home": "SIRDARYO ATHLETIC",
+     "away": "SHAHRISABZ FK",
      "score": [
       0,
       3
@@ -1229,25 +1229,25 @@
      "goals": [
       {
        "min": 13,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "ST #9"
       },
       {
        "min": 28,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "ST #9"
       },
       {
        "min": 59,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "ST #9"
       }
      ],
      "seed": 20270901
     },
     {
-     "home": "OHANGARON FK",
-     "away": "QIBRAY FC",
+     "home": "BEKOBOD METALLURG",
+     "away": "G‘IJDUVON FC",
      "score": [
       1,
       1
@@ -1255,20 +1255,20 @@
      "goals": [
       {
        "min": 29,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "ST #9"
       },
       {
        "min": 55,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "ST #9"
       }
      ],
      "seed": 20270902
     },
     {
-     "home": "TOYTEPA SPORT",
-     "away": "CHIRCHIQ FK",
+     "home": "ANGREN SPARTAK",
+     "away": "ZARAFSHON UNITED",
      "score": [
       2,
       2
@@ -1276,30 +1276,30 @@
      "goals": [
       {
        "min": 3,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "RW #7"
       },
       {
        "min": 8,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "ST #9"
       },
       {
        "min": 76,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "ST #9"
       },
       {
        "min": 89,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "RW #7"
       }
      ],
      "seed": 20270903
     },
     {
-     "home": "PISKENT FC",
-     "away": "ANGREN CITY",
+     "home": "KARMANA FOOTBALL CLUB",
+     "away": "DENOV EAGLES",
      "score": [
       2,
       1
@@ -1307,25 +1307,25 @@
      "goals": [
       {
        "min": 24,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "ST #9"
       },
       {
        "min": 42,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "CM #8"
       },
       {
        "min": 56,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "CM #6"
       }
      ],
      "seed": 20270904
     },
     {
-     "home": "BO‘STONLIQ FK",
-     "away": "YANGIYO‘L 1990",
+     "home": "CHUST NAVBAHOR",
+     "away": "JIZZAX WARRIORS",
      "score": [
       1,
       1
@@ -1333,12 +1333,12 @@
      "goals": [
       {
        "min": 55,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "RW #7"
       },
       {
        "min": 74,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "ST #9"
       }
      ],
@@ -1351,7 +1351,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "PARKENT SC",
+     "away": "SHAHRISABZ FK",
      "score": [
       0,
       3
@@ -1359,25 +1359,25 @@
      "goals": [
       {
        "min": 3,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "LW #11"
       },
       {
        "min": 42,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "LW #11"
       },
       {
        "min": 56,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "RW #7"
       }
      ],
      "seed": 20271000
     },
     {
-     "home": "OHANGARON FK",
-     "away": "BEKABOD UNITED",
+     "home": "BEKOBOD METALLURG",
+     "away": "QO‘QON YOSHLARI",
      "score": [
       2,
       1
@@ -1385,25 +1385,25 @@
      "goals": [
       {
        "min": 45,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "CM #6"
       },
       {
        "min": 48,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "LW #11"
       },
       {
        "min": 80,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "LW #11"
       }
      ],
      "seed": 20271001
     },
     {
-     "home": "ZANGIOTA ATLETIK",
-     "away": "CHIRCHIQ FK",
+     "home": "SIRDARYO ATHLETIC",
+     "away": "ZARAFSHON UNITED",
      "score": [
       1,
       0
@@ -1411,15 +1411,15 @@
      "goals": [
       {
        "min": 17,
-       "club": "ZANGIOTA ATLETIK",
+       "club": "SIRDARYO ATHLETIC",
        "u": "CM #6"
       }
      ],
      "seed": 20271002
     },
     {
-     "home": "PISKENT FC",
-     "away": "QIBRAY FC",
+     "home": "KARMANA FOOTBALL CLUB",
+     "away": "G‘IJDUVON FC",
      "score": [
       2,
       2
@@ -1427,30 +1427,30 @@
      "goals": [
       {
        "min": 26,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "CAM #10"
       },
       {
        "min": 35,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "LW #11"
       },
       {
        "min": 42,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "ST #9"
       },
       {
        "min": 82,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "LW #11"
       }
      ],
      "seed": 20271003
     },
     {
-     "home": "TOYTEPA SPORT",
-     "away": "YANGIYO‘L 1990",
+     "home": "ANGREN SPARTAK",
+     "away": "JIZZAX WARRIORS",
      "score": [
       4,
       0
@@ -1458,30 +1458,30 @@
      "goals": [
       {
        "min": 18,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "ST #9"
       },
       {
        "min": 28,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "RW #7"
       },
       {
        "min": 53,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "ST #9"
       },
       {
        "min": 82,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "RB #2"
       }
      ],
      "seed": 20271004
     },
     {
-     "home": "BO‘STONLIQ FK",
-     "away": "ANGREN CITY",
+     "home": "CHUST NAVBAHOR",
+     "away": "DENOV EAGLES",
      "score": [
       1,
       3
@@ -1489,22 +1489,22 @@
      "goals": [
       {
        "min": 4,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "CM #6"
       },
       {
        "min": 64,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "CB #5"
       },
       {
        "min": 68,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "CAM #10"
       },
       {
        "min": 81,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "ST #9"
       }
      ],
@@ -1516,7 +1516,7 @@
    "md": 10,
    "matches": [
     {
-     "home": "OHANGARON FK",
+     "home": "BEKOBOD METALLURG",
      "away": "ZAMIN FK",
      "score": [
       3,
@@ -1525,17 +1525,17 @@
      "goals": [
       {
        "min": 41,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "CAM #10"
       },
       {
        "min": 48,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "LW #11"
       },
       {
        "min": 49,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "LW #11"
       },
       {
@@ -1547,8 +1547,8 @@
      "seed": 20271100
     },
     {
-     "home": "PARKENT SC",
-     "away": "CHIRCHIQ FK",
+     "home": "SHAHRISABZ FK",
+     "away": "ZARAFSHON UNITED",
      "score": [
       2,
       2
@@ -1556,30 +1556,30 @@
      "goals": [
       {
        "min": 42,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "ST #9"
       },
       {
        "min": 55,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "ST #9"
       },
       {
        "min": 70,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "RB #2"
       },
       {
        "min": 78,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "RW #7"
       }
      ],
      "seed": 20271101
     },
     {
-     "home": "PISKENT FC",
-     "away": "BEKABOD UNITED",
+     "home": "KARMANA FOOTBALL CLUB",
+     "away": "QO‘QON YOSHLARI",
      "score": [
       3,
       0
@@ -1587,25 +1587,25 @@
      "goals": [
       {
        "min": 4,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "CAM #10"
       },
       {
        "min": 25,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "CAM #10"
       },
       {
        "min": 39,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "ST #9"
       }
      ],
      "seed": 20271102
     },
     {
-     "home": "ZANGIOTA ATLETIK",
-     "away": "YANGIYO‘L 1990",
+     "home": "SIRDARYO ATHLETIC",
+     "away": "JIZZAX WARRIORS",
      "score": [
       0,
       1
@@ -1613,15 +1613,15 @@
      "goals": [
       {
        "min": 17,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "ST #9"
       }
      ],
      "seed": 20271103
     },
     {
-     "home": "BO‘STONLIQ FK",
-     "away": "QIBRAY FC",
+     "home": "CHUST NAVBAHOR",
+     "away": "G‘IJDUVON FC",
      "score": [
       2,
       1
@@ -1629,25 +1629,25 @@
      "goals": [
       {
        "min": 18,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "ST #9"
       },
       {
        "min": 28,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "RW #7"
       },
       {
        "min": 69,
-       "club": "QIBRAY FC",
+       "club": "G‘IJDUVON FC",
        "u": "ST #9"
       }
      ],
      "seed": 20271104
     },
     {
-     "home": "TOYTEPA SPORT",
-     "away": "ANGREN CITY",
+     "home": "ANGREN SPARTAK",
+     "away": "DENOV EAGLES",
      "score": [
       1,
       1
@@ -1655,12 +1655,12 @@
      "goals": [
       {
        "min": 62,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "LW #11"
       },
       {
        "min": 64,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "LW #11"
       }
      ],
@@ -1673,7 +1673,7 @@
    "matches": [
     {
      "home": "ZAMIN FK",
-     "away": "CHIRCHIQ FK",
+     "away": "ZARAFSHON UNITED",
      "score": [
       4,
       1
@@ -1686,7 +1686,7 @@
       },
       {
        "min": 47,
-       "club": "CHIRCHIQ FK",
+       "club": "ZARAFSHON UNITED",
        "u": "ST #9"
       },
       {
@@ -1708,8 +1708,8 @@
      "seed": 20271200
     },
     {
-     "home": "PISKENT FC",
-     "away": "OHANGARON FK",
+     "home": "KARMANA FOOTBALL CLUB",
+     "away": "BEKOBOD METALLURG",
      "score": [
       2,
       3
@@ -1717,35 +1717,35 @@
      "goals": [
       {
        "min": 6,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "RW #7"
       },
       {
        "min": 14,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "ST #9"
       },
       {
        "min": 17,
-       "club": "PISKENT FC",
+       "club": "KARMANA FOOTBALL CLUB",
        "u": "RW #7"
       },
       {
        "min": 25,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "ST #9"
       },
       {
        "min": 66,
-       "club": "OHANGARON FK",
+       "club": "BEKOBOD METALLURG",
        "u": "CM #6"
       }
      ],
      "seed": 20271201
     },
     {
-     "home": "PARKENT SC",
-     "away": "YANGIYO‘L 1990",
+     "home": "SHAHRISABZ FK",
+     "away": "JIZZAX WARRIORS",
      "score": [
       3,
       4
@@ -1753,45 +1753,45 @@
      "goals": [
       {
        "min": 12,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "ST #9"
       },
       {
        "min": 22,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "LW #11"
       },
       {
        "min": 31,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "CM #8"
       },
       {
        "min": 43,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "LW #11"
       },
       {
        "min": 51,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "RW #7"
       },
       {
        "min": 74,
-       "club": "YANGIYO‘L 1990",
+       "club": "JIZZAX WARRIORS",
        "u": "RW #7"
       },
       {
        "min": 81,
-       "club": "PARKENT SC",
+       "club": "SHAHRISABZ FK",
        "u": "CAM #10"
       }
      ],
      "seed": 20271202
     },
     {
-     "home": "BO‘STONLIQ FK",
-     "away": "BEKABOD UNITED",
+     "home": "CHUST NAVBAHOR",
+     "away": "QO‘QON YOSHLARI",
      "score": [
       3,
       3
@@ -1799,40 +1799,40 @@
      "goals": [
       {
        "min": 13,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "RW #7"
       },
       {
        "min": 14,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "LW #11"
       },
       {
        "min": 21,
-       "club": "BO‘STONLIQ FK",
+       "club": "CHUST NAVBAHOR",
        "u": "CM #6"
       },
       {
        "min": 25,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "RW #7"
       },
       {
        "min": 64,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "ST #9"
       },
       {
        "min": 89,
-       "club": "BEKABOD UNITED",
+       "club": "QO‘QON YOSHLARI",
        "u": "LW #11"
       }
      ],
      "seed": 20271203
     },
     {
-     "home": "ZANGIOTA ATLETIK",
-     "away": "ANGREN CITY",
+     "home": "SIRDARYO ATHLETIC",
+     "away": "DENOV EAGLES",
      "score": [
       0,
       1
@@ -1840,15 +1840,15 @@
      "goals": [
       {
        "min": 12,
-       "club": "ANGREN CITY",
+       "club": "DENOV EAGLES",
        "u": "CM #6"
       }
      ],
      "seed": 20271204
     },
     {
-     "home": "TOYTEPA SPORT",
-     "away": "QIBRAY FC",
+     "home": "ANGREN SPARTAK",
+     "away": "G‘IJDUVON FC",
      "score": [
       2,
       0
@@ -1856,12 +1856,12 @@
      "goals": [
       {
        "min": 38,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "ST #9"
       },
       {
        "min": 81,
-       "club": "TOYTEPA SPORT",
+       "club": "ANGREN SPARTAK",
        "u": "RW #7"
       }
      ],
@@ -1876,7 +1876,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1889,7 +1889,7 @@
     },
     {
      "pos": 2,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1902,7 +1902,7 @@
     },
     {
      "pos": 3,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1915,7 +1915,7 @@
     },
     {
      "pos": 4,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1928,7 +1928,7 @@
     },
     {
      "pos": 5,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 1,
      "W": 1,
      "D": 0,
@@ -1941,7 +1941,7 @@
     },
     {
      "pos": 6,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 1,
      "W": 0,
      "D": 1,
@@ -1967,7 +1967,7 @@
     },
     {
      "pos": 8,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -1980,7 +1980,7 @@
     },
     {
      "pos": 9,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -1993,7 +1993,7 @@
     },
     {
      "pos": 10,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -2006,7 +2006,7 @@
     },
     {
      "pos": 11,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -2019,7 +2019,7 @@
     },
     {
      "pos": 12,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 1,
      "W": 0,
      "D": 0,
@@ -2037,7 +2037,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 2,
      "W": 2,
      "D": 0,
@@ -2050,7 +2050,7 @@
     },
     {
      "pos": 2,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 2,
      "W": 2,
      "D": 0,
@@ -2063,7 +2063,7 @@
     },
     {
      "pos": 3,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 2,
      "W": 1,
      "D": 1,
@@ -2076,7 +2076,7 @@
     },
     {
      "pos": 4,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 2,
      "W": 1,
      "D": 0,
@@ -2089,7 +2089,7 @@
     },
     {
      "pos": 5,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 2,
      "W": 1,
      "D": 0,
@@ -2102,7 +2102,7 @@
     },
     {
      "pos": 6,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 2,
      "W": 1,
      "D": 0,
@@ -2115,7 +2115,7 @@
     },
     {
      "pos": 7,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 2,
      "W": 0,
      "D": 2,
@@ -2141,7 +2141,7 @@
     },
     {
      "pos": 9,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 2,
      "W": 0,
      "D": 1,
@@ -2154,7 +2154,7 @@
     },
     {
      "pos": 10,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 2,
      "W": 0,
      "D": 1,
@@ -2167,7 +2167,7 @@
     },
     {
      "pos": 11,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 2,
      "W": 0,
      "D": 1,
@@ -2180,7 +2180,7 @@
     },
     {
      "pos": 12,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 2,
      "W": 0,
      "D": 0,
@@ -2198,7 +2198,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 3,
      "W": 2,
      "D": 1,
@@ -2211,7 +2211,7 @@
     },
     {
      "pos": 2,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2224,7 +2224,7 @@
     },
     {
      "pos": 3,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2237,7 +2237,7 @@
     },
     {
      "pos": 4,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2250,7 +2250,7 @@
     },
     {
      "pos": 5,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 3,
      "W": 2,
      "D": 0,
@@ -2263,7 +2263,7 @@
     },
     {
      "pos": 6,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 3,
      "W": 1,
      "D": 1,
@@ -2276,7 +2276,7 @@
     },
     {
      "pos": 7,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 3,
      "W": 1,
      "D": 0,
@@ -2302,7 +2302,7 @@
     },
     {
      "pos": 9,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 3,
      "W": 1,
      "D": 0,
@@ -2315,7 +2315,7 @@
     },
     {
      "pos": 10,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 3,
      "W": 0,
      "D": 2,
@@ -2328,7 +2328,7 @@
     },
     {
      "pos": 11,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 3,
      "W": 0,
      "D": 2,
@@ -2341,7 +2341,7 @@
     },
     {
      "pos": 12,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 3,
      "W": 0,
      "D": 1,
@@ -2359,7 +2359,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 4,
      "W": 3,
      "D": 1,
@@ -2372,7 +2372,7 @@
     },
     {
      "pos": 2,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 4,
      "W": 3,
      "D": 0,
@@ -2385,7 +2385,7 @@
     },
     {
      "pos": 3,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 4,
      "W": 2,
      "D": 1,
@@ -2411,7 +2411,7 @@
     },
     {
      "pos": 5,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 4,
      "W": 2,
      "D": 0,
@@ -2424,7 +2424,7 @@
     },
     {
      "pos": 6,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 4,
      "W": 2,
      "D": 0,
@@ -2437,7 +2437,7 @@
     },
     {
      "pos": 7,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 4,
      "W": 2,
      "D": 0,
@@ -2450,7 +2450,7 @@
     },
     {
      "pos": 8,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 4,
      "W": 1,
      "D": 2,
@@ -2463,7 +2463,7 @@
     },
     {
      "pos": 9,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 4,
      "W": 1,
      "D": 2,
@@ -2476,7 +2476,7 @@
     },
     {
      "pos": 10,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 4,
      "W": 1,
      "D": 0,
@@ -2489,7 +2489,7 @@
     },
     {
      "pos": 11,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 4,
      "W": 0,
      "D": 2,
@@ -2502,7 +2502,7 @@
     },
     {
      "pos": 12,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 4,
      "W": 0,
      "D": 1,
@@ -2520,7 +2520,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 5,
      "W": 4,
      "D": 0,
@@ -2533,7 +2533,7 @@
     },
     {
      "pos": 2,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 5,
      "W": 3,
      "D": 2,
@@ -2546,7 +2546,7 @@
     },
     {
      "pos": 3,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 5,
      "W": 3,
      "D": 0,
@@ -2559,7 +2559,7 @@
     },
     {
      "pos": 4,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 5,
      "W": 3,
      "D": 0,
@@ -2572,7 +2572,7 @@
     },
     {
      "pos": 5,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 5,
      "W": 2,
      "D": 2,
@@ -2598,7 +2598,7 @@
     },
     {
      "pos": 7,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 5,
      "W": 2,
      "D": 0,
@@ -2611,7 +2611,7 @@
     },
     {
      "pos": 8,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 5,
      "W": 2,
      "D": 0,
@@ -2624,7 +2624,7 @@
     },
     {
      "pos": 9,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 5,
      "W": 1,
      "D": 2,
@@ -2637,7 +2637,7 @@
     },
     {
      "pos": 10,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 5,
      "W": 1,
      "D": 2,
@@ -2650,7 +2650,7 @@
     },
     {
      "pos": 11,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 5,
      "W": 1,
      "D": 2,
@@ -2663,7 +2663,7 @@
     },
     {
      "pos": 12,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 5,
      "W": 0,
      "D": 1,
@@ -2681,7 +2681,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 6,
      "W": 4,
      "D": 2,
@@ -2694,7 +2694,7 @@
     },
     {
      "pos": 2,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 6,
      "W": 4,
      "D": 0,
@@ -2707,7 +2707,7 @@
     },
     {
      "pos": 3,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 6,
      "W": 4,
      "D": 0,
@@ -2720,7 +2720,7 @@
     },
     {
      "pos": 4,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 6,
      "W": 3,
      "D": 2,
@@ -2746,7 +2746,7 @@
     },
     {
      "pos": 6,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 6,
      "W": 3,
      "D": 0,
@@ -2759,7 +2759,7 @@
     },
     {
      "pos": 7,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 6,
      "W": 3,
      "D": 0,
@@ -2772,7 +2772,7 @@
     },
     {
      "pos": 8,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 6,
      "W": 2,
      "D": 2,
@@ -2785,7 +2785,7 @@
     },
     {
      "pos": 9,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 6,
      "W": 2,
      "D": 0,
@@ -2798,7 +2798,7 @@
     },
     {
      "pos": 10,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 6,
      "W": 1,
      "D": 2,
@@ -2811,7 +2811,7 @@
     },
     {
      "pos": 11,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 6,
      "W": 1,
      "D": 2,
@@ -2824,7 +2824,7 @@
     },
     {
      "pos": 12,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 6,
      "W": 0,
      "D": 1,
@@ -2842,7 +2842,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 7,
      "W": 5,
      "D": 2,
@@ -2855,7 +2855,7 @@
     },
     {
      "pos": 2,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 7,
      "W": 5,
      "D": 0,
@@ -2868,7 +2868,7 @@
     },
     {
      "pos": 3,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 7,
      "W": 4,
      "D": 1,
@@ -2894,7 +2894,7 @@
     },
     {
      "pos": 5,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 7,
      "W": 3,
      "D": 2,
@@ -2907,7 +2907,7 @@
     },
     {
      "pos": 6,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 7,
      "W": 3,
      "D": 1,
@@ -2920,7 +2920,7 @@
     },
     {
      "pos": 7,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 7,
      "W": 3,
      "D": 0,
@@ -2933,7 +2933,7 @@
     },
     {
      "pos": 8,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 7,
      "W": 3,
      "D": 0,
@@ -2946,7 +2946,7 @@
     },
     {
      "pos": 9,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 7,
      "W": 2,
      "D": 2,
@@ -2959,7 +2959,7 @@
     },
     {
      "pos": 10,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 7,
      "W": 2,
      "D": 2,
@@ -2972,7 +2972,7 @@
     },
     {
      "pos": 11,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 7,
      "W": 1,
      "D": 2,
@@ -2985,7 +2985,7 @@
     },
     {
      "pos": 12,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 7,
      "W": 0,
      "D": 1,
@@ -3003,7 +3003,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 8,
      "W": 5,
      "D": 3,
@@ -3016,7 +3016,7 @@
     },
     {
      "pos": 2,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 8,
      "W": 5,
      "D": 1,
@@ -3029,7 +3029,7 @@
     },
     {
      "pos": 3,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 8,
      "W": 4,
      "D": 2,
@@ -3055,7 +3055,7 @@
     },
     {
      "pos": 5,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 8,
      "W": 4,
      "D": 1,
@@ -3068,7 +3068,7 @@
     },
     {
      "pos": 6,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 8,
      "W": 3,
      "D": 3,
@@ -3081,7 +3081,7 @@
     },
     {
      "pos": 7,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 8,
      "W": 3,
      "D": 2,
@@ -3094,7 +3094,7 @@
     },
     {
      "pos": 8,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 8,
      "W": 3,
      "D": 1,
@@ -3107,7 +3107,7 @@
     },
     {
      "pos": 9,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 8,
      "W": 2,
      "D": 3,
@@ -3120,7 +3120,7 @@
     },
     {
      "pos": 10,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 8,
      "W": 3,
      "D": 0,
@@ -3133,7 +3133,7 @@
     },
     {
      "pos": 11,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 8,
      "W": 1,
      "D": 3,
@@ -3146,7 +3146,7 @@
     },
     {
      "pos": 12,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 8,
      "W": 0,
      "D": 1,
@@ -3164,7 +3164,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 9,
      "W": 6,
      "D": 1,
@@ -3177,7 +3177,7 @@
     },
     {
      "pos": 2,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 9,
      "W": 5,
      "D": 3,
@@ -3190,7 +3190,7 @@
     },
     {
      "pos": 3,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 9,
      "W": 5,
      "D": 2,
@@ -3203,7 +3203,7 @@
     },
     {
      "pos": 4,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 9,
      "W": 5,
      "D": 1,
@@ -3229,7 +3229,7 @@
     },
     {
      "pos": 6,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 9,
      "W": 3,
      "D": 3,
@@ -3242,7 +3242,7 @@
     },
     {
      "pos": 7,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 9,
      "W": 3,
      "D": 3,
@@ -3255,7 +3255,7 @@
     },
     {
      "pos": 8,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 9,
      "W": 4,
      "D": 0,
@@ -3268,7 +3268,7 @@
     },
     {
      "pos": 9,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 9,
      "W": 3,
      "D": 2,
@@ -3281,7 +3281,7 @@
     },
     {
      "pos": 10,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 9,
      "W": 2,
      "D": 3,
@@ -3294,7 +3294,7 @@
     },
     {
      "pos": 11,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 9,
      "W": 1,
      "D": 3,
@@ -3307,7 +3307,7 @@
     },
     {
      "pos": 12,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 9,
      "W": 1,
      "D": 1,
@@ -3325,7 +3325,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 10,
      "W": 7,
      "D": 1,
@@ -3338,7 +3338,7 @@
     },
     {
      "pos": 2,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 10,
      "W": 6,
      "D": 3,
@@ -3351,7 +3351,7 @@
     },
     {
      "pos": 3,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 10,
      "W": 5,
      "D": 3,
@@ -3364,7 +3364,7 @@
     },
     {
      "pos": 4,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 10,
      "W": 5,
      "D": 2,
@@ -3377,7 +3377,7 @@
     },
     {
      "pos": 5,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 10,
      "W": 4,
      "D": 3,
@@ -3403,7 +3403,7 @@
     },
     {
      "pos": 7,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 10,
      "W": 3,
      "D": 3,
@@ -3416,7 +3416,7 @@
     },
     {
      "pos": 8,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 10,
      "W": 3,
      "D": 3,
@@ -3429,7 +3429,7 @@
     },
     {
      "pos": 9,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 10,
      "W": 4,
      "D": 0,
@@ -3442,7 +3442,7 @@
     },
     {
      "pos": 10,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 10,
      "W": 3,
      "D": 2,
@@ -3455,7 +3455,7 @@
     },
     {
      "pos": 11,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 10,
      "W": 1,
      "D": 4,
@@ -3468,7 +3468,7 @@
     },
     {
      "pos": 12,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 10,
      "W": 1,
      "D": 2,
@@ -3486,7 +3486,7 @@
    "rows": [
     {
      "pos": 1,
-     "name": "OHANGARON FK",
+     "name": "BEKOBOD METALLURG",
      "P": 11,
      "W": 8,
      "D": 1,
@@ -3499,7 +3499,7 @@
     },
     {
      "pos": 2,
-     "name": "YANGIYO‘L 1990",
+     "name": "JIZZAX WARRIORS",
      "P": 11,
      "W": 7,
      "D": 3,
@@ -3512,7 +3512,7 @@
     },
     {
      "pos": 3,
-     "name": "TOYTEPA SPORT",
+     "name": "ANGREN SPARTAK",
      "P": 11,
      "W": 6,
      "D": 3,
@@ -3525,7 +3525,7 @@
     },
     {
      "pos": 4,
-     "name": "PARKENT SC",
+     "name": "SHAHRISABZ FK",
      "P": 11,
      "W": 5,
      "D": 2,
@@ -3551,7 +3551,7 @@
     },
     {
      "pos": 6,
-     "name": "PISKENT FC",
+     "name": "KARMANA FOOTBALL CLUB",
      "P": 11,
      "W": 4,
      "D": 3,
@@ -3564,7 +3564,7 @@
     },
     {
      "pos": 7,
-     "name": "BEKABOD UNITED",
+     "name": "QO‘QON YOSHLARI",
      "P": 11,
      "W": 3,
      "D": 4,
@@ -3577,7 +3577,7 @@
     },
     {
      "pos": 8,
-     "name": "BO‘STONLIQ FK",
+     "name": "CHUST NAVBAHOR",
      "P": 11,
      "W": 3,
      "D": 4,
@@ -3590,7 +3590,7 @@
     },
     {
      "pos": 9,
-     "name": "ZANGIOTA ATLETIK",
+     "name": "SIRDARYO ATHLETIC",
      "P": 11,
      "W": 4,
      "D": 0,
@@ -3603,7 +3603,7 @@
     },
     {
      "pos": 10,
-     "name": "QIBRAY FC",
+     "name": "G‘IJDUVON FC",
      "P": 11,
      "W": 3,
      "D": 2,
@@ -3616,7 +3616,7 @@
     },
     {
      "pos": 11,
-     "name": "ANGREN CITY",
+     "name": "DENOV EAGLES",
      "P": 11,
      "W": 2,
      "D": 2,
@@ -3629,7 +3629,7 @@
     },
     {
      "pos": 12,
-     "name": "CHIRCHIQ FK",
+     "name": "ZARAFSHON UNITED",
      "P": 11,
      "W": 1,
      "D": 4,

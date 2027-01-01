@@ -1,7 +1,7 @@
 // node league.js  -> data/{season.json,fixtures.csv,tables.csv,final_table.csv}, LEAGUE.md   (deterministic, seed 20270101)
 const fs=require("fs");
 // 3-LIGA = virtual liga (ZAMIN FK taklif qilingan). 11 ta xayoliy klub (futbolchilar ismsiz: pozitsiya + raqam) — arxivdagi muxlis klublari EMAS.
-const CLUBS=["CHIRCHIQ FK","OHANGARON FK","PARKENT SC","BEKABOD UNITED","ZANGIOTA ATLETIK","QIBRAY FC","TOYTEPA SPORT","ANGREN CITY","BO‘STONLIQ FK","YANGIYO‘L 1990","PISKENT FC"];
+const CLUBS=["ZARAFSHON UNITED","BEKOBOD METALLURG","SHAHRISABZ FK","QO‘QON YOSHLARI","SIRDARYO ATHLETIC","G‘IJDUVON FC","ANGREN SPARTAK","DENOV EAGLES","CHUST NAVBAHOR","JIZZAX WARRIORS","KARMANA FOOTBALL CLUB"];
 const ZAMIN={name:"ZAMIN FK",fans:true,xi:[["GK","@rahkmatovgk_"],["LB","@kamronbek746556"],["CB","@_lochinbek_4_"],["CB","@mr7nvv"],["RB","@l71o1"],["CM","@sherozbek0072026"],["CM","@giyosbek_1nomjonov"],["CM","@_yuldashev_.019"],["LW","@x7zm__"],["ST","@muhammad_sobir_x7"],["RW","@qodirov_701w"]].map(([pos,username])=>({pos,username}))};
 const POS=["GK","RB","CB","CB","LB","CM","CM","CAM","LW","ST","RW"],NUM=[1,2,4,5,3,6,8,10,11,9,7];
 // boshqa klub futbolchilari — ismsiz: faqat pozitsiya va raqam (ST #9)
