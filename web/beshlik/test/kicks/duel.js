@@ -54,10 +54,10 @@ export class Duel{
   win(q,p,why){const b=this.b;b.own=q;b.no=p;b.nt=.5;q.ftf=0;q.safe=.55;q.charge=0;if(q.st!=='free')this.set(q,'free');p.ftf=0;p.charge=0;this.set(p,'stum');p.dur=.55;this.say('steal',{p:q,q:p,why})}
   // ---- who wins the ball
   touch(dt){const b=this.b,o=b.own;if(!o)return;const q=this.p[1-o.i],dx=q.x-o.x,dy=q.y-o.y,D=hy(dx,dy)||1,[fx,fy]=this.face(o),f=(dx*fx+dy*fy)/D,up=q.st!=='stum'&&q.st!=='miss';
-    this.front=f;const near=state(q)==='run'?.95:C.near,f2f=D<near&&f>.35&&up&&o.safe<=0&&o.st!=='trick';if(f2f)o.ftf+=dt*(D<.80?9:o.close>1.5?2.5:1);else o.ftf=Math.max(0,o.ftf-dt*2);if(o.ftf>C.touch){o.lost++;q.won++;return this.win(q,o,'face')}
+    this.front=f;const near=state(q)==='run'?1.1:C.near,f2f=D<near&&f>.35&&up&&o.safe<=0&&o.st!=='trick';if(f2f)o.ftf+=dt*(D<.80?9:o.close>1.5?2.5:1);else o.ftf=Math.max(0,o.ftf-dt*2);if(o.ftf>C.touch){o.lost++;q.won++;return this.win(q,o,'face')}
     if(q.st==='tackle'&&!q.hit&&q.t>.05&&q.t<.36&&o.safe<=0&&o.st!=='trick'&&f>-.35&&hy(b.x-q.x,b.y-q.y)<.72){q.hit=1;o.lost++;q.won++;this.win(q,o,'tackle')}}
   // a well timed shot (gold zone of the ring, .35 to .75) is straight, a hurried one or one with the rival on your foot is wild, too long = over the bar
-  kick(p){const b=this.b;if(b.own!==p)return;const q=this.p[1-p.i],X=p.d*C.gx,half=p.x*p.d>0,dx=X-b.x,dy=p.aim*.24-b.y,L=hy(dx,dy)||1,good=p.pw>=.35&&p.pw<=.75,D=hy(q.x-p.x,q.y-p.y),near=D<1.7&&q.st!=='stum'&&q.st!=='miss',sd=(.062+.0050*L)*(good?.55:1.25)*(near?1.5:1),an=Math.atan2(dy,dx)+sd*Math.sqrt(-2*Math.log(this.r()+1e-9))*Math.cos(6.2832*this.r()),v=10.5+8.5*p.pw,hard=p.pw>.88;b.own=null;b.no=p;b.nt=.35;b.vx=Math.cos(an)*v;b.vy=Math.sin(an)*v;b.vz=hard?4.9:1.2+1.0*p.pw;b.shot={p,half,hard,good};b.wall=0;p.shots++;this.say('shot',{p,half,hard,good,v})}
+  kick(p){const b=this.b;if(b.own!==p)return;const q=this.p[1-p.i],X=p.d*C.gx,half=p.x*p.d>0,dx=X-b.x,dy=p.aim*.24-b.y,L=hy(dx,dy)||1,good=p.pw>=.35&&p.pw<=.75,D=hy(q.x-p.x,q.y-p.y),near=D<1.7&&q.st!=='stum'&&q.st!=='miss',sd=(.062+.0050*L)*(good?.55:p.pw<.35?2:1.25)*(near?1.5:1),an=Math.atan2(dy,dx)+sd*Math.sqrt(-2*Math.log(this.r()+1e-9))*Math.cos(6.2832*this.r()),v=p.pw<.35?7.5+17*p.pw:10.5+8.5*p.pw,hard=p.pw>.88;b.own=null;b.no=p;b.nt=.35;b.vx=Math.cos(an)*v;b.vy=Math.sin(an)*v;b.vz=hard?4.9:1.2+1.0*p.pw;b.shot={p,half,hard,good};b.wall=0;p.shots++;this.say('shot',{p,half,hard,good,v})}
   // ---- ball
   fly(dt){const b=this.b,o=b.own;if(o){let r=.50,sx=0,sy=0;const[fx,fy]=this.face(o);if(o.st==='trick'){const u=cl(o.t/o.dur);if(o.k==='side'){r=.45;sx=-o.u[1]*o.side*.35*Math.sin(u*Math.PI);sy=o.u[0]*o.side*.35*Math.sin(u*Math.PI)}else if(o.k==='nut'){r=.55+1.15*Math.sin(u*Math.PI)}else if(o.k==='back')r=.5-.75*Math.sin(u*Math.PI);
       if(o.k==='wall'){const e=sg(o.y)*(C.hy-C.br),w=Math.sin(u*Math.PI);const x=o.x+fx*.5+o.tx*.6*w,y=o.y+fy*.5+(e-o.y)*w;if(u>.5&&!o.wb){o.wb=1;this.say('board',{v:5,x,y})}if(u<.5)o.wb=0;b.vx=(x-b.x)/dt;b.vy=(y-b.y)/dt;b.x=x;b.y=y;b.z=C.br;return}}
@@ -71,7 +71,7 @@ export class Duel{
   finish(){this.ph='end';this.pt=2.2;this.win_=this.score[0]===this.score[1]?-1:this.score[0]>this.score[1]?0:1;for(const p of this.p)this.set(p,this.win_<0?'free':p.i===this.win_?'joy':'sad');this.say('end',{w:this.win_})}
 }
 // ---------------------------------------------------------------- the rival. lag: he sees late; read: how often he picks the right trick; wind: how long he shows a tackle before it comes; go: how long he waits between two attacks
-export const LV=[{cover:.15,lag:.38,read:.30,wind:.46,go:[1.3,2.4],V:.90,shy:.5,shot:[.18,1.0],rng:6.0},{cover:.5,lag:.26,read:.68,wind:.33,go:[.9,1.8],V:.99,shy:.35,shot:[.28,.86],rng:6.8},{cover:.85,lag:.15,read:.93,wind:.23,go:[.5,1.1],V:1.07,shy:.22,shot:[.36,.74],rng:7.4}];
+export const LV=[{cover:.45,lag:.38,read:.30,wind:.46,go:[1.3,2.4],V:.90,shy:.5,shot:[.18,1.0],rng:6.0},{cover:.5,lag:.26,read:.68,wind:.33,go:[.9,1.8],V:.99,shy:.35,shot:[.28,.86],rng:6.8},{cover:.85,lag:.15,read:.93,wind:.23,go:[.5,1.1],V:1.07,shy:.22,shot:[.36,.74],rng:7.4}];
 export function brain(L,r){const s={q:[],t:0,mode:'wait',mt:0,ch:0,zz:0,act:null,seen:0};return(m,p,dt)=>{const q=m.p[1-p.i],b=m.b,I={x:0,y:0,sprint:false,shoot:false,trick:false,tackle:false,wind:L.wind};p.vk=L.V;s.q.push({st:state(q),x:q.x,y:q.y});if(s.q.length>L.lag*60+1)s.q.shift();const w=s.q[0],go=(x,y,k=1)=>{const dx=x-p.x,dy=y-p.y,d=hy(dx,dy);if(d>.12){I.x=dx/d*k*Math.min(1,d/.5);I.y=dy/d*k*Math.min(1,d/.5)}return d};if(m.ph!=='play'||b.own!==p)s.ch=0;if(m.ph!=='play')return I;
   const mine=b.own===p,G=p.d*C.gx,D=hy(q.x-p.x,q.y-p.y);
   if(!b.own){const t=Math.min(.5,hy(b.x-p.x,b.y-p.y)/6);go(b.x+b.vx*t,b.y+b.vy*t);I.sprint=true;return I}
@@ -85,7 +85,7 @@ export function brain(L,r){const s={q:[],t:0,mode:'wait',mt:0,ch:0,zz:0,act:null
     s.dec=0;if(ahead&&D<4.2&&!free)go(q.x-p.d*.6,p.y+(s.side*2.2-p.y)*.5+(q.y-p.y)*.25,.9);else go(G-p.d*3.2,p.y*.35);I.sprint=free&&p.stam>.2||D>5&&p.stam>.6;return I}
   // without the ball: stand between him and the goal, then attack: run at him, tackle, or wait
   const gx=-p.d*C.gx,tx=w.x-gx,ty=w.y,l=hy(tx,ty)||1,keep=Math.min(l-.3,Math.max(C.circle+.25,l-1.95));s.mt-=dt;if(s.mt<=0){const a=r();s.mode=l<8.5&&a<L.cover?'wait':a<.40?'run':a<.72?'tackle':'wait';s.mt=L.go[0]+(L.go[1]-L.go[0])*r();s.did=0}
-  if(q.charge>.12&&L.cover>.3&&b.own===q&&p.cd<1.2){const bx=b.x-gx,by=b.y,bl=hy(bx,by)||1,kk=Math.max(C.circle+.1,bl-1.5);go(gx+bx/bl*kk,by/bl*kk);I.sprint=true;return I}
+  if(q.charge>.12&&L.cover>.2&&b.own===q&&p.cd<1.2){const bx=b.x-gx,by=b.y,bl=hy(bx,by)||1,kk=Math.max(C.circle+.1,bl-1.5);go(gx+bx/bl*kk,by/bl*kk);I.sprint=true;return I}
   if(s.mode==='run'&&D<4.6){const[fx,fy]=m.face(q);go(w.x+fx*.5,w.y+fy*.5);I.sprint=D>2.4;if(D<.9&&s.mt>.5)s.mt=.5;return I}
   if(s.mode==='tackle'&&!s.did&&D<2.25&&p.cd<=0){s.did=1;s.mt=1.1;I.tackle=true;return I}
   go(gx+tx/l*keep,ty/l*keep,1);I.sprint=hy(p.x-(gx+tx/l*keep),p.y-ty/l*keep)>1.6;return I}}
