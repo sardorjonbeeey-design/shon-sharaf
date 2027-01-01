@@ -12,11 +12,11 @@ Asos: `data/season.json` dagi haqiqiy (simulyatsiya) natijalar. Hikoya natijani 
 | Tur | Natija | Hikoya va WOW lahzasi | Cliffhanger |
 |---|---|---|---|
 | 1 | ZAMIN FK 3–3 KARMANA FC | **Debyut, 6 gol.** 0–3 dan qaytish: 55’ @l71o1, 67’ @qodirov_701w, 80’ @muhammad_sobir_x7 — 3 ta turli pozitsiya. «Yangi klub birinchi o‘yinda 3 ochko olib ketayozdi.» | «Durrang. Lekin jadvalda 7-o‘rin — kim birinchi?» |
-| 2 | JZW 1–1 ZAMIN FK | 71’ — ST #1 emas, **muxlis** tenglashtiradi. JZW — «shubhasiz favorit» ilk marta ochko yo‘qotadi. | «Yana durrang. Murabbiy doskasida qizil qalam…» |
+| 2 | JZW 1–1 ZAMIN FK | 71’ — tenglikni **muxlis** `@muhammad_sobir_x7` tiklaydi. JZW — «shubhasiz favorit» ilk marta ochko yo‘qotadi. | «Yana durrang. Murabbiy doskasida qizil qalam…» |
 | 3 | ZAMIN FK 0–0 CHUST NAVBAHOR | **Sukunat turi:** gol yo‘q, lekin darvozabon `@rahkmatovgk_` (GK) ko‘p qutqardi; «0–0 — mudofaa haqidagi hikoya». MVP ovozi. | «3 durrang ketma-ket — murabbiy tarkibni o‘zgartiradimi?» |
 | 4 | DENOV EAGLES 1–4 ZAMIN FK | **Yilt etgan tur:** 4 gol, 3 xil muallif; `@muhammad_sobir_x7` 55’ va 76’ — dubl. Jadval 8 → **4-o‘rin** (rekord sakrash). | «Endi hamma bizdan qo‘rqadi — ANGREN SPARTAK keladi…» |
 | 5 | ZAMIN FK 1–3 ANGREN SPARTAK | **Birinchi mag‘lubiyat.** SPARTAK — kuchli xulq; 78’ bitta gol «sharaf uchun». Kapitan saylovi: «Kim bog‘ich taqadi?» | «Yiqildik. Keyingi o‘yin — safarda, og‘ir.» |
-| 6 | G‘IJDUVON FC 0–4 ZAMIN FK | **Safarda 4–0 — mavsum eng katta g‘alabasi.** To‘rt gol — to‘rt xil muxlis (40’, 53’, 61’, 86’). «Yiqilgan klub 4–0 bilan turdi.» | «JZW bilan farq — 9 ochko. Yo‘l ochiq?» |
+| 6 | G‘IJDUVON FC 0–4 ZAMIN FK | **Safarda 4–0 — mavsum eng katta g‘alabasi.** To‘rt gol — to‘rt xil muxlis (40’, 53’, 61’, 86’). «Yiqilgan klub 4–0 bilan turdi.» | «Yetakchi JZW dan 5 ochko orqadamiz. Yo‘l ochiqmi?» |
 | 7 | ZAMIN FK 2–1 SIRDARYO ATHLETIC | 11’ va 23’ — ikki erta gol, keyin **devor**: 60 daqiqa himoya. G‘alaba golining daqiqasini toping. | «TOP-4 ichidamiz. Oldinda — durrang uzoq xavf.» |
 | 8 | QO‘QON YOSHLARI 2–2 ZAMIN FK | **82’ da tenglik.** `@giyosbek_1nomjonov` 82’ da o‘yinni qutqardi — «kech gol» lahzasi. Zaxira muxlislar ovozi. | «Yana bir qadam. Keyingi — SHAHRISABZ. Kim o‘ynaydi?» |
 | 9 | ZAMIN FK 0–3 SHAHRISABZ FK | **Qora kun:** 0–3, gol yo‘q. Murabbiy **qizil qalam** bilan xatoni topadi: «qaysi pozitsiya xato?» (izohda). | «Mavsum oxirida — chempion BKM bilan uchrashuv…» |
