@@ -3,7 +3,7 @@ import * as Q from './kickrules.js';import {U,VP,t,I,page,NAME,at} from './hud.j
 let X=null;const $=q=>document.querySelector(q),KEY='rbkick',hy=Math.hypot,PI=Math.PI,cl=Q.cl,ang=(x,y)=>Math.atan2(x,-y);
 export const S={lv:0,pen:[0,0,0],won:[0,0,0],keep:0,free:0,tgt:0,surv:0,king:{w:0,on:0,f:null,h:'',n:0},kingb:0,n:0};try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');for(const k in S)if(typeof S[k]===typeof s[k]&&(!Array.isArray(S[k])||s[k].length===3)&&s[k])S[k]=s[k]}catch(e){}S.lv=cl(S.lv|0,0,2);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-export const setup=x=>X=x;
+export const setup=x=>X=x,api=()=>X;
 let g=null; // the running game: {kind,d(uel)|h(ero),ph,t,...}
 const SPOT=9,BACK=-7,ROW=-7; // ball spots: our kick, their penalty, their shots in Keeper hero
 const LV=()=>[t('Easy','Легко'),t('Normal','Средне'),t('Hard','Сложно')];
@@ -13,7 +13,8 @@ const GS=Q.WIDE;
 // ------------------------------------------------------------ pages
 const card=(k,n,d,b,x='')=>`<div class="k_c"><img src="${KPIC[k]}" alt=""><div class="k_i"><h2>${n}</h2><p>${d}</p>${x}<div class="k_r"><span>${b}</span>${btn(t('PLAY','ИГРАТЬ'),'k_'+k)}</div></div></div>`;
 let cur=null;export {page,btn,save};export const setPage=f=>{cur=f;f()},again=()=>cur?cur():menu();
-export function menu(){cur=null;const o=$('.k_cards'),sl=o?o.scrollLeft:0;page(`<div class="ab ns k_ ${VP.wide?'k_w':'k_v'}"><div class="ab k_bg"></div><div class="ab k_top"><button class="k_bk" data-a="home" aria-label="${t('Back','Назад')}">${I('caret-left',22)}</button><h1>${t('New modes','Новые режимы')}</h1></div><div class="ab k_cards">${card('pen',t('Penalty duel','Серия пенальти'),t('5 kicks each. Shoot, then dive as Stone.','По 5 ударов. Бейте, потом ловите за Камня.'),`${t('Won','Победы')} <b>${S.won[S.lv]}</b> / ${S.pen[S.lv]}`,`<div class="seg">${LV().map((l,i)=>`<button class="${S.lv===i?'on':''}" data-a="k_lv:${i}">${l}</button>`).join('')}</div>`)}
+export function menu(){cur=null;const o=$('.k_cards'),sl=o?o.scrollLeft:0;page(`<div class="ab ns k_ ${VP.wide?'k_w':'k_v'}"><div class="ab k_bg"></div><div class="ab k_top"><button class="k_bk" data-a="home" aria-label="${t('Back','Назад')}">${I('caret-left',22)}</button><h1>${t('New modes','Новые режимы')}</h1></div><div class="ab k_cards">${card('1v1',t('1v1 duel','Дуэль 1 на 1'),t('Street court. Keep your distance or beat him with a trick.','Уличная площадка. Держите дистанцию или обыграйте финтом.'),`${t('Won','Победы')} <b>${(S.d1w||[0,0,0]).reduce((a,b)=>a+b)}</b>`)}
+ ${card('pen',t('Penalty duel','Серия пенальти'),t('5 kicks each. Shoot, then dive as Stone.','По 5 ударов. Бейте, потом ловите за Камня.'),`${t('Won','Победы')} <b>${S.won[S.lv]}</b> / ${S.pen[S.lv]}`,`<div class="seg">${LV().map((l,i)=>`<button class="${S.lv===i?'on':''}" data-a="k_lv:${i}">${l}</button>`).join('')}</div>`)}
  ${card('keep',t('Keeper hero','Герой ворот'),t('You are Stone. How many shots can you save? 3 lives.','Вы Камень. Сколько ударов отразите? 3 жизни.'),`${t('Best','Рекорд')} <b>${S.keep}</b>`)}
  ${card('free',t('Free kicks','Штрафные'),t('Past the wall, away from the red. Every kick is harder. 3 misses.','Мимо стенки и красной зоны. Каждый удар труднее. 3 промаха.'),`${t('Best','Рекорд')} <b>${S.free}</b>`)}
  ${card('tgt',t('Target shots','Удары по мишеням'),t('60 seconds. Hits in a row count x2, then x3.','60 секунд. Попадания подряд дают x2, потом x3.'),`${t('Best','Рекорд')} <b>${S.tgt}</b>`)}

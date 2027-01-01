@@ -1,6 +1,6 @@
 """street.py <scratch> <out.png> <view> [w h spp] : the STREET COURT (user's choice 2v2 street and King of the street; approved look: art/modes/board_2.jpg). Court L x W metres, boards .45 m behind the line, no goalkeeper, small goals"""
 import sys,os,json; D=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,D); import kit; from kit import *
-S,OUT,VIEW=sys.argv[1:4]; w_,h_,spp=(int(v) for v in(sys.argv[4:7] or (852,393,24))); L,W,GAP,M=22.,14.,.45,.62; GW,GH=1.6,1.0; GX=GW/2+.38; X,Y=L/2+GAP,W/2+GAP
+S,OUT,VIEW=sys.argv[1:4]; w_,h_,spp=(int(v) for v in(sys.argv[4:7] or (852,393,24))); L,W,GAP,M=22.,14.,.45,.62; GW,GH=(1.3,.9) if VIEW=='web' else (1.6,1.0); TXD='/str1/' if VIEW=='web' else '/str/'; GX=GW/2+.38; X,Y=L/2+GAP,W/2+GAP
 sc=reset(); g=np.random.default_rng(11)
 def pic(n,f,r=.85,e=0.,bump=0.):
     M_=mat(n,r=r); N,K=M_.node_tree.nodes,M_.node_tree.links; B=next(q for q in N if q.type=='BSDF_PRINCIPLED').inputs; t=N.new('ShaderNodeTexImage'); t.image=bpy.data.images.load(f); K.new(t.outputs[0],B['Base Color'])
@@ -11,7 +11,7 @@ def card(n,V,m,uv=((0,0),(1,0),(1,1),(0,1))): o=mesh(n,V,[(0,1,2,3)],m); u=o.dat
 def light(x,y,z,e,c,r=.12,kind='POINT'): l=bpy.data.lights.new('L',kind); l.energy=e; l.color=c; l.shadow_soft_size=r; o=bpy.data.objects.new('L',l); sc.collection.objects.link(o); o.location=(x,y,z); return o
 sky((10,14,48),(70,50,120),.42)
 # ---- ground
-a,b=L/2+M,W/2+M; card('Court',[(-a,-b,.02),(a,-b,.02),(a,b,.02),(-a,b,.02)],pic('court',S+'/str/street_ground.png',.72,bump=.25))
+a,b=L/2+M,W/2+M; card('Court',[(-a,-b,.02),(a,-b,.02),(a,b,.02),(-a,b,.02)],pic('court',S+TXD+'street_ground.png',.72,bump=.25))
 ground(mat('road',(52,54,70),.85,noise=.18,scale=.7,bump=.2),90); pv=mat('paving',(112,104,112),.8,noise=.10,scale=1.2)
 T=[(x+.5*(j%2)*.9,y,.03,0,1) for j,y in enumerate(np.arange(Y+.55,Y+3.3,.62)) for x in np.arange(-19,19,.93)]; many('Paving',*bx((.90,.59,.07),(0,0,0)),T,pv)
 T=[(x,y+.5*(j%2)*.9,.03,0,1) for j,x in enumerate(np.r_[np.arange(X+.55,X+3.,.62),-np.arange(X+.55,X+3.,.62)]) for y in np.arange(-9,Y-.35,.93)]; many('Paving',*bx((.59,.90,.07),(0,0,0)),T,pv)
@@ -30,7 +30,7 @@ for s in(-1,1): [side((s*X,y0),(s*X,y1),(s,0)) for y0,y1 in((-Y,-GX),(GX,Y))]
 # ---- small goals in the gap of the boards
 for s in(-1,1): goal(s*L/2,s,GW,GH,.85,frame=(250,250,252) ,net=(225,230,240)); box('Goal_Back',(.07,GX*2+.07,.9),(s*(X+1.0),0,.45),MATS['w1'],0,.02); [box('Goal_Side',(1.0,.07,.9),(s*(X+.5),u*GX,.45),MATS['w0'],0,.02) for u in(-1,1)]
 # ---- graffiti wall behind, chain-link above it, lamps
-wy=Y+3.6; card('Wall',[(-16,wy,0),(16,wy,0),(16,wy,3.0),(-16,wy,3.0)],pic('wallpic',S+'/str/street_wall.png',.8,e=.10),((0,0),(1,0),(1,.75),(0,.75)) if 0 else ((0,0),(1,0),(1,1),(0,1))); box('Wall_Body',(32.2,.4,3.0),(0,wy+.21,1.49),mat('brickdark',(74,66,84),.85),0,0); box('Wall_Cap',(32.5,.62,.16),(0,wy+.18,3.06),mat('capstone',(150,142,150),.7),0,.03); fence(line((-16,wy+.2),(16,wy+.2),(0,1)),0,1.9,3.1,.30,(150,160,190))
+wy=Y+3.6; card('Wall',[(-16,wy,0),(16,wy,0),(16,wy,3.0),(-16,wy,3.0)],pic('wallpic',S+TXD+'street_wall.png',.8,e=.10),((0,0),(1,0),(1,.75),(0,.75)) if 0 else ((0,0),(1,0),(1,1),(0,1))); box('Wall_Body',(32.2,.4,3.0),(0,wy+.21,1.49),mat('brickdark',(74,66,84),.85),0,0); box('Wall_Cap',(32.5,.62,.16),(0,wy+.18,3.06),mat('capstone',(150,142,150),.7),0,.03); fence(line((-16,wy+.2),(16,wy+.2),(0,1)),0,1.9,3.1,.30,(150,160,190))
 # ---- houses with real windows, balconies, doors
 cols=[(150,84,70),(96,104,138),(176,138,100),(86,122,128),(138,96,124),(120,90,80)]; WL=[mat('win%d'%i,c,.35,e=e) for i,(c,e) in enumerate((((255,200,116),3.2),((255,178,84),2.4),((58,72,112),0.),((44,54,90),0.),((190,220,255),1.4)))]; fr=mat('frame',(226,222,214),.5)
 def house(x,y,w,d,h,c,face=0):
@@ -95,6 +95,8 @@ def hero(k,x,y,a,mv,t,red=False,HS=.27):
     vc=N.new('ShaderNodeAttribute'); vc.attribute_name='Col'; col=mix_(mix_(im_(f0),im_(f0.replace('_t0p','_t1p')),'Limb'),vc.outputs['Color'],'Plain')
     Kk.new(col,B['Base Color']); gl_={'fire':.55,'ice':.22,'shadow':.35,'lightning':.15}.get(k,.05); Kk.new(col,B['Emission Color']); B['Emission Strength'].default_value=gl_
     c_=mat('ring'+str(red),(255,60,70) if red else (70,150,255),.5,e=1.6); an=np.linspace(0,2*PI,49); r0=.52; mesh('Ring',[(x+r*math.cos(t),y+r*math.sin(t),.045) for t in an for r in(r0,r0+.06)],[(2*i,2*i+1,2*i+3,2*i+2) for i in range(48)],c_)
+if VIEW=='web': # for the phone: the light is baked into the colours, OUT = one small binary
+    exec(open(D+'/street_bake.py').read()); sys.exit()
 V0=np.array
 hero('ice',-4.4,-1.6,PI/2+(-.55 if VIEW=='low' else .25),'Run',.30); hero('sand',-1.4,3.4,PI/2-.5,'Run',.75); hero('shadow',3.6,2.3,-PI/2-.2,'Run',.15,True); hero('tree',4.4,-2.7,-PI/2+.15,'Run',.55,True)
 me_=mesh('Ball',*ball(.18,(-3.6,-1.95,.20),32,20),mat('ballw',(246,247,250),.3,coat=.6),True); me_2=many('Ball_Spots',*ball(.062,(0,0,0),10,8),[(-3.6+.145*a,-1.95+.145*b,.20+.145*c,0,1) for a,b,c in((0,-1,.1),(.85,-.45,.3),(-.8,-.5,.35),(.1,-.35,.95),(.45,-.75,-.5),(-.5,-.7,-.5))],mat('balld',(28,60,150),.3,coat=.6),None,True)
