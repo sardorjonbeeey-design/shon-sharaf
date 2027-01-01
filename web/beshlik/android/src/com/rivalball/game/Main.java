@@ -25,7 +25,7 @@ public class Main extends Activity {
       WindowManager.LayoutParams.class.getField("layoutInDisplayCutoutMode").setInt(p, 1);
       getWindow().setAttributes(p);
     } catch (Exception e) { /* the game then stays beside the hole */ }
-    turn(getSharedPreferences("app", 0).getInt("view", 0));
+    turn(0); // horizontal only
     build();
   }
 
