@@ -5,8 +5,8 @@ const ALL=['ice','fire','sand','lightning','shadow','iron','water','wind'],lq=q=
 export const squad=()=>[...[...ALL].sort(()=>Math.random()-.5).slice(0,3),Math.random()<.5?'stone':'tree'];
 export const R={k:null,t0:0,log:[]}; // k: 'surv' | 'king' | null
 // how strong the rivals are now: survival grows with our goals (in sim.js), the king with his wins
-export const power=()=>R.k==='king'?lq(Math.min(2.2,S.king.w*.38)):lq(0);
-export const rule=()=>R.k==='surv'?{rule:{len:60,surv:1},d:['Survival','Выживание'],i:['A goal gives time, their goal takes 5 seconds','Гол даёт время, их гол забирает 5 секунд']}:{rule:{to:2,len:60},d:[`Rival ${S.king.w+1}`,`Соперник ${S.king.w+1}`],i:['First to 2 goals. One defeat ends it','До 2 голов. Одно поражение, и всё']};
+export const power=()=>R.k==='sup'?{l:S.lv,f:0}:R.k==='king'?lq(Math.min(2.2,S.king.w*.38)):lq(0);
+export const rule=()=>R.k==='sup'?{rule:{len:90},d:['Super match','Суперматч'],i:['Fill the SUPER bar: 10 seconds, a goal counts 2','Наполните СУПЕР: 10 секунд гол считается за 2']}:R.k==='surv'?{rule:{len:60,surv:1},d:['Survival','Выживание'],i:['A goal gives time, their goal takes 5 seconds','Гол даёт время, их гол забирает 5 секунд']}:{rule:{to:2,len:60},d:[`Rival ${S.king.w+1}`,`Соперник ${S.king.w+1}`],i:['First to 2 goals. One defeat ends it','До 2 голов. Одно поражение, и всё']};
 export const nextKing=()=>{if(!S.king.f){S.king.f=squad();S.king.h=['','press','block'][S.king.w%3];S.king.n=Math.random()*NAMES.length|0;save()}return S.king};
 const c=(x,y)=>`<span><b>${x}</b>${y}</span>`,end=(h,big,sub,st,b)=>page(`<div class="ab k_dim"></div><div class="ab mid pz k_end"><h1 class="c">${h}</h1><div class="k_big">${big}</div><p class="c">${sub}</p><div class="k_st">${st}</div>${b}</div>`);
 const best=k=>`${t('best','рекорд')} ${k}`,bye=()=>btn(t('All modes','Все режимы'),'k_out','b m');
