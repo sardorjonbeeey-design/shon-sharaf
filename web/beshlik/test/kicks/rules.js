@@ -4,20 +4,22 @@ export const rng=s=>()=>(s=s*16807%2147483647)/2147483647;
 const gauss=r=>(r()+r()+r()+r()-2)*1.73;
 // SIZE AND BALANCE BELONG TOGETHER (user, 2027-01-01). The goal is WIDE times as wide as the metres of the rules. Nobody saves by luck any more: a keeper reaches so many real metres to the side in the time he has, and a ball further out is a goal
 export const WIDE=1.8;
-// ------------------------------------------------------------ our kick
-export const P={D:8,read:[.06,.24,.40],habit:.30,reach:[2.20,2.56,2.84],sig:p=>.07+.17*p*p,T:p=>.53-.19*p};
+// ------------------------------------------------------------ our kick. The ball flies exactly along the drawn line (user, 2027-01-01: "only last point matters"), so there is no luck in the aim: a miss is a badly drawn line
+// The price: a slow careful line gives the keeper time to read it and a slower ball, a quick one is hard to draw exactly
+export const P={D:8,read:[.04,.17,.28],slow:.30,habit:.28,reach:[1.95,2.20,2.42],T:p=>.56-.20*p};
 // how far the rival keeper gets when he goes to the right side: a slow ball gives him time, a high one is further away
-export const gets=(level,z,T)=>P.reach[level]+(T-.42)*8-.30*Math.max(0,z-1);
-const chance=(level,y,z,T)=>cl(.5+(gets(level,z,T)-Math.abs(y)*WIDE)/1.3,.05,.80);
+export const gets=(level,z,T)=>P.reach[level]+(T-.42)*6-.25*Math.max(0,z-1);
+const chance=(level,y,z,T)=>cl(.5+(gets(level,z,T)-Math.abs(y)*WIDE)/1.9,.26,.74);
 export const sideOf=y=>Math.abs(y)<.45?0:Math.sign(y);
-// y,z: where the person aims, p: power 0..1, c: curl -1.2..1.2, hist: sides of the last kicks. A curved ball is harder to read, but less exact
-export function ours(level,{y,z,p,c=0},hist,r){const e=P.sig(p)+.03*Math.abs(c),T=P.T(p),Y=y+gauss(r)*e,Z=Math.max(G.br,z+gauss(r)*e*.8),side=sideOf(Y),H=hist.slice(-3),habit=H.length===3&&H.every(s=>s===side);
-  const a=r(),b=r(),q=r(),k=a<P.read[level]+(habit?P.habit:0)-.08*Math.abs(c)?side:b<.42?-1:b<.84?1:0,w=G.w/2-G.br*.5/WIDE,h=G.h-G.br*.5;
-  let out='goal';if(Math.abs(Y)>w||Z>h)out=Math.abs(Y)<w+.12&&Z<h+.2?'post':'miss';else if(k===side&&q<(side?chance(level,Y,Z,T)-.10*Math.abs(c):.93))out='save';
-  return{y:Y,z:Z,c,side,keeper:k,out,T,habit}}
+// y,z: where the line ends, p: power 0..1, c: how much it bends (metres of the rules, with sign), early: the side its first part points to, len: longer than straight (1 = straight), hist: [side, bent] of the last kicks
+export function ours(level,{y,z,p,c=0,early=null,len=1},hist,r){const T=P.T(p)*Math.max(1,len),side=sideOf(y),H=hist.slice(-3),habit=H.length===3&&H.every(h=>h[0]===side),bends=hist.slice(-2).filter(h=>h[1]).length;
+  const a=r(),b=r(),q=r(),read=P.read[level]+P.slow*(1-p)+(habit?P.habit:0)+(Math.abs(c)>.3?.09*bends:0);
+  const k=a<read?side:b<.34&&early!=null?early:b<.34+.28?-1:b<.34+.56?1:0,w=G.w/2-G.br*.5/WIDE,h=G.h-G.br*.5;
+  let out='goal';if(Math.abs(y)>w||z>h)out=Math.abs(y)<w+.09&&z<h+.2?'post':'miss';else if(k===side&&q<(side?chance(level,y,z,T):.94))out='save';
+  return{y,z,c,side,keeper:k,out,T,habit}}
 // ------------------------------------------------------------ a rival kicks. lead: he shows a side so long before the kick. fake: he shows the other side first
 const shot=(r,o)=>{const a=r(),side=a<.12?0:a<.56?-1:1,y=side?side*(o.y0+(o.y1-o.y0)*r()):(r()-.5)*.4,z=.3+1.25*r(),off=r()<o.off,q=r();return{side,y:off?side?side*(1.98+.3*r()):y:y,z:off&&!side?2.45+.4*r():z,off,lead:o.lead,T:o.T,show:side,fake:0,roll:q}};
-export const LEAD=[.41,.38,.35],TRUE=[.84,.80,.76],OFF=[.08,.05,.04],FAR=[[.85,1.55],[.90,1.60],[.90,1.60]];
+export const LEAD=[.41,.38,.35],TRUE=[.84,.80,.76],OFF=[.17,.07,.04],FAR=[[.85,1.55],[.90,1.60],[.90,1.60]];
 export function theirs(level,r){const[y0,y1]=FAR[level],s=shot(r,{lead:LEAD[level],T:.45,off:OFF[level],y0,y1});if(r()>TRUE[level])s.show=[-1,0,1].filter(x=>x!==s.side)[r()<.5?0:1];return s}
 // Keeper hero, shot n = 1,2,3...
 export const K={lives:3,up:15,lead:n=>.15+.20*Math.exp(-n/18),T:n=>.56+.06*Math.exp(-n/18),far:n=>Math.min(1.55,1.05+.025*n),fake:n=>n<9?0:Math.min(.25,.012*(n-8)),gap:n=>Math.max(1.1,2.0-.03*n)};
