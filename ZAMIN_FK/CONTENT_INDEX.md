@@ -134,3 +134,7 @@ Each episode folder: `assets/` (images), `voice/` (narration per line), `sfx/`, 
 | 74_Stories_Set10 | 4 story 2026-12-29: progress 2 734, kim keyingi almashadi (DM), Reel pointer, 2018 JCh viktorina |
 | VERDICT EP58 | 2026-12-29 10:09 UTC: trial Reel «Bu nima?» (18132166595301964) reach 1 053, 17 layk, 4 izoh (Windsor kesh) — 5 000 chegarasidan past ⇒ g‘oya ZAIF: qiziqish-nuqtalar formati to‘xtatildi (72_Reel_Nuqtalar shablon sifatida ishlatilmaydi). Kunlik ish: ism + pozitsiya + almashtirish formatiga qaytish (EP54 reach 2 667 eng yaxshi). EP59 reel 17931161937199494 (15:00 Tashkent) e‘lon qilindi. |
 | POSTED 2026-12-29 | EP59 Reel 17931161937199494 (15:00 Tashkent). Stories: 18123165356048731 (13:00 progress), 18112747223203650 (14:30 almashtirish DM), 17880266991639095 (16:00 reel pointer), 18141541175471293 (17:30 viktorina 2018 JCh). |
+| MISSED 2026-12-30/31 | Kunlik ish bajarilmadi: sessiya kutish holatida edi, triggerlar 2027-01-01 15:47 UTC da bir vaqtda yetib keldi (3 ta). Post yo‘q. |
+| 75_Reel_Yangi_Yil | EP60 «Ikki o‘rin almashdi» (30 s, 2027-01-01): GK @rahkmatovgk_ ↑ / @akbarjon_o3o ↓; CM @_yuldashev_.019 ↑ / @ramzi.ddinov_7 ↓; 2 733/3 000 (yana 267, Windsor kesh 29-dek). Reel 18172229956426576 (20:59 Tashkent). |
+| 76_Stories_Set11 | 2027-01-01: progress 2 733 (18139195117741738, 20:55), pozitsiya DM (21:45), reel pointer (22:15), viktorina 2014 JCh (22:45) |
+| STATS 2027-01-01 | Windsor media keshi 29-dekgacha: EP59 reach 1 522 (356 izoh); eng yaxshi hamon EP54 2 753. Izohlar 1-yanvargacha olingan. Obunachilar 2 733 (kesh). |

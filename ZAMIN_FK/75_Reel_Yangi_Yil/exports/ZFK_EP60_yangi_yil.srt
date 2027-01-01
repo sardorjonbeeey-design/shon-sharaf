@@ -1,0 +1,28 @@
+1
+00:00:00,100 --> 00:00:03,310
+Yangi yilda asosiy tarkibda ikki kishi almashdi.
+
+2
+00:00:03,330 --> 00:00:04,880
+Kim kirdi — bilasizmi?
+
+3
+00:00:04,900 --> 00:00:09,928
+Darvozada yangilik: golkiper o‘rni yangi, faolroq muxlisga o‘tdi.
+
+4
+00:00:10,000 --> 00:00:14,709
+Yarim himoyada ham shunday: markazga eng faol izohchilardan biri chiqdi.
+
+5
+00:00:15,200 --> 00:00:18,972
+Qoida o‘zgarmaydi: kim faolroq bo‘lsa, o‘sha o‘ynaydi.
+
+6
+00:00:18,992 --> 00:00:22,712
+Mashq stadioni uchun yana ikki yuz oltmish yetti muxlis kerak.
+
+7
+00:00:23,400 --> 00:00:29,001
+Yangi yilda o‘rningizni egallang: izohga pozitsiyangizni yozing va obuna bo‘ling!
+
