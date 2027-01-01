@@ -48,7 +48,7 @@ export const FREE={at:[{d:11,y:0,n:2,side:-1,L:0},{d:12,y:3.2,n:2,side:-1,L:0},{
 export const wallHit=(w,y,z)=>!!w&&Math.abs(y-w.y)<w.n*FREE.man+.16&&z<FREE.tall+.10;
 export const topCorner=a=>Math.abs(a.y)>1.15&&a.z>1.30;
 // where the keeper stands (metres on the screen, + = right): beside the wall, and closer to the side of the goal that was used in the last kicks. w: list of +1 right, -1 left
-export const stand=(w,side=1)=>{let n=0;const l=w[w.length-1];for(let i=w.length-1;i>=0&&w[i]===l;i--)n++;return cl(-side*1.0+(n?l*[0,1.5,1.9,2.3][Math.min(3,n)]:0),-1.7,1.7)};
+export const stand=(w,side=1)=>{let n=0;const l=w[w.length-1];for(let i=w.length-1;i>=0&&w[i]===l;i--)n++;/* right, left, right: he has seen it and waits on the next side */let e=1;for(let i=w.length-1;i>0&&w[i]!==w[i-1];i--)e++;const s=e>=3?-l:l;return cl(-side*1.0+(n?s*(e>=3?1.9:[0,1.5,1.9,2.3][Math.min(3,n)]):0),-1.7,1.7)};
 // NO LUCK (user, 2027-01-01: "hard by chance"; the same shots gave 0 and then 8 points). The keeper reaches a zone that everybody can see on the goal: inside = saved, outside = goal. A harder ball makes it smaller, high balls too
 // ENDLESS (user: "feeling easy doesn't make user come back"): 3 misses end it, every kick is a little harder than the last, a good player always finds his limit. The places come from the seed, so a friend with the code gets the same kicks
 FREE.zone=i=>1.7+1.15*(1-Math.exp(-i/11));FREE.time=i=>.80+.8*Math.exp(-i/9);
