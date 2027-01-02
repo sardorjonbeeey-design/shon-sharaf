@@ -25,11 +25,13 @@ def sounds(I): J,B=pack({k:[v[0],base64.b64decode(v[1])] for k,v in I.items()});
 LG=('en','ru','uz','ar'); snd=sounds({k:v for k,v in SN.items() if k[:3] not in[l+'_' for l in LG]}); VO={'voice'+l:sounds({k:v for k,v in SN.items() if k.startswith(l+'_')}) for l in LG} # a phone loads one commentator
 J,B=pack({k:[base64.b64decode(x.split(',')[1]) for x in v] for k,v in PT.items()}); j=json.dumps(J).encode(); paint=struct.pack('<I',len(j))+j+B
 P={n:cut(n,b) for n,b in(('data',D),('paint',paint),('snd',snd),*VO.items())}
+NEW=[f'window.{n}={json.dumps(pics(var(n)))}' for n in('HPIC','KPIC') if f'window.{n}=' in h] # pictures of the home page and the modes
+if 'window.STREET=' in h: NEW.append('window.STREETURL='+json.dumps(put('app','js',('window.STREET='+json.dumps(var('STREET'))).encode(),True))) # the street court comes only when somebody plays there
 css=re.search(r'<style>(.*?)</style>',h,re.S)[1]; first=''.join(re.findall(r'#load[^{}]*\{[^{}]*\}|@keyframes ld\{[^{}]*\{[^{}]*\}\}',css)) # the look of the loading picture stays in the page
 m=re.search(r'\.logo\{background:url\((data:[^)]*)\)',css); logo=pics(m[1]); css=css.replace(m[1],logo)
 app=[x for x in re.findall(r'<script>(.*?)</script>',h,re.S)][-1]; assert len(app)>3e5
 read=lambda f:open(f'{HERE}/{f}').read()
-js=';\n'.join(['window.LAZY=1',f'window.TEX={json.dumps(TEX)}',f'window.IMGS={json.dumps(IM)}',f'window.NIGHT={json.dumps(NI)}',f'window.ICONS={json.dumps(IC)}',read('loader.js').replace('F=FILES','F='+json.dumps(P)),read('inject.js'),app.replace('<\\/script','</script')])
+js=';\n'.join(['window.LAZY=1',*NEW,f'window.TEX={json.dumps(TEX)}',f'window.IMGS={json.dumps(IM)}',f'window.NIGHT={json.dumps(NI)}',f'window.ICONS={json.dumps(IC)}',read('loader.js').replace('F=FILES','F='+json.dumps(P)),read('inject.js'),app.replace('<\\/script','</script')])
 C=put('css','css',css.encode(),True); A=put('app','js',js.encode(),True)
 T=[('Hold SHOOT longer for a harder shot','Держите УДАР дольше: удар сильнее'),('Double tap PASS: a high ball over everyone','Дважды нажмите ПАС: навес над всеми'),('Improve your heroes with the points from every match','Улучшайте героев за очки каждого матча')]
 HR='ice fire sand tree lightning shadow iron stone water wind'.split(); st={k:IM[k+'_stand'] for k in HR}; ni={k:NI[k] for k in HR}; head=re.search(r'<head>(.*?)<style>',h,re.S)[1]

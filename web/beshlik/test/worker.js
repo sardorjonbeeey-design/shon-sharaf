@@ -3,7 +3,7 @@
 const H={'cache-control':'no-store','x-robots-tag':'noindex, nofollow','referrer-policy':'same-origin','x-content-type-options':'nosniff','x-frame-options':'DENY'};
 const page=(t,b)=>new Response(`<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${t}</title><style>body{margin:0;min-height:100vh;display:grid;place-content:center;background:#1552F0;color:#fff;font:700 18px/1.45 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}h1{font:italic 900 40px system-ui;margin:0 0 10px;color:#FFD21E}p{margin:5px 0}</style>${b}`,{headers:{...H,'content-type':'text/html;charset=utf-8'}});
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),UU=/^[0-9a-f-]{36}$/;
-const KINDS=new Set(['task','practice','skip','hero','move','settings','match','end','err','cup','install','app','perf','ready','save','day','ladder','mode','leave','buy','share']);
+const KINDS=new Set(['task','practice','skip','hero','move','settings','match','end','err','cup','install','app','perf','ready','save','day','ladder','mode','leave','buy','share','lang','game','kick_start','arc']);
 const phone=u=>{const a=/Android[^;]*;\s*([^;)]{1,40}?)(?:\s+Build|\)|;)/.exec(u);return(/iPhone/.test(u)?'iPhone, iOS '+((/OS (\d+)/.exec(u)||[])[1]||'?'):/iPad/.test(u)?'iPad':a?(a[1]==='K'?'Android':'Android '+a[1]):/Windows/.test(u)?'Windows':/Macintosh/.test(u)?'Mac':'other').slice(0,50)};
 const conf=async db=>Object.fromEntries((await db.prepare('SELECT k,v FROM conf').all()).results.map(r=>[r.k,+r.v]));
 const same=(a,b)=>{if(!a||!b||a.length!==b.length)return false;let d=0;for(let i=0;i<a.length;i++)d|=a.charCodeAt(i)^b.charCodeAt(i);return d===0};
