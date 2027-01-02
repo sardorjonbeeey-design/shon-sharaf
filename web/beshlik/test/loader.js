@@ -1,7 +1,7 @@
 // loader.js: the first script of the game on our own server (put in by split.py, FILES = its list). Order: page, menu, 3D files, sounds, the other pictures.
 // Every file has the hash of its content in its name. A phone keeps it for good and a new version of the game simply asks for other names.
 window.CLOUD=1;{const F=FILES,got={},pr={},O='rivalball',need=[...F.data,...F.paint].reduce((a,x)=>a+x[1],0),nap=ms=>new Promise(r=>setTimeout(r,ms));let miss=0,old='';
-const say=()=>{const s=document.querySelector('#load span'),m=miss>2;if(!s||m===!!old)return;if(m){old=s.textContent;s.textContent=document.documentElement.lang==='ru'?'Нет интернета. Пробуем ещё…':'No internet. Trying again…'}else{s.textContent=old;old=''}};
+const say=()=>{const s=document.querySelector('#load span'),m=miss>2;if(!s||m===!!old)return;if(m){old=s.textContent;s.textContent=document.documentElement.lang==='ru'?'Нет интернета. Пробуем ещё…':document.documentElement.lang==='uz'?'Internet yo‘q. Yana urinyapmiz…':'No internet. Trying again…'}else{s.textContent=old;old=''}};
 const bar=()=>{const e=document.querySelector('#load i');if(!e)return;const u=Math.min(1,Object.values(got).reduce((a,b)=>a+b,0)/need),s=document.querySelector('#load em');e.style.setProperty('--w',Math.round(6+94*u)+'%');if(s)s.textContent=Math.round(100*u)+'%'};
 new MutationObserver(()=>{bar();say()}).observe(document.body,{childList:true});
 // the phone's own store: browsers inside Instagram keep only small files by themselves

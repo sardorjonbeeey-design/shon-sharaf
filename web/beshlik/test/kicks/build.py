@@ -122,6 +122,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='ki
 if(window.SHOT)window.KT={SV,HV,act:kickAct,KQ,AR,DV,DUEL,get mode(){return mode},hand(p){const h=V[p.v_];let n=1e9,q=[0,0,0];for(const s of['hand_L','hand_R']){h.B[h.ix[s]].getWorldPosition(vc);Z.worldToLocal(vc);const d=hy(vc.x-m.b.x,vc.y-m.b.y,vc.z-m.b.z);if(d<n){n=d;q=[vc.x,vc.y,vc.z]}}return q},get paused(){return paused}};LG_.pick(i=>act('lang:'+i));TESTERif(window.SHOT&&!window.NOKICK)setTimeout(()=>mode==='home'&&kickAct('cup'),0);/* players land on the home page with the two frames; checks land on the modes */
 """)
 s_=open(M+'game.js').read();assert s_.count(';TESTER')==1;open(M+'game.js','w').write(s_.replace(';TESTER',';' if LIVE else ';LG_.tester();'))
+sys.path.insert(0,D);sys.dont_write_bytecode=True;import uz;print('uzbek',uz.run(M)) # after every other change
 b=open(M+'build.py').read();i=b.index("storefront sliders-horizontal'");b=b.replace("storefront sliders-horizontal'","storefront sliders-horizontal heart arrow-fat-left arrow-fat-right shuffle'",1)
 b=b.replace("+open(D+'night.css').read()","+open(D+'night.css').read()+open(D+'kick.css').read()",1);open(M+'build.py','w').write(b)
 U=lambda p:'data:image/webp;base64,'+base64.b64encode(open(p,'rb').read()).decode()
