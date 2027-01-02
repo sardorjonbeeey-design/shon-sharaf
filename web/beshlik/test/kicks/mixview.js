@@ -1,0 +1,52 @@
+// mixview.js: the pictures of ELEMENTS MIX (user, 2027-01-02). The charged ball, the way to the partner, the fire tornado, the keeper in the air. Rules: mix.js
+import * as T from 'three';import {Z,tick,ball} from '../models/arena/stage.js';
+import {t,NAME,U as OPT} from './hud.js';import {S,save,page,btn,setPage} from './kickview.js';import {report} from './kickrec.js';
+const hy=Math.hypot,cl=(x,a=0,b=1)=>x<a?a:x>b?b:x,sm=(a,b,x)=>{x=cl((x-a)/(b-a));return x*x*(3-2*x)},FC=0xff6a14,WC=0x5ff0d2;let X=null;export const setup=x=>{X=x};
+// a whirl: narrow at the grass, wide above. Bands that climb and turn, darker gaps, so it reads on a bright crowd too
+const WG=(()=>{const P=[];for(let i=0;i<=18;i++){const u=i/18;P.push(new T.Vector2(.13+.87*Math.pow(u,1.45),u))}return new T.LatheGeometry(P,40).rotateX(Math.PI/2)})();
+const WM=(a,b,d,sp,n,solid,band)=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,uniforms:{t:tick,k:{value:1},a:{value:new T.Color(a)},b:{value:new T.Color(b)},d:{value:new T.Color(d)}},
+ vertexShader:'uniform float t;varying vec2 u;varying float e;void main(){u=uv;vec3 q=position;float s=q.z*q.z;q.x+=.16*s*sin(t*5.+q.z*5.);q.y+=.16*s*cos(t*4.3+q.z*4.);vec4 p=modelViewMatrix*vec4(q,1.);e=abs(dot(normalize(normalMatrix*normal),normalize(p.xyz)));gl_Position=projectionMatrix*p;}',
+ fragmentShader:`varying vec2 u;varying float e;uniform float t,k;uniform vec3 a,b,d;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){float x=u.x*6.2832,y=u.y,w=x+t*${sp}.-y*5.;vec2 r=vec2(cos(w),sin(w));
+/* flakes torn along the turn, bands that climb */float q=n(r*1.7+vec2(y*9.-t*2.6,y*4.))*.6+n(r*4.2+vec2(y*21.-t*5.,y*7.+3.))*.4;float s=.5+.5*sin(w*${n}.-y*34.+q*2.6);
+float v=${solid}+${band}*pow(s,1.7);v*=smoothstep(.18,.62,q+.28-.20*y);v*=smoothstep(0.,.04,y)*(1.-smoothstep(.55+.42*q,1.,y));v*=.55+.45*smoothstep(0.,.6,e);v=clamp(v,0.,1.);
+vec3 c=mix(d,a,smoothstep(.08,.45,v+.25*q-.12*y));c=mix(c,b,smoothstep(.52,.98,v*(1.25-.55*y)));v*=k;if(v<.01)discard;gl_FragColor=vec4(c*v,v*.86);}`});
+const fire=new T.Mesh(WG,WM(0xff6208,0xffd25a,0x8a0f02,9,2,'.42','.62')),air=new T.Mesh(WG,WM(0x58e8cc,0xf2fffb,0x2aa79c,7,1,'.0','.62'));
+// the way to the partner: a belt of arrows on the grass, and a light where he stands
+const BM=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:tick,c:{value:new T.Color()},L:{value:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform vec3 c;uniform float t,L;void main(){float y=abs(u.y-.5)*2.;float q=fract(u.x*L/1.15-t*1.9+y*.42);float a=smoothstep(.05,.14,q)*(1.-smoothstep(.44,.53,q))*smoothstep(1.,.86,y);a*=smoothstep(0.,.06,u.x)*(1.-smoothstep(.94,1.,u.x));if(a<.02)discard;gl_FragColor=vec4(c,a*.92);}'}),belt=new T.Mesh(new T.PlaneGeometry(1,1),BM);
+const LM=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{c:{value:new T.Color()},t:tick},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;uniform vec3 c;uniform float t;void main(){float s=.6+.4*sin(u.x*50.+t*6.);gl_FragColor=vec4(c*s*.55*pow(1.-u.y,1.8),1.);}'}),beam=new T.Mesh(new T.CylinderGeometry(.85,.85,3.6,32,1,true).rotateX(Math.PI/2).translate(0,0,1.8),LM);
+// the ring of fire around a rival
+const RM=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.CustomBlending,blendSrc:T.OneFactor,blendDst:T.OneMinusSrcAlphaFactor,uniforms:{t:tick,k:{value:1}},vertexShader:'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:`varying vec2 u;uniform float t,k;float h(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+void main(){float x=u.x*6.2832;vec2 c_=vec2(cos(x),sin(x))*3.;float q=n(c_+vec2(u.y*2.-t*3.4,t*.6))*.6+n(c_*2.3+vec2(u.y*4.-t*5.,3.))*.4;float a=smoothstep(u.y*1.05,u.y*1.05+.28,q*1.25)*k;if(a<.02)discard;vec3 c=mix(vec3(.75,.06,.0),vec3(1.,.48,.05),smoothstep(.1,.6,a));c=mix(c,vec3(1.,.86,.42),smoothstep(.6,1.,a*(1.1-u.y)));gl_FragColor=vec4(c*a,a*.75);}`}),ring=new T.Mesh(new T.CylinderGeometry(1.02,.92,1.15,40,1,true).rotateX(Math.PI/2).translate(0,0,.57),RM);
+const ALL=[fire,air,belt,beam,ring];let on=0;ALL.forEach((o,i)=>{o.visible=false;o.frustumCulled=false;o.renderOrder=6+i*.1;o.name='mix'+i});
+const ready=()=>{if(!on){on=1;Z.add(...ALL)}};export const off=()=>{document.body.classList.remove('mxf','mxt');for(const o of ALL)o.visible=false;big=null};
+let gr=0,big=null;
+const whirl=(x,y,h,w,f,a)=>{fire.visible=f>.01;air.visible=a>.01;fire.position.set(x,y,.02);air.position.copy(fire.position);fire.scale.set(w,w,h);air.scale.set(w*1.22,w*1.22,h*1.04);fire.rotation.z=-tick.value*7;air.rotation.z=-tick.value*5;fire.material.uniforms.k.value=f;air.material.uniforms.k.value=a};
+const orbit=(x,y,r,z,n,c,v=6)=>{for(let i=0;i<n;i++){const a=Math.random()*6.283,R=r*(.6+.5*Math.random());X.fx.spark(x+Math.cos(a)*R,y+Math.sin(a)*R,z*Math.random(),{n:1,v:.2,dx:Math.sin(a)*v,dy:-Math.cos(a)*v,up0:1,up:3.5,g:-1,t:.5,s:.13,gr:-.1,a:1,c})}};
+const HOT=[0xffd24a,0xff7a18,0xff3a08],AIR=[0xffffff,0x9ffbe6,0x4fe3c6];
+// every picture, after the heroes are drawn
+export function draw(m,dt){ready();document.body.classList.toggle('mxf',!!big||flying(m));document.body.classList.toggle('mxt',!!(m.mx.ch&&m.mx.ch.k==='tornado'));const s=m.mx,c=s.ch,b=m.b;for(const o of ALL)if(!big||o!==fire&&o!==air)o.visible=false;
+ if(big)return;
+ if(c){const tor=c.k==='tornado',end=c.shot?1:c.t<1.6?.55+.45*Math.abs(Math.sin(c.t*8)):1;gr+=((tor?c.shot?2.9:2.05:.95)-gr)*(1-Math.exp(-dt*(tor?7:12)));const w=tor?c.shot?1.15:.86:.48;whirl(b.x,b.y,gr,w*gr/(tor?c.shot?2.9:2.05:.95),(tor||c.k==='fire'?1:0)*end,(tor?.85:c.k==='wind'?1:0)*end);
+  if(c.k!=='wind')X.fx.flame(b.x,b.y,b.z,tor?1:.7);if(tor)orbit(b.x,b.y,.6,gr*.8,c.shot?4:2,Math.random()<.6?HOT:AIR);else if(c.k==='wind'&&Math.random()<dt*40)orbit(b.x,b.y,.4,.7,1,AIR,4);
+  const q=s.mate();if(q&&c.team===0&&b.own){const dx=q.x-b.x,dy=q.y-b.y,L=hy(dx,dy),col=q.k==='fire'?FC:WC;BM.uniforms.c.value.set(col);LM.uniforms.c.value.set(col);if(L>1.8){belt.visible=true;const l=L-1.5;belt.position.set(b.x+dx*.5,b.y+dy*.5,.05);belt.rotation.z=Math.atan2(dy,dx);belt.scale.set(l,.62,1);BM.uniforms.L.value=l}beam.visible=true;beam.position.set(q.x,q.y,.03);beam.rotation.z=tick.value}}
+ else gr*=Math.exp(-dt*10);
+ const r=s.ring;if(r){ring.visible=true;ring.position.set(r.q.x,r.q.y,.02);const u=(r.T-r.t)/r.T;ring.scale.setScalar(1.15-.35*u);RM.uniforms.k.value=Math.min(1,(r.T-r.t)*7);if(Math.random()<dt*30)orbit(r.q.x,r.q.y,1,.5,1,HOT,2)}}
+export const gust=(p,q)=>{const dx=q.x-p.x,dy=q.y-p.y,L=hy(dx,dy)||1;for(let i=0;i<44;i++){const u=Math.random(),w=(Math.random()-.5)*1.5;X.fx.spark(p.x+dx*u-dy/L*w,p.y+dy*u+dx/L*w,.2+1.1*Math.random(),{n:1,v:.3,dx:dx/L*9,dy:dy/L*9,up:.3,g:0,t:.5,s:.2,gr:.3,a:.75,c:AIR})}};
+// the shot: time nearly stands still, the eye flies behind the whirl
+export const flying=m=>{const c=m.mx&&m.mx.ch;return!!(c&&c.k==='tornado'&&c.shot&&!c.team&&(m.b.shot||c.sp.st==='shot'&&!c.sp.done))&&m.phase==='play'};
+export function chase(m,rdt){const b=m.b,s=b.y>0?-1:1,d=b.shot?5.2:4.1,W=X.W;X.look(W(b.x-d,b.y+s*(b.shot?1.5:2.3),b.shot?2.0:1.35),W(Math.min(17.4,b.x+5),b.y*.72,1.15),56,rdt,b.shot?9:12);for(const p of m.p)near(p,1.9)}
+const near=(p,r)=>{const h=X.V[p.v_],g=h.G.position;if(hy(g.x-X.C.position.x,-g.y-X.C.position.z)<r)h.G.visible=h.gl.visible=false};
+// the goal: the whirl stands in the goal, grows to the roof and takes the keeper along
+export const LEN=2.7;export function goal(m){big={t:0,x:15.9,y:cl(m.b.y,-1,1)*.6,k:m.p.find(p=>p.gk&&p.team!==m.goalTeam)}}
+export const busy=()=>!!big;
+export function scene(m,rdt){const g=big;g.t+=rdt;const u=g.t,W=X.W,h=2.7+3.9*sm(.1,1.1,u),out=1-sm(LEN-.45,LEN,u);ready();whirl(g.x,g.y,h*(.5+.5*out),(1.15+1.35*sm(.1,1,u)),out,.9*out);orbit(g.x,g.y,1.5,h*.8,out>.5?6:0,Math.random()<.6?HOT:AIR,8);
+ const H=X.V[g.k.v_],a=-u*9.5,up=sm(.15,1.0,u),r=1.55*up;H.G.position.x+=(g.x+Math.cos(a)*r-H.G.position.x)*up;H.G.position.y+=(g.y+Math.sin(a)*r-H.G.position.y)*up;H.G.position.z+=up*(1.7+.35*Math.sin(u*5));H.G.rotation.z=a*1.35;H.G.rotation.x+=.55*up*Math.sin(u*6);H.rg.visible=H.gl.visible=false;
+ ball.position.set(g.x+Math.cos(a+3)*1.5*up,g.y+Math.sin(a+3)*1.5*up,.6+2.6*up);
+ const s=g.y>0?-1:1;X.look(W(8.9+.8*u,s*(4.6-.7*u),1.05+.25*u),W(16.4,g.y*.5,2.35+.35*up),54,rdt,u<.05?99:7);for(const p of m.p)if(p!==g.k)near(p,2.4);
+ if(g.t>=LEN){big=null;off();return true}return false}
+// ------------------------------------------------------------ after the match
+const c=(x,y)=>`<span><b>${x}</b>${y}</span>`;
+export function end(m,left){off();const n=m.mx.n;S.mixg=(S.mixg|0)+n.goal;save();report({kind:'mix',score:m.score.join(':'),win:left?null:m.win===0?1:m.win===1?0:.5,left:left?1:0,level:m.level,...n,shots:m.st[0].shots});if(left)return;
+ const hint=n.goal?t('The fire tornado scored! Who can do it twice?','Огненный смерч забил! А два раза подряд?'):n.shot?t('The keeper held your tornado. Shoot from closer.','Вратарь отбил смерч. Бейте ближе к воротам.'):n.mix?t('You had the tornado, but no shot. Turn to the goal and shoot!','Смерч был, но без удара. К воротам, и бейте!'):t('Power button with the ball, then pass to the partner. That makes the tornado.','Кнопка силы с мячом, потом пас напарнику. Так рождается смерч.');
+ setPage(()=>page(`<div class="ab k_dim"></div><div class="ab mid pz k_end"><h1 class="c">${m.win===0?t('YOU WON!','ПОБЕДА!'):m.win===1?t('You lost','Поражение'):t('Draw','Ничья')}</h1><div class="k_big">${m.score.join(' : ')}</div><p class="c">${hint}</p><div class="k_st">${c(n.goal,t('tornado goals','голы смерчем'))}${c(n.mix,t('elements mixed','смешали стихии'))}${c(n.forced+n.gust,t('balls won by power','отборы силой'))}</div>${btn(t('AGAIN','ЕЩЁ РАЗ'),'k_mix')}${btn(t('All modes','Все режимы'),'k_out','b m')}</div>`))}
