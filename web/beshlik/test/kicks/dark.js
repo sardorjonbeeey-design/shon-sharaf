@@ -5,7 +5,7 @@ export const GRASS=`if(life.x<1.5){float od=r1*.50+.50*smoothstep(0.,20.,length(
 g=mix(vec3(.0025,.003,.009)+vec3(.55,.02,.06)*he*.10,g*(1.+.5*life.y),al);g=mix(g,vec3(.95,.06,.10)*(.30+.9*he),dy*(.35+.35*sin(tick*(11.+9.*r1)+r1*40.))*.8);g+=vec3(.25,.95,1.)*life.y*(.35+.8*he)*al;}`;
 const cv=document.createElement('canvas');cv.width=512;cv.height=256;const X=cv.getContext('2d'),tx=new T.CanvasTexture(cv);tx.colorSpace=T.SRGBColorSpace;
 const M=new T.MeshBasicMaterial({map:tx,transparent:true,blending:T.AdditiveBlending,depthWrite:false}),N=new T.Mesh(new T.PlaneGeometry(13,6.5),M);N.rotation.z=-Math.PI/2*0;N.renderOrder=3;N.name='darknumber';N.visible=false;
-let last=-1,life=1,fl=0,Z=null;const draw=n=>{if(n===last)return;last=n;X.clearRect(0,0,512,256);X.font='700 230px TK,R,sans-serif';X.textAlign='center';X.textBaseline='middle';X.lineWidth=5;const c=n<=10?'#ff2a48':n<=18?'#ffb020':'#30dcff';X.strokeStyle=c;X.fillStyle=c;X.globalAlpha=.34;X.fillText(n,256,138);X.globalAlpha=1;X.strokeText(n,256,138);tx.needsUpdate=true};
+let last=-1,life=1,fl=0,Z=null;const draw=n=>{if(n===last)return;last=n;X.clearRect(0,0,512,256);X.font='italic 900 230px R,sans-serif';X.textAlign='center';X.textBaseline='middle';X.lineWidth=5;const c=n<=10?'#ff2a48':n<=18?'#ffb020':'#30dcff';X.strokeStyle=c;X.fillStyle=c;X.globalAlpha=.34;X.fillText(n,256,138);X.globalAlpha=1;X.strokeText(n,256,138);tx.needsUpdate=true};
 export const MAX=45,START=35;
 export function goal(){fl=1}
 // every picture of the match. yaw: the number stands upright for the camera

@@ -1,22 +1,27 @@
-// skin.js: every mode has its own world on the glass too: letters, score, start and end page (user, 2027-01-02: "give differ vibe for each mode from UI/UX side")
-// (user, 2027-01-03: "Should be differ but game style!") One strong game base for all: fat outlined letters, thick buttons with a lip, solid panels. Only colour, material and effects change:
-// sup gold show | 1v1 graffiti | pen spotlight and a pulse | keep eyelids, stone, cracked glass | free sea wave and wood | surv neon and power
+// skin.js: the look of the six modes (user, 2027-01-03: "A and C looks better. But each mode should have different vibe (not totally different but at least differing from each others")
+// ONE skeleton for all: the live picture, the big hero with the number behind him, a clean bar below. Every mode has its own edge of the bar, colour, light and small things that fly
+// sup flames, embers | 1v1 spray that drips | pen one light and a pulse | keep broken stone, cracked glass | free a wave, drops | surv steps of a circuit, pixels, power
 import {t} from './hud.js';
 const B=document.body,$=q=>document.querySelector(q);let md='',old='',T=null,tm=0;
 export const get=()=>md;
-export function set(k){if(k===md)return;md=k;if(k)B.dataset.md=k;else delete B.dataset.md;if(k!=='keep')heal();if(k!=='pen')pulseOff();if(!k){old='';gone()}}
+export function set(k){if(k===md)return;md=k;if(k)B.dataset.md=k;else delete B.dataset.md;if(k!=='keep')heal();if(k!=='pen')pulseOff();W_='';if(!k){old='';gone()}}
 const gone=()=>{clearTimeout(tm);if(T){T.remove();T=null}};
 const box=(html,ms)=>{gone();T=document.createElement('div');T.id='tt';T.className='s';T.innerHTML=html;B.append(T);if(ms)tm=setTimeout(go,ms)};
 export const go=()=>{if(!T)return;const q=T;T=null;q.classList.add('x');setTimeout(()=>q.remove(),520)};
-// the start of a mode. The second time in a row it is short or left out, nobody wants to wait
-export function title(k){const again=old===k;old=k;const q=window.SHOT?1:1;
- if(k==='keep')return box(`<i class="ld a"></i><i class="ld b"></i>${again?'':`<div><small>${t('You are','Вы')}</small><b>${t('STONE','КАМЕНЬ')}</b></div>`}`,again?60:1250*q);
- if(k==='surv')return box(`<div><b>${t('Survival','Выживание')}</b><u><i></i></u><small>${t('Score to keep the power on!','Забивайте, чтобы не погас свет!')}</small></div>`,9000);
- if(again)return;
- if(k==='sup')return box(`<div><b>${t('Super match','Супер-матч')}</b><small>${t('Fill the bar. Burn the stadium.','Заполните шкалу. Подожгите стадион.')}</small></div>`,9000);
- if(k==='pen')return box(`<div><b>${t('Penalty duel','Серия пенальти')}</b><svg viewBox="0 0 400 60"><path pathLength="1" d="M0 30H120l8-7 8 7h10l7 9 12-37 12 52 8-24h14l10-9 11 9H400"/></svg><small>${t('Keep calm. Score.','Спокойно. Забивайте.')}</small></div>`,1700);
- if(k==='free')return box(`<svg class="wv" viewBox="0 0 1000 120" preserveAspectRatio="none"><path d="M0 60Q60 0 125 60T250 60T375 60T500 60T625 60T750 60T875 60T1000 60V120H0z"/></svg><div><b>${t('Free kicks','Штрафные')}</b><small>${t('Beach Cup','Пляжный кубок')}</small></div>`,1300);
- if(k==='1v1')return box(`<div><b>${t('Street','Уличная')}</b><b class="z">${t('duel','дуэль')}</b><small>${t('One on one. No mercy.','Один на один. Без пощады.')}</small></div>`,1350)}
+let W_='';export const who=k=>{W_=k};const HE={sup:'fire','1v1':'fire',pen:'ice',keep:'stone',free:'fire',surv:'ice'},hero=()=>{const k=md!=='keep'&&W_||HE[md];return window.NIGHT&&NIGHT[k]?`<img class="hr h_${k}" src="${NIGHT[k]}" alt="">`:''};
+// the upper edge of the bar, 1000 x 60, the bar begins at y 60
+const E={sup:'M0 60V34Q18 30 26 8Q40 30 58 34Q74 26 78 0Q104 22 122 40Q140 32 150 14Q164 34 190 38Q214 30 220 6Q246 30 268 36Q288 28 296 12Q312 34 340 38Q362 26 368 2Q392 24 414 38Q432 32 442 16Q456 34 482 38Q506 28 512 6Q538 30 560 38Q580 30 588 14Q602 34 630 38Q654 26 660 0Q684 24 706 38Q724 32 734 16Q748 34 774 38Q798 28 804 6Q830 30 852 38Q872 30 880 12Q894 34 920 38Q944 28 950 8Q974 28 1000 36V60z',
+ '1v1':'M0 60V40L70 34L150 38L240 30L330 35L430 27L520 32L620 24L710 29L800 20L890 26L1000 16V60z',
+ pen:'M0 60V40H398L412 30L424 40L436 46L450 4L466 58L478 40H1000V60z',
+ keep:'M0 60V30L46 20L88 34L150 26L196 12L262 24L318 36L380 22L440 30L498 14L560 20L606 36L676 28L734 16L790 30L852 24L906 36L956 18L1000 28V60z',
+ free:'M0 60V34Q62 4 125 34T250 34T375 34T500 34T625 34T750 34T875 34T1000 34V60z',
+ surv:'M0 60V40H120L142 20H330L352 40H520L542 20H600L622 40H790L812 20H930L952 40H1000V60z'};
+export const edge=k=>`<svg class="eg" viewBox="0 0 1000 60" preserveAspectRatio="none" aria-hidden="true"><path d="${E[k]}"/><path class="l" vector-effect="non-scaling-stroke" d="${E[k].replace(/^M0 60V/,'M0 ').replace(/V60z$/,'')}"/></svg>`;
+const fly=()=>`<div class="fl">${[...Array(14)].map((_,i)=>`<i style="left:${(i*73+11)%100}%;--d:${((i*37)%50)/10}s;--s:${.6+((i*29)%10)/10}"></i>`).join('')}</div>`;
+const NM=()=>({sup:[t('Super match','Суперматч'),t('Fill the bar. Burn the stadium.','Заполните шкалу. Подожгите стадион.')],'1v1':[t('Street duel','Уличная дуэль'),t('One on one. Win the crown.','Один на один. Заберите корону.')],pen:[t('Penalty duel','Серия пенальти'),t('Silence. Only your heart.','Тишина. Только ваше сердце.')],keep:[t('Keeper hero','Герой ворот'),t('You are Stone. Nothing gets past.','Вы Камень. Никто не пройдёт.')],free:[t('Free kicks','Штрафные'),t('Sun, sea and one free kick.','Солнце, море и штрафной.')],surv:[t('Survival','Выживание'),t('Score to keep the light on!','Забивайте, чтобы не погас свет!')]});
+// the start of a mode. The second time in a row it is left out, nobody wants to wait
+export function title(k){const again=old===k;old=k;const load=k==='sup'||k==='surv',n=NM()[k];if(again&&!load)return k==='keep'?box('<i class="ld a"></i><i class="ld b"></i>',60):0;
+ box(`<div class="sc" style="background-image:url(${KPIC[k]})"></div><div class="gl"></div>${fly()}${hero()}<div class="br">${edge(k)}<div><b${n[0].length>12?' class="lg"':''}>${n[0]}</b><small>${n[1]}</small></div>${load?'<u><i></i></u>':''}</div>`,load?9000:1350)}
 // ------------------------------------------------------------ cracked glass: every ball that gets past you leaves a crack where it went. Three cracks and you see nothing
 let CR=null;export function crack(x,y,n){if(!CR){CR=document.createElementNS('http://www.w3.org/2000/svg','svg');CR.id='crk';CR.setAttribute('class','s');const h=$('#hh');(h||B).prepend(CR)}const W=B.classList.contains('rot')?innerHeight:innerWidth,H=B.classList.contains('rot')?innerWidth:innerHeight;CR.setAttribute('viewBox',`0 0 ${W} ${H}`);x=Math.min(W*.88,Math.max(W*.12,x));y=Math.min(H*.85,Math.max(H*.15,y));
  const R=Math.random,S_=Math.min(W,H)*(n>1?.62:.44),rays=11,P=[],A=[];for(let i=0;i<rays;i++){const a=i/rays*6.283+(R()-.5)*.35,L=S_*(.55+.65*R()),pts=[[x,y]];let b=a;for(let j=1;j<=5;j++){b+=(R()-.5)*.34;const q=pts[j-1];pts.push([q[0]+Math.cos(b)*L/5,q[1]+Math.sin(b)*L/5])}P.push(pts);if(R()<.6){const q=pts[2],c=a+(R()<.5?-1:1)*.7;A.push(`M${q.map(v=>v.toFixed(1))}L${(q[0]+Math.cos(c)*L*.3).toFixed(1)},${(q[1]+Math.sin(c)*L*.3).toFixed(1)}`)}}
@@ -31,6 +36,6 @@ function pulseOff(){CV=null}
 export function tick(dt){if(!CV||!CV.isConnected)return;beat+=dt;last+=dt;if(last<1/45)return;last=0;hist.push(qrs(beat));hist.shift();const c=x2;c.clearRect(0,0,360,88);c.lineWidth=4;c.lineJoin='round';const g=c.createLinearGradient(0,0,360,0);g.addColorStop(0,'#ffffff00');g.addColorStop(.7,'#ffffffb0');g.addColorStop(1,'#fff');c.strokeStyle=g;c.beginPath();hist.forEach((v,i)=>c.lineTo(i*2.95,56-v*46));c.stroke();c.fillStyle='#ff2a48';c.beginPath();c.arc(352,56-hist[119]*46,5.5,0,7);c.fill()}
 // ------------------------------------------------------------ a photo for the postcard: small copy of the picture that is on the glass right now
 let pho=null,phv=-1;export const photo=(R,v)=>{if(v<=phv)return;try{const s=R.domElement,c=document.createElement('canvas');c.width=480;c.height=270;const k=Math.max(480/s.width,270/s.height),rot=s.height>s.width;if(rot)return;c.getContext('2d').drawImage(s,(480-s.width*k)/2,(270-s.height*k)/2,s.width*k,s.height*k);pho=c.toDataURL('image/jpeg',.82);phv=v}catch(e){}},noPhoto=()=>{pho=null;phv=-1};
-// dress the end page: what CSS alone cannot do
-export function dress(){const e=$('#page .k_end');if(!e||!md)return;if(md==='free'&&!e.querySelector('.ph')){e.insertAdjacentHTML('afterbegin',`<figure class="ph"><img src="${pho||KPIC.free}" alt=""><figcaption>${pho?t('BEST GOAL','ЛУЧШИЙ ГОЛ'):t('TRY AGAIN','ЕЩЁ РАЗ')}</figcaption></figure>`)}}
+// dress the end page: hero, glow, the edge of the bar
+export function dress(){const e=$('#page .k_end'),b=e&&e.querySelector('.k_big');if(!b||!md||e.classList.contains('k_bt')||e.classList.contains('rs'))return;const q=b.textContent.split(':').map(Number),p=e.parentNode;e.classList.add('rs');if(q.length>1&&q[0]<q[1])e.classList.add('ls');if(b.textContent.replace(/\s/g,'').length<2)e.classList.add('n1');b.textContent=b.textContent.replace(/\s/g,'');if(q.length>1){const h=e.querySelector('h1');h.insertAdjacentHTML('beforeend',`<em>${q.join(':')}</em>`)}else{const h=e.querySelector('p');if(h){const m=h.innerHTML.match(/^(points|goals|saves|очков|голов|сейвов)(.*)$/),w={points:'Points',goals:'Goals',saves:'Saves',очков:'Очки',голов:'Голы',сейвов:'Сейвы'};h.innerHTML=m?`${w[m[1]]}: <b>${b.textContent}</b>${m[2]}`:`<b>${b.textContent}</b> ${h.innerHTML}`}}const d=p.querySelector('.k_dim');if(d)d.insertAdjacentHTML('beforeend',fly());b.insertAdjacentHTML('afterend',hero());e.insertAdjacentHTML('afterbegin',`<div class="br">${edge(md)}</div>`);if(md==='free'&&pho)e.insertAdjacentHTML('beforeend',`<figure class="ph"><img src="${pho}" alt=""><figcaption>${t('BEST GOAL','ЛУЧШИЙ ГОЛ')}</figcaption></figure>`)}
 new MutationObserver(dress).observe(document.documentElement,{childList:true,subtree:true});
