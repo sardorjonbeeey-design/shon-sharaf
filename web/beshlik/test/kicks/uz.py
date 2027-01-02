@@ -75,7 +75,7 @@ def run(M):
         s=open(p).read()
         s=re.sub(r'\b(INFO|STYLE)(\[\w+\])\[2\+U\.L\]',r'\1\2[U.L===2?5:2+U.L]',s);s=re.sub(r'\b(INFO|STYLE|POW)(\[[\w.]+\]|\.\w+)\[U\.L\]',r'\1\2[U.L===2?4:U.L]',s)
         open(p,'w').write(s)
-    sub('hud.js',[("'голов']","'голов','gol']",1),("'передач']","'передач','pas']",1),("'отборов']","'отборов','olingan to‘p']",1),("f[U.L?(n%10===1","f[U.L===2?5:U.L?(n%10===1",1),
+    sub('hud.js',[("'голов']","'голов','gol']",1),("'передач']","'передач','pas']",1),("'отборов']","'отборов','podkat']",1),("f[U.L?(n%10===1","f[U.L===2?5:U.L?(n%10===1",1),
       ("'Play','Игра']","'Play','Игра','O‘yin']",1),("'Heroes','Герои']","'Heroes','Герои','Hero']",1),("'Modes','Режимы']","'Modes','Режимы','O‘yinlar']",1),("'Shop','Магазин']","'Shop','Магазин','Do‘kon']",1),("'Profile','Профиль']","'Profile','Профиль','Profil']",1),(".map(([k,i,a,b])=>`<button data-a",".map(([k,i,a,b,c])=>`<button data-a",1),("<span>${t(a,b)}</span>","<span>${t(a,b,c)}</span>",1),
       ("['English','Русский']","['EN','RU','UZ']",1),("U.L=s.L??(/^ru/i.test(navigator.language||'')?1:0)","U.L=s.L??(/^uz/i.test(navigator.language||'')?2:/^ru/i.test(navigator.language||'')?1:0)",1),
       # the commentator speaks the chosen language. Old players on an Uzbek phone, who were never asked, keep their Uzbek voice
