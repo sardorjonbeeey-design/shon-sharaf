@@ -1,0 +1,21 @@
+// outline.js: better look of the match heroes "only from outside" (user, 2027-01-02). A PROPOSAL, off unless window.LOOK2 is set: nothing of the models, the paint or the moves changes.
+// 1 a dark line around the hero, as thick in every distance | 2 a light from behind in the colour of his element
+import * as T from 'three';
+const DK={ice:0x0a3f8c,fire:0x8a1c06,sand:0x7a4a12,tree:0x1c5a1a,lightning:0x3a1a78,shadow:0x3a1080,iron:0x2c3444,stone:0x2e3a2c,water:0x0a4690,wind:0x0c6a62},GL={ice:[.35,.80,1.],fire:[1.,.50,.10],sand:[1.,.78,.30],tree:[.55,1.,.25],lightning:[.62,.50,.20],shadow:[.68,.34,1.],iron:[.78,.88,1.],stone:[.78,1.,.50],water:[.25,.80,1.],wind:[.50,1.,.86]};
+export const U={px:{value:2.1},res:{value:new T.Vector2(1,1)},line:{value:1},rim:{value:1}};
+const done=new WeakMap();
+// one normal for all corners that share a place: otherwise the line breaks at hard edges. Parts lie on top of each other, so every part is joined only with itself
+function soft(g){const P=g.attributes.position,N=g.attributes.normal;let a=done.get(P);if(!a){const n=P.count,M=new Map(),id=new Int32Array(n),s=[];for(let i=0;i<n;i++){const k=Math.round(P.getX(i)*2500)+','+Math.round(P.getY(i)*2500)+','+Math.round(P.getZ(i)*2500);let j=M.get(k);if(j==null){j=s.length/3;M.set(k,j);s.push(0,0,0)}id[i]=j;s[3*j]+=N.getX(i);s[3*j+1]+=N.getY(i);s[3*j+2]+=N.getZ(i)}const o=new Float32Array(3*n);for(let i=0;i<n;i++){const j=3*id[i],l=Math.hypot(s[j],s[j+1],s[j+2])||1;o[3*i]=s[j]/l;o[3*i+1]=s[j+1]/l;o[3*i+2]=s[j+2]/l}a=new T.BufferAttribute(o,3);done.set(P,a)}if(g.attributes.soft!==a)g.setAttribute('soft',a)}
+const MT={};const mat=k=>MT[k]||(MT[k]=(()=>{const m=new T.MeshBasicMaterial({color:DK[k],side:T.BackSide});m.onBeforeCompile=s=>{Object.assign(s.uniforms,{px:U.px,res:U.res});s.vertexShader='attribute vec3 soft;uniform float px;uniform vec2 res;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+  {vec3 n_=soft;
+  #ifdef USE_SKINNING
+   mat4 b_=bindMatrixInverse*(skinWeight.x*boneMatX+skinWeight.y*boneMatY+skinWeight.z*boneMatZ+skinWeight.w*boneMatW)*bindMatrix;n_=(b_*vec4(n_,0.)).xyz;
+  #endif
+  vec3 v_=normalize(normalMatrix*n_);vec2 d_=(projectionMatrix*vec4(v_,0.)).xy*vec2(res.x/res.y,1.);d_/=max(length(d_),1e-4);d_*=vec2(res.y/res.x,1.);
+  /* never thicker than 3 cm on the hero, so far away he does not become a dark blot */float w_=min(px*2./res.y*gl_Position.w,.030*projectionMatrix[1][1]);gl_Position.xy+=d_*w_;/* pushed back a little: only the outer contour stays, no lines inside the hair or the shirt */float q_=mvPosition.z-.22;gl_Position.z=(projectionMatrix[2][2]*q_+projectionMatrix[3][2])/(-q_)*gl_Position.w;}`)};m.customProgramCacheKey=()=>'outline';return m})());
+export function wear(h){if(!window.LOOK2||h.line_||!h.mesh)return h;h.line_=[];if(h.kitc)for(const u of h.kitc)u.value.set(0,0,0,0);for(const[l,o]of Object.entries(h.mesh)){const q=new T.SkinnedMesh(o.geometry,mat(h.k));q.frustumCulled=false;q.name='line_'+l;q.renderOrder=-1;o.parent.add(q);q.bind(o.skeleton,o.bindMatrix);q.onBeforeRender=()=>{};h.line_.push([q,o]);
+  const m=o.material;if(!m.userData.rim){m.userData.rim=1;const was=m.onBeforeCompile,key=m.customProgramCacheKey.bind(m),c=GL[h.k].map(v=>v.toFixed(3));m.onBeforeCompile=s=>{was(s);s.uniforms.rimk=U.rim;s.fragmentShader='uniform float rimk;\n'+s.fragmentShader.replace('#include <opaque_fragment>',`{float e_=1.-clamp(dot(normalize(vViewPosition),normal),0.,1.);float b_=clamp(dot(normal,normalize(vec3(.50,.62,-.35)))*1.25+.10,0.,1.),b2=clamp(dot(normal,normalize(vec3(-.75,.25,-.45)))*1.2,0.,1.);
+   outgoingLight+=rimk*(vec3(${c})*(1.75*b_*smoothstep(.30,.78,e_)+.85*b2*smoothstep(.36,.82,e_)));
+   /* a little deeper on the side turned away from the lamps: rounder */outgoingLight*=1.-rimk*.20*clamp(-dot(normal,normalize(vec3(.35,.85,.30)))+.15,0.,1.);}\n#include <opaque_fragment>`)};m.customProgramCacheKey=()=>key()+'R';m.needsUpdate=true}}
+ return h}
+export function frame(V,R){if(!window.LOOK2)return;R.getDrawingBufferSize(U.res.value);U.px.value=1.35*R.getPixelRatio()*(window.LINEW||1);for(const k in V){const h=V[k];if(h.line_)for(const[q,o]of h.line_){if(q.geometry!==o.geometry)q.geometry=o.geometry;soft(o.geometry);q.visible=U.line.value>0&&o.visible}}}

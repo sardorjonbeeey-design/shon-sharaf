@@ -7,7 +7,7 @@ def patch(f,L):
     open(f,'w').write(s)
 shutil.rmtree(GM,ignore_errors=True);os.makedirs(GM+'/models');shutil.copytree(B+'/match',GM+'/match');shutil.copytree(B+'/models/arena',GM+'/models/arena')
 for d in('ui','brand','cards','art'): os.symlink(f'{B}/{d}',f'{GM}/{d}')
-for a,b in(('mix.js','kickmix.js'),('mixview.js','kickmixview.js'),('rules.js','kickrules.js'),('view.js','kickview.js'),('rec.js','kickrec.js'),('arc.js','kickarc.js'),('duel.js','kickduel.js'),('duelview.js','kickduelview.js'),('street.js','kickstreet.js'),('skin.js','kickskin.js'),('hush.js','kickhush.js'),('dark.js','kickdark.js'),('hands.js','kickhands.js'),('handsview.js','kickhandsview.js'),('super.js','kicksuper.js'),('superview.js','kicksuperview.js')): shutil.copy(D+'/'+a,M+b)
+for a,b in(('outline.js','kickoutline.js'),('mix.js','kickmix.js'),('mixview.js','kickmixview.js'),('rules.js','kickrules.js'),('view.js','kickview.js'),('rec.js','kickrec.js'),('arc.js','kickarc.js'),('duel.js','kickduel.js'),('duelview.js','kickduelview.js'),('street.js','kickstreet.js'),('skin.js','kickskin.js'),('hush.js','kickhush.js'),('dark.js','kickdark.js'),('hands.js','kickhands.js'),('handsview.js','kickhandsview.js'),('super.js','kicksuper.js'),('superview.js','kicksuperview.js')): shutil.copy(D+'/'+a,M+b)
 patch(M+'kickhands.js',[("'./rules.js'","'./kickrules.js'")])
 patch(M+'venue.js',[('gap:1.98','gap:3.45')])
 HOME0='<div class="ab hb">${dayCard()}<button class="nmd" data-a="setup" aria-label="${t(\'Choose the match\',\'Выбрать матч\')}"><b>${TYPES[U.type].n[U.L]}</b><span>${[t(\'Easy\',\'Легко\'),t(\'Normal\',\'Средне\'),t(\'Hard\',\'Сложно\')][U.level]}</span>${I(\'caret-right\',15)}</button><button class="nmd npc" data-a="places" aria-label="${t(\'Choose the stadium\',\'Выбрать стадион\')}"><img src="${NIGHT[\'pl_\'+PLACES[U.place][0]]}" alt=""><b>${PLACES[U.place][1+U.L]}</b>${placeUp()?\'<u class="dot"></u>\':\'\'}${I(\'caret-right\',15)}</button>${B(t(\'PLAY\',\'ИГРАТЬ\'),\'play\',\'xl\')}</div>'
@@ -42,11 +42,12 @@ patch(M+'game.js',[
  ("const special=()=>{","const special=()=>{if(m.rl.surv||m.mx&&m.mx.goal)return false;"),
  ("if(m.phase==='goal'&&m.pt<2.1&&!m.goalNo)","if(m.arc)arcStep(rdt);if(m.phase==='goal'&&m.pt<2.1&&!m.goalNo&&!m.rl.surv)"),
 
- ("import {TINT,NUM,vars} from './heropage.js';","import {TINT,NUM,vars} from './heropage.js';import * as KQ from './kickview.js';import {report} from './kickrec.js';import * as AR from './kickarc.js';import * as DV from './kickduelview.js';import * as DUEL from './kickduel.js';import * as SV from './kicksuperview.js';import {hang} from './kicksuper.js';import * as MX from './kickmix.js';import * as MV from './kickmixview.js';import * as DK from './kickdark.js';import * as HU2 from './kickhush.js';import * as SK from './kickskin.js';import * as HV from './kickhandsview.js';"),
+ ("import {TINT,NUM,vars} from './heropage.js';","import {TINT,NUM,vars} from './heropage.js';import * as KQ from './kickview.js';import {report} from './kickrec.js';import * as AR from './kickarc.js';import * as DV from './kickduelview.js';import * as DUEL from './kickduel.js';import * as SV from './kicksuperview.js';import {hang} from './kicksuper.js';import * as MX from './kickmix.js';import * as OL from './kickoutline.js';import * as MV from './kickmixview.js';import * as DK from './kickdark.js';import * as HU2 from './kickhush.js';import * as SK from './kickskin.js';import * as HV from './kickhandsview.js';"),
  ("if(mode==='match'){if(!paused)play(dt)}","if(mode==='kick'){if(!paused)HV.on()?HV.frame(dt):DV.on()?DV.frame(dt):KQ.game()?KQ.frame(dt):DV.still(dt)}else if(mode==='match'){if(!paused)play(dt)}"),
  ("Math.min(mode==='match'?.25:.05,real)","Math.min(mode==='match'||mode==='kick'?.25:.05,real)"),
  ("live_=()=>mode==='match'||mode==='wait'","live_=()=>mode==='match'||mode==='kick'||mode==='wait'"),
  ("q.tick(real,!live_()||!m||m.phase!=='play'||!!rep)","q.tick(real,!live_()||!m||m.phase!=='play'||!!rep||mode==='kick'&&!KQ.game()&&!DV.on()&&!HV.on())"),
+ ("V[k]=wear(HERO[k])","V[k]=OL.wear(wear(HERO[k]))"),("V[p.v_]=wear(HERO[p.k].twin())","V[p.v_]=OL.wear(wear(HERO[p.k].twin()))"),
  ("else if(k==='lang'){","else if((k==='ready'||k==='home')&&mode==='team'&&arcBack){arcBack=0;mode='modes';AR.kingPage()}else if(k==='home'&&AR.R.k&&(mode==='match'||mode==='versus')){arcLeave();kickAct('cup')}else if(k==='cup'||k.startsWith('k_')){kickAct(k,v)}else if(k==='lang'){"),
  ("'cupgo','hero'","'cupgo','k_pen','k_keep','k_free','k_tgt','k_sup','k_mix','k_surv','k_kgo','k_code','k_1go','hero'"),
  ("window.BACK=()=>{","window.BACK=()=>{if(mode==='kick'){kickAct(paused?'k_go':'k_pause');return true}if(mode==='modes'){act('home');return true}"),
@@ -72,6 +73,7 @@ function supEv(e){const p=e.p;if(e.t==='sup'){const us=!e.team;m.sg=0;SV.begin(p
  return false}
 function supTeam(){const o=U.team.filter(k=>!['fire','ice','stone','tree'].includes(k));return['fire','ice',o[0]||'water',U.team[3]==='tree'?'tree':'stone']}
 // FIRE + WIND (user, 2027-01-02)
+if(window.LOOK2)window.OL={U:OL.U,frame:()=>OL.frame(V,R)};
 MV.setup({look,W,C,V,fx,hit(){cam.sh=.8;buzz(90);sfx.play('board',1);sfx.play('ooh',1)}});
 const mixTeams=()=>{const o=U.team.slice(0,3).find(k=>!['fire','wind','stone','tree'].includes(k)),r=['ice','sand','lightning','shadow','iron','water'].sort(()=>Math.random()-.5)[0];foes=['fire','wind',r,Math.random()<.5?'stone':'tree'];return[['fire','wind',o||'ice',U.team[3]==='tree'?'tree':'stone'],foes]};
 function mixEv(e){const p=e.p,us=p?!p.team:e.team===0,say=(h,ms,c='')=>H.msg('word',h,c,ms);
