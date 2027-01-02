@@ -224,7 +224,7 @@ Chest of the day=Kun sandig‘i
 All 3 tasks: +${CHEST} upgrade points for each hero of your team and +${CHESTC} coins=3 ta vazifa: jamoangizdagi har bir heroga +${CHEST} ochko va +${CHESTC} tanga
 OPEN=OCHISH
 Done!=Bajarildi!
-Take your reward=Sovg‘ani oling
+Reward=Sovg‘a
 +${CHEST} points for ${U.team.slice(0,3).map(h=>(NAME[h][U.L]||NAME[h][0])).join(', ')}. Improve them on the Hero page!=${U.team.slice(0,3).map(h=>(NAME[h][U.L]||NAME[h][0])).join(', ')}: +${CHEST} ochko. Hero sahifasida kuchaytiring!
 +${P[i][2]} coins!=+${P[i][2]} tanga!
 Your account=Akkauntingiz
