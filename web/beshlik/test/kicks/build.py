@@ -7,7 +7,7 @@ def patch(f,L):
     open(f,'w').write(s)
 shutil.rmtree(GM,ignore_errors=True);os.makedirs(GM+'/models');shutil.copytree(B+'/match',GM+'/match');shutil.copytree(B+'/models/arena',GM+'/models/arena')
 for d in('ui','brand','cards','art'): os.symlink(f'{B}/{d}',f'{GM}/{d}')
-for a,b in(('rules.js','kickrules.js'),('view.js','kickview.js'),('rec.js','kickrec.js'),('arc.js','kickarc.js'),('duel.js','kickduel.js'),('duelview.js','kickduelview.js'),('street.js','kickstreet.js'),('dark.js','kickdark.js'),('hands.js','kickhands.js'),('handsview.js','kickhandsview.js'),('super.js','kicksuper.js'),('superview.js','kicksuperview.js')): shutil.copy(D+'/'+a,M+b)
+for a,b in(('rules.js','kickrules.js'),('view.js','kickview.js'),('rec.js','kickrec.js'),('arc.js','kickarc.js'),('duel.js','kickduel.js'),('duelview.js','kickduelview.js'),('street.js','kickstreet.js'),('hush.js','kickhush.js'),('dark.js','kickdark.js'),('hands.js','kickhands.js'),('handsview.js','kickhandsview.js'),('super.js','kicksuper.js'),('superview.js','kicksuperview.js')): shutil.copy(D+'/'+a,M+b)
 patch(M+'kickhands.js',[("'./rules.js'","'./kickrules.js'")])
 patch(M+'venue.js',[('gap:1.98','gap:3.45')])
 patch(M+'hud.js',[("['cup','trophy','Cup','Кубок'","['cup','trophy','Modes','Режимы'")])
@@ -45,7 +45,7 @@ patch(M+'game.js',[
  ("if(w!==VP.wide){if(mode==='team')H.team();","if(mode==='modes')KQ.again();if(w!==VP.wide){if(mode==='team')H.team();"),
 ])
 # SUPER GOAL (user, 2027-01-01): grass burns or freezes, light and crowd follow, the big scene takes the camera
-patch(M+'venue.js',[("import * as T from 'three';","import * as T from 'three';import * as SG from './kicksuperview.js';import * as DK from './kickdark.js';"),("nb*pulse*.045;}","nb*pulse*.045;${DK.GRASS}}"),("diffuseColor.rgb+=lc*(.52","${SG.GRASS}diffuseColor.rgb+=lc*(.52"),("uniform vec2 mood;'),f=m.on","uniform vec2 mood;uniform vec4 sup;uniform float supk;uniform vec2 life;'),f=m.on"),("pc:U.pc,mood:U.mood});f(q)","pc:U.pc,mood:U.mood,...SG.G_,...DK.G_});f(q)"),
+patch(M+'venue.js',[("import * as T from 'three';","import * as T from 'three';import * as SG from './kicksuperview.js';import * as DK from './kickdark.js';import * as HU from './kickhush.js';"),("min(1.,show*1.6));}if(show>.01)","min(1.,show*1.6));diffuseColor.rgb*=dim;}if(show>.01)"),("off});q.fragmentShader='uniform float show,tick;","off,dim:HU.G_.dim});q.fragmentShader='uniform float show,tick,dim;"),("nb*pulse*.045;}","nb*pulse*.045;${DK.GRASS}}"),("diffuseColor.rgb+=lc*(.52","${HU.GRASS}${SG.GRASS}diffuseColor.rgb+=lc*(.52"),("uniform vec2 mood;'),f=m.on","uniform vec2 mood;uniform vec4 sup;uniform float supk;uniform vec2 life;uniform vec4 pa,pb;'),f=m.on"),("pc:U.pc,mood:U.mood});f(q)","pc:U.pc,mood:U.mood,...SG.G_,...DK.G_,pa:HU.G_.pa,pb:HU.G_.pb});f(q)"),
  ("if(v.y>.01)o.color.lerp(cG,.65*v.y)","if(v.y>.01)o.color.lerp(cG,.65*v.y);const sa=SG.amount();if(sa>.01){o.color.lerp(cS.set(SG.colour()),.62*sa);o.intensity*=1-.18*sa}"),("cN=new T.Color(.80,.88,1);","cN=new T.Color(.80,.88,1),cS=new T.Color();"),
  ("U.show.value=show;","{const a=SG.amount();if(a>.3&&!on){show=Math.max(show,.8*a);joy=Math.max(joy,.55*a)}}U.show.value=show;")])
 patch(M+'game.js',[("function events(){const b=m.b;for(const e of m.ev){","function events(){const b=m.b;for(const e of m.ev){if((m.sup||m.arc)&&supEv(e))continue;"),

@@ -1,0 +1,16 @@
+// hush.js: PENALTY DUEL = nerves. The stadium is dark and silent, two beams of light: the ball and the goal. You hear a heart. Only when the ball is in, all the light and all the noise come at once (user, 2027-01-02)
+import * as T from 'three';
+export const G_={dim:{value:1},pa:{value:new T.Vector4(0,0,1,0)},pb:{value:new T.Vector4(0,0,1,0)}};
+export const GRASS=`if(pa.w>.01){vec2 a_=(wp.xy-pa.xy)*vec2(1.,.62),b_=wp.xy-pb.xy;float L_=exp(-dot(a_,a_)/(pa.z*pa.z))+exp(-dot(b_,b_)/(pb.z*pb.z));diffuseColor.rgb*=mix(1.,.35+6.2*min(1.15,L_),pa.w);}`;
+let on=false,k=0,want=0,X=null,L=[],SP=[],GM=[],cone=[],fl=0;
+const beam=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{a:{value:0}},vertexShader:'varying vec2 u;varying vec3 no;void main(){u=uv;no=normalize(normalMatrix*normal);gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 u;varying vec3 no;uniform float a;void main(){float e=pow(abs(no.z),1.5);gl_FragColor=vec4(vec3(.72,.84,1.)*e*(.10+.16*u.y)*a,1.);}'});
+function find(){let sc=X.Z;while(sc.parent)sc=sc.parent;L=[];SP=[];GM=[];const seen=new Set();sc.traverse(o=>{if(o.isLight)L.push([o,o.intensity,o.isHemisphereLight?.10:o.castShadow?.17:.12]);if(o.isSprite&&!seen.has(o.material)){seen.add(o.material);SP.push([o.material,o.material.opacity])}if(/^(goal|net|cloth)/.test(o.name)&&o.material&&o.material.color&&!seen.has(o.material)){seen.add(o.material);GM.push([o.material,o.material.color.clone()])}});X.ball.traverse(o=>{for(const m of[].concat(o.material||[]))if(m.color&&!seen.has(m)){seen.add(m);GM.push([m,m.color.clone(),4.6])}});
+ if(!cone.length)for(const[r,w]of[[1.5,1],[2.6,1.5]]){const g=new T.CylinderGeometry(.25,r,11,28,1,true).rotateX(Math.PI/2);g.translate(0,0,5.5);const o=new T.Mesh(g,beam);o.renderOrder=8;o.name='hushbeam';o.scale.y=w;cone.push(o);X.Z.add(o)}}
+export function start(api){X=api;find();on=true;k=1;want=1;X.sfx.crowd(0);put()}
+export const dark=()=>{if(on){want=1;X.sfx.crowd(0)}},bang=()=>{if(on){want=0;fl=.5}},active=()=>on;
+export function spots(bx,by,gx){if(!on)return;G_.pb.value.set(bx,by,1.9,k);G_.pa.value.set(gx,0,3.0,k);cone[0].position.set(bx,by,0);cone[1].position.set(gx-Math.sign(gx)*.3,0,0)}
+function put(){const q=k;for(const[o,i,m]of L)o.intensity=i*(1+(m-1)*q);for(const[m,o]of SP)m.opacity=o*(1-.85*q);for(const[m,c,b]of GM)m.color.copy(c).multiplyScalar(1+(b||3.2)*q);G_.dim.value=1-.88*q;G_.pa.value.w=q;beam.uniforms.a.value=q;for(const o of cone)o.visible=q>.02}
+export function step(dt){if(!on)return;fl=Math.max(0,fl-dt);const t=want&&!fl?1:want;k+=(t-k)*(1-Math.exp(-dt*(t>k?3.2:22)));let q=k;if(!want&&fl>.28)k=q=Math.random()<.5?.75:.1;put()}
+export function off(){if(!on)return;k=0;put();on=false;for(const o of cone)o.visible=false}
+// a heart: two soft low beats, made here
+export function beat(v=1){try{const n=X.sfx.nodes.fxg,A=n.context,t0=A.currentTime;if(A.state!=='running')return;for(const[d,a]of[[0,1],[.17,.62]]){const o=A.createOscillator(),g=A.createGain(),t=t0+d;o.frequency.setValueAtTime(92,t);o.frequency.exponentialRampToValueAtTime(44,t+.11);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.9*a*v,t+.018);g.gain.exponentialRampToValueAtTime(.0001,t+.20);o.connect(g);g.connect(n);o.start(t);o.stop(t+.22)}}catch(e){}}
