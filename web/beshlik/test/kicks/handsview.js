@@ -14,7 +14,7 @@ function cut(h,s){const J=h.J,ix=h.ix,a=ix['hand_'+s],ok=new Set(h.names.map((n,
  // four fingers: three stones each, a little spread and bent to the ball. Thumb: two stones inwards. Elbow: one long stone out of the picture
  [-.128,-.043,.043,.125].forEach((y,i)=>{const len=[.9,1.06,1,.8][i],sp=(y*t<0?1:1)*y*1.5;let z=.165,x=.0,yy=y*t*-1*-1,b=.10;for(let q=0;q<2;q++){const r=.050-.005*q,l=(.088-.010*q)*len,a=sp*t*-1*-1;z+=l*.86*Math.cos(b);x+=l*.86*Math.sin(b);yy+=l*.86*Math.sin(a)*.8;add(rock(r,r,l*1.12,i*7+q*3+(L?0:50)),x,yy,z,-a*.8,b);z+=l*.80*Math.cos(b);x+=l*.80*Math.sin(b);yy+=l*.80*Math.sin(a)*.8;b+=.34}});
  add(rock(.055,.056,.085,91+(L?0:9)),.02,t*.185,.095,-t*.95,.15);add(rock(.047,.048,.066,95+(L?0:9)),.045,t*.285,.165,-t*.65,.35);
- add(rock(.125,.135,.34,70+(L?0:9)),-.17,-t*.075,-.46,t*.18,.42);
+ add(rock(.125,.135,.34,70+(L?0:9),14),-.17,-t*.075,-.46,t*.18,.42);
  return G}
 function hands(h){if(P2.length)return;for(const s of['L','R']){const G=cut(h,s),o=new T.Group();o.add(G);o.name='povhand';o.visible=false;X.Z.add(o);P2.push(o)}}
 // ------------------------------------------------------------ start, end

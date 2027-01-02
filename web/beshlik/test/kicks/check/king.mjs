@@ -1,0 +1,4 @@
+// king.mjs [N] : how many rivals in a row the model players beat in the Street duel, per level
+import fs from 'fs';const src=fs.readFileSync(new URL('./duel.mjs',import.meta.url),'utf8').split('const N=')[0].replace('../duel.js',new URL('../duel.js',import.meta.url).href).replace('{Duel,brain,','{Duel,king,brain,');
+const M=await import('data:text/javascript,'+encodeURIComponent(src+';export{P,king,brain,Duel,rng}'));const N=+process.argv[2]||40;
+for(const k in M.P)console.log(k.padEnd(9),[0,1,2].map(l=>{const A=[];for(let i=0;i<N;i++){let w=0;for(;w<25;w++){const r=M.rng(7919*(i+1)+w*977+l*31),m=new M.Duel({rnd:r}),a=M.brain(M.P[k],r),b=M.brain(M.king(l,w),r);let t=0;while(m.ph!=='end'&&t<160){m.step(1/60,[a(m,m.p[0],1/60),b(m,m.p[1],1/60)]);t+=1/60;m.ev.length=0}if(m.win_!==0)break}A.push(w)}A.sort((x,y)=>x-y);return`level ${l}: half ${A[N>>1]}, one of ten ${A[N*.9|0]}, none ${Math.round(A.filter(x=>!x).length/N*100)}%`}).join(' | '))

@@ -59,7 +59,7 @@ export const place=(seed,i)=>{if(i<5)return FREE.at[i];const r=rng((seed%1e6+i*7
 export const half=(i,z,p)=>FREE.zone(i)+.7*(1-p)-.25*Math.max(0,z-1); // metres to each side of the keeper
 export function free(q,i,a,wall){const k=Math.pow(q.d/8,.75),T=P.T(a.p)*k*Math.max(1,a.len||1),w=G.w/2-G.br*.5/WIDE,h=G.h-G.br*.5,d=a.y*WIDE-a.ky,side=Math.abs(d)<.75?0:Math.sign(d),off=Math.abs(a.y)>w||a.z>h,out=off?Math.abs(a.y)<w+.09&&a.z<h+.2?'post':'miss':wall?'wall':Math.abs(d)<half(i,a.z,a.p)?'save':'goal';return{y:a.y,z:a.z,c:a.c||0,side,keeper:side,out,T,pts:out==='goal'?topCorner(a)?2:1:0}}
 // ------------------------------------------------------------ TARGET SHOTS: 60 seconds, no keeper. r: metres, from: seconds after which it moves, v: metres a second
-export const TGT={d:9.5,time:60,kinds:{10:{r:.60,c:'#2F6BFF'},25:{r:.45,c:'#1FA84F'},50:{r:.31,c:'#FF8A1F'},100:{r:.28,c:'#9A3DF0'}},back:1.0,x2:4,x3:8,draw:1.3};
+export const TGT={d:9.5,time:60,kinds:{'+2':{r:.36,c:'#FF7A1A'},10:{r:.60,c:'#2F6BFF'},25:{r:.45,c:'#1FA84F'},50:{r:.31,c:'#FF8A1F'},100:{r:.28,c:'#9A3DF0'}},back:1.0,x2:4,x3:8,draw:1.3};
 export const mult=n=>n>=TGT.x3?3:n>=TGT.x2?2:1;
 // what hangs in the goal at the start; 100 comes for 4.5 seconds every 9 seconds and always moves
 export const SET=[10,25,25,50];

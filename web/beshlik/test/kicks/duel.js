@@ -82,6 +82,8 @@ export class Duel{
 }
 // ---------------------------------------------------------------- the rival. lag: he sees late; read: how often he picks the right trick; wind: how long he shows a tackle before it comes; go: how long he waits between two attacks
 export const LV=[{keep:.75,sty:.45,cover:.45,lag:.38,read:.30,wind:.46,go:[1.3,2.4],V:.90,shy:.5,shot:[.18,1.0],rng:6.0},{sty:.65,cover:.5,lag:.26,read:.52,wind:.36,go:[1,1.9],V:.97,shy:.35,shot:[.28,.86],rng:6.8},{sty:.85,cover:.8,lag:.15,read:.88,wind:.23,go:[.5,1.1],V:1.07,shy:.22,shot:[.36,.74],rng:7.4}];
+// the king of the street: every win in a row makes the next rival a little stronger
+export const king=(l,w)=>{const A=LV[l],B=LV[l+1]||{keep:.9,sty:.95,cover:.9,lag:.10,read:.95,wind:.20,go:[.4,.9],V:1.12,shy:.18,shot:[.40,.72],rng:7.8},k=Math.min(l?.9:1,w*.16),o={};for(const q in B)o[q]=Array.isArray(B[q])?B[q].map((x,i)=>(A[q]||B[q])[i]+(x-(A[q]||B[q])[i])*k):(A[q]??.5)+(B[q]-(A[q]??.5))*k;return o};
 export function brain(L,r){const s={q:[],t:0,mode:'wait',mt:0,ch:0,zz:0,act:null,seen:0};return(m,p,dt)=>{const q=m.p[1-p.i],b=m.b,I={x:0,y:0,sprint:false,shoot:false,trick:false,tackle:false,wind:L.wind};p.vk=L.V;q.keep=L.keep||.5;p.sm=L.sty||1;s.q.push({st:state(q),x:q.x,y:q.y});if(s.q.length>L.lag*60+1)s.q.shift();const w=s.q[0],go=(x,y,k=1)=>{const dx=x-p.x,dy=y-p.y,d=hy(dx,dy);if(d>.12){I.x=dx/d*k*Math.min(1,d/.5);I.y=dy/d*k*Math.min(1,d/.5)}return d};if(m.ph!=='play'||b.own!==p)s.ch=0;if(m.ph!=='play')return I;
   const mine=b.own===p,G=p.d*C.gx,D=hy(q.x-p.x,q.y-p.y);
   if(!b.own){const t=Math.min(.5,hy(b.x-p.x,b.y-p.y)/6);go(b.x+b.vx*t,b.y+b.vy*t);I.sprint=true;return I}
