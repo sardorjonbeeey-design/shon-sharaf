@@ -222,4 +222,4 @@
   - Points: match 30, win +40, draw +15, goal +5 (max 5). Level n needs 80+20n, +10 coins. Rank: win +20/25/30 by level of difficulty, loss -10. Old players start from their matches and wins.
   - Redraw from outside (online save, screen size) only with `PR.fresh()`, else the name page and the cards close by themselves.
   - Check: `check/profile.js <out> w h lang`.
-- **LANGUAGE PAGE (user, 2027-01-02: "That's not professional and game look"):** now like choosing a hero: Ice = Uzbek, Fire = Russian, Thunder = English, stadium behind. On the private page, not yet on the players' link. Its sizes come from the page itself (`--h`, `--w`), never vw/vh: a phone held upright shows the page turned. Check: `check/lang_see.js <out>`.
+- **LANGUAGE PAGE (user, 2027-01-02: "That's not professional and game look"):** hero cards were REFUSED; then "Just flags with good design! Not big, normal": three normal buttons, each a flag and a name, stadium behind, no heroes. On the private page, not yet on the players' link. Its sizes come from the page itself (`--h`, `--w`), never vw/vh: a phone held upright shows the page turned. Check: `check/lang_see.js <out>`.
