@@ -5,3 +5,9 @@ CREATE TABLE IF NOT EXISTS events(n INTEGER PRIMARY KEY,pid TEXT,at INTEGER,k TE
 CREATE INDEX IF NOT EXISTS ev ON events(pid);
 INSERT OR IGNORE INTO conf VALUES('open',0),('cap',10);
 CREATE TABLE IF NOT EXISTS saves(id TEXT PRIMARY KEY,at INTEGER,n INTEGER,data TEXT);
+-- Telegram as the account (2027-01-02). tg.id = hash of the Telegram number, never the number itself; devices = more phones with their own code to one save; links = one sign-in, 10 minutes
+CREATE TABLE IF NOT EXISTS tg(id TEXT PRIMARY KEY,save TEXT,at INTEGER);
+CREATE INDEX IF NOT EXISTS tgs ON tg(save);
+CREATE TABLE IF NOT EXISTS devices(id TEXT PRIMARY KEY,save TEXT,at INTEGER);
+CREATE INDEX IF NOT EXISTS dvs ON devices(save);
+CREATE TABLE IF NOT EXISTS links(t TEXT PRIMARY KEY,c TEXT UNIQUE,num INTEGER,lang INTEGER,at INTEGER,uid TEXT,st INTEGER);

@@ -1,9 +1,12 @@
 package com.rivalball.game;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
+import android.content.Intent;
 import android.content.pm.ActivityInfo;
 import android.graphics.Color;
+import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
@@ -12,9 +15,9 @@ import android.webkit.*;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
 
-/** The whole game is one page inside the app (assets/game.html). No internet: the app has no permission for it. */
+/** The whole game is one page inside the app (assets/game.html) and plays without internet. Internet is used only for the account: SERVER/api, after the player taps Telegram. */
 public class Main extends Activity {
-  static final String HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/game.html";
+  static final String HOST = "appassets.androidplatform.net", HOME = "https://" + HOST + "/game.html", SERVER = "element3v3.zaminfk.workers.dev", BOT = "https://t.me/rivalball_bot?start=";
   WebView web;
 
   @Override protected void onCreate(Bundle b) {
@@ -53,9 +56,15 @@ public class Main extends Activity {
         if (HOST.equals(r.getUrl().getHost()) && "/game.html".equals(r.getUrl().getPath())) try {
           return new WebResourceResponse("text/html", "utf-8", getAssets().open("game.html"));
         } catch (IOException e) { /* falls through to the empty answer */ }
+        String p = r.getUrl().getPath();
+        if ("https".equals(r.getUrl().getScheme()) && SERVER.equals(r.getUrl().getHost()) && p != null && p.startsWith("/api/")) return null; // the account
         return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", null, new ByteArrayInputStream(new byte[0]));
       }
-      @Override public boolean shouldOverrideUrlLoading(WebView v, String u) { return !HOME.equals(u); }
+      @Override public boolean shouldOverrideUrlLoading(WebView v, String u) {
+        // the only way out of the app: our own bot
+        if (u != null && u.startsWith(BOT)) try { startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(u))); } catch (ActivityNotFoundException e) { /* no Telegram and no browser */ }
+        return !HOME.equals(u);
+      }
       // Android 8+: the page was closed by the system (no memory). Start it again instead of closing the app
       public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail d) { v.destroy(); build(); return true; }
     });

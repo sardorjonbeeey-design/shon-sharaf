@@ -1,0 +1,21 @@
+// check_tg.mjs <http://localhost:port> : the account rules on the real worker with a real data base. Exit 1 = something is wrong
+const U=process.argv[2],APP='https://appassets.androidplatform.net';let bad=0;const ok=(n,v)=>{console.log(v?'ok  ':'FAIL',n);if(!v)bad=1};
+const post=(p,b,h={})=>fetch(U+p,{method:'POST',body:JSON.stringify(b),headers:{origin:APP,...h}}),j=async(p,b,h)=>(await post(p,b,h)).json(),tg=b=>fetch(U+'/_tg',{method:'POST',body:JSON.stringify(b)}).then(r=>r.json()),sql=s=>fetch(U+'/_sql',{method:'POST',body:s}).then(r=>r.json());
+const d=n=>JSON.stringify({rec:{n}}),nw=()=>j('/api/tg',{a:'new',L:2}),st=u=>u.split('=')[1],ck=(l,n,c)=>j('/api/tg',{a:'check',t:l.t,c,n,d:d(n)});
+const sign=async(uid,n,c)=>{const l=await nw();await tg({uid,start:st(l.url),pick:'right'});return ck(l,n,c)};
+let l=await nw();ok('link and number',/^https:\/\/t\.me\/rivalball_bot\?start=[0-9a-f]{24}$/.test(l.url)&&l.num>9&&l.num<100);ok('waits before Telegram',(await ck(l,5)).why==='wait');
+let r=await tg({uid:1,start:st(l.url),pick:'right'});ok('bot asks in Uzbek with 3 numbers',/raqam/.test(r.ask.text)&&r.ask.reply_markup.inline_keyboard[0].length===3);ok('bot says done',/Tayyor/.test(r.end.text));
+const a=await ck(l,5);ok('new account gets a code',a.ok&&a.c&&a.d===undefined);const a2=await ck(l,5);ok('a lost answer can be asked again',a2.c===a.c);
+ok('the same link does not open a second account',/eskirdi/.test((await tg({uid:2,start:st(l.url),pick:'right'})).b.text));
+ok('save works',(await j('/api/save',{c:a.c,n:9,d:d(9)})).ok===1);const b=await sign(1,0);ok('second phone gets the heroes back',b.ok&&b.n===9&&JSON.parse(b.d).rec.n===9&&b.c!==a.c);
+await j('/api/save',{c:b.c,n:12,d:d(12)});r=await j('/api/load',{c:a.c});ok('both phones share one save, marked as Telegram',r.n===12&&r.tg===1);
+ok('an older save does not win',(await j('/api/save',{c:a.c,n:3,d:d(3)})).newer===1);ok('the player may choose the older one',(await j('/api/save',{c:a.c,n:3,d:d(3),f:1})).ok===1);
+const o=await sign(3,4);ok('another Telegram is another account',o.ok&&o.d===undefined&&(await j('/api/load',{c:o.c})).n===4);const o2=await sign(4,4,o.c);ok('a second Telegram on one phone never takes the first save',o2.ok&&o2.c!==o.c);
+l=await nw();r=await tg({uid:1,start:st(l.url),pick:'wrong'});ok('wrong number stops it',/To‘xtatildi/.test(r.end.text)&&(await ck(l,0)).why==='old');l=await nw();await tg({uid:1,start:st(l.url),pick:'no'});ok('"not me" stops it',(await ck(l,0)).why==='old');
+l=await nw();await fetch(U+'/_sql',{method:'POST',body:"UPDATE links SET at=at-700000 WHERE st=0 RETURNING 1"});ok('after 10 minutes the link is dead',(await ck(l,0)).why==='old');
+ok('a wrong webhook key is refused',(await tg({key:'x'})).s===404);ok('a strange site is refused',(await post('/api/tg',{a:'new'},{origin:'https://evil.example'})).status===403);ok('the app may not send statistics',(await post('/api/e',{k:'match'})).status===403);
+ok('a made-up key gets nothing',(await j('/api/tg',{a:'check',t:'0'.repeat(40)})).why==='old');ok('broken text is refused',(await j('/api/tg',null)).ok===0);
+r=JSON.stringify([await sql('SELECT * FROM tg'),await sql('SELECT * FROM links'),await sql('SELECT * FROM devices'),await sql('SELECT id FROM saves')]);ok('no code and no key in the tables',!r.includes(a.c)&&!r.includes(l.t)&&(await sql('SELECT id FROM tg')).every(x=>/^[0-9a-f]{64}$/.test(x.id)));
+await j('/api/forget',{c:b.c});ok('delete removes the save, the phones and the Telegram link',(await j('/api/load',{c:a.c})).why==='gone'&&(await sql("SELECT COUNT(*) n FROM tg"))[0].n===2);r=await sign(1,0);ok('after that the same Telegram starts clean',r.ok&&r.d===undefined);
+ok('/start alone says hello with a PLAY button',(await tg({uid:9})).b.reply_markup.inline_keyboard[0][0].web_app.url===U.replace(/\/$/,'')+'/');
+ok('the page shows numbers only with the key',(await fetch(U+'/stats/wrong')).status===404&&/Connect the bot/.test(await(await fetch(U+'/stats/k')).text()));process.exit(bad);

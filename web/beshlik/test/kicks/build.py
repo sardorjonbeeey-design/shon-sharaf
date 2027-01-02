@@ -133,7 +133,7 @@ s=s.replace("import {STAT} from './sim.js';","import {STAT} from './sim.js';impo
 a="if(s.co)U.co=K.clean(s.co);";assert s.count(a)==1;s=s.replace(a,a+"if(s.pf&&typeof s.pf==='object')U.pf=s.pf;");open(M+'hud.js','w').write(s)
 s_=open(M+'game.js').read();assert s_.count(';TESTER')==1;open(M+'game.js','w').write(s_.replace(';TESTER',';' if LIVE else ';LG_.tester();'))
 sys.path.insert(0,D);sys.dont_write_bytecode=True;import uz;print('uzbek',uz.run(M)) # after every other change
-b=open(M+'build.py').read();i=b.index("storefront sliders-horizontal'");b=b.replace("storefront sliders-horizontal'","storefront sliders-horizontal heart arrow-fat-left arrow-fat-right shuffle pencil-simple fire target sword crown camera x'",1)
+b=open(M+'build.py').read();i=b.index("storefront telegram-logo sliders-horizontal'");b=b.replace("storefront telegram-logo sliders-horizontal'","storefront telegram-logo sliders-horizontal heart arrow-fat-left arrow-fat-right shuffle pencil-simple fire target sword crown camera x'",1)
 b=b.replace("+open(D+'night.css').read()","+open(D+'night.css').read()+open(D+'kick.css').read()",1);open(M+'build.py','w').write(b)
 U=lambda p:'data:image/webp;base64,'+base64.b64encode(open(p,'rb').read()).decode()
 open(M+'kick.css','w').write((open(D+'/kick.css').read()+open(D+'/duel.css').read()+open(D+'/super.css').read()+open(D+'/hands.css').read()+open(D+'/skin.css').read()+open(D+'/lang.css').read()+open(D+'/profile.css').read()).replace('NIGHTBG',U(B+'/ui/night/pl_night.webp')))
