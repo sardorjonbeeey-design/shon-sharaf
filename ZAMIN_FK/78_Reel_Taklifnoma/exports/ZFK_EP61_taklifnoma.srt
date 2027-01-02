@@ -1,0 +1,36 @@
+1
+00:00:00,100 --> 00:00:01,143
+Konvert keldi.
+
+2
+00:00:01,163 --> 00:00:04,980
+Ichida bitta gap: siz uchinchi ligaga taklif qilindingiz!
+
+3
+00:00:05,000 --> 00:00:06,094
+O‘n ikki klub.
+
+4
+00:00:06,114 --> 00:00:10,114
+Eng yangisi — ZAMIN FK, muxlislar tuzgan jamoa.
+
+5
+00:00:10,200 --> 00:00:15,455
+Raqiblar kuchli: Bekobod Metallurg, Jizzax Uorriors, Angren Spartak.
+
+6
+00:00:16,200 --> 00:00:20,543
+Birinchi tur: ZAMIN FK, Karmana Futbol Klubiga qarshi.
+
+7
+00:00:20,563 --> 00:00:21,963
+Hisob qanday bo‘ladi?
+
+8
+00:00:23,200 --> 00:00:28,329
+Liga mashq stadioni ochilganda boshlanadi — yana ikki yuz oltmish uch muxlis kerak.
+
+9
+00:00:28,349 --> 00:00:31,189
+Hisobni izohga yozing va obuna bo‘ling!
+
