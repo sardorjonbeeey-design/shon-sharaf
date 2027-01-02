@@ -3,7 +3,7 @@
 import http from 'node:http';import fs from 'node:fs';import{pathToFileURL}from'node:url';import{Readable}from'node:stream';import{DatabaseSync}from'node:sqlite';
 const[,,D,PORT]=process.argv;fs.copyFileSync(D+'/worker.js',D+'/worker_tg.mjs');const w=(await import(pathToFileURL(D+'/worker_tg.mjs'))).default,sq=new DatabaseSync(':memory:');sq.exec(fs.readFileSync(D+'/schema.sql','utf8'));sq.exec("UPDATE conf SET v=1 WHERE k='open';UPDATE conf SET v=1000 WHERE k='cap'");
 const prep=sql=>{let a=[];const s=sq.prepare(sql),st={bind:(...x)=>{a=x;return st},all:async()=>({results:s.all(...a)}),first:async()=>s.get(...a)??null,run:async()=>({meta:{changes:Number(s.run(...a).changes)}})};return st};
-const f=n=>{const p=D+'/'+(n==='game'?'game.html.gz':n);return fs.existsSync(p)?new ReadableStream({start(c){c.enqueue(fs.readFileSync(p));c.close()}}):null};
+const f=n=>{const p=n==='bot-hello.jpg'?new URL('./bot/hello.jpg',import.meta.url).pathname:D+'/'+(n==='game'?'game.html.gz':n);return fs.existsSync(p)?new ReadableStream({start(c){c.enqueue(fs.readFileSync(p));c.close()}}):null};
 const env={KEY:'k',GAME:{get:async n=>f(n),getWithMetadata:async n=>({value:f(n),metadata:{tag:'t'}})},DB:{prepare:prep,batch:async l=>{for(const x of l)await x.run()}}};
 const key=[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode('rivalball:hook:k')))].map(x=>x.toString(16).padStart(2,'0')).join('');
 const up=async(b,k=key)=>{const r=await w.fetch(new Request('http://localhost:'+PORT+'/tg',{method:'POST',headers:{'x-telegram-bot-api-secret-token':k},body:JSON.stringify(b)}),env),s=await r.text();return{s:r.status,b:s.startsWith('{')?JSON.parse(s):s}};
