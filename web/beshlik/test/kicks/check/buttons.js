@@ -2,7 +2,7 @@
 const{chromium}=require('playwright');const path=require('path'),[,,O,W,H,L]=process.argv;let bad=0;const ok=(n,v,x='')=>{console.log(v?'ok  ':'FAIL',n,v?'':JSON.stringify(x).slice(0,300));if(!v)bad++};
 // buttons that start a match, leave the page for the web, or delete: looked at, not pressed here
 const SKIP=/^(play|train|again|start|go|k_go|k_play|k_start|k_again|sup|mix|duel|pen|keep|free|surv|1v1|arc|forget|forget2|share|share0|p_send|p_save|p_file|p_file2|install|tg|copy|usecode|p_use|lang)(:|$)|^mode:|^lad|^day$/;
-const BACK=/^(k_out|quit|resume|pause|home|setback|back|p_back|profile|heroes|settings|dl|places|shop|code|p_edit|setup|modes|cup|team)(:|$)/;
+const BACK=/^(wend|k_out|quit|resume|pause|home|setback|back|p_back|profile|heroes|settings|dl|places|shop|code|p_edit|setup|modes|cup|team)(:|$)/;
 (async()=>{try{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await b.newPage({viewport:{width:+W,height:+H}}),er=[];p.on('pageerror',e=>er.push(e.message));
 await p.addInitScript(l=>{window.SHOT=1;window.NOKICK=1;if(!localStorage.e3v3)localStorage.setItem('e3v3',JSON.stringify({L:+l,seen:1,snd:0,asked:1,lp:1,team:['ice','fire','lightning','tree'],co:{c:1500,o:[],pv:1,g:2,gd:0},rec:{n:20,w:12,run:2,best:3,top:5,cups:1}}))},L);
 await p.goto('file://'+path.resolve(O,'../out/index.html'));await p.waitForFunction('window.READY&&window.G',null,{timeout:80000});await p.waitForTimeout(300);
