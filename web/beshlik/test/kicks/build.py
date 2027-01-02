@@ -7,7 +7,8 @@ def patch(f,L):
     open(f,'w').write(s)
 shutil.rmtree(GM,ignore_errors=True);os.makedirs(GM+'/models');shutil.copytree(B+'/match',GM+'/match');shutil.copytree(B+'/models/arena',GM+'/models/arena')
 for d in('ui','brand','cards','art'): os.symlink(f'{B}/{d}',f'{GM}/{d}')
-for a,b in(('rules.js','kickrules.js'),('view.js','kickview.js'),('rec.js','kickrec.js'),('arc.js','kickarc.js'),('duel.js','kickduel.js'),('duelview.js','kickduelview.js'),('street.js','kickstreet.js'),('super.js','kicksuper.js'),('superview.js','kicksuperview.js')): shutil.copy(D+'/'+a,M+b)
+for a,b in(('rules.js','kickrules.js'),('view.js','kickview.js'),('rec.js','kickrec.js'),('arc.js','kickarc.js'),('duel.js','kickduel.js'),('duelview.js','kickduelview.js'),('street.js','kickstreet.js'),('hands.js','kickhands.js'),('handsview.js','kickhandsview.js'),('super.js','kicksuper.js'),('superview.js','kicksuperview.js')): shutil.copy(D+'/'+a,M+b)
+patch(M+'kickhands.js',[("'./rules.js'","'./kickrules.js'")])
 patch(M+'venue.js',[('gap:1.98','gap:3.45')])
 patch(M+'hud.js',[("['cup','trophy','Cup','Кубок'","['cup','trophy','Modes','Режимы'")])
 patch(M+'hud.js',[("${m.cup?'':B(t('Restart'","${m.cup||m.arc?'':B(t('Restart'")])
@@ -33,11 +34,11 @@ patch(M+'game.js',[
  ("const special=()=>{","const special=()=>{if(m.rl.surv)return false;"),
  ("if(m.phase==='goal'&&m.pt<2.1&&!m.goalNo)","if(m.arc)arcStep(rdt);if(m.phase==='goal'&&m.pt<2.1&&!m.goalNo&&!m.rl.surv)"),
 
- ("import {TINT,NUM,vars} from './heropage.js';","import {TINT,NUM,vars} from './heropage.js';import * as KQ from './kickview.js';import {report} from './kickrec.js';import * as AR from './kickarc.js';import * as DV from './kickduelview.js';import * as DUEL from './kickduel.js';import * as SV from './kicksuperview.js';import {hang} from './kicksuper.js';"),
- ("if(mode==='match'){if(!paused)play(dt)}","if(mode==='kick'){if(!paused)DV.on()?DV.frame(dt):KQ.game()?KQ.frame(dt):DV.still(dt)}else if(mode==='match'){if(!paused)play(dt)}"),
+ ("import {TINT,NUM,vars} from './heropage.js';","import {TINT,NUM,vars} from './heropage.js';import * as KQ from './kickview.js';import {report} from './kickrec.js';import * as AR from './kickarc.js';import * as DV from './kickduelview.js';import * as DUEL from './kickduel.js';import * as SV from './kicksuperview.js';import {hang} from './kicksuper.js';import * as HV from './kickhandsview.js';"),
+ ("if(mode==='match'){if(!paused)play(dt)}","if(mode==='kick'){if(!paused)HV.on()?HV.frame(dt):DV.on()?DV.frame(dt):KQ.game()?KQ.frame(dt):DV.still(dt)}else if(mode==='match'){if(!paused)play(dt)}"),
  ("Math.min(mode==='match'?.25:.05,real)","Math.min(mode==='match'||mode==='kick'?.25:.05,real)"),
  ("live_=()=>mode==='match'||mode==='wait'","live_=()=>mode==='match'||mode==='kick'||mode==='wait'"),
- ("q.tick(real,!live_()||!m||m.phase!=='play'||!!rep)","q.tick(real,!live_()||!m||m.phase!=='play'||!!rep||mode==='kick'&&!KQ.game()&&!DV.on())"),
+ ("q.tick(real,!live_()||!m||m.phase!=='play'||!!rep)","q.tick(real,!live_()||!m||m.phase!=='play'||!!rep||mode==='kick'&&!KQ.game()&&!DV.on()&&!HV.on())"),
  ("else if(k==='lang'){","else if((k==='ready'||k==='home')&&mode==='team'&&arcBack){arcBack=0;mode='modes';AR.kingPage()}else if(k==='home'&&AR.R.k&&(mode==='match'||mode==='versus')){arcLeave();kickAct('cup')}else if(k==='cup'||k.startsWith('k_')){kickAct(k,v)}else if(k==='lang'){"),
  ("'cupgo','hero'","'cupgo','k_pen','k_keep','k_free','k_tgt','k_sup','k_surv','k_kgo','k_code','k_1go','hero'"),
  ("window.BACK=()=>{","window.BACK=()=>{if(mode==='kick'){kickAct(paused?'k_go':'k_pause');return true}if(mode==='modes'){act('home');return true}"),
@@ -71,16 +72,16 @@ function wave(){const o=m,f=o.nf;foes=f;how=['','press','block'][((o.wv|0)+1)%3]
 function arcOff(){teams=null;SV.clean();SV.crown();H.msg('');ghost.value=0;H.hud(false);sfx.slow(1);document.body.classList.remove('cele');fx.clear();cam.on=0;shot.k='';arrow.visible=aim.visible=land.visible=false}
 function arcEnd(){const k=m.arc,o=m;arcOff();mode='modes';const r=k==='sup'?SV.end(o):k==='surv'?AR.survEnd(o):AR.kingEnd(o),w=k==='surv'?r:o.win===0;sfx.crowd(w?.6:.1);sfx.play(w?'win':k==='surv'?'end':'lose');if(w)sfx.say('win',4);setTimeout(()=>{if(mode==='modes'){sfx.crowd(0);sfx.music(true)}},window.SHOT?0:3500);tell('arc',k+' '+o.score.join(':'));m=null}
 function arcLeave(){if(mode==='match'&&m&&m.arc&&m.phase!=='end'){if(m.arc==='sup')SV.end(m,1);else if(m.arc==='surv')AR.survEnd(m,1);else AR.kingEnd(m,1)}teams=null;SV.clean();SV.crown();AR.R.k=null}
-function kickAct(k,v){if(k==='k_1v1'){if(mode==='kick'&&!ended)DV.quit();return DV.intro()}if(k==='k_1h')return DV.pick(v);if(k==='k_1l')return DV.level(v);if(k==='k_1go'||k==='k_again'&&DV.on()){if(DV.on())DV.quit();else if(!ended&&mode==='kick')KQ.quit();AR.R.k=null;ended=0;paused=false;sfx.hush(false);ST.close();sfx.music(false);sfx.crowd(.35);tell('kick_start','1v1');return DV.start()}
+function kickAct(k,v){if(k==='k_1v1'){HV.quit();if(mode==='kick'&&!ended)DV.quit();return DV.intro()}if(k==='k_1h')return DV.pick(v);if(k==='k_1l')return DV.level(v);if(k==='k_1go'||k==='k_again'&&DV.on()){if(DV.on())DV.quit();else if(!ended&&mode==='kick')KQ.quit();AR.R.k=null;ended=0;paused=false;sfx.hush(false);ST.close();sfx.music(false);sfx.crowd(.35);tell('kick_start','1v1');return DV.start()}
  if(k==='k_sup')return arcGo('sup');if(k==='k_book')return SV.book();if(k==='k_surv')return arcGo('surv');if(k==='k_kgo')return arcGo('king');
  if(k==='k_king'||k==='k_beat'){if(mode!=='modes')kickAct('cup');return k==='k_king'?AR.kingPage():AR.enterPage()}if(k==='k_team'){arcBack=1;return act('team')}
- if(k==='k_send'){const q=KQ.mine();return q&&AR.sendPage(q.k,q.seed,q.n)}
+ if(k==='k_send'){const q=HV.mine()&&lastK==='keep'?HV.mine():KQ.mine();return q&&AR.sendPage(q.k,q.seed,q.n)}
  if(k==='k_copy'){const e=$('#k_code');e.focus();e.select();e.setSelectionRange(0,99);const ok=()=>{b0.textContent=t('COPIED','СКОПИРОВАНО')};try{navigator.clipboard.writeText(e.value).then(ok,()=>document.execCommand('copy')&&ok())}catch(x){document.execCommand('copy')&&ok()}return}
  if(k==='k_code'){const q=AR.read($('#k_code').value);if(!q){$('#k_er').textContent=t('This code is not right. Check it again.','Код неверный. Проверьте ещё раз.');sfx.play('no');return}$('#k_code').blur();return kickGo(q.k,false,q)}
- if(k==='cup'||k==='k_out'){AR.R.k=null;KQ.quit();DV.quit();DV.leave();place(mine_());ST.close();paused=false;ghost.value=0;m=null;H.hud(false);H.msg('');fx.clear();sfx.slow(1);sfx.crowd(0);sfx.music(true);arrow.visible=aim.visible=land.visible=false;mode='modes';goals(1);cam.on=0;shot.k='';KQ.menu()}
- else if(k==='k_lv'){KQ.S.lv=+v;KQ.menu()}else if(k==='k_pause'){if(mode==='kick'&&!paused){paused=true;KQ.pause();if(DV.on())DV.release();sfx.hush(true)}}else if(k==='k_go'){paused=false;KQ.cleanPage();sfx.hush(false)}
- else if(k==='k_again'||/^k_(pen|keep|free|tgt)$/.test(k))kickGo(k==='k_again'?KQ.kind():k.slice(2),mode==='kick',k==='k_again'&&KQ.mine()?KQ.mine().ch:null)}
-function kickGo(q,ag,ch){if(!ended)KQ.quit();DV.leave();AR.R.k=null;ended=0;paused=false;sfx.hush(false);ST.close();sfx.music(false);sfx.crowd(.5);tell('kick_start',q);KQ.start(q,ag,ch)}
+ if(k==='cup'||k==='k_out'){AR.R.k=null;KQ.quit();HV.quit();DV.quit();DV.leave();place(mine_());ST.close();paused=false;ghost.value=0;m=null;H.hud(false);H.msg('');fx.clear();sfx.slow(1);sfx.crowd(0);sfx.music(true);arrow.visible=aim.visible=land.visible=false;mode='modes';goals(1);cam.on=0;shot.k='';KQ.menu()}
+ else if(k==='k_lv'){KQ.S.lv=+v;KQ.menu()}else if(k==='k_pause'){if(mode==='kick'&&!paused){paused=true;KQ.pause();if(DV.on())DV.release();HV.pause();sfx.hush(true)}}else if(k==='k_go'){paused=false;KQ.cleanPage();sfx.hush(false)}
+ else if(k==='k_again'||/^k_(pen|keep|free|tgt)$/.test(k))kickGo(k==='k_again'?lastK||KQ.kind():k.slice(2),mode==='kick',k==='k_again'?lastK==='keep'?HV.mine()&&HV.mine().ch:KQ.mine()?KQ.mine().ch:null:null)}
+let lastK=null;function kickGo(q,ag,ch){if(!ended)KQ.quit();HV.quit();lastK=q;DV.leave();AR.R.k=null;ended=0;paused=false;sfx.hush(false);ST.close();sfx.music(false);sfx.crowd(.5);tell('kick_start',q);if(q==='keep'){KQ.drop();return HV.start(ch)}KQ.start(q,ag,ch)}
 const GY=new Map(),goals=k=>{/* posts move out, the bar and the net become longer; nothing gets thicker or higher */for(const o of Z.children)if(/^(goal|cloth)/.test(o.name)){const p=o.geometry.attributes.position;if(!GY.has(o)){const a=new Float32Array(p.count);for(let i=0;i<p.count;i++)a[i]=p.getY(i);GY.set(o,a)}const a=GY.get(o),net=o.name.startsWith('cloth'),d=1.8*(k-1);for(let i=0;i<p.count;i++)p.setY(i,net||Math.abs(a[i])<1.5?a[i]*k:a[i]+Math.sign(a[i])*d);p.needsUpdate=true;o.geometry.computeBoundingSphere();o.frustumCulled=false}};
 let cutB=false;const CUT=new T.Plane(new T.Vector3(1,0,0),17.2);let ended=0;const near0=C.near;
 KQ.setup({T,Z,V,W,C,ball,fx,sfx,EL,ghost,look,hero,buzz,tell,report,get clips(){return clips},get m(){return m},paused:()=>paused,on:()=>mode==='kick',
@@ -92,12 +93,12 @@ KQ.setup({T,Z,V,W,C,ball,fx,sfx,EL,ghost,look,hero,buzz,tell,report,get clips(){
  hand(p,b){const h=V[p.v_],q=[0,0,0];let n=0;for(const s of['hand_L','hand_R']){const i=h.ix[s];if(i==null)continue;h.B[i].getWorldPosition(vc);Z.worldToLocal(vc);q[0]+=vc.x;q[1]+=vc.y;q[2]+=vc.z;n++}if(n){b.x+=(q[0]/n-b.x)*.35;b.y+=(q[1]/n-b.y)*.35;b.z+=(Math.max(.18,q[2]/n)-b.z)*.35}},
  ended(){ended=1;sfx.crowd(.1);sfx.music(true)}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='kick'&&!ended)kickAct('k_pause')});
-if(window.SHOT)window.KT={SV,act:kickAct,KQ,AR,DV,DUEL,get mode(){return mode},hand(p){const h=V[p.v_];let n=1e9,q=[0,0,0];for(const s of['hand_L','hand_R']){h.B[h.ix[s]].getWorldPosition(vc);Z.worldToLocal(vc);const d=hy(vc.x-m.b.x,vc.y-m.b.y,vc.z-m.b.z);if(d<n){n=d;q=[vc.x,vc.y,vc.z]}}return q},get paused(){return paused}};if(U.seen!==1){U.seen=1;H.save()}if(!window.NOKICK)setTimeout(()=>mode==='home'&&kickAct('cup'),0);
+if(window.SHOT)window.KT={SV,HV,act:kickAct,KQ,AR,DV,DUEL,get mode(){return mode},hand(p){const h=V[p.v_];let n=1e9,q=[0,0,0];for(const s of['hand_L','hand_R']){h.B[h.ix[s]].getWorldPosition(vc);Z.worldToLocal(vc);const d=hy(vc.x-m.b.x,vc.y-m.b.y,vc.z-m.b.z);if(d<n){n=d;q=[vc.x,vc.y,vc.z]}}return q},get paused(){return paused}};if(U.seen!==1){U.seen=1;H.save()}if(!window.NOKICK)setTimeout(()=>mode==='home'&&kickAct('cup'),0);
 """)
 b=open(M+'build.py').read();i=b.index("storefront sliders-horizontal'");b=b.replace("storefront sliders-horizontal'","storefront sliders-horizontal heart arrow-fat-left arrow-fat-right shuffle'",1)
 b=b.replace("+open(D+'night.css').read()","+open(D+'night.css').read()+open(D+'kick.css').read()",1);open(M+'build.py','w').write(b)
 U=lambda p:'data:image/webp;base64,'+base64.b64encode(open(p,'rb').read()).decode()
-open(M+'kick.css','w').write((open(D+'/kick.css').read()+open(D+'/duel.css').read()+open(D+'/super.css').read()).replace('NIGHTBG',U(B+'/ui/night/pl_night.webp')))
+open(M+'kick.css','w').write((open(D+'/kick.css').read()+open(D+'/duel.css').read()+open(D+'/super.css').read()+open(D+'/hands.css').read()).replace('NIGHTBG',U(B+'/ui/night/pl_night.webp')))
 h0=open(S+'/ar/match.bin.gz','rb').read();subprocess.run([sys.executable,M+'build.py',S,W+'/test.html'],check=True);assert open(S+'/ar/match.bin.gz','rb').read()==h0
 h=open(W+'/test.html').read().replace('<script>window.LAZY','<script>window.KPIC='+json.dumps({k:U(f'{D}/{k}.webp' if os.path.exists(f'{D}/{k}.webp') else f'{D}/sup.webp') for k in('m_sup_fire','m_sup_ice','m_ko_fire','m_ko_ice','m_last','m_save','m_wall','m_sec','m_crown','sup','1v1','pen','keep','free','tgt','surv','king','beat')})+'</script><script>window.LAZY',1);open(W+'/test.html','w').write(h)
 O=W+'/out';shutil.rmtree(O,ignore_errors=True);os.makedirs(O);tags=''

@@ -22,7 +22,7 @@ export function kingPage(rec){kingCheck();const q=nextKing();setPage(()=>page(`<
 export const kingCheck=()=>{if((S.king.on|0)>=2){S.king={w:0,on:0,f:null,h:'',n:0};save()}},kingOn=()=>{S.king.on=(S.king.on|0)+1;save()};
 // ---------------------------------------------------------------- beat my score: a code carries the mode, the seed and the score
 const KS={keep:'K',free:'F',tgt:'T'},chk=s=>{let h=7;for(const x of s)h=(h*31+x.charCodeAt(0))%1296;return h.toString(36).padStart(2,'0')};
-export const MAXS={keep:400,free:300,tgt:14000};
+export const MAXS={keep:900,free:300,tgt:14000};
 export const code=(k,seed,n)=>{const s=(KS[k]+seed.toString(36).padStart(6,'0')+n.toString(36)).toUpperCase();return(s+chk(s)).toUpperCase()};
 export const read=x=>{const s=String(x||'').toUpperCase().replace(/[^A-Z0-9]/g,''),a=s.slice(0,-2),k=Object.keys(KS).find(k=>KS[k]===a[0]);if(!k||a.length<8||chk(a).toUpperCase()!==s.slice(-2))return null;const seed=parseInt(a.slice(1,7),36),n=parseInt(a.slice(7),36);return n>=0&&n<=MAXS[k]&&seed>0?{k,seed,n}:null};
 const NM=()=>({keep:t('Keeper hero','Герой ворот'),free:t('Free kicks','Штрафные'),tgt:t('Target shots','Удары по мишеням')});
