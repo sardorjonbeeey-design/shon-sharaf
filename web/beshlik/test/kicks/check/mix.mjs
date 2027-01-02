@@ -16,9 +16,9 @@ function novice(m,i,rnd){const s=mem.get(m)||{t:0,h:0,q:[]};mem.set(m,s);const p
  if(p.en>=100&&rnd()<.2)i.power=true;
  const a=Math.atan2(y,x)+(rnd()+rnd()-1)*ERR;i.x=Math.cos(a);i.y=Math.sin(a)}
 
-import {hang,MC} from '../mix.js';
+const {hang}=await import('./.mix_tmp.mjs');
 // mix.mjs <match.bin.gz> <matches> <level> <user|average|beginner> : Fire + Wind. SMART=1 passes to the partner, TRICK=1 only ever does charge, pass, shoot. OFF=1 the same team with the powers of today
-const N=+process.argv[3],lv=+process.argv[4];let seed=+(process.env.SEED||7);const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},T=[['fire','wind','water','stone'],['lightning','shadow','iron','tree']];
+const N=+process.argv[3],lv=+process.argv[4];let seed=+(process.env.SEED||7);const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647},T=[['fire','wind','water','stone'],[process.env.ONE?'lightning':'fire',process.env.ONE?'shadow':'wind','iron','tree']];
 const o={win:0,draw:0,g:0,a:0,t:0},c={},cnt={};let withMix=0;
 for(let i=0;i<N;i++){const m=new Match(C,{rnd,level:lv,teams:T}),s=process.env.OFF?null:hang(m),inp={x:0,y:0},w=process.argv[5]==='user'?person:novice;let t=0,wait=0;
  while(!(m.phase==='end'&&m.pt<=0)&&t<420){const p=m.act;w(m,inp,rnd);if(s&&process.env.SMART){const k=s.ch,q=s.mate();if(p.en>=100&&(p.k==='fire'||p.k==='wind')&&m.b.own===p&&rnd()<.03)inp.power=true;if(q&&k.by===p&&m.b.own===p){wait+=1/60;if(wait>(process.argv[5]==='user'?.5:.9)){inp.pass='feet';wait=0}}else wait=0;

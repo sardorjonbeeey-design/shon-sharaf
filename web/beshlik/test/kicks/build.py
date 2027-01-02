@@ -58,7 +58,7 @@ patch(M+'venue.js',[("import * as T from 'three';","import * as T from 'three';i
  ("U.show.value=show;","{const a=SG.amount();if(a>.3&&!on){show=Math.max(show,.8*a);joy=Math.max(joy,.55*a)}}U.show.value=show;")])
 patch(M+'game.js',[("function events(){const b=m.b;for(const e of m.ev){","function events(){const b=m.b;for(const e of m.ev){if(m.mx&&mixEv(e))continue;if((m.sup||m.arc)&&supEv(e))continue;"),
  ("m.bt+=dt;dt*=slowT(m.bt);if(m.bt>=1.0&&!m.bw)","m.bt+=dt;dt*=m.sg?SV.slow(m.bt):slowT(m.bt);if(m.bt>=1.0&&!m.bw)"),
- ("if(big){const p=m.scorer,","if(m.sup||m.sg||SV.amount()>0)SV.env(rdt);if(m.sup)SV.ui(m);if(m.arc==='king')SV.crown(V,m.king_||(m.king_=KQ.S.king.w>0?m.p[0]:m.p[4]));if(m.sg&&m.phase==='goal'&&SV.busy())SV.scene(rdt);else if(m.mx&&MV.busy()){m.bt=.13;m.bw=1;if(MV.scene(m,rdt)){m.bt=1;m.bw=0;sfx.slow(1)}}else if(m.mx&&MV.flying(m)){shot.k='tor';arrow.visible=false;slo(.24,.06);MV.chase(m,rdt)}else if(big){const p=m.scorer,"),("ball.position.set(b.x,b.y,b.z);ball.scale.setScalar(1);","ball.position.set(b.x,b.y,b.z);ball.scale.setScalar(1);if(m.mx)MV.draw(m,rdt);"),
+ ("if(big){const p=m.scorer,","if(m.sup||m.sg||SV.amount()>0)SV.env(rdt);if(m.sup)SV.ui(m);if(m.arc==='king')SV.crown(V,m.king_||(m.king_=KQ.S.king.w>0?m.p[0]:m.p[4]));if(m.sg&&m.phase==='goal'&&SV.busy())SV.scene(rdt);else if(m.mx&&MV.busy()){m.bt=.13;m.bw=1;if(MV.scene(m,rdt)){sfx.slow(1);if(m.goalTeam){m.bt=-1;m.pt=.01;H.msg('')}else{m.bt=1;m.bw=0}}}else if(m.mx&&MV.flying(m)){shot.k='tor';arrow.visible=false;slo(.24,.06);MV.chase(m,rdt)}else if(big){const p=m.scorer,"),("ball.position.set(b.x,b.y,b.z);ball.scale.setScalar(1);","ball.position.set(b.x,b.y,b.z);ball.scale.setScalar(1);if(m.mx)MV.draw(m,rdt);"),
  ("const g=4.2-m.pt-.55,D=LEN[p.k]","const g=(m.sg?m.bt-1.25:4.2-m.pt-.55),D=LEN[p.k]"),
  ("const place=k=>{","const place=k=>{HU2.shore(0,0);HU2.sea(0,0);if(AR.R.k==='sup'||AR.R.k==='mix')k='night';if(AR.R.k==='surv')k='cyber';")])
 open(M+'game.js','a').write(r"""
@@ -72,18 +72,19 @@ function supEv(e){const p=e.p;if(e.t==='sup'){const us=!e.team;m.sg=0;SV.begin(p
  return false}
 function supTeam(){const o=U.team.filter(k=>!['fire','ice','stone','tree'].includes(k));return['fire','ice',o[0]||'water',U.team[3]==='tree'?'tree':'stone']}
 // FIRE + WIND (user, 2027-01-02)
-MV.setup({look,W,C,V,fx});
-const mixTeams=()=>{const o=U.team.slice(0,3).find(k=>!['fire','wind','stone','tree'].includes(k)),r=['ice','sand','lightning','shadow','iron','water'].sort(()=>Math.random()-.5).slice(0,3);foes=[...r,Math.random()<.5?'stone':'tree'];return[['fire','wind',o||'ice',U.team[3]==='tree'?'tree':'stone'],foes]};
-function mixEv(e){const p=e.p,us=p?!p.team:e.team===0,nm=k=>NAME[k][U.L];
- if(e.t==='whistle'&&!m.mx.told){m.mx.told=1;setTimeout(()=>{if(m&&m.mx&&m.phase==='play'&&!m.mx.n.charge)H.msg('word',t('FIRE + WIND','ОГОНЬ + ВЕТЕР'),t('Power button, then pass!','Кнопка силы, потом пас!'),1700)},window.SHOT?0:500);return false}
- if(e.t==='charge'){show(p);buzz(35);cam.sh=Math.max(cam.sh,.35);sfx.play(p.k==='fire'?'armed':'ppaper',1);vn.glowAt(p.x,p.y,EL[p.k],3,1.2,1);fx.burst(p.k,p.x,p.y,24);if(us)H.msg('word',e.to?(e.to.k==='wind'?t('PASS TO WIND!','ПАС ВЕТРУ!'):t('PASS TO FIRE!','ПАС ОГНЮ!')):'','',1100);return true}
- if(e.t==='mix'){if(us){slo(.22,.55);cam.sh=1;buzz([30,30,70]);H.msg('word',t('FIRE TORNADO!','ОГНЕННЫЙ СМЕРЧ!'),'',950);vn.shout(t('TORNADO','СМЕРЧ'),0xff6a14)}show(p);sfx.play('comet',1);sfx.play('pwave',.8);vn.glowAt(p.x,p.y,0xff7a1c,5,2,1.4);fx.boom('fire',p.x,p.y,.5);fx.burst('wind',p.x,p.y,40);return true}
- if(e.t==='torshot'){H.msg('');if(us){slo(.3,.5);sfx.play('rise',1);buzz(60);cam.on=0}return true}
- if(e.t==='torgoal'){if(us){m.bt=0;m.bw=1;m.pt=9;m.goalNo=0;MV.goal(m);cam.on=0;cam.sh=1;H.msg('','','',0);vn.shout(t('FIRE TORNADO','ОГНЕННЫЙ СМЕРЧ'),0xff6a14);vn.glowAt(15.5,0,0xff7a1c,9,2.4,3);sfx.play('burn',1);sfx.play('comet',1);sfx.play('pwave',1);buzz([60,40,60,40,120])}return true}
- if(e.t==='ring'){show(p);sfx.play('armed',1);vn.glowAt(e.v.x,e.v.y,EL.fire,3,1.3,1.1);if(us)H.msg('word',t('RING OF FIRE!','КОЛЬЦО ОГНЯ!'),'',900);buzz(40);return true}
- if(e.t==='ringout'){sfx.play('burn',1);fx.boom('fire',e.v.x,e.v.y,.4);if(us)H.msg('word',t('BALL LOST!','МЯЧ ПОТЕРЯН!'),'',900);cam.sh=Math.max(cam.sh,.5);return true}
- if(e.t==='gust'){show(p);MV.gust(p,e.v);sfx.play('ppaper',1);sfx.play('pwave',.5);if(us)H.msg('word',t('GUST!','ПОРЫВ!'),'',900);cam.sh=Math.max(cam.sh,.4);buzz(40);return true}
- if(e.t==='mixlost'){if(e.team===0){H.msg('word',t('THEY CUT IT OUT','ПЕРЕХВАТ'),'',900);sfx.play('no')}fx.smoke(p.x,p.y);return true}
+MV.setup({look,W,C,V,fx,hit(){cam.sh=.8;buzz(90);sfx.play('board',1);sfx.play('ooh',1)}});
+const mixTeams=()=>{const o=U.team.slice(0,3).find(k=>!['fire','wind','stone','tree'].includes(k)),r=['ice','sand','lightning','shadow','iron','water'].sort(()=>Math.random()-.5)[0];foes=['fire','wind',r,Math.random()<.5?'stone':'tree'];return[['fire','wind',o||'ice',U.team[3]==='tree'?'tree':'stone'],foes]};
+function mixEv(e){const p=e.p,us=p?!p.team:e.team===0,say=(h,ms,c='')=>H.msg('word',h,c,ms);
+ if(e.t==='whistle'&&!m.mx.told){m.mx.told=1;setTimeout(()=>{if(m&&m.mx&&m.phase==='play'&&!m.mx.n.charge)say(t('Power button, then pass!','Кнопка силы, потом пас!'),1700)},window.SHOT?0:500);return false}
+ if(e.t==='charge'){show(p);buzz(us?35:[30,40,30]);cam.sh=Math.max(cam.sh,.35);sfx.play(p.k==='fire'?'ringfire':'gustw',1);vn.glowAt(p.x,p.y,us?EL[p.k]:0xff2a3c,3,1.2,1);fx.burst(p.k,p.x,p.y,24);if(us){if(e.to)say(e.to.k==='wind'?t('PASS TO WIND!','ПАС ВЕТРУ!'):t('PASS TO FIRE!','ПАС ОГНЮ!'),1100)}else say(t('CUT THE PASS!','ПЕРЕХВАТИТЕ ПАС!'),1300);return true}
+ if(e.t==='mix'||e.t==='mixcut'&&e.k==='tornado'){const cut=e.t==='mixcut';if(us){slo(.22,.55);cam.sh=1;buzz([30,30,70]);say(cut?t('STOLEN! TORNADO!','ОТНЯЛИ! СМЕРЧ!'):t('FIRE TORNADO!','ОГНЕННЫЙ СМЕРЧ!'),950);vn.shout(t('TORNADO','СМЕРЧ'),0xff6a14)}else{cam.sh=.7;buzz([60,40,60]);say(t('THEIR TORNADO! STOP HIM!','ИХ СМЕРЧ! ОСТАНОВИТЕ!'),1500);vn.shout(t('DANGER','ОПАСНО'),0xff2a3c)}show(p);sfx.play('tor_up',1);vn.glowAt(p.x,p.y,us?0xff7a1c:0xff2a3c,5,2,1.4);fx.boom('fire',p.x,p.y,.5);fx.burst('wind',p.x,p.y,40);return true}
+ if(e.t==='mixcut'){slo(.35,.3);show(p);buzz([30,30,50]);sfx.play('rise',1);vn.glowAt(p.x,p.y,EL[e.k],4,1.6,1.1);fx.burst(e.k,p.x,p.y,40);say(t('CHARGE STOLEN!','ЗАРЯД ВАШ!'),1100);return true}
+ if(e.t==='torshot'){H.msg('');sfx.play('tor_fly',1);if(us){slo(.3,.5);buzz(60);cam.on=0}else{slo(.45,.5);buzz([40,30,40])}return true}
+ if(e.t==='torgoal'){m.bt=0;m.bw=1;m.pt=9;m.goalNo=0;MV.goal(m,window.WAY);cam.on=0;cam.sh=1;H.msg('','','',0);vn.shout(t('FIRE TORNADO','ОГНЕННЫЙ СМЕРЧ'),us?0xff6a14:0xff2a3c);vn.glowAt(us?15.5:-15.5,0,0xff7a1c,9,2.4,3);sfx.play('tor_goal',1);sfx.play('pblast',.6);buzz([60,40,60,40,120]);return true}
+ if(e.t==='ring'){show(p);sfx.play('ringfire',1);vn.glowAt(e.v.x,e.v.y,EL.fire,3,1.3,1.1);us?say(t('RING OF FIRE!','КОЛЬЦО ОГНЯ!'),900):say(t('PASS NOW!','ОТДАЙТЕ ПАС!'),1100);buzz(us?40:[40,40,40,40,40]);return true}
+ if(e.t==='ringout'){sfx.play('burn',1);fx.boom('fire',e.v.x,e.v.y,.4);say(t('BALL LOST!','МЯЧ ПОТЕРЯН!'),900);cam.sh=Math.max(cam.sh,.5);return true}
+ if(e.t==='gust'){show(p);MV.gust(p,e.v);sfx.play('gustw',1);say(t('GUST!','ПОРЫВ!'),800);cam.sh=Math.max(cam.sh,.4);buzz(40);return true}
+ if(e.t==='mixlost'){if(e.team===0){say(t('THEY CUT IT OUT','ПЕРЕХВАТ'),900);sfx.play('no')}else if(e.tor)say(t('TORNADO STOPPED!','СМЕРЧ ОСТАНОВЛЕН!'),900);fx.smoke(p.x,p.y);return true}
  if(e.t==='mixend'||e.t==='ringend')return true;return false}
 let arcBack=0;
 // survival and king: real matches with other rules
@@ -123,7 +124,7 @@ U=lambda p:'data:image/webp;base64,'+base64.b64encode(open(p,'rb').read()).decod
 open(M+'kick.css','w').write((open(D+'/kick.css').read()+open(D+'/duel.css').read()+open(D+'/super.css').read()+open(D+'/hands.css').read()+open(D+'/skin.css').read()).replace('NIGHTBG',U(B+'/ui/night/pl_night.webp')))
 h0=open(S+'/ar/match.bin.gz','rb').read();subprocess.run([sys.executable,M+'build.py',S,W+'/test.html'],check=True);assert open(S+'/ar/match.bin.gz','rb').read()==h0
 h=open(W+'/test.html').read().replace('<script>window.LAZY','<script>window.HPIC='+json.dumps({k:U(f'{D}/h_{k}.webp') for k in('main','sup','1v1','pen','keep','free','surv')}|{f'r_{k}':U(f'{D}/r_{k}.webp') for k in('ice','fire','lightning','water','wind','sand','shadow','iron','tree','stone')})+'</script><script>window.KPIC='+json.dumps({k:U(f'{D}/{k}.webp' if os.path.exists(f'{D}/{k}.webp') else f'{D}/sup.webp') for k in('m_sup_fire','m_sup_ice','m_ko_fire','m_ko_ice','m_last','m_save','m_wall','m_sec','m_crown','mix','sup','1v1','pen','keep','free','surv')})+'</script><script>window.LAZY',1);open(W+'/test.html','w').write(h)
-O=W+'/out';shutil.rmtree(O,ignore_errors=True);os.makedirs(O);tags=''
+O=W+'/out';shutil.rmtree(O,ignore_errors=True);os.makedirs(O);tags='';i=h.index('window.SND={')+12;h=h[:i]+open(D+'/mixsnd.json').read()[1:-1]+','+h[i:]
 for k in('KPIC','IMGS','NIGHT','PAINT','SND','DATA'):
     i=h.index(f'window.{k}=');e=[h.find(x,i) for x in(';window.','</script>')];j=min(x for x in e if x>0);open(f'{O}/{k.lower()}.js','w').write(h[i:j]+';');h=h[:i]+'0'+h[j:];tags+=f'<script src="{k.lower()}.js"></script>'
 open(f'{O}/street.js','w').write('window.STREET="'+base64.b64encode(open(S+'/str1/street_p.bin.gz','rb').read()).decode()+'";')
