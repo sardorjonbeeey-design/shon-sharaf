@@ -8,7 +8,7 @@ def patch(f,L):
 shutil.rmtree(GM,ignore_errors=True);os.makedirs(GM+'/models');shutil.copytree(B+'/match',GM+'/match');shutil.copytree(B+'/models/arena',GM+'/models/arena')
 for d in('ui','brand','cards','art'): os.symlink(f'{B}/{d}',f'{GM}/{d}')
 LIVE=bool(os.environ.get('LIVE')) # the same game for the players' server: no tools of the private page
-for a,b in(('lang.js','kicklang.js'),('outline.js','kickoutline.js'),('mix.js','kickmix.js'),('mixview.js','kickmixview.js'),('rules.js','kickrules.js'),('view.js','kickview.js'),('rec_live.js' if LIVE else 'rec.js','kickrec.js'),('arc.js','kickarc.js'),('duel.js','kickduel.js'),('duelview.js','kickduelview.js'),('street.js','kickstreet.js'),('skin.js','kickskin.js'),('hush.js','kickhush.js'),('dark.js','kickdark.js'),('hands.js','kickhands.js'),('handsview.js','kickhandsview.js'),('super.js','kicksuper.js'),('superview.js','kicksuperview.js')): shutil.copy(D+'/'+a,M+b)
+for a,b in(('profile.js','kickprofile.js'),('lang.js','kicklang.js'),('outline.js','kickoutline.js'),('mix.js','kickmix.js'),('mixview.js','kickmixview.js'),('rules.js','kickrules.js'),('view.js','kickview.js'),('rec_live.js' if LIVE else 'rec.js','kickrec.js'),('arc.js','kickarc.js'),('duel.js','kickduel.js'),('duelview.js','kickduelview.js'),('street.js','kickstreet.js'),('skin.js','kickskin.js'),('hush.js','kickhush.js'),('dark.js','kickdark.js'),('hands.js','kickhands.js'),('handsview.js','kickhandsview.js'),('super.js','kicksuper.js'),('superview.js','kicksuperview.js')): shutil.copy(D+'/'+a,M+b)
 patch(M+'kickhands.js',[("'./rules.js'","'./kickrules.js'")])
 patch(M+'venue.js',[('gap:1.98','gap:3.45')])
 HOME0='<div class="ab hb">${dayCard()}<button class="nmd" data-a="setup" aria-label="${t(\'Choose the match\',\'Выбрать матч\')}"><b>${TYPES[U.type].n[U.L]}</b><span>${[t(\'Easy\',\'Легко\'),t(\'Normal\',\'Средне\'),t(\'Hard\',\'Сложно\')][U.level]}</span>${I(\'caret-right\',15)}</button><button class="nmd npc" data-a="places" aria-label="${t(\'Choose the stadium\',\'Выбрать стадион\')}"><img src="${NIGHT[\'pl_\'+PLACES[U.place][0]]}" alt=""><b>${PLACES[U.place][1+U.L]}</b>${placeUp()?\'<u class="dot"></u>\':\'\'}${I(\'caret-right\',15)}</button>${B(t(\'PLAY\',\'ИГРАТЬ\'),\'play\',\'xl\')}</div>'
@@ -121,20 +121,30 @@ KQ.setup({T,Z,V,W,C,ball,fx,sfx,EL,ghost,look,hero,buzz,tell,report,get clips(){
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&mode==='kick'&&!ended)kickAct('k_pause')});
 if(window.SHOT)window.KT={SV,HV,act:kickAct,KQ,AR,DV,DUEL,get mode(){return mode},hand(p){const h=V[p.v_];let n=1e9,q=[0,0,0];for(const s of['hand_L','hand_R']){h.B[h.ix[s]].getWorldPosition(vc);Z.worldToLocal(vc);const d=hy(vc.x-m.b.x,vc.y-m.b.y,vc.z-m.b.z);if(d<n){n=d;q=[vc.x,vc.y,vc.z]}}return q},get paused(){return paused}};LG_.pick(i=>act('lang:'+i));TESTERif(window.SHOT&&!window.NOKICK)setTimeout(()=>mode==='home'&&kickAct('cup'),0);/* players land on the home page with the two frames; checks land on the modes */
 """)
+# the player's own page: profile.js
+g_=open(M+'game.js').read();assert g_.count('H.profile()')==3;open(M+'game.js','w').write(g_.replace("if(mode==='profile')H.profile()","if(mode==='profile')PR.fresh()").replace('H.profile()','PR.show()'))
+patch(M+'game.js',[("import * as LG_ from './kicklang.js';","import * as LG_ from './kicklang.js';import * as PR from './kickprofile.js';"),
+ ("k==='share'){tell('share');","k==='share'||k.startsWith('p_')){return PR.act(k,v,w=>{if(w==='result'&&m){mode='result';H.result(m)}else act('profile')})}else if(k==='share0'){tell('share');"),
+ (":'';H.save()}",":'';{const n=PR.match(Object.assign(m,{pwn:m.used||0}));if(!m.news||!m.champ&&!m.prize&&n)m.news=n||m.news}H.save()}"),
+ ("function arcEnd(){const k=m.arc,o=m;","function arcEnd(){const k=m.arc,o=m;if(k==='sup'||k==='mix'){PR.match(Object.assign(o,{pwn:o.used||0,lv:KQ.S.lvs||0}),k);H.save()}"),
+ ("case'goal':{const us=e.team===0,","case'goal':{if(m.score[1]>m.score[0])m.trail=1;const us=e.team===0,")])
+s=open(M+'hud.js').read();i=s.index("${(()=>{const f=fav(),n=level(gr(f).s);return`<button class=\"ab hpf\"");j=s.index("</button>`})()}",i)+len("</button>`})()}");s=s[:i]+'${PR.chip()}'+s[j:]
+s=s.replace("import {STAT} from './sim.js';","import {STAT} from './sim.js';import * as PR from './kickprofile.js';",1);assert s.count("&&cloud.on&&navigator.share?")==1;s=s.replace("&&cloud.on&&navigator.share?","?");assert s.count("'day','co'],PHONE=")==1;s=s.replace("'day','co'],PHONE=","'day','co','pf'],PHONE=")
+a="if(s.co)U.co=K.clean(s.co);";assert s.count(a)==1;s=s.replace(a,a+"if(s.pf&&typeof s.pf==='object')U.pf=s.pf;");open(M+'hud.js','w').write(s)
 s_=open(M+'game.js').read();assert s_.count(';TESTER')==1;open(M+'game.js','w').write(s_.replace(';TESTER',';' if LIVE else ';LG_.tester();'))
 sys.path.insert(0,D);sys.dont_write_bytecode=True;import uz;print('uzbek',uz.run(M)) # after every other change
-b=open(M+'build.py').read();i=b.index("storefront sliders-horizontal'");b=b.replace("storefront sliders-horizontal'","storefront sliders-horizontal heart arrow-fat-left arrow-fat-right shuffle'",1)
+b=open(M+'build.py').read();i=b.index("storefront sliders-horizontal'");b=b.replace("storefront sliders-horizontal'","storefront sliders-horizontal heart arrow-fat-left arrow-fat-right shuffle pencil-simple fire target sword crown camera x'",1)
 b=b.replace("+open(D+'night.css').read()","+open(D+'night.css').read()+open(D+'kick.css').read()",1);open(M+'build.py','w').write(b)
 U=lambda p:'data:image/webp;base64,'+base64.b64encode(open(p,'rb').read()).decode()
-open(M+'kick.css','w').write((open(D+'/kick.css').read()+open(D+'/duel.css').read()+open(D+'/super.css').read()+open(D+'/hands.css').read()+open(D+'/skin.css').read()+open(D+'/lang.css').read()).replace('NIGHTBG',U(B+'/ui/night/pl_night.webp')))
+open(M+'kick.css','w').write((open(D+'/kick.css').read()+open(D+'/duel.css').read()+open(D+'/super.css').read()+open(D+'/hands.css').read()+open(D+'/skin.css').read()+open(D+'/lang.css').read()+open(D+'/profile.css').read()).replace('NIGHTBG',U(B+'/ui/night/pl_night.webp')))
 h0=open(S+'/ar/match.bin.gz','rb').read();subprocess.run([sys.executable,M+'build.py',S,W+'/test.html'],check=True);assert open(S+'/ar/match.bin.gz','rb').read()==h0
-h=open(W+'/test.html').read().replace('<script>window.LAZY','<script>window.HPIC='+json.dumps({k:U(f'{D}/h_{k}.webp') for k in('main','sup','1v1','pen','keep','free','surv')}|{f'r_{k}':U(f'{D}/r_{k}.webp') for k in('ice','fire','lightning','water','wind','sand','shadow','iron','tree','stone')})+'</script><script>window.KPIC='+json.dumps({k:U(f'{D}/{k}.webp' if os.path.exists(f'{D}/{k}.webp') else f'{D}/sup.webp') for k in('m_sup_fire','m_sup_ice','m_ko_fire','m_ko_ice','m_last','m_save','m_wall','m_sec','m_crown','mix','sup','1v1','pen','keep','free','surv')})+'</script><script>window.LAZY',1);open(W+'/test.html','w').write(h)
+h=open(W+'/test.html').read().replace('<script>window.LAZY','<script>window.HPIC='+json.dumps({k:U(f'{D}/h_{k}.webp') for k in('main','sup','1v1','pen','keep','free','surv')}|{f'r_{k}':U(f'{D}/r_{k}.webp') for k in('ice','fire','lightning','water','wind','sand','shadow','iron','tree','stone')})+'</script><script>window.AVA='+json.dumps({f[:-5]:U(f'{D}/ava/{f}') for f in sorted(os.listdir(D+'/ava'))})+'</script><script>window.KPIC='+json.dumps({k:U(f'{D}/{k}.webp' if os.path.exists(f'{D}/{k}.webp') else f'{D}/sup.webp') for k in('m_sup_fire','m_sup_ice','m_ko_fire','m_ko_ice','m_last','m_save','m_wall','m_sec','m_crown','mix','sup','1v1','pen','keep','free','surv')})+'</script><script>window.LAZY',1);open(W+'/test.html','w').write(h)
 if LIVE:
     h=open(W+'/test.html').read();i=h.index('window.SND={')+12;h=h[:i]+open(D+'/mixsnd.json').read()[1:-1]+','+h[i:]
     st=json.dumps(base64.b64encode(open(S+'/str1/street_p.bin.gz','rb').read()).decode());i=h.index('<script>window.LAZY');h=h[:i]+'<script>window.STREET='+st+'</script>'+h[i:]
     open(W+'/live.html','w').write(h);print('live',round(len(h)/1e6,1),'MB');sys.exit()
 O=W+'/out';shutil.rmtree(O,ignore_errors=True);os.makedirs(O);tags='';i=h.index('window.SND={')+12;h=h[:i]+open(D+'/mixsnd.json').read()[1:-1]+','+h[i:]
-for k in('KPIC','IMGS','NIGHT','PAINT','SND','DATA'):
+for k in('AVA','KPIC','IMGS','NIGHT','PAINT','SND','DATA'):
     i=h.index(f'window.{k}=');e=[h.find(x,i) for x in(';window.','</script>')];j=min(x for x in e if x>0);open(f'{O}/{k.lower()}.js','w').write(h[i:j]+';');h=h[:i]+'0'+h[j:];tags+=f'<script src="{k.lower()}.js"></script>'
 open(f'{O}/street.js','w').write('window.STREET="'+base64.b64encode(open(S+'/str1/street_p.bin.gz','rb').read()).decode()+'";')
 i=h.index('<script>window.LAZY');h=h[:i]+tags+h[i:]
